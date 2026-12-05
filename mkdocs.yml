@@ -1,0 +1,99 @@
+site_name: Manual AREMAN
+site_description: Central de Ajuda e Documentação do Sistema AREMAN
+site_author: AREMAN
+site_url: https://maikantoniolima.github.io/serem-manual/
+use_directory_urls: true
+
+theme:
+  name: material
+  language: pt-BR
+  logo: assets/imagens/areman-logo.svg
+  favicon: assets/sistema/favicon.png
+  font:
+    text: Inter
+    code: JetBrains Mono
+
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Ativar modo escuro
+
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Ativar modo claro
+
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      lang: pt
+      separator: '[\s\-\.\_\/]+'
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.superfences
+
+extra_css:
+  - https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap
+  - assets/css/areman-theme.css
+
+extra_javascript:
+  - assets/js/tela-embed.js
+
+extra:
+  generator: false
+
+nav:
+  - Início: index.md
+  - Candidato:
+      - candidato/index.md
+      - Primeiros Passos:
+          - Criar Conta, Verificação e Login: candidato/primeiros-passos/criar-conta-e-login.md
+          - Meu Cadastro: candidato/primeiros-passos/meu-cadastro.md
+          - Meus Documentos: candidato/primeiros-passos/meus-documentos.md
+      - Inscrição em Processo Seletivo:
+          - candidato/inscricao/index.md
+          - Processos Disponíveis e Início: candidato/inscricao/processos-e-inicio.md
+          - "Etapa 1: Conferência Cadastral": candidato/inscricao/etapa-1-conferencia-cadastral.md
+          - "Etapa 2: Programa e Instituições": candidato/inscricao/etapa-2-programa-e-instituicoes.md
+          - "Etapa 3: Modalidade e Cotas": candidato/inscricao/etapa-3-modalidade-e-cotas.md
+          - "Etapa 4: Documentação e Bonificações": candidato/inscricao/etapa-4-documentacao-e-bonificacoes.md
+          - "Etapa 5: Confirmação, Isenção e Finalização": candidato/inscricao/etapa-5-confirmacao-isencao-e-finalizacao.md
+          - Conclusão e Pagamento da Taxa: candidato/inscricao/pagamento-da-taxa.md
+          - Acompanhamento e Comprovante: candidato/inscricao/acompanhamento-e-comprovante.md
+  - Administrador:
+      - administrador/index.md
+  - Avaliador:
+      - avaliador/index.md
+  - Portal Público:
+      - portal/index.md
+  - Novidades:
+      - novidades/index.md
+
+copyright: "AREMAN — Central de Ajuda e Documentação"

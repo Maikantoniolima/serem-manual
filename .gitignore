@@ -1,0 +1,48 @@
+# Ambiente virtual Python
+.venv/
+venv/
+env/
+
+# Build estático do MkDocs
+site/
+
+# Cache Python e ferramentas locais
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Playwright temporários (se usados localmente)
+node_modules/
+test-results/
+playwright-report/
+
+# Arquivos do sistema operacional e editores
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Segurança: nunca versionar variáveis de ambiente, chaves ou logs locais
+.env
+.env.*
+*.log
+*.sql
+*.sqlite
+# Credenciais e certificados
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Bancos de dados locais
+*.sqlite3
+*.db
+
+# Arquivos temporarios
+tmp/
+temp/
+.cache/
+
+# Configuracoes locais
+*.local

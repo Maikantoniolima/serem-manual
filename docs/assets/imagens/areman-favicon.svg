@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AREMAM">
+  <rect width="64" height="64" rx="14" fill="#0D232E"/>
+  <g transform="translate(10, 10)">
+    <!-- Linha 1 -->
+    <rect x="0" y="0" width="12.5" height="12.5" rx="3" fill="#E6E8E3" opacity="0.28"/>
+    <rect x="15.75" y="0" width="12.5" height="12.5" rx="3" fill="#C8DE6F"/>
+    <rect x="31.5" y="0" width="12.5" height="12.5" rx="3" fill="#E6E8E3" opacity="0.28"/>
+    <!-- Linha 2 -->
+    <rect x="0" y="15.75" width="12.5" height="12.5" rx="3" fill="#C8DE6F"/>
+    <rect x="15.75" y="15.75" width="12.5" height="12.5" rx="3" fill="#99C832"/>
+    <rect x="31.5" y="15.75" width="12.5" height="12.5" rx="3" fill="#2B9E46"/>
+    <!-- Linha 3 -->
+    <rect x="0" y="31.5" width="12.5" height="12.5" rx="3" fill="#E6E8E3" opacity="0.28"/>
+    <rect x="15.75" y="31.5" width="12.5" height="12.5" rx="3" fill="#2B9E46"/>
+    <rect x="31.5" y="31.5" width="12.5" height="12.5" rx="3" fill="#E6E8E3" opacity="0.28"/>
+  </g>
+</svg>

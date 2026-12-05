@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Logo AREMAN">
+  <rect x="2" y="2" width="12.5" height="12.5" rx="3" fill="#E6E8E3" opacity="0.32"/>
+  <rect x="17.75" y="2" width="12.5" height="12.5" rx="3" fill="#C8DE6F"/>
+  <rect x="33.5" y="2" width="12.5" height="12.5" rx="3" fill="#E6E8E3" opacity="0.32"/>
+
+  <rect x="2" y="17.75" width="12.5" height="12.5" rx="3" fill="#C8DE6F"/>
+  <rect x="17.75" y="17.75" width="12.5" height="12.5" rx="3" fill="#A2C341"/>
+  <rect x="33.5" y="17.75" width="12.5" height="12.5" rx="3" fill="#2B9E46"/>
+
+  <rect x="2" y="33.5" width="12.5" height="12.5" rx="3" fill="#E6E8E3" opacity="0.32"/>
+  <rect x="17.75" y="33.5" width="12.5" height="12.5" rx="3" fill="#2B9E46"/>
+  <rect x="33.5" y="33.5" width="12.5" height="12.5" rx="3" fill="#E6E8E3" opacity="0.32"/>
+</svg>

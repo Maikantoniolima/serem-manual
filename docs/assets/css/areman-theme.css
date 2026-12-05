@@ -1,0 +1,508 @@
+/* ==========================================================================
+   Manual AREMAN — Tema Institucional Sóbrio e Compacto
+   Orientado à leitura técnica, sem gradientes decorativos nem visual comercial.
+   ========================================================================== */
+
+:root {
+  --areman-dark: #0D232E;
+  --areman-teal: #006A6A;
+  --areman-lime: #A2C341;
+
+  --areman-bg: #FFFFFF;
+  --areman-surface: #FFFFFF;
+  --areman-surface-subtle: #F7F8F9;
+  --areman-border: #DDE2E6;
+  --areman-border-subtle: #EAECEF;
+  --areman-text: #191C1D;
+  --areman-text-muted: #4A5258;
+  --areman-text-caption: #636C74;
+
+  --areman-status-ok-bg: #ECFDF5;
+  --areman-status-ok-fg: #065F46;
+  --areman-status-ok-bd: #A7F3D0;
+  --areman-status-prep-bg: #F3F4F6;
+  --areman-status-prep-fg: #4B5563;
+  --areman-status-prep-bd: #D1D5DB;
+  --areman-status-cond-bg: #EFF6FF;
+  --areman-status-cond-fg: #1E40AF;
+  --areman-status-cond-bd: #BFDBFE;
+}
+
+/* ==========================================================================
+   Paleta MkDocs Material — Tema Claro
+   ========================================================================== */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0D232E;
+  --md-primary-fg-color--light: #163747;
+  --md-primary-fg-color--dark: #081820;
+  --md-primary-bg-color: #FFFFFF;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.72);
+
+  --md-accent-fg-color: #006A6A;
+  --md-accent-fg-color--transparent: rgba(0, 106, 106, 0.08);
+  --md-accent-bg-color: #FFFFFF;
+
+  --md-default-bg-color: #FFFFFF;
+  --md-default-fg-color: #191C1D;
+  --md-default-fg-color--light: #4A5258;
+  --md-default-fg-color--lighter: #636C74;
+  --md-default-fg-color--lightest: #EAECEF;
+
+  --md-typeset-a-color: #006A6A;
+  --md-footer-bg-color: #0D232E;
+  --md-footer-bg-color--dark: #081820;
+  --md-code-bg-color: #F4F6F8;
+}
+
+/* ==========================================================================
+   Paleta MkDocs Material — Tema Escuro
+   ========================================================================== */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0A1B24;
+  --md-primary-fg-color--light: #122E3C;
+  --md-primary-fg-color--dark: #061218;
+  --md-primary-bg-color: #EDF2F5;
+
+  --md-accent-fg-color: #2FDCDB;
+  --md-accent-fg-color--transparent: rgba(47, 220, 219, 0.12);
+  --md-accent-bg-color: #0D232E;
+
+  --md-default-bg-color: #0E171D;
+  --md-default-fg-color: #E6EDF1;
+  --md-default-fg-color--light: #B1C0C9;
+  --md-default-fg-color--lighter: #8A9BA6;
+  --md-default-fg-color--lightest: #1E2E38;
+
+  --md-typeset-a-color: #3AD6D5;
+  --md-footer-bg-color: #081217;
+  --md-footer-bg-color--dark: #050C10;
+  --md-code-bg-color: #15232C;
+
+  --areman-bg: #0E171D;
+  --areman-surface: #132028;
+  --areman-surface-subtle: #162630;
+  --areman-border: #253946;
+  --areman-border-subtle: #1D2E39;
+  --areman-text: #E6EDF1;
+  --areman-text-muted: #B1C0C9;
+  --areman-text-caption: #8A9BA6;
+
+  --areman-status-ok-bg: rgba(16, 185, 129, 0.14);
+  --areman-status-ok-fg: #6EE7B7;
+  --areman-status-ok-bd: rgba(16, 185, 129, 0.32);
+  --areman-status-prep-bg: rgba(148, 163, 184, 0.14);
+  --areman-status-prep-fg: #CBD5E1;
+  --areman-status-prep-bd: rgba(148, 163, 184, 0.28);
+  --areman-status-cond-bg: rgba(56, 189, 248, 0.14);
+  --areman-status-cond-fg: #7DD3FC;
+  --areman-status-cond-bd: rgba(56, 189, 248, 0.3);
+}
+
+/* ==========================================================================
+   Cabeçalho compacto e navegação (13px superior e lateral, 12.5px TOC)
+   ========================================================================== */
+.md-header {
+  box-shadow: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.md-header__inner {
+  min-height: 2.75rem;
+}
+
+.md-header__title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.md-tabs {
+  background-color: #091A23;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-md-color-scheme="slate"] .md-tabs {
+  background-color: #07131A;
+}
+
+.md-tabs__list {
+  height: 2.35rem;
+}
+
+.md-tabs__item {
+  height: 2.35rem;
+}
+
+.md-tabs__link {
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 0.55rem;
+  opacity: 0.8;
+}
+
+.md-tabs__link--active,
+.md-tabs__link:hover {
+  opacity: 1;
+  color: #FFFFFF;
+}
+
+.md-tabs__link--active {
+  font-weight: 600;
+  border-bottom: 2px solid var(--areman-lime);
+  padding-bottom: 0.38rem;
+}
+
+.md-search__form {
+  height: 1.95rem;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.md-search__input {
+  font-size: 13px;
+}
+
+/* Menu lateral esquerdo: 13px */
+.md-nav--primary {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.md-nav--primary .md-nav__link {
+  font-size: 13px;
+  margin-top: 0.4em;
+}
+
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--areman-text-caption);
+  margin-top: 1rem;
+}
+
+/* Índice lateral direito (TOC): 12px-13px */
+.md-nav--secondary {
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.md-nav--secondary .md-nav__title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--areman-text-caption);
+}
+
+.md-nav--secondary .md-nav__link {
+  font-size: 12.5px;
+}
+
+/* ==========================================================================
+   Tipografia do Conteúdo (H1 26px, H2 20px, H3 16px, texto 14.5px, legenda 12px)
+   ========================================================================== */
+.md-main__inner {
+  margin-top: 0.75rem;
+}
+
+.md-content__inner {
+  padding-top: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.md-typeset {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--areman-text);
+}
+
+.md-typeset h1 {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--areman-text);
+  margin: 0 0 0.85rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--areman-border);
+}
+
+.md-typeset h2 {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--areman-text);
+  margin: 1.75rem 0 0.6rem 0;
+}
+
+.md-typeset h3 {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--areman-text);
+  margin: 1.25rem 0 0.45rem 0;
+}
+
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol {
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+}
+
+.md-typeset li {
+  margin-bottom: 0.28rem;
+}
+
+/* Tabelas limpas e compactas */
+.md-typeset table:not([class]) {
+  font-size: 13.5px;
+  border: 1px solid var(--areman-border);
+  border-radius: 6px;
+  box-shadow: none;
+  background: var(--areman-surface);
+}
+
+.md-typeset table:not([class]) th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--areman-text-muted);
+  background: var(--areman-surface-subtle);
+  border-bottom: 1px solid var(--areman-border);
+  padding: 0.55rem 0.75rem;
+}
+
+.md-typeset table:not([class]) td {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--areman-border-subtle);
+}
+
+/* Admonitions e blocos de detalhe sóbrios */
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 14px;
+  border-radius: 6px;
+  box-shadow: none;
+  border: 1px solid var(--areman-border);
+  margin: 1rem 0;
+}
+
+/* ==========================================================================
+   Componentes institucionais discretos (Home e índices de área)
+   ========================================================================== */
+.doc-lead {
+  font-size: 15px;
+  color: var(--areman-text-muted);
+  margin-bottom: 1.25rem;
+  max-width: 48rem;
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.4rem 0;
+  max-width: 100%;
+}
+
+.doc-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--areman-border);
+  border-radius: 6px;
+  background: var(--areman-surface);
+  text-decoration: none !important;
+  color: var(--areman-text) !important;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.doc-tile:hover {
+  border-color: var(--md-accent-fg-color);
+  background: var(--areman-surface-subtle);
+}
+
+.doc-tile--muted {
+  background: var(--areman-surface-subtle);
+}
+
+.doc-tile__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.doc-tile__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--areman-text);
+  margin: 0;
+}
+
+.doc-tile__desc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--areman-text-muted);
+  margin: 0;
+}
+
+.doc-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.16rem 0.48rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.doc-tag--ok {
+  background: var(--areman-status-ok-bg);
+  color: var(--areman-status-ok-fg);
+  border: 1px solid var(--areman-status-ok-bd);
+}
+
+.doc-tag--prep {
+  background: var(--areman-status-prep-bg);
+  color: var(--areman-status-prep-fg);
+  border: 1px solid var(--areman-status-prep-bd);
+}
+
+.doc-tag--cond {
+  background: var(--areman-status-cond-bg);
+  color: var(--areman-status-cond-fg);
+  border: 1px solid var(--areman-status-cond-bd);
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   Moldura isolada de interface real reproduzida (iframe)
+   Apenas legenda discreta + Reiniciar + Expandir fora da tela reproduzida.
+   ========================================================================== */
+.areman-tela {
+  margin: 1rem 0 1.4rem 0;
+  border: 1px solid var(--areman-border);
+  border-radius: 6px;
+  background: var(--areman-surface);
+  overflow: hidden;
+}
+
+.areman-tela__frame-wrap {
+  position: relative;
+  width: 100%;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.md-typeset .areman-tela__iframe,
+.areman-tela__iframe {
+  display: block;
+  width: 100%;
+  max-width: none !important;
+  border: 0;
+  background: #FFFFFF;
+  transform-origin: top left;
+}
+
+.areman-tela__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--areman-surface-subtle);
+  border-top: 1px solid var(--areman-border);
+  font-size: 12px;
+  color: var(--areman-text-caption);
+}
+
+.areman-tela__caption {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--areman-text-caption);
+}
+
+.areman-tela__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.areman-tela__btn {
+  padding: 0.22rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--areman-border);
+  background: var(--areman-surface);
+  color: var(--areman-text);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.areman-tela__btn:hover {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
+}
+
+/* Modo expandido (tela cheia) */
+.areman-tela.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background: var(--areman-bg);
+}
+
+.areman-tela.is-expanded .areman-tela__frame-wrap {
+  flex: 1;
+  min-height: 0;
+  height: auto !important;
+}
+
+.areman-tela.is-expanded .areman-tela__iframe {
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .md-typeset h1 {
+    font-size: 22px;
+  }
+  .md-typeset h2 {
+    font-size: 18px;
+  }
+  .areman-tela__bar {
+    padding: 0.45rem 0.6rem;
+  }
+}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html data-areman-tela="cadastro.html" class="light" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Criar cadastro - AREMAM</title>
+
+    <!-- Favicon Oficial Refletido -->
+    <link rel="icon" type="image/x-icon" href="../../assets/sistema/favicon.png">
+
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+
+    <!-- Assets Compilados Vite (Tailwind CSS v4 + Alpine.js + Scripts) -->
+    
+    <style>
+        [x-cloak] { display: none !important; }
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+    
+    <link rel="stylesheet" href="../../assets/sistema/app.css" />
+    <script src="../../assets/telas/adaptador-tela.js"></script>
+    <script defer src="../../assets/js/vendor/alpine.min.js"></script>
+</head>
+<body class="font-['Inter'] bg-white antialiased text-gray-900 min-h-screen lg:h-screen lg:overflow-hidden">
+    <div class="min-h-screen lg:h-screen w-full flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
+        
+        <!-- Painel Esquerdo: Imagem Institucional e Destaque Oficial -->
+        <div class="hidden lg:flex lg:w-1/2 relative bg-[#0D232E] overflow-hidden h-full select-none">
+            <img 
+                src="../../assets/sistema/login-banner.png" 
+                alt="Sistema de Seleção AREMAM" 
+                class="w-full h-full object-cover object-top"
+            />
+            
+            <!-- Conteúdo Institucional Sobreposto -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0D232E] via-[#0D232E]/55 to-[#0D232E]/20 flex flex-col justify-end p-8 sm:p-10 lg:p-12 xl:p-14 text-white">
+                <div class="max-w-lg pointer-events-none">
+                    <h1 class="font-['Outfit'] text-3xl sm:text-4xl lg:text-[38px] font-bold tracking-tight leading-tight mb-3 text-white drop-shadow-sm">
+                        Excelência em Seleção Acadêmica.
+                    </h1>
+                    <p class="text-gray-200 text-sm sm:text-base leading-relaxed font-normal drop-shadow-sm">
+                        O sistema AREMAM garante transparência, rigor e eficiência em todas as etapas do processo seletivo institucional.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel Direito: Formulário de Acesso e Cadastro -->
+        <div class="w-full lg:w-1/2 flex flex-col justify-between items-center px-6 sm:px-10 lg:px-14 py-4 sm:py-6 min-h-screen lg:h-full overflow-y-auto bg-white">
+            
+            <!-- Top bar / Link Voltar à Home e Badge de Segurança -->
+            <div class="w-full max-w-md flex justify-between items-center mb-2 sm:mb-3 shrink-0">
+                <a href="#" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gray-500 hover:text-[#0D232E] transition-colors">
+                    <span class="material-symbols-outlined text-base">arrow_back</span>
+                    <span>Voltar ao Portal Público</span>
+                </a>
+                <span class="inline-flex items-center gap-1.5 text-xs text-emerald-600 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Ambiente Seguro
+                </span>
+            </div>
+
+            <!-- Card Central -->
+            <div class="w-full max-w-md my-auto py-2">
+                
+                <!-- Logo Oficial Refletida -->
+                                    <div class="mb-4">
+                        <img src="../../assets/sistema/logo-areman.png" alt="AREMAM" class="h-12 sm:h-14 w-auto max-h-14 max-w-[210px] object-contain">
+                    </div>
+                
+                <div class="mb-3">
+    <h2 class="font-['Outfit'] text-2xl font-bold text-[#0D232E] tracking-tight mb-1">
+        Criar cadastro
+    </h2>
+    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+        Preencha os dados abaixo para iniciar sua inscrição.
+    </p>
+</div>
+
+<!-- Alertas de Erro Gerais -->
+
+<!-- Formulário Oficial de Autocadastro -->
+<form method="POST" action="cadastro.html" class="space-y-3" id="cadastroForm">
+    <!-- Campo: CPF -->
+    <div>
+        <label for="cpf" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+            CPF
+        </label>
+        <div class="relative">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">
+                badge
+            </span>
+            <input 
+                type="text" 
+                id="cpf" 
+                name="cpf" 
+                value="" 
+                required 
+                maxlength="14"
+                placeholder="000.000.000-00"
+                class="w-full pl-10 pr-4 py-2 rounded-lg border  border-gray-300 focus:ring-[#006A6A] focus:border-[#006A6A]  text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-20 transition-all bg-gray-50/50 hover:bg-white"
+            />
+        </div>
+            </div>
+
+    <!-- Campo: Nome Completo -->
+    <div>
+        <label for="nome_completo" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+            Nome Completo
+        </label>
+        <div class="relative">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">
+                person
+            </span>
+            <input 
+                type="text" 
+                id="nome_completo" 
+                name="nome_completo" 
+                value="" 
+                required 
+                placeholder="Seu nome completo"
+                class="w-full pl-10 pr-4 py-2 rounded-lg border  border-gray-300 focus:ring-[#006A6A] focus:border-[#006A6A]  text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-20 transition-all bg-gray-50/50 hover:bg-white"
+            />
+        </div>
+            </div>
+
+    <!-- Campo: E-mail -->
+    <div>
+        <label for="email" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+            E-mail
+        </label>
+        <div class="relative">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">
+                mail
+            </span>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                value="" 
+                required 
+                placeholder="exemplo@email.com"
+                class="w-full pl-10 pr-4 py-2 rounded-lg border  border-gray-300 focus:ring-[#006A6A] focus:border-[#006A6A]  text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-20 transition-all bg-gray-50/50 hover:bg-white"
+            />
+        </div>
+            </div>
+
+    <!-- Campo: Telefone / WhatsApp -->
+    <div>
+        <label for="telefone" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+            Telefone / WhatsApp
+        </label>
+        <div class="relative">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">
+                call
+            </span>
+            <input 
+                type="text" 
+                id="telefone" 
+                name="telefone" 
+                value="" 
+                required 
+                maxlength="15"
+                placeholder="(00) 00000-0000"
+                class="w-full pl-10 pr-4 py-2 rounded-lg border  border-gray-300 focus:ring-[#006A6A] focus:border-[#006A6A]  text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-20 transition-all bg-gray-50/50 hover:bg-white"
+            />
+        </div>
+            </div>
+
+    <!-- Grade: Senha e Confirmar Senha (Stitch 2 Colunas) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" x-data="{ showPass: false, showConfirm: false }">
+        <!-- Senha -->
+        <div>
+            <label for="password" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                Senha
+            </label>
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">
+                    lock
+                </span>
+                <input 
+                    :type="showPass ? 'text' : 'password'" 
+                    id="password" 
+                    name="password" 
+                    required 
+                    placeholder="••••••••"
+                    class="w-full pl-10 pr-9 py-2 rounded-lg border  border-gray-300 focus:ring-[#006A6A] focus:border-[#006A6A]  text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-20 transition-all bg-gray-50/50 hover:bg-white"
+                />
+                <button 
+                    type="button" 
+                    @click="showPass = !showPass" 
+                    aria-label="Mostrar ou ocultar senha"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none p-1 rounded cursor-pointer"
+                >
+                    <span class="material-symbols-outlined text-base" x-text="showPass ? 'visibility_off' : 'visibility'">visibility</span>
+                </button>
+            </div>
+                    </div>
+
+        <!-- Confirmar Senha -->
+        <div>
+            <label for="password_confirmation" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                Confirmar Senha
+            </label>
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg">
+                    lock
+                </span>
+                <input 
+                    :type="showConfirm ? 'text' : 'password'" 
+                    id="password_confirmation" 
+                    name="password_confirmation" 
+                    required 
+                    placeholder="••••••••"
+                    class="w-full pl-10 pr-9 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#006A6A]/20 focus:border-[#006A6A] text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none transition-all bg-gray-50/50 hover:bg-white"
+                />
+                <button 
+                    type="button" 
+                    @click="showConfirm = !showConfirm" 
+                    aria-label="Mostrar ou ocultar confirmação de senha"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none p-1 rounded cursor-pointer"
+                >
+                    <span class="material-symbols-outlined text-base" x-text="showConfirm ? 'visibility_off' : 'visibility'">visibility</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkbox de Aceite dos Termos de Uso e Privacidade -->
+    <div class="pt-1">
+        <label class="flex items-start gap-2.5 cursor-pointer select-none">
+            <input 
+                type="checkbox" 
+                id="termos" 
+                name="termos" 
+                value="1" 
+                
+                required 
+                class="mt-0.5 h-4 w-4 text-[#006A6A] focus:ring-[#006A6A] border-gray-300 rounded cursor-pointer"
+            />
+            <span class="text-xs text-gray-600 leading-snug">
+                Eu li e aceito os 
+                <a href="#" target="_blank" class="text-[#006A6A] font-semibold hover:underline">Termos de Uso</a> 
+                e a 
+                <a href="#" target="_blank" class="text-[#006A6A] font-semibold hover:underline">Política de Privacidade</a> 
+                do AREMAM.
+            </span>
+        </label>
+            </div>
+
+    <!-- Botão Primário: Criar Cadastro -->
+    <div class="pt-1">
+        <button 
+            type="submit" 
+            class="w-full bg-[#0D232E] hover:bg-[#163444] text-white font-bold py-2.5 px-5 rounded-lg text-sm flex items-center justify-center gap-2 shadow-sm transition-all hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#0D232E] focus:ring-offset-2 cursor-pointer"
+        >
+            <span>Criar cadastro</span>
+            <span class="material-symbols-outlined text-lg">person_add</span>
+        </button>
+    </div>
+
+    </form>
+
+<!-- Rodapé do Formulário: Link Retorno ao Login -->
+<div class="mt-4 pt-3 border-t border-gray-100 text-center">
+    <p class="text-xs text-gray-600">
+        Já possui conta? 
+        <a href="login.html" class="font-bold text-[#006A6A] hover:text-[#0D232E] hover:underline transition-colors ml-1">
+            Fazer login
+        </a>
+    </p>
+</div>
+
+
+            </div>
+
+            <!-- Rodapé Institucional -->
+            <footer class="w-full max-w-md pt-3 border-t border-gray-100 shrink-0 mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+                <p class="text-[11px] sm:text-xs text-gray-400">
+                    © 2026 AREMAM AM. Todos os direitos reservados.
+                </p>
+                <span class="inline-flex items-center px-1.5 py-1 print:hidden"><img src="../../assets/sistema/illis-tech-logo.png" alt="Illis Tech" class="h-3.5 w-auto object-contain opacity-80"></span>
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script>
+    // Máscara dinâmica de CPF (000.000.000-00)
+    const cpfInput = document.getElementById('cpf');
+    if (cpfInput) {
+        cpfInput.addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 11) v = v.slice(0, 11);
+            if (v.length > 9) {
+                v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
+            } else if (v.length > 6) {
+                v = v.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
+            } else if (v.length > 3) {
+                v = v.replace(/(\d{3})(\d{1,3})/, '$1.$2');
+            }
+            e.target.value = v;
+        });
+    }
+
+    // Máscara dinâmica de Telefone/WhatsApp ((00) 00000-0000 ou (00) 0000-0000)
+    const telInput = document.getElementById('telefone');
+    if (telInput) {
+        telInput.addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 11) v = v.slice(0, 11);
+            if (v.length > 10) {
+                v = v.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+            } else if (v.length > 6) {
+                v = v.replace(/^(\d{2})(\d{4})(\d{0,4})$/, '($1) $2-$3');
+            } else if (v.length > 2) {
+                v = v.replace(/^(\d{2})(\d{0,5})$/, '($1) $2');
+            } else if (v.length > 0) {
+                v = v.replace(/^(\d{0,2})$/, '($1');
+            }
+            e.target.value = v;
+        });
+    }
+</script>
+
+</body>
+</html>
+

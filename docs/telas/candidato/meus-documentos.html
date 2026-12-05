@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html data-areman-tela="meus-documentos.html" lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="candidate_portal" name="shell-type">
+    <title>Meus Documentos - AREMAM</title>
+
+    <!-- Favicon Oficial Refletido -->
+    <link rel="icon" type="image/x-icon" href="../../assets/sistema/favicon.png">
+
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+
+    <style>
+        [x-cloak] { display: none !important; }
+
+        /* Previne quebra de layout de ligaduras dos ícones Material Symbols durante carregamento */
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            overflow: hidden;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            font-feature-settings: 'liga';
+        }
+
+        /* Desabilita transições durante o primeiro carregamento da tela para evitar flicker */
+        .preload, .preload * {
+            -webkit-transition: none !important;
+            -moz-transition: none !important;
+            -ms-transition: none !important;
+            -o-transition: none !important;
+            transition: none !important;
+        }
+
+        /* Estado colapsado/expandido pré-computado para prevenir Layout Shift e manter renderização consistente */
+        html:not(.sidebar-collapsed-init) aside.candidato-sidebar [x-show="sidebarCollapsed"] {
+            display: none !important;
+        }
+        html:not(.sidebar-collapsed-init) aside.candidato-sidebar span[x-show="!sidebarCollapsed"] {
+            display: inline-block !important;
+        }
+        html:not(.sidebar-collapsed-init) aside.candidato-sidebar div[x-show="!sidebarCollapsed"] {
+            display: flex !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar {
+            width: 5rem !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar [x-show="!sidebarCollapsed"] {
+            display: none !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar [x-show="sidebarCollapsed"] {
+            display: flex !important;
+        }
+        html.sidebar-collapsed-init .candidato-main-wrapper {
+            padding-left: 5rem !important;
+        }
+        html.sidebar-collapsed-init .candidato-topbar {
+            left: 5rem !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-header {
+            padding: 1rem 0.75rem !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            gap: 0.5rem !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-create {
+            padding: 0.75rem 0.75rem 0.5rem 0.75rem !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-create-btn {
+            width: 2.5rem !important;
+            height: 2.5rem !important;
+            padding: 0 !important;
+            justify-content: center !important;
+            margin: 0 auto !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-scroll {
+            padding-left: 0.5rem !important;
+            padding-right: 0.5rem !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-scroll nav a,
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-scroll nav button {
+            width: 2.5rem !important;
+            height: 2.5rem !important;
+            padding: 0.5rem !important;
+            justify-content: center !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            gap: 0 !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-footer {
+            padding: 0.5rem !important;
+            align-items: center !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-footer button {
+            width: 2.5rem !important;
+            height: 2.5rem !important;
+            padding: 0 !important;
+            justify-content: center !important;
+            margin: 0 auto !important;
+        }
+
+        /* Garante espaçamento e alinhamento consistentes na sidebar expandida */
+        aside.candidato-sidebar:not(.w-20) .candidato-sidebar-scroll nav a,
+        aside.candidato-sidebar:not(.w-20) .candidato-sidebar-scroll nav button,
+        aside.candidato-sidebar:not(.w-20) .candidato-sidebar-footer a,
+        aside.candidato-sidebar:not(.w-20) .candidato-sidebar-footer button {
+            gap: 0.75rem !important;
+            width: 100% !important;
+        }
+
+        @layer base {
+            html, body { margin:0; padding:0; }
+            body { overscroll-behavior: none; }
+            main > :first-child { margin-top: 0 !important; }
+            main > :last-child { margin-bottom: 0 !important; }
+        }
+        /* Scrollbar suave, discreta e leve */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(100, 116, 139, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(100, 116, 139, 0.6);
+        }
+        .no-scrollbar::-webkit-scrollbar,
+        .scrollbar-none::-webkit-scrollbar {
+            display: none !important;
+        }
+        .no-scrollbar,
+        .scrollbar-none {
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
+
+        /* Na tela: o documento formal de impressão fica oculto */
+        @media screen {
+            .print-only-document {
+                display: none !important;
+            }
+        }
+
+        /* Estilização Oficial de Impressão (A4 Limpo e Perfeitamente Centralizado) */
+        @media print {
+            aside,
+            .candidato-sidebar,
+            header,
+            .candidato-topbar,
+            footer,
+            .print-hidden,
+            .print\:hidden,
+            .screen-only-view,
+            [class*="print:hidden"],
+            [data-print-hidden] {
+                display: none !important;
+                visibility: hidden !important;
+                height: 0 !important;
+                width: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+            }
+
+            html.sidebar-collapsed-init,
+            html,
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                min-height: auto !important;
+                width: 100% !important;
+            }
+
+            html.sidebar-collapsed-init .candidato-main-wrapper,
+            html .candidato-main-wrapper,
+            .candidato-main-wrapper {
+                padding: 0 !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                margin: 0 !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                width: 100% !important;
+                min-height: auto !important;
+                display: block !important;
+                position: static !important;
+                left: 0 !important;
+            }
+
+            html.sidebar-collapsed-init main,
+            html main,
+            main {
+                padding: 0 !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                margin: 0 !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                background: #ffffff !important;
+                position: static !important;
+            }
+
+            .print-only-document {
+                display: block !important;
+                visibility: visible !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                box-sizing: border-box !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 6mm 10mm 6mm 10mm;
+            }
+        }
+    </style>
+
+    <!-- Script síncrono para aplicar estado colapsado antes da renderização -->
+    <script>
+        (function() {
+            try {
+                if (localStorage.getItem('cermam_candidato_sidebar_collapsed') === 'true') {
+                    document.documentElement.classList.add('sidebar-collapsed-init');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <style data-sidebar-boot-styles>
+    @keyframes cermamSidebarPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.48; }
+    }
+
+    aside.admin-sidebar,
+    aside.avaliador-sidebar,
+    aside.candidato-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: 18rem;
+        background-color: #ffffff;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+    }
+
+    aside.admin-sidebar.w-20,
+    aside.avaliador-sidebar.w-20,
+    aside.candidato-sidebar.w-20,
+    html.sidebar-collapsed-init aside.admin-sidebar,
+    html.sidebar-collapsed-init aside.avaliador-sidebar,
+    html.sidebar-collapsed-init aside.candidato-sidebar {
+        width: 5rem;
+    }
+
+    /* Oculta visualmente a barra de rolagem apenas no modo minimizado para não comprimir os ícones */
+    aside.admin-sidebar.w-20 .admin-sidebar-scroll,
+    html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-scroll {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+    aside.admin-sidebar.w-20 .admin-sidebar-scroll::-webkit-scrollbar,
+    html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-scroll::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Skeleton de primeiro carregamento (não aparece em navegação parcial X-Admin-Shell) */
+    .sidebar-boot-skeleton {
+        position: absolute;
+        inset: 0;
+        z-index: 60;
+        background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 180ms ease, visibility 180ms ease;
+    }
+
+    html.sidebar-booting .sidebar-boot-skeleton {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    html.sidebar-booting aside.admin-sidebar > *:not(.sidebar-boot-skeleton),
+    html.sidebar-booting aside.avaliador-sidebar > *:not(.sidebar-boot-skeleton),
+    html.sidebar-booting aside.candidato-sidebar > *:not(.sidebar-boot-skeleton) {
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    .sbs-pulse {
+        background-color: #e6ecef;
+        border-radius: 0.5rem;
+        animation: cermamSidebarPulse 1.4s ease-in-out infinite;
+    }
+    .sbs-pulse-dark {
+        background-color: #d6e2e7;
+        border-radius: 0.75rem;
+        animation: cermamSidebarPulse 1.4s ease-in-out infinite;
+    }
+    .sbs-top {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+    .sbs-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        gap: 0.75rem;
+    }
+    .sbs-logo-wide {
+        height: 2.1rem;
+        width: 8.5rem;
+        border-radius: 0.5rem;
+    }
+    .sbs-logo-mini {
+        display: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.75rem;
+    }
+    .sbs-toggle {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.5rem;
+        flex-shrink: 0;
+    }
+    .sbs-cta-wrap {
+        padding: 0.25rem 1.25rem 0.75rem 1.25rem;
+    }
+    .sbs-cta {
+        width: 100%;
+        height: 2.5rem;
+    }
+    .sbs-nav {
+        padding: 0.5rem 1rem 1.5rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.125rem;
+        overflow: hidden;
+    }
+    .sbs-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+    }
+    .sbs-group-title {
+        height: 0.7rem;
+        width: 5.5rem;
+        margin: 0.25rem 0.75rem;
+        border-radius: 9999px;
+    }
+    .sbs-divider {
+        display: none;
+        height: 1px;
+        background-color: #e6ecef;
+        margin: 0.25rem 0.5rem;
+    }
+    .sbs-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0.75rem;
+    }
+    .sbs-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 0.375rem;
+        flex-shrink: 0;
+    }
+    .sbs-label {
+        height: 0.8rem;
+        border-radius: 0.375rem;
+        flex: 1 1 auto;
+    }
+    .sbs-footer {
+        padding: 0.875rem 1rem;
+        border-top: 1px solid #e6ecef;
+        background-color: #f6f9fa;
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+        flex-shrink: 0;
+    }
+
+    /* Variante minimizada (80px) quando o usuário já estava com a sidebar recolhida */
+    html.sidebar-collapsed-init .sbs-header {
+        padding: 1rem 0.75rem;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    html.sidebar-collapsed-init .sbs-logo-wide {
+        display: none;
+    }
+    html.sidebar-collapsed-init .sbs-logo-mini {
+        display: block;
+    }
+    html.sidebar-collapsed-init .sbs-cta-wrap {
+        padding: 0.25rem 0.75rem 0.75rem 0.75rem;
+        display: flex;
+        justify-content: center;
+    }
+    html.sidebar-collapsed-init .sbs-cta {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+    html.sidebar-collapsed-init .sbs-nav {
+        padding: 0.5rem 0.5rem 1.5rem 0.5rem;
+        gap: 0.75rem;
+        align-items: center;
+    }
+    html.sidebar-collapsed-init .sbs-group {
+        width: 100%;
+        align-items: center;
+    }
+    html.sidebar-collapsed-init .sbs-group-title,
+    html.sidebar-collapsed-init .sbs-label,
+    html.sidebar-collapsed-init .sbs-row-extra {
+        display: none;
+    }
+    html.sidebar-collapsed-init .sbs-divider {
+        display: block;
+        width: 2.5rem;
+    }
+    html.sidebar-collapsed-init .sbs-row {
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        justify-content: center;
+        gap: 0;
+    }
+    html.sidebar-collapsed-init .sbs-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 0.5rem;
+    }
+    html.sidebar-collapsed-init .sbs-footer {
+        padding: 0.5rem;
+        align-items: center;
+    }
+
+    @media print {
+        .sidebar-boot-skeleton {
+            display: none !important;
+        }
+    }
+</style>
+
+<script data-sidebar-boot-script>
+    (function() {
+        var root = document.documentElement;
+        root.classList.add('sidebar-booting');
+
+        var done = false;
+        function revealSidebar() {
+            if (done) return;
+            done = true;
+            root.classList.remove('sidebar-booting');
+        }
+
+        window.__finishSidebarBoot = function() {
+            if (done) return;
+            var waitFonts = (document.fonts && document.fonts.ready)
+                ? Promise.race([
+                    document.fonts.ready,
+                    new Promise(function(resolve) { window.setTimeout(resolve, 320); })
+                ])
+                : Promise.resolve();
+
+            waitFonts.then(function() {
+                window.requestAnimationFrame(function() {
+                    window.requestAnimationFrame(revealSidebar);
+                });
+            });
+        };
+
+        window.setTimeout(revealSidebar, 2500);
+    })();
+</script>
+
+    <!-- Assets Compilados Vite (Tailwind CSS v4 + Alpine.js + Scripts) -->
+    
+    <link rel="stylesheet" href="../../assets/sistema/app.css" />
+    <script src="../../assets/telas/adaptador-tela.js"></script>
+    <script defer src="../../assets/js/vendor/alpine.min.js"></script>
+</head>
+<body 
+    class="bg-background font-body-md text-on-surface antialiased min-h-screen preload"
+    x-data="{
+        sidebarCollapsed: localStorage.getItem('cermam_candidato_sidebar_collapsed') === 'true',
+        toggleSidebar() {
+            this.sidebarCollapsed = !this.sidebarCollapsed;
+            localStorage.setItem('cermam_candidato_sidebar_collapsed', this.sidebarCollapsed);
+            if (this.sidebarCollapsed) {
+                document.documentElement.classList.add('sidebar-collapsed-init');
+            } else {
+                document.documentElement.classList.remove('sidebar-collapsed-init');
+            }
+        }
+    }"
+    x-init="$nextTick(() => { 
+        document.body.classList.remove('preload');
+        if (!sidebarCollapsed) {
+            document.documentElement.classList.remove('sidebar-collapsed-init');
+        }
+        if (window.__finishSidebarBoot) {
+            window.__finishSidebarBoot();
+        }
+    })"
+>
+    <div id="admin-shell-progress" class="fixed top-0 left-0 h-[2px] w-0 bg-primary z-[9999] opacity-0 transition-all duration-200 pointer-events-none print:hidden"></div>
+
+    <!-- Sidebar do Candidato -->
+    <!-- Sidebar Oficial da Área do Candidato com Suporte a Recolhimento -->
+<aside 
+    class="candidato-sidebar w-72 fixed left-0 top-0 h-screen bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-hidden transition-all duration-300 ease-in-out border-r border-surface-container-high/60"
+    :class="sidebarCollapsed ? 'w-20' : 'w-72'"
+>
+    <div class="flex flex-col flex-1 min-h-0">
+        
+        <!-- Logo Header com Botão Hambúrguer -->
+        <div 
+            class="candidato-sidebar-header py-4 px-5 justify-between bg-surface-container-lowest flex items-center transition-all duration-300 border-b border-surface-container-high/40" 
+            :class="sidebarCollapsed ? 'px-3 justify-center flex-col gap-2' : 'px-5 justify-between'"
+        >
+            <!-- Modo Expandido -->
+            <div x-show="!sidebarCollapsed" class="flex items-center gap-3 overflow-hidden flex-1 min-w-0 pr-1">
+                                    <div class="h-9 sm:h-10 flex items-center shrink-0 w-full">
+                        <img src="../../assets/sistema/logo-areman.png" alt="AREMAM" class="h-8 sm:h-9 w-auto max-w-[165px] object-contain">
+                    </div>
+                            </div>
+
+            <!-- Modo Minimizado (Exibe Favicon no topo) -->
+            <div x-show="sidebarCollapsed" x-cloak class="flex items-center justify-center">
+                                    <div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center p-1.5 shadow-sm border border-surface-container-high shrink-0 overflow-hidden">
+                        <img src="../../assets/sistema/favicon.png" alt="AREMAM" class="w-7 h-7 object-contain">
+                    </div>
+                            </div>
+
+            <!-- Botão Hambúrguer de Alternância -->
+            <button 
+                @click="toggleSidebar()" 
+                type="button" 
+                class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors shrink-0 cursor-pointer"
+                :title="sidebarCollapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'"
+            >
+                <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+        </div>
+
+        <!-- Ação Primária de Candidatura: Nova Inscrição -->
+        <div class="candidato-sidebar-create px-4 pt-3 pb-2 transition-all duration-300" :class="sidebarCollapsed ? 'px-3 pt-3 pb-2' : 'px-4 pt-3 pb-2'">
+            <a 
+                class="candidato-sidebar-create-btn w-full justify-center gap-2 py-2.5 px-4 flex items-center rounded-xl bg-institutional-dark text-on-primary hover:bg-[#004f63] transition-all shadow-sm font-label-md text-label-md overflow-hidden font-semibold" 
+                :class="sidebarCollapsed ? 'w-10 h-10 p-0 justify-center mx-auto' : 'w-full justify-center gap-2 py-2.5 px-4'"
+                href="processos.html"
+                :title="sidebarCollapsed ? 'Nova Inscrição' : ''"
+            >
+                <span class="material-symbols-outlined text-[20px] shrink-0">add</span>
+                <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Nova Inscrição</span>
+            </a>
+        </div>
+
+        <!-- Navegação com Grupos Oficiais do Candidato -->
+        <div class="candidato-sidebar-scroll px-3 flex-1 overflow-y-auto py-2 space-y-4 transition-all duration-300" :class="sidebarCollapsed ? 'px-2' : 'px-3'">
+            <nav class="space-y-4">
+                
+                <!-- 1. Visão Geral -->
+                <div class="space-y-1">
+                    <div x-show="!sidebarCollapsed" class="px-3 py-1 font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold whitespace-nowrap overflow-hidden transition-all duration-300">
+                        Visão Geral
+                    </div>
+                    <div x-show="sidebarCollapsed" x-cloak class="my-1.5 border-t border-surface-container-high mx-2"></div>
+
+                    <!-- Painel / Dashboard -->
+                    <a 
+                        href="#" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Painel Principal' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">space_dashboard</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Painel</span>
+                    </a>
+
+                    <!-- Processos Disponíveis -->
+                    <a 
+                        href="processos.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Processos Disponíveis' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">explore</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Processos Disponíveis</span>
+                    </a>
+
+                    <!-- Minhas Inscrições -->
+                    <a 
+                        href="minhas-inscricoes.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Minhas Inscrições' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">description</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Minhas Inscrições</span>
+                    </a>
+                </div>
+
+                <!-- 2. Meus Dados -->
+                <div class="space-y-1">
+                    <div x-show="!sidebarCollapsed" class="px-3 py-1 font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold whitespace-nowrap overflow-hidden transition-all duration-300">
+                        Meus Dados
+                    </div>
+                    <div x-show="sidebarCollapsed" x-cloak class="my-1.5 border-t border-surface-container-high mx-2"></div>
+
+                    <!-- Meu Cadastro -->
+                    <a 
+                        href="meu-cadastro.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Meu Cadastro' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">badge</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Meu Cadastro</span>
+                    </a>
+
+                    <!-- Meus Documentos -->
+                    <a 
+                        href="meus-documentos.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md bg-secondary-container text-on-secondary-container font-semibold shadow-xs"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Meus Documentos' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">folder_shared</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Meus Documentos</span>
+                    </a>
+                </div>
+
+                <!-- 3. Acompanhamento -->
+                <div class="space-y-1">
+                    <div x-show="!sidebarCollapsed" class="px-3 py-1 font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold whitespace-nowrap overflow-hidden transition-all duration-300">
+                        Acompanhamento
+                    </div>
+                    <div x-show="sidebarCollapsed" x-cloak class="my-1.5 border-t border-surface-container-high mx-2"></div>
+
+                    <!-- Pagamentos -->
+                    <a 
+                        href="conclusao-pagamento.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Pagamentos' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">payments</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Pagamentos</span>
+                    </a>
+
+                    <!-- Pendências -->
+                    <a 
+                        href="#" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Pendências' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">rule</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Pendências</span>
+                    </a>
+
+                    <!-- Mensagens -->
+                    <a 
+                        href="#" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Mensagens' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">mail</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Mensagens</span>
+                    </a>
+
+                    <!-- Recursos -->
+                    <a 
+                        href="#" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Recursos' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">gavel</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Recursos</span>
+                    </a>
+
+                    <!-- Resultados -->
+                    <a 
+                        href="#" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Resultados' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">fact_check</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Resultados</span>
+                    </a>
+
+                    <!-- Avaliação Curricular -->
+                    <a 
+                        href="#" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Avaliação Curricular' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">workspace_premium</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Avaliação Curricular</span>
+                    </a>
+                </div>
+
+                <!-- 4. Minha Conta -->
+                <div class="space-y-1">
+                    <div x-show="!sidebarCollapsed" class="px-3 py-1 font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold whitespace-nowrap overflow-hidden transition-all duration-300">
+                        Minha Conta
+                    </div>
+                    <div x-show="sidebarCollapsed" x-cloak class="my-1.5 border-t border-surface-container-high mx-2"></div>
+
+                    <!-- Segurança -->
+                    <a 
+                        href="#" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Segurança' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">security</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Segurança</span>
+                    </a>
+
+                    <!-- Suporte -->
+                    <a 
+                        href="#" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Suporte' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">help_outline</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Suporte</span>
+                    </a>
+                </div>
+
+            </nav>
+        </div>
+
+        <!-- Footer da Sidebar: Botão Sair -->
+        <div class="candidato-sidebar-footer p-3 border-t border-surface-container-high/60 bg-surface-container-lowest">
+            <form action="#" method="POST">
+                <button 
+                    type="submit" 
+                    class="w-full gap-3 px-3 py-2 flex items-center rounded-lg text-rose-600 hover:bg-rose-50 transition-colors font-label-md text-label-md cursor-pointer"
+                    :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'gap-3 px-3 py-2'"
+                    :title="sidebarCollapsed ? 'Sair do Sistema' : ''"
+                >
+                    <span class="material-symbols-outlined text-[20px] shrink-0 text-rose-600">logout</span>
+                    <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300 font-medium">Sair</span>
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    <div id="sidebar-boot-skeleton" class="sidebar-boot-skeleton" aria-hidden="true">
+    <div class="sbs-top">
+        <div class="sbs-header">
+            <div class="sbs-pulse sbs-logo-wide"></div>
+            <div class="sbs-pulse sbs-logo-mini"></div>
+            <div class="sbs-pulse sbs-toggle"></div>
+        </div>
+
+        <div class="sbs-cta-wrap">
+            <div class="sbs-pulse-dark sbs-cta"></div>
+        </div>
+
+        <div class="sbs-nav">
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 4.75rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 7.5rem;"></div>
+                </div>
+            </div>
+
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 7.5rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 9.5rem;"></div>
+                </div>
+                <div class="sbs-row sbs-row-extra">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 6rem;"></div>
+                </div>
+                <div class="sbs-row sbs-row-extra">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 10.25rem;"></div>
+                </div>
+                <div class="sbs-row sbs-row-extra">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 7.75rem;"></div>
+                </div>
+            </div>
+
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 6.75rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 6.75rem;"></div>
+                </div>
+            </div>
+
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 6.25rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 8rem;"></div>
+                </div>
+            </div>
+
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 5.5rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 7.25rem;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sbs-footer">
+        <div class="sbs-row">
+            <div class="sbs-pulse sbs-icon"></div>
+            <div class="sbs-pulse sbs-label" style="max-width: 5rem;"></div>
+        </div>
+        <div class="sbs-row">
+            <div class="sbs-pulse sbs-icon"></div>
+            <div class="sbs-pulse sbs-label" style="max-width: 6.25rem;"></div>
+        </div>
+        <div class="sbs-row">
+            <div class="sbs-pulse sbs-icon"></div>
+            <div class="sbs-pulse sbs-label" style="max-width: 3.5rem;"></div>
+        </div>
+    </div>
+</div>
+</aside>
+
+    <!-- Conteúdo Principal Dinâmico -->
+    <div 
+        class="candidato-main-wrapper pl-72 transition-all duration-300 ease-in-out flex flex-col min-h-screen"
+        :class="sidebarCollapsed ? 'pl-20' : 'pl-72'"
+    >
+        <!-- Topbar do Candidato -->
+        <!-- Header Superior Stitch Oficial com Posição Dinâmica para Candidato -->
+<header 
+    class="candidato-topbar left-72 fixed top-0 right-0 h-16 bg-white border-b border-surface-container-high/80 shadow-[0_1px_8px_rgba(0,0,0,0.03)] z-40 flex items-center justify-between px-6 sm:px-8 transition-all duration-300 ease-in-out"
+    :class="sidebarCollapsed ? 'left-20' : 'left-72'"
+>
+    <!-- Campo de Busca Rápida -->
+    <div class="flex items-center">
+        <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 pointer-events-none">search</span>
+            <input 
+                type="text" 
+                placeholder="Buscar no painel..." 
+                class="bg-white border border-surface-container-high text-on-surface font-body-md text-label-md rounded-lg pl-9 pr-4 py-1.5 focus:outline-none focus:ring-1 focus:ring-institutional-dark focus:border-institutional-dark w-48 sm:w-72 transition-all shadow-xs"
+            >
+        </div>
+    </div>
+
+    <!-- Ações e Menu de Perfil -->
+    <div class="flex items-center gap-3 sm:gap-5">
+        
+        <!-- Notificações e Ajuda -->
+        <div class="flex items-center gap-1">
+            <!-- Dropdown do Sininho de Notificações, Mensagens e Comunicados -->
+                        <div class="relative" x-data="{ openNotifications: false }" @click.outside="openNotifications = false">
+                <button
+                    @click="openNotifications = !openNotifications"
+                    class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer focus:outline-none"
+                    type="button"
+                    title="Notificações, Mensagens e Comunicados"
+                    aria-label="Notificações, Mensagens e Comunicados"
+                    :aria-expanded="openNotifications.toString()"
+                >
+                    <span class="material-symbols-outlined text-[20px]">notifications</span>
+                                    </button>
+
+                <!-- Painel de Notificações -->
+                <div
+                    x-show="openNotifications"
+                    x-cloak
+                    x-transition:enter="transition ease-out duration-150"
+                    x-transition:enter-start="transform opacity-0 scale-95"
+                    x-transition:enter-end="transform opacity-100 scale-100"
+                    x-transition:leave="transition ease-in duration-100"
+                    x-transition:leave-start="transform opacity-100 scale-100"
+                    x-transition:leave-end="transform opacity-0 scale-95"
+                    class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white shadow-xl border border-surface-container-high z-50 overflow-hidden divide-y divide-surface-container-high/60"
+                >
+                    <!-- Cabeçalho do Dropdown -->
+                    <div class="px-4 py-3 bg-slate-50/80 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-on-surface uppercase tracking-wider">Notificações</span>
+                                                    </div>
+                                            </div>
+
+                    <!-- Conteúdo Rolável: Avisos, Mensagens e Comunicados -->
+                    <div class="max-h-96 overflow-y-auto divide-y divide-surface-container-high/40">
+                        
+                        
+                        
+                                                    <div class="p-6 text-center">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2">
+                                    <span class="material-symbols-outlined text-xl">notifications_none</span>
+                                </div>
+                                <p class="text-xs font-medium text-on-surface-variant">
+                                    Nenhuma notificação ou comunicado no momento.
+                                </p>
+                            </div>
+                                            </div>
+
+                    <!-- Rodapé do Dropdown -->
+                    <div class="p-2.5 bg-slate-50/80 flex items-center justify-between gap-2 px-4">
+                        <a
+                            href="#"
+                            class="inline-flex items-center gap-1.5 text-xs font-bold text-institutional-dark hover:underline"
+                        >
+                            <span>Mensagens e Comunicados</span>
+                            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                        </a>
+                        <a
+                            href="#"
+                            class="text-[11px] font-semibold text-on-surface-variant hover:text-institutional-dark transition-colors"
+                        >
+                            Suporte
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <a
+                href="#"
+                class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                title="Central de Ajuda & Suporte"
+            >
+                <span class="material-symbols-outlined text-[20px]">help_outline</span>
+            </a>
+        </div>
+
+        <!-- Identificação do Candidato e Dropdown -->
+        <div class="relative pl-2 border-l border-surface-container-high" x-data="{ open: false }" @click.outside="open = false">
+            <button 
+                @click="open = !open" 
+                type="button" 
+                class="flex items-center gap-3 text-left focus:outline-none group cursor-pointer"
+            >
+                <div class="hidden sm:flex flex-col text-right">
+                    <span class="font-label-md text-label-md font-semibold text-on-surface leading-tight group-hover:text-institutional-dark transition-colors">
+                        Mariana Souza Oliveira
+                    </span>
+                    <span class="font-label-sm text-[11px] text-on-surface-variant leading-none font-mono mt-0.5">
+                        123.456.789-09
+                    </span>
+                </div>
+                
+                <div class="w-9 h-9 rounded-full bg-institutional-dark text-on-primary flex items-center justify-center font-bold text-sm shadow-xs group-hover:bg-[#004f63] transition-colors">
+                    M
+                </div>
+            </button>
+
+            <!-- Menu Dropdown -->
+            <div 
+                x-show="open" 
+                x-cloak 
+                x-transition:enter="transition ease-out duration-100"
+                x-transition:enter-start="transform opacity-0 scale-95"
+                x-transition:enter-end="transform opacity-100 scale-100"
+                x-transition:leave="transition ease-in duration-75"
+                x-transition:leave-start="transform opacity-100 scale-100"
+                x-transition:leave-end="transform opacity-0 scale-95"
+                class="absolute right-0 mt-2 w-56 rounded-xl bg-white shadow-lg border border-surface-container-high py-1.5 z-50 divide-y divide-surface-container-high/60"
+            >
+                <div class="px-4 py-2.5">
+                    <p class="text-xs font-semibold text-on-surface truncate">Mariana Souza Oliveira</p>
+                    <p class="text-[11px] text-on-surface-variant truncate font-mono">candidato.exemplo@areman.exemplo.br</p>
+                </div>
+
+                <div class="py-1">
+                    <a href="meu-cadastro.html" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">badge</span>
+                        <span>Meu Cadastro</span>
+                    </a>
+                    <a href="meus-documentos.html" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">folder_shared</span>
+                        <span>Meus Documentos</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">security</span>
+                        <span>Segurança da Conta</span>
+                    </a>
+                </div>
+
+                <div class="py-1">
+                    <form action="#" method="POST">
+                        <button type="submit" class="flex items-center gap-2.5 w-full px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors text-left">
+                            <span class="material-symbols-outlined text-[18px]">logout</span>
+                            <span>Sair</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+
+        
+        <!-- Área de Conteúdo da Página -->
+        <main id="candidato-main-content" data-demo-shell-main data-shell-scope="/candidato" data-shell-sidebar="aside.candidato-sidebar" class="w-full pt-20 sm:pt-24 pb-12 bg-background px-4 sm:px-6 lg:px-8 flex-1">
+            <div 
+    class="max-w-7xl mx-auto space-y-6"
+    x-data="centralDocumentos({
+        documentosPerfil: JSON.parse('{\u0022457\u0022:{\u0022tipo_id\u0022:457,\u0022enviado\u0022:false,\u0022nome_original\u0022:\u0022\u0022,\u0022versao\u0022:1,\u0022tamanho_formatado\u0022:\u0022\u0022,\u0022enviado_em\u0022:\u0022\u0022,\u0022uuid\u0022:\u0022\u0022,\u0022download_url\u0022:\u0022\u0022,\u0022permite_substituicao\u0022:true,\u0022historico_count\u0022:0},\u0022456\u0022:{\u0022tipo_id\u0022:456,\u0022enviado\u0022:false,\u0022nome_original\u0022:\u0022\u0022,\u0022versao\u0022:1,\u0022tamanho_formatado\u0022:\u0022\u0022,\u0022enviado_em\u0022:\u0022\u0022,\u0022uuid\u0022:\u0022\u0022,\u0022download_url\u0022:\u0022\u0022,\u0022permite_substituicao\u0022:true,\u0022historico_count\u0022:0}}'),
+        totalEnviados: 0,
+        uploadUrl: 'meus-documentos.html',
+        csrfToken: 'DFPfeGDRH9y1LZYtkibM3prt0Kafua0aWV7TyljE'
+    })"
+>
+    <!-- Breadcrumb de Navegação -->
+    <nav class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+        <a href="#" class="hover:text-institutional-dark transition-colors">Área do Candidato</a>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <span class="text-on-surface font-semibold">Meus Documentos</span>
+    </nav>
+
+    <!-- Header Oficial da Página -->
+    <div class="bg-white rounded-2xl p-6 border border-surface-container-high/80 shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-institutional-dark text-[26px]">folder_shared</span>
+                    <h1 class="text-2xl font-bold font-headline-md tracking-tight text-on-surface">
+                        Meus Documentos
+                    </h1>
+                </div>
+                <p class="text-sm text-on-surface-variant mt-1">
+                    Envie e gerencie seus documentos pessoais e acadêmicos. Eles poderão ser utilizados em suas inscrições nos processos seletivos.
+                </p>
+            </div>
+
+            <!-- Stats Rápidas -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full md:w-auto shrink-0">
+                <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-surface-container-high/80 text-center">
+                    <span class="text-[11px] text-on-surface-variant block font-medium">Habilitados</span>
+                    <span class="text-xl font-bold text-on-surface mt-0.5 block font-headline-md">2</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-center">
+                    <span class="text-[11px] text-emerald-800 block font-medium">Enviados</span>
+                    <span class="text-xl font-bold text-emerald-700 mt-0.5 block font-headline-md" x-text="totalEnviados">0</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-surface-container-lowest border border-surface-container-high/80 text-center col-span-2 sm:col-span-1">
+                    <span class="text-[11px] text-on-surface-variant block font-medium">Em Inscrições</span>
+                    <span class="text-xl font-bold text-primary mt-0.5 block font-headline-md">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificações de Sucesso / Erro -->
+    
+    
+    
+    <!-- SEÇÃO 1: DOCUMENTOS DO PERFIL (Habilitados pelo Catálogo para Envio Antecipado) -->
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-surface-container-high/80 shadow-[0_1px_4px_rgba(0,0,0,0.02)] space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-container-high/70 pb-4">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[22px]">badge</span>
+                    <h2 class="text-base sm:text-lg font-bold text-on-surface font-headline-md tracking-tight">
+                        1. Documentos Pessoais e de Formação (Perfil)
+                    </h2>
+                </div>
+                <p class="text-xs text-on-surface-variant mt-0.5">
+                    Arquivos salvos no seu cadastro. Eles serão automaticamente reconhecidos e sugeridos nas suas inscrições.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-surface-container-high text-on-surface">
+                    2 tipo(s) disponível(is)
+                </span>
+            </div>
+        </div>
+
+                    <!-- Lista Estruturada de Documentos do Perfil -->
+            <div class="overflow-x-auto border border-surface-container-high rounded-2xl bg-white shadow-2xs">
+                <table class="w-full text-left text-xs">
+                    <thead>
+                        <tr class="border-b border-surface-container-high bg-surface-container-lowest/80 text-on-surface-variant font-semibold">
+                            <th class="py-3 px-4">Documento / Tipo</th>
+                            <th class="py-3 px-4">Arquivo & Versão</th>
+                            <th class="py-3 px-4 text-center">Formatos / Tam. Máx</th>
+                            <th class="py-3 px-4 text-center">Situação</th>
+                            <th class="py-3 px-4 text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-surface-container-high/60">
+                                                                                <tr class="hover:bg-surface-container-lowest/50 transition-colors">
+                                <td class="py-3.5 px-4">
+                                    <div class="space-y-1">
+                                                                                <span class="font-bold text-sm text-on-surface block leading-snug">
+                                            Diploma ou Declaração de Conclusão de Medicina
+                                        </span>
+                                    </div>
+                                                                        <span class="text-[10px] text-gray-400 mt-0.5 block">
+                                        Formação Acadêmica
+                                    </span>
+                                </td>
+
+                                <td class="py-3.5 px-4">
+                                    <template x-if="documentosPerfil[457]?.enviado">
+                                        <div class="space-y-1">
+                                            <div class="flex items-center gap-1.5 font-medium text-xs text-gray-800">
+                                                <span class="material-symbols-outlined text-[16px] text-primary shrink-0">description</span>
+                                                <span class="truncate max-w-[200px]" :title="documentosPerfil[457].nome_original" x-text="documentosPerfil[457].nome_original">
+                                                    
+                                                </span>
+                                            </div>
+                                            <div class="text-[10px] text-gray-500 flex items-center gap-2">
+                                                <span class="font-bold text-gray-700" x-text="'v' + documentosPerfil[457].versao">v1</span>
+                                                <span>•</span>
+                                                <span x-text="documentosPerfil[457].tamanho_formatado"></span>
+                                                <span>•</span>
+                                                <span x-text="documentosPerfil[457].enviado_em"></span>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <template x-if="!documentosPerfil[457]?.enviado">
+                                        <span class="text-[11px] text-gray-400 italic">
+                                            Nenhum arquivo enviado
+                                        </span>
+                                    </template>
+                                </td>
+
+                                <td class="py-3.5 px-4 text-center">
+                                    <span class="font-mono text-[11px] uppercase font-semibold text-gray-700">
+                                        pdf,jpg,jpeg,png
+                                    </span>
+                                    <span class="text-gray-400 block text-[10px]">
+                                        Máx: 10 MB
+                                    </span>
+                                </td>
+
+                                <td class="py-3.5 px-4 text-center">
+                                    <template x-if="documentosPerfil[457]?.enviado">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                            <span class="material-symbols-outlined text-[13px]">check_circle</span>
+                                            Enviado
+                                        </span>
+                                    </template>
+                                    <template x-if="!documentosPerfil[457]?.enviado">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-600 border border-gray-200">
+                                            <span class="material-symbols-outlined text-[13px]">radio_button_unchecked</span>
+                                            Não enviado
+                                        </span>
+                                    </template>
+                                </td>
+
+                                <td class="py-3.5 px-4 text-right">
+                                    <template x-if="documentosPerfil[457]?.enviado">
+                                        <div class="flex items-center justify-end gap-1.5">
+                                            <!-- Baixar -->
+                                            <a 
+                                                :href="documentosPerfil[457].download_url" 
+                                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-semibold transition-colors"
+                                                title="Baixar arquivo oficial"
+                                            >
+                                                <span class="material-symbols-outlined text-[14px]">download</span>
+                                                <span>Baixar</span>
+                                            </a>
+
+                                            <!-- Substituir -->
+                                            <template x-if="documentosPerfil[457].permite_substituicao">
+                                                <button 
+                                                    type="button" 
+                                                    @click="abrirModalSubstituir(documentosPerfil[457].uuid, 'Diploma ou Declaração de Conclusão de Medicina', 'pdf,jpg,jpeg,png', 10, 457)"
+                                                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-primary hover:bg-primary/10 text-xs font-bold transition-colors cursor-pointer"
+                                                    title="Enviar nova versão para substituir a atual"
+                                                >
+                                                    <span class="material-symbols-outlined text-[14px]">swap_horiz</span>
+                                                    <span>Substituir</span>
+                                                </button>
+                                            </template>
+
+                                            <!-- Histórico -->
+                                            <template x-if="documentosPerfil[457].historico_count > 1">
+                                                <button 
+                                                    type="button" 
+                                                    @click="abrirHistorico(documentosPerfil[457].uuid, 'Diploma ou Declaração de Conclusão de Medicina')"
+                                                    class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-gray-500 hover:text-primary hover:bg-gray-100 text-xs transition-colors cursor-pointer"
+                                                    title="Consultar histórico de versões"
+                                                >
+                                                    <span class="material-symbols-outlined text-[15px]">history</span>
+                                                </button>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template x-if="!documentosPerfil[457]?.enviado">
+                                        <button 
+                                            type="button" 
+                                            @click="abrirModalUpload(457, 'Diploma ou Declaração de Conclusão de Medicina', 'pdf,jpg,jpeg,png', 10)"
+                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-all shadow-xs cursor-pointer"
+                                        >
+                                            <span class="material-symbols-outlined text-[15px]">upload_file</span>
+                                            <span>Enviar Arquivo</span>
+                                        </button>
+                                    </template>
+                                </td>
+                            </tr>
+                                                                                <tr class="hover:bg-surface-container-lowest/50 transition-colors">
+                                <td class="py-3.5 px-4">
+                                    <div class="space-y-1">
+                                                                                <span class="font-bold text-sm text-on-surface block leading-snug">
+                                            Documento Oficial de Identidade (RG ou CNH)
+                                        </span>
+                                    </div>
+                                                                        <span class="text-[10px] text-gray-400 mt-0.5 block">
+                                        Documentos Pessoais
+                                    </span>
+                                </td>
+
+                                <td class="py-3.5 px-4">
+                                    <template x-if="documentosPerfil[456]?.enviado">
+                                        <div class="space-y-1">
+                                            <div class="flex items-center gap-1.5 font-medium text-xs text-gray-800">
+                                                <span class="material-symbols-outlined text-[16px] text-primary shrink-0">description</span>
+                                                <span class="truncate max-w-[200px]" :title="documentosPerfil[456].nome_original" x-text="documentosPerfil[456].nome_original">
+                                                    
+                                                </span>
+                                            </div>
+                                            <div class="text-[10px] text-gray-500 flex items-center gap-2">
+                                                <span class="font-bold text-gray-700" x-text="'v' + documentosPerfil[456].versao">v1</span>
+                                                <span>•</span>
+                                                <span x-text="documentosPerfil[456].tamanho_formatado"></span>
+                                                <span>•</span>
+                                                <span x-text="documentosPerfil[456].enviado_em"></span>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <template x-if="!documentosPerfil[456]?.enviado">
+                                        <span class="text-[11px] text-gray-400 italic">
+                                            Nenhum arquivo enviado
+                                        </span>
+                                    </template>
+                                </td>
+
+                                <td class="py-3.5 px-4 text-center">
+                                    <span class="font-mono text-[11px] uppercase font-semibold text-gray-700">
+                                        pdf,jpg,jpeg,png
+                                    </span>
+                                    <span class="text-gray-400 block text-[10px]">
+                                        Máx: 10 MB
+                                    </span>
+                                </td>
+
+                                <td class="py-3.5 px-4 text-center">
+                                    <template x-if="documentosPerfil[456]?.enviado">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                            <span class="material-symbols-outlined text-[13px]">check_circle</span>
+                                            Enviado
+                                        </span>
+                                    </template>
+                                    <template x-if="!documentosPerfil[456]?.enviado">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-gray-100 text-gray-600 border border-gray-200">
+                                            <span class="material-symbols-outlined text-[13px]">radio_button_unchecked</span>
+                                            Não enviado
+                                        </span>
+                                    </template>
+                                </td>
+
+                                <td class="py-3.5 px-4 text-right">
+                                    <template x-if="documentosPerfil[456]?.enviado">
+                                        <div class="flex items-center justify-end gap-1.5">
+                                            <!-- Baixar -->
+                                            <a 
+                                                :href="documentosPerfil[456].download_url" 
+                                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-semibold transition-colors"
+                                                title="Baixar arquivo oficial"
+                                            >
+                                                <span class="material-symbols-outlined text-[14px]">download</span>
+                                                <span>Baixar</span>
+                                            </a>
+
+                                            <!-- Substituir -->
+                                            <template x-if="documentosPerfil[456].permite_substituicao">
+                                                <button 
+                                                    type="button" 
+                                                    @click="abrirModalSubstituir(documentosPerfil[456].uuid, 'Documento Oficial de Identidade (RG ou CNH)', 'pdf,jpg,jpeg,png', 10, 456)"
+                                                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-primary hover:bg-primary/10 text-xs font-bold transition-colors cursor-pointer"
+                                                    title="Enviar nova versão para substituir a atual"
+                                                >
+                                                    <span class="material-symbols-outlined text-[14px]">swap_horiz</span>
+                                                    <span>Substituir</span>
+                                                </button>
+                                            </template>
+
+                                            <!-- Histórico -->
+                                            <template x-if="documentosPerfil[456].historico_count > 1">
+                                                <button 
+                                                    type="button" 
+                                                    @click="abrirHistorico(documentosPerfil[456].uuid, 'Documento Oficial de Identidade (RG ou CNH)')"
+                                                    class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-gray-500 hover:text-primary hover:bg-gray-100 text-xs transition-colors cursor-pointer"
+                                                    title="Consultar histórico de versões"
+                                                >
+                                                    <span class="material-symbols-outlined text-[15px]">history</span>
+                                                </button>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template x-if="!documentosPerfil[456]?.enviado">
+                                        <button 
+                                            type="button" 
+                                            @click="abrirModalUpload(456, 'Documento Oficial de Identidade (RG ou CNH)', 'pdf,jpg,jpeg,png', 10)"
+                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-all shadow-xs cursor-pointer"
+                                        >
+                                            <span class="material-symbols-outlined text-[15px]">upload_file</span>
+                                            <span>Enviar Arquivo</span>
+                                        </button>
+                                    </template>
+                                </td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+            </div>
+
+    <!-- SEÇÃO 2: DOCUMENTOS UTILIZADOS EM INSCRIÇÕES (Agrupados por Processo / Inscrição) -->
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-surface-container-high/80 shadow-[0_1px_4px_rgba(0,0,0,0.02)] space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-container-high/70 pb-4">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[22px]">history_edu</span>
+                    <h2 class="text-base sm:text-lg font-bold text-on-surface font-headline-md tracking-tight">
+                        2. Documentos Vinculados às Suas Inscrições
+                    </h2>
+                </div>
+                <p class="text-xs text-on-surface-variant mt-0.5">
+                    Histórico de arquivos comprovatórios apresentados nos processos seletivos e editais em que você se candidatou.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-surface-container-high text-on-surface">
+                    0 inscrição(ões)
+                </span>
+            </div>
+        </div>
+
+                    <div class="p-8 text-center bg-gray-50 rounded-2xl border border-dashed border-gray-300 space-y-2">
+                <span class="material-symbols-outlined text-gray-400 text-[36px]">assignment_late</span>
+                <p class="text-xs font-medium text-gray-600">
+                    Você ainda não iniciou nenhuma inscrição em processos seletivos.
+                </p>
+                <div class="pt-2">
+                    <a href="processos.html" class="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-colors shadow-xs">
+                        <span class="material-symbols-outlined text-[16px]">search</span>
+                        <span>Ver Processos Abertos</span>
+                    </a>
+                </div>
+            </div>
+            </div>
+
+    <!-- MODAL 1: UPLOAD DE NOVO DOCUMENTO NO PERFIL -->
+    <div 
+        x-show="modalUploadAberto" 
+        x-cloak 
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+        @keydown.escape.window="fecharModalUpload()"
+    >
+        <div 
+            class="bg-white rounded-2xl border border-surface-container-high/80 shadow-2xl max-w-lg w-full p-6 space-y-5"
+            @click.outside="fecharModalUpload()"
+        >
+            <div class="flex items-center justify-between border-b border-surface-container-high/60 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[22px]">upload_file</span>
+                    <h3 class="font-bold text-base text-on-surface font-headline-md">Enviar Documento ao Perfil</h3>
+                </div>
+                <button type="button" @click="fecharModalUpload()" class="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+
+            <form method="POST" action="meus-documentos.html" enctype="multipart/form-data" @submit.prevent="submeterUpload($event)" class="space-y-4">
+                <input type="hidden" name="tipo_documento_id" :value="modalTipoId">
+
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-gray-700">Tipo de Documento</label>
+                    <p class="text-xs font-semibold text-primary" x-text="modalTipoNome"></p>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-gray-700">Selecione o Arquivo <span class="text-rose-600">*</span></label>
+                    <input 
+                        type="file" 
+                        name="arquivo" 
+                        required
+                        :disabled="uploadEmProgresso"
+                        :accept="modalExtensoesFormatadas"
+                        class="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-primary/10 file:text-primary hover:file:bg-primary/20 border border-gray-300 rounded-xl p-2 focus:outline-none"
+                    >
+                    <div class="flex items-center justify-between text-[11px] text-gray-500 pt-1">
+                        <span>Formatos aceitos: <strong x-text="modalExtensoes"></strong></span>
+                        <span>Tamanho máx: <strong x-text="modalMaxMb + ' MB'"></strong></span>
+                    </div>
+                </div>
+
+                <!-- Barra de Progresso Real (XHR) -->
+                <div x-show="uploadEmProgresso" class="space-y-2 pt-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-primary flex items-center gap-1.5">
+                            <span class="material-symbols-outlined animate-spin text-[16px]">progress_activity</span>
+                            <span x-text="uploadProgresso < 100 ? 'Enviando arquivo...' : 'Processando no servidor...'"></span>
+                        </span>
+                        <span class="font-mono font-bold text-primary" x-text="uploadProgresso + '%'"></span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                        <div 
+                            class="bg-primary h-2 rounded-full transition-all duration-150"
+                            :style="'width: ' + uploadProgresso + '%'"
+                        ></div>
+                    </div>
+                    <div class="text-[11px] text-gray-500 text-right font-mono" x-show="uploadBytesTotal > 0">
+                        <span x-text="(uploadBytesLoaded / 1024 / 1024).toFixed(2)"></span> MB / 
+                        <span x-text="(uploadBytesTotal / 1024 / 1024).toFixed(2)"></span> MB
+                    </div>
+                </div>
+
+                <!-- Alerta de Erro de Upload -->
+                <div x-show="uploadErro" class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-rose-600 shrink-0">error</span>
+                    <span x-text="uploadErro"></span>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-surface-container-high/60">
+                    <button 
+                        type="button" 
+                        @click="fecharModalUpload()" 
+                        :disabled="uploadEmProgresso"
+                        class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                    >
+                        Cancelar
+                    </button>
+                    <button 
+                        type="submit" 
+                        :disabled="uploadEmProgresso"
+                        class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
+                    >
+                        <span class="material-symbols-outlined text-[16px]">upload</span>
+                        <span x-text="uploadEmProgresso ? 'Enviando...' : 'Enviar Arquivo'">Enviar Arquivo</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: SUBSTITUIR DOCUMENTO EXISTENTE -->
+    <div 
+        x-show="modalSubstituirAberto" 
+        x-cloak 
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+        @keydown.escape.window="fecharModalSubstituir()"
+    >
+        <div 
+            class="bg-white rounded-2xl border border-surface-container-high/80 shadow-2xl max-w-lg w-full p-6 space-y-5"
+            @click.outside="fecharModalSubstituir()"
+        >
+            <div class="flex items-center justify-between border-b border-surface-container-high/60 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[22px]">swap_horiz</span>
+                    <h3 class="font-bold text-base text-on-surface font-headline-md">Substituir Documento</h3>
+                </div>
+                <button type="button" @click="fecharModalSubstituir()" class="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+
+            <form :action="substituirActionUrl" method="POST" enctype="multipart/form-data" @submit.prevent="submeterSubstituir($event)" class="space-y-4">
+                <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 space-y-1">
+                    <span class="font-bold block">Atenção ao versionamento:</span>
+                    <p class="leading-relaxed">
+                        Ao enviar um novo arquivo, uma nova versão será gerada no seu cadastro. As inscrições já finalizadas continuarão preservando a versão que foi submetida originalmente.
+                    </p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="block text-xs font-bold text-gray-700">Tipo de Documento</label>
+                    <p class="text-xs font-semibold text-primary" x-text="modalTipoNome"></p>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-gray-700">Novo Arquivo <span class="text-rose-600">*</span></label>
+                    <input 
+                        type="file" 
+                        name="arquivo" 
+                        required
+                        :disabled="uploadEmProgresso"
+                        :accept="modalExtensoesFormatadas"
+                        class="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-primary/10 file:text-primary hover:file:bg-primary/20 border border-gray-300 rounded-xl p-2 focus:outline-none"
+                    >
+                    <div class="flex items-center justify-between text-[11px] text-gray-500 pt-1">
+                        <span>Formatos: <strong x-text="modalExtensoes"></strong></span>
+                        <span>Tamanho máx: <strong x-text="modalMaxMb + ' MB'"></strong></span>
+                    </div>
+                </div>
+
+                <!-- Barra de Progresso Real (XHR) -->
+                <div x-show="uploadEmProgresso" class="space-y-2 pt-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-primary flex items-center gap-1.5">
+                            <span class="material-symbols-outlined animate-spin text-[16px]">progress_activity</span>
+                            <span x-text="uploadProgresso < 100 ? 'Enviando arquivo...' : 'Processando no servidor...'"></span>
+                        </span>
+                        <span class="font-mono font-bold text-primary" x-text="uploadProgresso + '%'"></span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                        <div 
+                            class="bg-primary h-2 rounded-full transition-all duration-150"
+                            :style="'width: ' + uploadProgresso + '%'"
+                        ></div>
+                    </div>
+                    <div class="text-[11px] text-gray-500 text-right font-mono" x-show="uploadBytesTotal > 0">
+                        <span x-text="(uploadBytesLoaded / 1024 / 1024).toFixed(2)"></span> MB / 
+                        <span x-text="(uploadBytesTotal / 1024 / 1024).toFixed(2)"></span> MB
+                    </div>
+                </div>
+
+                <!-- Alerta de Erro de Upload -->
+                <div x-show="uploadErro" class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-rose-600 shrink-0">error</span>
+                    <span x-text="uploadErro"></span>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-surface-container-high/60">
+                    <button 
+                        type="button" 
+                        @click="fecharModalSubstituir()" 
+                        :disabled="uploadEmProgresso"
+                        class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                    >
+                        Cancelar
+                    </button>
+                    <button 
+                        type="submit" 
+                        :disabled="uploadEmProgresso"
+                        class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
+                    >
+                        <span class="material-symbols-outlined text-[16px]">check</span>
+                        <span x-text="uploadEmProgresso ? 'Substituindo...' : 'Confirmar Substituição'">Confirmar Substituição</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: HISTÓRICO DE VERSÕES -->
+    <div 
+        x-show="modalHistoricoAberto" 
+        x-cloak 
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+        @keydown.escape.window="fecharModalHistorico()"
+    >
+        <div 
+            class="bg-white rounded-2xl border border-surface-container-high/80 shadow-2xl max-w-2xl w-full p-6 space-y-5"
+            @click.outside="fecharModalHistorico()"
+        >
+            <div class="flex items-center justify-between border-b border-surface-container-high/60 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[22px]">history</span>
+                    <h3 class="font-bold text-base text-on-surface font-headline-md">Histórico de Versões do Documento</h3>
+                </div>
+                <button type="button" @click="fecharModalHistorico()" class="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+
+            <div class="space-y-1">
+                <span class="text-xs text-gray-500 block">Tipo Documental:</span>
+                <span class="text-sm font-bold text-on-surface" x-text="historicoTipoNome"></span>
+            </div>
+
+            <div class="overflow-x-auto border border-surface-container-high rounded-xl max-h-72">
+                <table class="w-full text-left text-xs">
+                    <thead>
+                        <tr class="bg-surface-container-lowest border-b border-surface-container-high text-gray-600 font-semibold">
+                            <th class="py-2.5 px-3">Versão</th>
+                            <th class="py-2.5 px-3">Nome do Arquivo</th>
+                            <th class="py-2.5 px-3">Tamanho</th>
+                            <th class="py-2.5 px-3">Data Envio</th>
+                            <th class="py-2.5 px-3 text-center">Status</th>
+                            <th class="py-2.5 px-3 text-right">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <template x-if="carregandoHistorico">
+                            <tr>
+                                <td colspan="6" class="py-6 text-center text-xs text-gray-500">
+                                    <span class="material-symbols-outlined animate-spin text-[18px] align-middle">progress_activity</span>
+                                    Carregando histórico...
+                                </td>
+                            </tr>
+                        </template>
+
+                        <template x-for="item in historicoVersoes" :key="item.id">
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="py-2.5 px-3 font-mono font-bold">
+                                    <span x-text="'v' + item.versao"></span>
+                                    <template x-if="item.versao_atual">
+                                        <span class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800">Atual</span>
+                                    </template>
+                                </td>
+                                <td class="py-2.5 px-3 text-gray-800 font-medium truncate max-w-[180px]" x-text="item.nome_original"></td>
+                                <td class="py-2.5 px-3 text-gray-500" x-text="item.tamanho_formatado"></td>
+                                <td class="py-2.5 px-3 text-gray-500" x-text="item.enviado_em"></td>
+                                <td class="py-2.5 px-3 text-center">
+                                    <span 
+                                        class="px-2 py-0.5 rounded-full text-[10px] font-semibold"
+                                        :class="item.versao_atual ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-100 text-gray-600'"
+                                        x-text="item.status"
+                                    ></span>
+                                </td>
+                                <td class="py-2.5 px-3 text-right">
+                                    <a 
+                                        :href="item.download_url" 
+                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold"
+                                        title="Baixar esta versão"
+                                    >
+                                        <span class="material-symbols-outlined text-[13px]">download</span>
+                                        <span>Baixar</span>
+                                    </a>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex items-center justify-end pt-2">
+                <button 
+                    type="button" 
+                    @click="fecharModalHistorico()" 
+                    class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-semibold text-gray-700"
+                >
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de Notificação de Sucesso -->
+    <div 
+        x-show="notificacaoSucesso" 
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 transform translate-y-4"
+        x-transition:enter-end="opacity-100 transform translate-y-0"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 transform translate-y-0"
+        x-transition:leave-end="opacity-0 transform translate-y-4"
+        x-cloak
+        class="fixed bottom-6 right-6 z-50 max-w-md bg-emerald-900 text-white p-4 rounded-2xl shadow-2xl border border-emerald-700 flex items-start gap-3"
+    >
+        <span class="material-symbols-outlined text-emerald-400 text-[22px] shrink-0 mt-0.5">check_circle</span>
+        <div class="flex-1 text-xs">
+            <span class="font-bold block text-sm text-emerald-200">Sucesso</span>
+            <p class="mt-0.5 text-emerald-50" x-text="notificacaoSucesso"></p>
+        </div>
+        <button type="button" @click="notificacaoSucesso = null" class="text-emerald-300 hover:text-white">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+    </div>
+
+</div>
+
+<script>
+function centralDocumentos(config = {}) {
+    return {
+        documentosPerfil: config.documentosPerfil || {},
+        totalEnviados: config.totalEnviados || 0,
+        uploadUrl: config.uploadUrl || '',
+        csrfToken: config.csrfToken || '',
+
+        modalUploadAberto: false,
+        modalSubstituirAberto: false,
+        modalHistoricoAberto: false,
+        modalTipoId: null,
+        modalSubstituirTipoId: null,
+        modalTipoNome: '',
+        modalExtensoes: '',
+        modalExtensoesFormatadas: '',
+        modalMaxMb: 10,
+        substituirActionUrl: '',
+        historicoTipoNome: '',
+        historicoVersoes: [],
+        carregandoHistorico: false,
+
+        uploadEmProgresso: false,
+        uploadProgresso: 0,
+        uploadBytesLoaded: 0,
+        uploadBytesTotal: 0,
+        uploadErro: null,
+        notificacaoSucesso: null,
+
+        abrirModalUpload(tipoId, nome, extensoes, maxMb) {
+            this.modalTipoId = tipoId;
+            this.modalTipoNome = nome;
+            this.modalExtensoes = extensoes || 'pdf,jpg,jpeg,png';
+            this.modalExtensoesFormatadas = '.' + this.modalExtensoes.replace(/,/g, ',.');
+            this.modalMaxMb = maxMb || 10;
+            this.uploadErro = null;
+            this.uploadEmProgresso = false;
+            this.uploadProgresso = 0;
+            this.modalUploadAberto = true;
+        },
+
+        fecharModalUpload() {
+            this.modalUploadAberto = false;
+            this.uploadErro = null;
+            this.uploadEmProgresso = false;
+            this.uploadProgresso = 0;
+        },
+
+        abrirModalSubstituir(uuid, nome, extensoes, maxMb, tipoId) {
+            this.modalSubstituirTipoId = tipoId || null;
+            this.modalTipoNome = nome;
+            this.modalExtensoes = extensoes || 'pdf,jpg,jpeg,png';
+            this.modalExtensoesFormatadas = '.' + this.modalExtensoes.replace(/,/g, ',.');
+            this.modalMaxMb = maxMb || 10;
+            this.substituirActionUrl = 'meus-documentos.html' + uuid + '/substituir';
+            this.uploadErro = null;
+            this.uploadEmProgresso = false;
+            this.uploadProgresso = 0;
+            this.modalSubstituirAberto = true;
+        },
+
+        fecharModalSubstituir() {
+            this.modalSubstituirAberto = false;
+            this.uploadErro = null;
+            this.uploadEmProgresso = false;
+            this.uploadProgresso = 0;
+        },
+
+        submeterUpload(event) {
+            if (this.uploadEmProgresso) return;
+
+            const form = event.target;
+            const fileInput = form.querySelector('input[type="file"]');
+            if (!fileInput || !fileInput.files.length) {
+                this.uploadErro = 'Selecione um arquivo para enviar.';
+                return;
+            }
+
+            const formData = new FormData(form);
+            this.uploadEmProgresso = true;
+            this.uploadProgresso = 0;
+            this.uploadBytesLoaded = 0;
+            this.uploadBytesTotal = 0;
+            this.uploadErro = null;
+
+            const xhr = window.__aremanDemoXhr();
+            xhr.open('POST', form.action);
+            xhr.setRequestHeader('Accept', 'application/json');
+            xhr.setRequestHeader('X-Requested-With', 'DemoLocal');
+
+            xhr.upload.onprogress = (e) => {
+                if (e.lengthComputable) {
+                    this.uploadBytesLoaded = e.loaded;
+                    this.uploadBytesTotal = e.total;
+                    this.uploadProgresso = Math.min(Math.round((e.loaded / e.total) * 100), 99);
+                }
+            };
+
+            xhr.onload = () => {
+                this.uploadEmProgresso = false;
+                try {
+                    const data = JSON.parse(xhr.responseText);
+                    if (xhr.status >= 200 && xhr.status < 300 && data.sucesso) {
+                        const docData = data.documento;
+                        const tipoId = docData.tipo_documento_id || this.modalTipoId;
+                        if (!this.documentosPerfil[tipoId]?.enviado) {
+                            this.totalEnviados++;
+                        }
+                        this.documentosPerfil[tipoId] = {
+                            tipo_id: tipoId,
+                            enviado: true,
+                            nome_original: docData.nome_original,
+                            versao: docData.versao,
+                            tamanho_formatado: docData.tamanho_formatado,
+                            enviado_em: docData.enviado_em,
+                            uuid: docData.uuid,
+                            download_url: docData.download_url,
+                            permite_substituicao: true,
+                            historico_count: 1
+                        };
+                        form.reset();
+                        this.fecharModalUpload();
+                        this.notificacaoSucesso = data.mensagem || 'Documento enviado com sucesso!';
+                        setTimeout(() => { this.notificacaoSucesso = null; }, 5000);
+                    } else {
+                        let msg = data.mensagem || 'Falha ao enviar documento.';
+                        if (data.errors) {
+                            const firstErrKey = Object.keys(data.errors)[0];
+                            msg = data.errors[firstErrKey][0] || msg;
+                        }
+                        this.uploadErro = msg;
+                    }
+                } catch (err) {
+                    this.uploadErro = 'Erro ao processar resposta do servidor (' + xhr.status + ').';
+                }
+            };
+
+            xhr.onerror = () => {
+                this.uploadEmProgresso = false;
+                this.uploadErro = 'Falha na conexão de rede durante o upload.';
+            };
+
+            xhr.send(formData);
+        },
+
+        submeterSubstituir(event) {
+            if (this.uploadEmProgresso) return;
+
+            const form = event.target;
+            const fileInput = form.querySelector('input[type="file"]');
+            if (!fileInput || !fileInput.files.length) {
+                this.uploadErro = 'Selecione um arquivo para substituição.';
+                return;
+            }
+
+            const formData = new FormData(form);
+            this.uploadEmProgresso = true;
+            this.uploadProgresso = 0;
+            this.uploadBytesLoaded = 0;
+            this.uploadBytesTotal = 0;
+            this.uploadErro = null;
+
+            const xhr = window.__aremanDemoXhr();
+            xhr.open('POST', this.substituirActionUrl);
+            xhr.setRequestHeader('Accept', 'application/json');
+            xhr.setRequestHeader('X-Requested-With', 'DemoLocal');
+
+            xhr.upload.onprogress = (e) => {
+                if (e.lengthComputable) {
+                    this.uploadBytesLoaded = e.loaded;
+                    this.uploadBytesTotal = e.total;
+                    this.uploadProgresso = Math.min(Math.round((e.loaded / e.total) * 100), 99);
+                }
+            };
+
+            xhr.onload = () => {
+                this.uploadEmProgresso = false;
+                try {
+                    const data = JSON.parse(xhr.responseText);
+                    if (xhr.status >= 200 && xhr.status < 300 && data.sucesso) {
+                        const docData = data.documento;
+                        const tipoId = docData.tipo_documento_id || this.modalSubstituirTipoId;
+                        const anteriorCount = this.documentosPerfil[tipoId]?.historico_count || 1;
+                        this.documentosPerfil[tipoId] = {
+                            tipo_id: tipoId,
+                            enviado: true,
+                            nome_original: docData.nome_original,
+                            versao: docData.versao,
+                            tamanho_formatado: docData.tamanho_formatado,
+                            enviado_em: docData.enviado_em,
+                            uuid: docData.uuid,
+                            download_url: docData.download_url,
+                            permite_substituicao: true,
+                            historico_count: anteriorCount + 1
+                        };
+                        form.reset();
+                        this.fecharModalSubstituir();
+                        this.notificacaoSucesso = data.mensagem || 'Documento substituído com sucesso!';
+                        setTimeout(() => { this.notificacaoSucesso = null; }, 5000);
+                    } else {
+                        let msg = data.mensagem || 'Falha ao substituir documento.';
+                        if (data.errors) {
+                            const firstErrKey = Object.keys(data.errors)[0];
+                            msg = data.errors[firstErrKey][0] || msg;
+                        }
+                        this.uploadErro = msg;
+                    }
+                } catch (err) {
+                    this.uploadErro = 'Erro ao processar resposta do servidor (' + xhr.status + ').';
+                }
+            };
+
+            xhr.onerror = () => {
+                this.uploadEmProgresso = false;
+                this.uploadErro = 'Falha na conexão de rede durante o upload.';
+            };
+
+            xhr.send(formData);
+        },
+
+        async abrirHistorico(uuid, nome) {
+            this.historicoTipoNome = nome;
+            this.historicoVersoes = [];
+            this.carregandoHistorico = true;
+            this.modalHistoricoAberto = true;
+
+            try {
+                const res = await window.__aremanDemoFetch('meus-documentos.html' + uuid + '/historico', {
+                    headers: { 'Accept': 'application/json' }
+                });
+                const data = await res.json();
+                if (data.sucesso) {
+                    this.historicoVersoes = data.versoes || [];
+                }
+            } catch (e) {
+                console.error('Falha ao carregar histórico:', e);
+            } finally {
+                this.carregandoHistorico = false;
+            }
+        },
+
+        fecharModalHistorico() {
+            this.modalHistoricoAberto = false;
+        }
+    };
+}
+</script>
+        </main>
+
+        <!-- Footer Oficial Stitch -->
+        <footer class="w-full bg-[#001f24] text-gray-300 text-xs py-4 px-6 sm:px-8 border-t border-[#00343d] flex flex-col sm:flex-row items-center justify-between gap-3 mt-auto">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-white tracking-wider">AREMAM</span>
+                <span>•</span>
+                <span>&copy; 2026 Sistema de Seleção AREMAM. Todos os direitos reservados.</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-gray-400">
+                <a href="#" class="hover:text-white transition-colors">Ajuda</a>
+                <a href="#" class="hover:text-white transition-colors">Termos de Uso</a>
+                <a href="#" class="hover:text-white transition-colors">Privacidade</a>
+                <a href="#" class="hover:text-white transition-colors flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+                    <span>Portal Público</span>
+                </a>
+                <span class="hidden sm:inline-block h-3.5 w-px bg-white/15" aria-hidden="true"></span>
+                <span class="inline-flex items-center px-1.5 py-1 print:hidden"><img src="../../assets/sistema/illis-tech-logo.png" alt="Illis Tech" class="h-3.5 w-auto object-contain opacity-80"></span>
+            </div>
+        </footer>
+    </div>
+
+    </body>
+</html>
+
