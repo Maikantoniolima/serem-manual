@@ -1,46 +1,30 @@
 # Área do Candidato
 
-A Área do Candidato reúne todas as operações necessárias para criar e manter seu perfil, enviar documentos, realizar inscrições em processos seletivos, efetuar pagamentos e acompanhar resultados.
+A Área do Candidato reúne todas as operações da sua jornada no sistema AREMAN. A navegação deste manual acompanha a organização e os nomes reais do menu lateral do sistema.
 
-## Navegação da Área do Candidato
+## Mapa do menu real da Área do Candidato
 
-O menu lateral esquerdo pode ser expandido ou recolhido pelo ícone de menu no topo da barra lateral. Logo abaixo do logotipo fica o botão principal **Nova Inscrição**, que leva diretamente à lista de processos disponíveis.
+No topo da barra lateral esquerda fica o botão principal **+ Nova Inscrição** (que abre diretamente os processos seletivos disponíveis) e, no rodapé, o botão **Sair**. Os itens do menu estão organizados em quatro grupos:
 
-| Grupo | Menu | Finalidade |
+| Grupo no sistema | Item do menu | O que você encontra |
 |---|---|---|
-| Ação principal | Nova Inscrição | Abre os processos seletivos disponíveis |
-| Visão Geral | Painel | Resumo de inscrições ativas, pagamentos, documentos, resultados, alertas e prazos |
-| Visão Geral | Processos Disponíveis | Lista de processos abertos, em breve e encerrados |
-| Visão Geral | Minhas Inscrições | Acompanhamento de rascunhos, inscrições finalizadas, detalhes e comprovante |
-| Meus Dados | Meu Cadastro | Dados pessoais, endereço residencial e formação acadêmica |
-| Meus Dados | Meus Documentos | Central de documentos do perfil reutilizáveis nas inscrições |
-| Acompanhamento | Pagamentos | Cobranças pendentes, checkout, boleto e comprovante de pagamento |
-| Acompanhamento | Pendências | Tarefas e exigências que precisam de atenção |
-| Acompanhamento | Mensagens | Notificações pessoais, avisos e comunicados oficiais |
-| Acompanhamento | Recursos | Abertura e acompanhamento de recursos nos períodos permitidos |
-| Acompanhamento | Resultados | Consulta a resultados divulgados |
-| Acompanhamento | Avaliação Curricular | Envio e acompanhamento de documentos curriculares quando habilitado |
-| Minha Conta | Segurança | Alteração de senha e encerramento de outras sessões |
-| Minha Conta | Suporte | Abertura e acompanhamento de chamados |
+| **Visão Geral** | [Painel](painel.md) | Indicadores principais, linha do tempo da inscrição, alertas importantes e atalhos rápidos |
+| **Visão Geral** | [Processos Disponíveis](inscricao/processos-e-inicio.md) | Lista de certames abertos, em breve ou encerrados para iniciar nova inscrição |
+| **Visão Geral** | [Minhas Inscrições](inscricao/acompanhamento-e-comprovante.md) | Rascunhos, inscrições finalizadas, detalhes em 5 abas e comprovante oficial em PDF |
+| **Meus Dados** | [Meu Cadastro](primeiros-passos/meu-cadastro.md) | Dados pessoais, endereço residencial e formação acadêmica (completude de 100%) |
+| **Meus Dados** | [Meus Documentos](primeiros-passos/meus-documentos.md) | Envio, substituição versionada e histórico de documentos do perfil e de inscrições |
+| **Acompanhamento** | [Pagamentos](inscricao/pagamento-da-taxa.md) | Cobranças, monitoramento PagBank, boleto direto, isenção e comprovante de pagamento |
+| **Acompanhamento** | [Pendências](inscricao/homologacao-e-pendencias.md) | Central de Pendências e Tarefas, reenvio inline e acompanhamento de homologação |
+| **Acompanhamento** | [Mensagens](comunicacao/mensagens-e-comunicados.md) | Notificações individuais (somente leitura), avisos importantes e comunicados oficiais |
+| **Acompanhamento** | [Recursos](etapas/recursos.md) | Períodos recursais, protocolo imutável (`REC-XXXXXX`), comprovante, decisões e ciência |
+| **Acompanhamento** | [Resultados](etapas/prova-teorica.md) | Nota individual da prova teórica, situação e Cartão-Resposta |
+| **Acompanhamento** | [Avaliação Curricular](etapas/avaliacao-curricular.md) | Envio de comprovantes por critério e confirmação de comprovação complementar |
+| **Minha Conta** | [Segurança](comunicacao/seguranca-e-conta.md) | Alteração de senha e encerramento de outras sessões ativas |
+| **Minha Conta** | [Suporte](comunicacao/suporte-e-chamados.md) | Abertura e acompanhamento de chamados (`SUP-XXXXXX`) e preferência de e-mails informativos |
 
-Na barra superior ficam o ícone de notificações (com indicador quando há mensagens não lidas), o atalho de ajuda e o menu do seu perfil.
+## Guias complementares no manual
 
-## Guias disponíveis
-
-### Primeiros passos
-
-1. [Criar Conta, Verificação e Login](primeiros-passos/criar-conta-e-login.md)
-2. [Meu Cadastro](primeiros-passos/meu-cadastro.md)
-3. [Meus Documentos](primeiros-passos/meus-documentos.md)
-
-### Inscrição em processo seletivo
-
-1. [Visão geral da jornada de inscrição](inscricao/index.md)
-2. [Processos Disponíveis e Início](inscricao/processos-e-inicio.md)
-3. [Etapa 1: Conferência Cadastral](inscricao/etapa-1-conferencia-cadastral.md)
-4. [Etapa 2: Programa e Instituições](inscricao/etapa-2-programa-e-instituicoes.md)
-5. [Etapa 3: Modalidade e Cotas](inscricao/etapa-3-modalidade-e-cotas.md)
-6. [Etapa 4: Documentação e Bonificações](inscricao/etapa-4-documentacao-e-bonificacoes.md)
-7. [Etapa 5: Confirmação, Isenção e Finalização](inscricao/etapa-5-confirmacao-isencao-e-finalizacao.md)
-8. [Conclusão e Pagamento da Taxa](inscricao/pagamento-da-taxa.md)
-9. [Acompanhamento e Comprovante](inscricao/acompanhamento-e-comprovante.md)
+- **Primeiros Passos:** [Criar conta, verificação e login](primeiros-passos/criar-conta-e-login.md) · [Primeiro acesso e alertas](primeiros-passos/primeiro-acesso-e-alertas.md) · [Recuperação de senha](primeiros-passos/recuperar-senha.md)
+- **Nova Inscrição e Alterações:** [Jornada completa (Etapas 1 a 5)](inscricao/index.md) · [Alteração de inscrição (Reescolha Excepcional)](inscricao/alteracao-de-inscricao.md)
+- **Serviços Complementares:** [Autenticidade de documentos](servicos/autenticidade-de-documentos.md) · [E-mails e notificações](servicos/emails-e-notificacoes.md)
+- **Ajuda e Autoatendimento:** [Solução de Problemas](solucao-de-problemas/index.md) · [Entenda os status do sistema](status-do-sistema.md)

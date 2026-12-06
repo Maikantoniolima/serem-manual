@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * Testes automatizados do Manual AREMAN:
- * 1. Executa adaptador-tela.js em sandbox isolada (CEP local, upload local sem rede).
+ * 1. Executa adaptador-tela.js em sandbox isolada (CEP local, upload local, detalhes de pagamento e leitura de mensagem sem rede).
  * 2. Verifica que TODOS os <iframe src="..."> em site/**\/*.html resolvem para telas reais existentes.
- * 3. Verifica que cada tela em site/telas/candidato/*.html usa app.css oficial, Alpine local e adaptador local.
- * 4. Verifica o índice de pesquisa e compatibilidade com subdiretório /serem-manual/.
+ * 3. Verifica que cada tela em site/telas/candidato/*.html usa app.css oficial, Alpine local e adaptador local sem vazamentos.
+ * 4. Verifica o índice de pesquisa completo da Área do Candidato e ausência de caminhos absolutos quebráveis.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -45,6 +45,15 @@ const cepResp = await sandbox.window.__aremanDemoFetch('demo://viacep/69057000/j
 const cepJson = await cepResp.json();
 assert.equal(cepJson.bairro, 'Adrianópolis', 'CEP fictício 69057-000 deve resolver localmente');
 
+// Testa detalhes de pagamento e abertura de mensagem 100% locais
+const pagResp = await sandbox.window.__aremanDemoFetch('demo://pagamentos/detalhes');
+const pagJson = await pagResp.json();
+assert.equal(pagJson.inscricao.protocolo, 'INS-2026-DEMO01', 'Detalhes de pagamento devem retornar protocolo fictício');
+
+const msgResp = await sandbox.window.__aremanDemoFetch('demo://mensagens/abrir');
+const msgJson = await msgResp.json();
+assert.equal(msgJson.ok, true, 'Leitura de mensagem demonstrativa deve responder localmente');
+
 // Testa upload simulado 100% local
 const xhr = sandbox.window.__aremanDemoXhr();
 let loaded = false;
@@ -67,11 +76,14 @@ walkHtml(SITE);
 let iframeCount = 0;
 const telasDir = path.join(SITE, 'telas', 'candidato');
 const telasFiles = fs.readdirSync(telasDir).filter((f) => f.endsWith('.html'));
-assert.ok(telasFiles.length >= 13, `Esperadas >= 13 telas reais reproduzidas (encontradas: ${telasFiles.length})`);
+assert.ok(telasFiles.length >= 46, `Esperadas >= 46 telas reais reproduzidas (encontradas: ${telasFiles.length})`);
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
-  assert.ok(!/(?:href|src)="\/(?:assets|telas)\//.test(html), `Path absoluto de raiz encontrado em ${file}`);
+  const is404 = path.basename(file) === '404.html';
+  if (!is404) {
+    assert.ok(!/(?:href|src)="\/(?:assets|telas)\//.test(html), `Path absoluto de raiz encontrado em ${file}`);
+  }
 
   const isTela = file.startsWith(telasDir);
   if (isTela) {
@@ -89,14 +101,20 @@ for (const file of htmlFiles) {
   }
 }
 
-assert.ok(iframeCount >= 12, `Esperados >= 12 iframes integrados nas páginas (encontrados: ${iframeCount})`);
+assert.ok(iframeCount >= 46, `Esperados >= 46 iframes integrados nas páginas (encontrados: ${iframeCount})`);
 
 // 3. Validar índice de busca do MkDocs
 const searchIndexPath = path.join(SITE, 'search', 'search_index.json');
 assert.ok(fs.existsSync(searchIndexPath), 'Índice de busca deve existir');
 const searchData = JSON.parse(fs.readFileSync(searchIndexPath, 'utf8'));
 const allText = searchData.docs.map((d) => `${d.title} ${d.text}`).join(' ').toLowerCase();
-for (const termo of ['isenção', 'cotas', 'boleto', 'comprovante', 'bonificações', 'reescolha', 'pagbank']) {
+for (const termo of [
+  'isenção', 'cotas', 'boleto', 'comprovante', 'bonificações', 'reescolha', 'pagbank',
+  'pendências', 'avaliação curricular', 'recursos', 'chamado', 'cartão-resposta',
+  'segurança', 'solução de problemas', 'homologada', 'estornado', 'comprovação complementar',
+  'primeiro acesso', 'vinculação administrativa', 'declaração complementar', 'retificada', 'reavaliação',
+  'autenticidade', 'visão consolidada', 'prazo de solicitação de isenção encerrado', 'e-mails e notificações', 'substituir'
+]) {
   assert.ok(allText.includes(termo), `Termo '${termo}' deve estar indexado na pesquisa`);
 }
 

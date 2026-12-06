@@ -8,7 +8,7 @@ hide:
 # Manual AREMAN
 
 <p class="doc-lead">
-  Central de ajuda e documentação do sistema AREMAN. Consulte instruções passo a passo e interaja com reproduções das telas reais em ambiente demonstrativo, sem alterar dados do sistema.
+  Central de ajuda e documentação do sistema AREMAN. Consulte orientações passo a passo, resolva problemas comuns e interaja com reproduções das telas reais em ambiente demonstrativo, sem alterar dados do sistema.
 </p>
 
 ## Áreas do sistema
@@ -17,9 +17,9 @@ hide:
   <a class="doc-tile" href="candidato/">
     <div class="doc-tile__head">
       <p class="doc-tile__title">Área do Candidato</p>
-      <span class="doc-tag doc-tag--ok">Disponível</span>
+      <span class="doc-tag doc-tag--ok">Completo</span>
     </div>
-    <p class="doc-tile__desc">Criação de conta, verificação de e-mail, cadastro, documentos, etapas de inscrição, pagamento da taxa e comprovante.</p>
+    <p class="doc-tile__desc">Conta, verificação de e-mail, perfil, documentos, inscrição, pagamentos, pendências, prova teórica, avaliação curricular, recursos, mensagens, suporte e segurança.</p>
   </a>
 
   <a class="doc-tile doc-tile--muted" href="administrador/">
@@ -43,19 +43,22 @@ hide:
       <p class="doc-tile__title">Portal Público</p>
       <span class="doc-tag doc-tag--prep">Em preparação</span>
     </div>
-    <p class="doc-tile__desc">Consulta a editais publicados, cronogramas, resultados e validação de autenticidade.</p>
+    <p class="doc-tile__desc">Consulta a editais publicados, cronogramas, publicações oficiais e validação de autenticidade.</p>
   </a>
 </div>
 
-## Principais assuntos disponíveis
+## Principais assuntos da Área do Candidato
 
-- [Criar conta, verificação de e-mail e login](candidato/primeiros-passos/criar-conta-e-login.md)
-- [Meu Cadastro (Dados Pessoais, Endereço e Formação)](candidato/primeiros-passos/meu-cadastro.md)
-- [Central Meus Documentos](candidato/primeiros-passos/meus-documentos.md)
-- [Jornada completa de inscrição em processo seletivo](candidato/inscricao/index.md)
-- [Conclusão e pagamento da taxa (PIX, Cartão e Boleto)](candidato/inscricao/pagamento-da-taxa.md)
-- [Acompanhamento, comprovante em PDF e reescolha](candidato/inscricao/acompanhamento-e-comprovante.md)
+- [Painel do Candidato (linha do tempo e alertas)](candidato/painel.md)
+- [Criar conta, verificação de e-mail, primeiro acesso e login](candidato/primeiros-passos/criar-conta-e-login.md)
+- [Meus Documentos (envio, substituição e histórico)](candidato/primeiros-passos/meus-documentos.md)
+- [Jornada completa de inscrição (Etapas 1 a 5) e alteração de inscrição](candidato/inscricao/index.md)
+- [Pagamentos, PagBank, isenção e comprovante oficial](candidato/inscricao/pagamento-da-taxa.md)
+- [Pendências, homologação e reenvio de documentos](candidato/inscricao/homologacao-e-pendencias.md)
+- [Autenticidade de documentos (Chave SHA-256)](candidato/servicos/autenticidade-de-documentos.md)
+- [E-mails e notificações do sistema](candidato/servicos/emails-e-notificacoes.md)
+- [Solução de Problemas](candidato/solucao-de-problemas/index.md) · [Entenda os status do sistema](candidato/status-do-sistema.md)
 
 ## Novidades recentes
 
-- **Refinamento visual e fidelidade de telas:** atualização da identidade sóbria da documentação, integração direta das interfaces reproduzidas nas respectivas seções e remoção de áreas duplicadas. [Ver histórico completo](novidades/index.md).
+- **Alinhamento ao menu real e conclusão estrutural da Área do Candidato:** reorganização do menu em grupos idênticos ao sistema real (`Visão Geral`, `Meus Dados`, `Acompanhamento`, `Minha Conta`, `Serviços Complementares` e `Ajuda`), página dedicada do **Painel**, ampliação completa de **Pendências**, **Meus Documentos**, **Pagamentos**, **Mensagens**, **Autenticidade de documentos** e **E-mails e notificações**. [Ver histórico completo](novidades/index.md).

@@ -1,7 +1,7 @@
 site_name: Manual AREMAN
 site_description: Central de Ajuda e Documentação do Sistema AREMAN
 site_author: AREMAN
-site_url: https://maikantoniolima.github.io/serem-manual/
+site_url: https://manual.cermam.com.br/
 use_directory_urls: true
 
 theme:
@@ -33,7 +33,6 @@ theme:
   features:
     - navigation.tabs
     - navigation.tabs.sticky
-    - navigation.sections
     - navigation.indexes
     - navigation.top
     - navigation.footer
@@ -74,25 +73,57 @@ nav:
   - Candidato:
       - candidato/index.md
       - Primeiros Passos:
-          - Criar Conta, Verificação e Login: candidato/primeiros-passos/criar-conta-e-login.md
+          - Criar conta, verificação e login: candidato/primeiros-passos/criar-conta-e-login.md
+          - Primeiro acesso e alertas: candidato/primeiros-passos/primeiro-acesso-e-alertas.md
+          - Recuperação de senha: candidato/primeiros-passos/recuperar-senha.md
+      - Visão Geral:
+          - Painel: candidato/painel.md
+          - Processos Disponíveis: candidato/inscricao/processos-e-inicio.md
+          - Minhas Inscrições: candidato/inscricao/acompanhamento-e-comprovante.md
+          - Nova Inscrição:
+              - candidato/inscricao/index.md
+              - "Etapa 1: Conferência cadastral": candidato/inscricao/etapa-1-conferencia-cadastral.md
+              - "Etapa 2: Programa e instituições": candidato/inscricao/etapa-2-programa-e-instituicoes.md
+              - "Etapa 3: Modalidade e cotas": candidato/inscricao/etapa-3-modalidade-e-cotas.md
+              - "Etapa 4: Documentação e bonificações": candidato/inscricao/etapa-4-documentacao-e-bonificacoes.md
+              - "Etapa 5: Confirmação, isenção e finalização": candidato/inscricao/etapa-5-confirmacao-isencao-e-finalizacao.md
+              - Alteração de inscrição: candidato/inscricao/alteracao-de-inscricao.md
+      - Meus Dados:
           - Meu Cadastro: candidato/primeiros-passos/meu-cadastro.md
           - Meus Documentos: candidato/primeiros-passos/meus-documentos.md
-      - Inscrição em Processo Seletivo:
-          - candidato/inscricao/index.md
-          - Processos Disponíveis e Início: candidato/inscricao/processos-e-inicio.md
-          - "Etapa 1: Conferência Cadastral": candidato/inscricao/etapa-1-conferencia-cadastral.md
-          - "Etapa 2: Programa e Instituições": candidato/inscricao/etapa-2-programa-e-instituicoes.md
-          - "Etapa 3: Modalidade e Cotas": candidato/inscricao/etapa-3-modalidade-e-cotas.md
-          - "Etapa 4: Documentação e Bonificações": candidato/inscricao/etapa-4-documentacao-e-bonificacoes.md
-          - "Etapa 5: Confirmação, Isenção e Finalização": candidato/inscricao/etapa-5-confirmacao-isencao-e-finalizacao.md
-          - Conclusão e Pagamento da Taxa: candidato/inscricao/pagamento-da-taxa.md
-          - Acompanhamento e Comprovante: candidato/inscricao/acompanhamento-e-comprovante.md
+      - Acompanhamento:
+          - Pagamentos: candidato/inscricao/pagamento-da-taxa.md
+          - Pendências: candidato/inscricao/homologacao-e-pendencias.md
+          - Mensagens: candidato/comunicacao/mensagens-e-comunicados.md
+          - Recursos: candidato/etapas/recursos.md
+          - Resultados: candidato/etapas/prova-teorica.md
+          - Resultados e classificação: candidato/etapas/resultados-e-classificacao.md
+          - Avaliação Curricular: candidato/etapas/avaliacao-curricular.md
+      - Minha Conta:
+          - Segurança: candidato/comunicacao/seguranca-e-conta.md
+          - Suporte: candidato/comunicacao/suporte-e-chamados.md
+      - Serviços Complementares:
+          - Autenticidade de documentos: candidato/servicos/autenticidade-de-documentos.md
+          - E-mails e notificações: candidato/servicos/emails-e-notificacoes.md
+      - Ajuda:
+          - Solução de Problemas:
+              - candidato/solucao-de-problemas/index.md
+              - Acesso e cadastro: candidato/solucao-de-problemas/acesso-e-cadastro.md
+              - Documentos: candidato/solucao-de-problemas/documentos.md
+              - Inscrições: candidato/solucao-de-problemas/inscricoes.md
+              - Cotas e bonificação: candidato/solucao-de-problemas/cotas-e-bonificacao.md
+              - Isenção e pagamentos: candidato/solucao-de-problemas/isencao-e-pagamentos.md
+              - Prova e avaliação curricular: candidato/solucao-de-problemas/prova-e-avaliacao-curricular.md
+              - Recursos e resultados: candidato/solucao-de-problemas/recursos-e-resultados.md
+              - Problemas técnicos: candidato/solucao-de-problemas/problemas-tecnicos.md
+          - Entenda os status do sistema: candidato/status-do-sistema.md
   - Administrador:
       - administrador/index.md
   - Avaliador:
       - avaliador/index.md
   - Portal Público:
       - portal/index.md
+      - Autenticidade de documentos: portal/autenticidade-de-documentos.md
   - Novidades:
       - novidades/index.md
 

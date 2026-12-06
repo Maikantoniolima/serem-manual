@@ -28,18 +28,10 @@
 
     const baseHeight = Number(iframe.dataset.naturalHeight || iframe.dataset.designHeight || DEFAULT_HEIGHT);
 
-    // Em celulares (< 600px), deixa a própria tela real exibir seu layout mobile nativo
-    if (window.innerWidth < 600) {
-      iframe.style.width = '100%';
-      iframe.style.height = Math.min(baseHeight, 760) + 'px';
-      iframe.style.transform = 'none';
-      wrap.style.height = Math.min(baseHeight, 760) + 'px';
-      return;
-    }
-
-    // Em desktop/tablet, renderiza no viewport desktop real (1280px) e escala proporcionalmente
-    const scale = Math.min(1, availableWidth / DESKTOP_WIDTH);
-    iframe.style.width = DESKTOP_WIDTH + 'px';
+    // Escala proporcional preservando a interface completa sem cortar barra lateral nem painéis
+    const viewportWidth = window.innerWidth < 600 ? 1024 : DESKTOP_WIDTH;
+    const scale = Math.min(1, availableWidth / viewportWidth);
+    iframe.style.width = viewportWidth + 'px';
     iframe.style.height = baseHeight + 'px';
     iframe.style.transform = scale < 1 ? 'scale(' + scale.toFixed(4) + ')' : 'none';
     wrap.style.height = Math.ceil(baseHeight * scale) + 'px';
@@ -123,9 +115,102 @@
     });
   });
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTelas);
-  } else {
+  const TOC_STORAGE_KEY = 'areman_manual_toc_hidden';
+
+  function initTocToggle() {
+    const secondary = document.querySelector('.md-sidebar--secondary');
+    const tocNav = secondary && secondary.querySelector('.md-nav--secondary .md-nav__list');
+    const article = document.querySelector('.md-content__inner');
+    if (!secondary || !tocNav || !article || article.querySelector('.areman-toc-toggle')) return;
+    if (!tocNav.querySelector('a')) return;
+
+    let hidden = true;
+    try {
+      const saved = localStorage.getItem(TOC_STORAGE_KEY);
+      if (saved === '0') hidden = false;
+      else if (saved === '1') hidden = true;
+    } catch (_e) {}
+
+    const wrap = document.createElement('div');
+    wrap.className = 'areman-toc-toggle-wrap';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'areman-toc-toggle';
+
+    const iconSvg =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line>' +
+      '<line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>' +
+      '</svg>';
+
+    function syncState() {
+      document.documentElement.classList.toggle('areman-toc-hidden', hidden);
+      btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+      btn.innerHTML = iconSvg + '<span>' + (hidden ? 'Mostrar índice' : 'Ocultar índice') + '</span>';
+      document.querySelectorAll('.areman-tela').forEach(applyScale);
+    }
+
+    btn.addEventListener('click', function () {
+      hidden = !hidden;
+      try {
+        localStorage.setItem(TOC_STORAGE_KEY, hidden ? '1' : '0');
+      } catch (_e) {}
+      syncState();
+    });
+
+    wrap.appendChild(btn);
+    article.insertBefore(wrap, article.firstChild);
+    syncState();
+  }
+
+  function initSidebarAccordion() {
+    const primaryNav = document.querySelector('.md-nav--primary');
+    if (!primaryNav || primaryNav.dataset.accordionReady === '1') return;
+    primaryNav.dataset.accordionReady = '1';
+
+    // Mantém apenas o grupo ativo aberto no carregamento inicial (desktop)
+    const activeTabList = primaryNav.querySelector('.md-nav__item--active > .md-nav > .md-nav__list');
+    if (activeTabList) {
+      const items = Array.from(activeTabList.children).filter(function (li) {
+        return li.classList.contains('md-nav__item--nested');
+      });
+      items.forEach(function (li) {
+        const toggle = li.querySelector(':scope > input.md-nav__toggle');
+        if (!toggle) return;
+        const isActiveGroup = li.classList.contains('md-nav__item--active');
+        toggle.checked = isActiveGroup;
+      });
+    }
+
+    // Comportamento estrito de acordeão: ao abrir um grupo, minimiza os grupos irmãos
+    primaryNav.addEventListener('change', function (event) {
+      const target = event.target;
+      if (!target || !target.matches('input.md-nav__toggle') || !target.checked) return;
+
+      const currentItem = target.closest('.md-nav__item--nested');
+      const parentList = currentItem && currentItem.parentElement;
+      if (!parentList) return;
+
+      Array.from(parentList.children).forEach(function (sibling) {
+        if (sibling === currentItem) return;
+        const siblingToggle = sibling.querySelector(':scope > input.md-nav__toggle');
+        if (siblingToggle && siblingToggle.checked) {
+          siblingToggle.checked = false;
+        }
+      });
+    });
+  }
+
+  function initAll() {
+    initSidebarAccordion();
+    initTocToggle();
     initTelas();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
   }
 })();

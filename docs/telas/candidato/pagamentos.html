@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html data-areman-tela="pagamentos.html" lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="candidate_portal" name="shell-type">
+    <title>Meus Pagamentos - AREMAM</title>
+
+    <!-- Favicon Oficial Refletido -->
+    <link rel="icon" type="image/x-icon" href="../../assets/sistema/favicon.png">
+
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+
+    <style>
+        [x-cloak] { display: none !important; }
+
+        /* Previne quebra de layout de ligaduras dos ícones Material Symbols durante carregamento */
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            overflow: hidden;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            font-feature-settings: 'liga';
+        }
+
+        /* Desabilita transições durante o primeiro carregamento da tela para evitar flicker */
+        .preload, .preload * {
+            -webkit-transition: none !important;
+            -moz-transition: none !important;
+            -ms-transition: none !important;
+            -o-transition: none !important;
+            transition: none !important;
+        }
+
+        /* Estado colapsado/expandido pré-computado para prevenir Layout Shift e manter renderização consistente */
+        html:not(.sidebar-collapsed-init) aside.candidato-sidebar [x-show="sidebarCollapsed"] {
+            display: none !important;
+        }
+        html:not(.sidebar-collapsed-init) aside.candidato-sidebar span[x-show="!sidebarCollapsed"] {
+            display: inline-block !important;
+        }
+        html:not(.sidebar-collapsed-init) aside.candidato-sidebar div[x-show="!sidebarCollapsed"] {
+            display: flex !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar {
+            width: 5rem !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar [x-show="!sidebarCollapsed"] {
+            display: none !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar [x-show="sidebarCollapsed"] {
+            display: flex !important;
+        }
+        html.sidebar-collapsed-init .candidato-main-wrapper {
+            padding-left: 5rem !important;
+        }
+        html.sidebar-collapsed-init .candidato-topbar {
+            left: 5rem !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-header {
+            padding: 1rem 0.75rem !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            gap: 0.5rem !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-create {
+            padding: 0.75rem 0.75rem 0.5rem 0.75rem !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-create-btn {
+            width: 2.5rem !important;
+            height: 2.5rem !important;
+            padding: 0 !important;
+            justify-content: center !important;
+            margin: 0 auto !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-scroll {
+            padding-left: 0.5rem !important;
+            padding-right: 0.5rem !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-scroll nav a,
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-scroll nav button {
+            width: 2.5rem !important;
+            height: 2.5rem !important;
+            padding: 0.5rem !important;
+            justify-content: center !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            gap: 0 !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-footer {
+            padding: 0.5rem !important;
+            align-items: center !important;
+        }
+        html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-footer button {
+            width: 2.5rem !important;
+            height: 2.5rem !important;
+            padding: 0 !important;
+            justify-content: center !important;
+            margin: 0 auto !important;
+        }
+
+        /* Garante espaçamento e alinhamento consistentes na sidebar expandida */
+        aside.candidato-sidebar:not(.w-20) .candidato-sidebar-scroll nav a,
+        aside.candidato-sidebar:not(.w-20) .candidato-sidebar-scroll nav button,
+        aside.candidato-sidebar:not(.w-20) .candidato-sidebar-footer a,
+        aside.candidato-sidebar:not(.w-20) .candidato-sidebar-footer button {
+            gap: 0.75rem !important;
+            width: 100% !important;
+        }
+
+        @layer base {
+            html, body { margin:0; padding:0; }
+            body { overscroll-behavior: none; }
+            main > :first-child { margin-top: 0 !important; }
+            main > :last-child { margin-bottom: 0 !important; }
+        }
+        /* Scrollbar suave, discreta e leve */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(100, 116, 139, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(100, 116, 139, 0.6);
+        }
+        .no-scrollbar::-webkit-scrollbar,
+        .scrollbar-none::-webkit-scrollbar {
+            display: none !important;
+        }
+        .no-scrollbar,
+        .scrollbar-none {
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
+
+        /* Na tela: o documento formal de impressão fica oculto */
+        @media screen {
+            .print-only-document {
+                display: none !important;
+            }
+        }
+
+        /* Estilização Oficial de Impressão (A4 Limpo e Perfeitamente Centralizado) */
+        @media print {
+            aside,
+            .candidato-sidebar,
+            header,
+            .candidato-topbar,
+            footer,
+            .print-hidden,
+            .print\:hidden,
+            .screen-only-view,
+            [class*="print:hidden"],
+            [data-print-hidden] {
+                display: none !important;
+                visibility: hidden !important;
+                height: 0 !important;
+                width: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+            }
+
+            html.sidebar-collapsed-init,
+            html,
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                min-height: auto !important;
+                width: 100% !important;
+            }
+
+            html.sidebar-collapsed-init .candidato-main-wrapper,
+            html .candidato-main-wrapper,
+            .candidato-main-wrapper {
+                padding: 0 !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                margin: 0 !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                width: 100% !important;
+                min-height: auto !important;
+                display: block !important;
+                position: static !important;
+                left: 0 !important;
+            }
+
+            html.sidebar-collapsed-init main,
+            html main,
+            main {
+                padding: 0 !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                margin: 0 !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                background: #ffffff !important;
+                position: static !important;
+            }
+
+            .print-only-document {
+                display: block !important;
+                visibility: visible !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                box-sizing: border-box !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 6mm 10mm 6mm 10mm;
+            }
+        }
+    </style>
+
+    <!-- Script síncrono para aplicar estado colapsado antes da renderização -->
+    <script>
+        (function() {
+            try {
+                if (localStorage.getItem('cermam_candidato_sidebar_collapsed') === 'true') {
+                    document.documentElement.classList.add('sidebar-collapsed-init');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <style data-sidebar-boot-styles>
+    @keyframes cermamSidebarPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.48; }
+    }
+
+    aside.admin-sidebar,
+    aside.avaliador-sidebar,
+    aside.candidato-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: 18rem;
+        background-color: #ffffff;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+    }
+
+    aside.admin-sidebar.w-20,
+    aside.avaliador-sidebar.w-20,
+    aside.candidato-sidebar.w-20,
+    html.sidebar-collapsed-init aside.admin-sidebar,
+    html.sidebar-collapsed-init aside.avaliador-sidebar,
+    html.sidebar-collapsed-init aside.candidato-sidebar {
+        width: 5rem;
+    }
+
+    /* Oculta visualmente a barra de rolagem apenas no modo minimizado para não comprimir os ícones */
+    aside.admin-sidebar.w-20 .admin-sidebar-scroll,
+    html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-scroll {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+    aside.admin-sidebar.w-20 .admin-sidebar-scroll::-webkit-scrollbar,
+    html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-scroll::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Skeleton de primeiro carregamento (não aparece em navegação parcial X-Admin-Shell) */
+    .sidebar-boot-skeleton {
+        position: absolute;
+        inset: 0;
+        z-index: 60;
+        background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 180ms ease, visibility 180ms ease;
+    }
+
+    html.sidebar-booting .sidebar-boot-skeleton {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    html.sidebar-booting aside.admin-sidebar > *:not(.sidebar-boot-skeleton),
+    html.sidebar-booting aside.avaliador-sidebar > *:not(.sidebar-boot-skeleton),
+    html.sidebar-booting aside.candidato-sidebar > *:not(.sidebar-boot-skeleton) {
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    .sbs-pulse {
+        background-color: #e6ecef;
+        border-radius: 0.5rem;
+        animation: cermamSidebarPulse 1.4s ease-in-out infinite;
+    }
+    .sbs-pulse-dark {
+        background-color: #d6e2e7;
+        border-radius: 0.75rem;
+        animation: cermamSidebarPulse 1.4s ease-in-out infinite;
+    }
+    .sbs-top {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+    .sbs-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        gap: 0.75rem;
+    }
+    .sbs-logo-wide {
+        height: 2.1rem;
+        width: 8.5rem;
+        border-radius: 0.5rem;
+    }
+    .sbs-logo-mini {
+        display: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.75rem;
+    }
+    .sbs-toggle {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.5rem;
+        flex-shrink: 0;
+    }
+    .sbs-cta-wrap {
+        padding: 0.25rem 1.25rem 0.75rem 1.25rem;
+    }
+    .sbs-cta {
+        width: 100%;
+        height: 2.5rem;
+    }
+    .sbs-nav {
+        padding: 0.5rem 1rem 1.5rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.125rem;
+        overflow: hidden;
+    }
+    .sbs-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+    }
+    .sbs-group-title {
+        height: 0.7rem;
+        width: 5.5rem;
+        margin: 0.25rem 0.75rem;
+        border-radius: 9999px;
+    }
+    .sbs-divider {
+        display: none;
+        height: 1px;
+        background-color: #e6ecef;
+        margin: 0.25rem 0.5rem;
+    }
+    .sbs-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0.75rem;
+    }
+    .sbs-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 0.375rem;
+        flex-shrink: 0;
+    }
+    .sbs-label {
+        height: 0.8rem;
+        border-radius: 0.375rem;
+        flex: 1 1 auto;
+    }
+    .sbs-footer {
+        padding: 0.875rem 1rem;
+        border-top: 1px solid #e6ecef;
+        background-color: #f6f9fa;
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+        flex-shrink: 0;
+    }
+
+    /* Variante minimizada (80px) quando o usuário já estava com a sidebar recolhida */
+    html.sidebar-collapsed-init .sbs-header {
+        padding: 1rem 0.75rem;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    html.sidebar-collapsed-init .sbs-logo-wide {
+        display: none;
+    }
+    html.sidebar-collapsed-init .sbs-logo-mini {
+        display: block;
+    }
+    html.sidebar-collapsed-init .sbs-cta-wrap {
+        padding: 0.25rem 0.75rem 0.75rem 0.75rem;
+        display: flex;
+        justify-content: center;
+    }
+    html.sidebar-collapsed-init .sbs-cta {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+    html.sidebar-collapsed-init .sbs-nav {
+        padding: 0.5rem 0.5rem 1.5rem 0.5rem;
+        gap: 0.75rem;
+        align-items: center;
+    }
+    html.sidebar-collapsed-init .sbs-group {
+        width: 100%;
+        align-items: center;
+    }
+    html.sidebar-collapsed-init .sbs-group-title,
+    html.sidebar-collapsed-init .sbs-label,
+    html.sidebar-collapsed-init .sbs-row-extra {
+        display: none;
+    }
+    html.sidebar-collapsed-init .sbs-divider {
+        display: block;
+        width: 2.5rem;
+    }
+    html.sidebar-collapsed-init .sbs-row {
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        justify-content: center;
+        gap: 0;
+    }
+    html.sidebar-collapsed-init .sbs-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 0.5rem;
+    }
+    html.sidebar-collapsed-init .sbs-footer {
+        padding: 0.5rem;
+        align-items: center;
+    }
+
+    @media print {
+        .sidebar-boot-skeleton {
+            display: none !important;
+        }
+    }
+</style>
+
+<script data-sidebar-boot-script>
+    (function() {
+        var root = document.documentElement;
+        root.classList.add('sidebar-booting');
+
+        var done = false;
+        function revealSidebar() {
+            if (done) return;
+            done = true;
+            root.classList.remove('sidebar-booting');
+        }
+
+        window.__finishSidebarBoot = function() {
+            if (done) return;
+            var waitFonts = (document.fonts && document.fonts.ready)
+                ? Promise.race([
+                    document.fonts.ready,
+                    new Promise(function(resolve) { window.setTimeout(resolve, 320); })
+                ])
+                : Promise.resolve();
+
+            waitFonts.then(function() {
+                window.requestAnimationFrame(function() {
+                    window.requestAnimationFrame(revealSidebar);
+                });
+            });
+        };
+
+        window.setTimeout(revealSidebar, 2500);
+    })();
+</script>
+
+    <!-- Assets Compilados Vite (Tailwind CSS v4 + Alpine.js + Scripts) -->
+    
+    <link rel="stylesheet" href="../../assets/sistema/app.css" />
+    <script src="../../assets/telas/adaptador-tela.js"></script>
+    <script defer src="../../assets/js/vendor/alpine.min.js"></script>
+</head>
+<body 
+    class="bg-background font-body-md text-on-surface antialiased min-h-screen preload"
+    x-data="{
+        sidebarCollapsed: localStorage.getItem('cermam_candidato_sidebar_collapsed') === 'true',
+        toggleSidebar() {
+            this.sidebarCollapsed = !this.sidebarCollapsed;
+            localStorage.setItem('cermam_candidato_sidebar_collapsed', this.sidebarCollapsed);
+            if (this.sidebarCollapsed) {
+                document.documentElement.classList.add('sidebar-collapsed-init');
+            } else {
+                document.documentElement.classList.remove('sidebar-collapsed-init');
+            }
+        }
+    }"
+    x-init="$nextTick(() => { 
+        document.body.classList.remove('preload');
+        if (!sidebarCollapsed) {
+            document.documentElement.classList.remove('sidebar-collapsed-init');
+        }
+        if (window.__finishSidebarBoot) {
+            window.__finishSidebarBoot();
+        }
+    })"
+>
+    <div id="admin-shell-progress" class="fixed top-0 left-0 h-[2px] w-0 bg-primary z-[9999] opacity-0 transition-all duration-200 pointer-events-none print:hidden"></div>
+
+    <!-- Sidebar do Candidato -->
+    <!-- Sidebar Oficial da Área do Candidato com Suporte a Recolhimento -->
+<aside 
+    class="candidato-sidebar w-72 fixed left-0 top-0 h-screen bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-hidden transition-all duration-300 ease-in-out border-r border-surface-container-high/60"
+    :class="sidebarCollapsed ? 'w-20' : 'w-72'"
+>
+    <div class="flex flex-col flex-1 min-h-0">
+        
+        <!-- Logo Header com Botão Hambúrguer -->
+        <div 
+            class="candidato-sidebar-header py-4 px-5 justify-between bg-surface-container-lowest flex items-center transition-all duration-300 border-b border-surface-container-high/40" 
+            :class="sidebarCollapsed ? 'px-3 justify-center flex-col gap-2' : 'px-5 justify-between'"
+        >
+            <!-- Modo Expandido -->
+            <div x-show="!sidebarCollapsed" class="flex items-center gap-3 overflow-hidden flex-1 min-w-0 pr-1">
+                                    <div class="h-9 sm:h-10 flex items-center shrink-0 w-full">
+                        <img src="../../assets/sistema/logo-areman.png" alt="AREMAM" class="h-8 sm:h-9 w-auto max-w-[165px] object-contain">
+                    </div>
+                            </div>
+
+            <!-- Modo Minimizado (Exibe Favicon no topo) -->
+            <div x-show="sidebarCollapsed" x-cloak class="flex items-center justify-center">
+                                    <div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center p-1.5 shadow-sm border border-surface-container-high shrink-0 overflow-hidden">
+                        <img src="../../assets/sistema/favicon.png" alt="AREMAM" class="w-7 h-7 object-contain">
+                    </div>
+                            </div>
+
+            <!-- Botão Hambúrguer de Alternância -->
+            <button 
+                @click="toggleSidebar()" 
+                type="button" 
+                class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors shrink-0 cursor-pointer"
+                :title="sidebarCollapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'"
+            >
+                <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+        </div>
+
+        <!-- Ação Primária de Candidatura: Nova Inscrição -->
+        <div class="candidato-sidebar-create px-4 pt-3 pb-2 transition-all duration-300" :class="sidebarCollapsed ? 'px-3 pt-3 pb-2' : 'px-4 pt-3 pb-2'">
+            <a 
+                class="candidato-sidebar-create-btn w-full justify-center gap-2 py-2.5 px-4 flex items-center rounded-xl bg-institutional-dark text-on-primary hover:bg-[#004f63] transition-all shadow-sm font-label-md text-label-md overflow-hidden font-semibold" 
+                :class="sidebarCollapsed ? 'w-10 h-10 p-0 justify-center mx-auto' : 'w-full justify-center gap-2 py-2.5 px-4'"
+                href="processos.html"
+                :title="sidebarCollapsed ? 'Nova Inscrição' : ''"
+            >
+                <span class="material-symbols-outlined text-[20px] shrink-0">add</span>
+                <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Nova Inscrição</span>
+            </a>
+        </div>
+
+        <!-- Navegação com Grupos Oficiais do Candidato -->
+        <div class="candidato-sidebar-scroll px-3 flex-1 overflow-y-auto py-2 space-y-4 transition-all duration-300" :class="sidebarCollapsed ? 'px-2' : 'px-3'">
+            <nav class="space-y-4">
+                
+                <!-- 1. Visão Geral -->
+                <div class="space-y-1">
+                    <div x-show="!sidebarCollapsed" class="px-3 py-1 font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold whitespace-nowrap overflow-hidden transition-all duration-300">
+                        Visão Geral
+                    </div>
+                    <div x-show="sidebarCollapsed" x-cloak class="my-1.5 border-t border-surface-container-high mx-2"></div>
+
+                    <!-- Painel / Dashboard -->
+                    <a 
+                        href="painel.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Painel Principal' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">space_dashboard</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Painel</span>
+                    </a>
+
+                    <!-- Processos Disponíveis -->
+                    <a 
+                        href="processos.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Processos Disponíveis' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">explore</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Processos Disponíveis</span>
+                    </a>
+
+                    <!-- Minhas Inscrições -->
+                    <a 
+                        href="minhas-inscricoes.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Minhas Inscrições' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">description</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Minhas Inscrições</span>
+                    </a>
+                </div>
+
+                <!-- 2. Meus Dados -->
+                <div class="space-y-1">
+                    <div x-show="!sidebarCollapsed" class="px-3 py-1 font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold whitespace-nowrap overflow-hidden transition-all duration-300">
+                        Meus Dados
+                    </div>
+                    <div x-show="sidebarCollapsed" x-cloak class="my-1.5 border-t border-surface-container-high mx-2"></div>
+
+                    <!-- Meu Cadastro -->
+                    <a 
+                        href="meu-cadastro.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Meu Cadastro' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">badge</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Meu Cadastro</span>
+                    </a>
+
+                    <!-- Meus Documentos -->
+                    <a 
+                        href="meus-documentos.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Meus Documentos' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">folder_shared</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Meus Documentos</span>
+                    </a>
+                </div>
+
+                <!-- 3. Acompanhamento -->
+                <div class="space-y-1">
+                    <div x-show="!sidebarCollapsed" class="px-3 py-1 font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold whitespace-nowrap overflow-hidden transition-all duration-300">
+                        Acompanhamento
+                    </div>
+                    <div x-show="sidebarCollapsed" x-cloak class="my-1.5 border-t border-surface-container-high mx-2"></div>
+
+                    <!-- Pagamentos -->
+                    <a 
+                        href="pagamentos.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md bg-secondary-container text-on-secondary-container font-semibold shadow-xs"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Pagamentos' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">payments</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Pagamentos</span>
+                    </a>
+
+                    <!-- Pendências -->
+                    <a 
+                        href="pendencias.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Pendências' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">rule</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Pendências</span>
+                    </a>
+
+                    <!-- Mensagens -->
+                    <a 
+                        href="mensagens.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Mensagens' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">mail</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Mensagens</span>
+                    </a>
+
+                    <!-- Recursos -->
+                    <a 
+                        href="recursos.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Recursos' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">gavel</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Recursos</span>
+                    </a>
+
+                    <!-- Resultados -->
+                    <a 
+                        href="resultados.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Resultados' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">fact_check</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Resultados</span>
+                    </a>
+
+                    <!-- Avaliação Curricular -->
+                    <a 
+                        href="avaliacao-curricular-lista.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Avaliação Curricular' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">workspace_premium</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Avaliação Curricular</span>
+                    </a>
+                </div>
+
+                <!-- 4. Minha Conta -->
+                <div class="space-y-1">
+                    <div x-show="!sidebarCollapsed" class="px-3 py-1 font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold whitespace-nowrap overflow-hidden transition-all duration-300">
+                        Minha Conta
+                    </div>
+                    <div x-show="sidebarCollapsed" x-cloak class="my-1.5 border-t border-surface-container-high mx-2"></div>
+
+                    <!-- Segurança -->
+                    <a 
+                        href="seguranca.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Segurança' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">security</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Segurança</span>
+                    </a>
+
+                    <!-- Suporte -->
+                    <a 
+                        href="suporte.html" 
+                        class="w-full gap-3 px-3 py-2 flex items-center rounded-lg transition-colors font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                        :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'w-full gap-3 px-3 py-2'"
+                        :title="sidebarCollapsed ? 'Suporte' : ''"
+                    >
+                        <span class="material-symbols-outlined text-[20px] shrink-0">help_outline</span>
+                        <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300">Suporte</span>
+                    </a>
+                </div>
+
+            </nav>
+        </div>
+
+        <!-- Footer da Sidebar: Botão Sair -->
+        <div class="candidato-sidebar-footer p-3 border-t border-surface-container-high/60 bg-surface-container-lowest">
+            <form action="#" method="POST">
+                <button 
+                    type="submit" 
+                    class="w-full gap-3 px-3 py-2 flex items-center rounded-lg text-rose-600 hover:bg-rose-50 transition-colors font-label-md text-label-md cursor-pointer"
+                    :class="sidebarCollapsed ? 'justify-center p-2 mx-auto w-10 h-10' : 'gap-3 px-3 py-2'"
+                    :title="sidebarCollapsed ? 'Sair do Sistema' : ''"
+                >
+                    <span class="material-symbols-outlined text-[20px] shrink-0 text-rose-600">logout</span>
+                    <span x-show="!sidebarCollapsed" class="whitespace-nowrap transition-all duration-300 font-medium">Sair</span>
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    <div id="sidebar-boot-skeleton" class="sidebar-boot-skeleton" aria-hidden="true">
+    <div class="sbs-top">
+        <div class="sbs-header">
+            <div class="sbs-pulse sbs-logo-wide"></div>
+            <div class="sbs-pulse sbs-logo-mini"></div>
+            <div class="sbs-pulse sbs-toggle"></div>
+        </div>
+
+        <div class="sbs-cta-wrap">
+            <div class="sbs-pulse-dark sbs-cta"></div>
+        </div>
+
+        <div class="sbs-nav">
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 4.75rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 7.5rem;"></div>
+                </div>
+            </div>
+
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 7.5rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 9.5rem;"></div>
+                </div>
+                <div class="sbs-row sbs-row-extra">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 6rem;"></div>
+                </div>
+                <div class="sbs-row sbs-row-extra">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 10.25rem;"></div>
+                </div>
+                <div class="sbs-row sbs-row-extra">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 7.75rem;"></div>
+                </div>
+            </div>
+
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 6.75rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 6.75rem;"></div>
+                </div>
+            </div>
+
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 6.25rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 8rem;"></div>
+                </div>
+            </div>
+
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 5.5rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 7.25rem;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sbs-footer">
+        <div class="sbs-row">
+            <div class="sbs-pulse sbs-icon"></div>
+            <div class="sbs-pulse sbs-label" style="max-width: 5rem;"></div>
+        </div>
+        <div class="sbs-row">
+            <div class="sbs-pulse sbs-icon"></div>
+            <div class="sbs-pulse sbs-label" style="max-width: 6.25rem;"></div>
+        </div>
+        <div class="sbs-row">
+            <div class="sbs-pulse sbs-icon"></div>
+            <div class="sbs-pulse sbs-label" style="max-width: 3.5rem;"></div>
+        </div>
+    </div>
+</div>
+</aside>
+
+    <!-- Conteúdo Principal Dinâmico -->
+    <div 
+        class="candidato-main-wrapper pl-72 transition-all duration-300 ease-in-out flex flex-col min-h-screen"
+        :class="sidebarCollapsed ? 'pl-20' : 'pl-72'"
+    >
+        <!-- Topbar do Candidato -->
+        <!-- Header Superior Stitch Oficial com Posição Dinâmica para Candidato -->
+<header 
+    class="candidato-topbar left-72 fixed top-0 right-0 h-16 bg-white border-b border-surface-container-high/80 shadow-[0_1px_8px_rgba(0,0,0,0.03)] z-40 flex items-center justify-between px-6 sm:px-8 transition-all duration-300 ease-in-out"
+    :class="sidebarCollapsed ? 'left-20' : 'left-72'"
+>
+    <!-- Campo de Busca Rápida -->
+    <div class="flex items-center">
+        <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 pointer-events-none">search</span>
+            <input 
+                type="text" 
+                placeholder="Buscar no painel..." 
+                class="bg-white border border-surface-container-high text-on-surface font-body-md text-label-md rounded-lg pl-9 pr-4 py-1.5 focus:outline-none focus:ring-1 focus:ring-institutional-dark focus:border-institutional-dark w-48 sm:w-72 transition-all shadow-xs"
+            >
+        </div>
+    </div>
+
+    <!-- Ações e Menu de Perfil -->
+    <div class="flex items-center gap-3 sm:gap-5">
+        
+        <!-- Notificações e Ajuda -->
+        <div class="flex items-center gap-1">
+            <!-- Dropdown do Sininho de Notificações, Mensagens e Comunicados -->
+                        <div class="relative" x-data="{ openNotifications: false }" @click.outside="openNotifications = false">
+                <button
+                    @click="openNotifications = !openNotifications"
+                    class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer focus:outline-none"
+                    type="button"
+                    title="Notificações, Mensagens e Comunicados"
+                    aria-label="Notificações, Mensagens e Comunicados"
+                    :aria-expanded="openNotifications.toString()"
+                >
+                    <span class="material-symbols-outlined text-[20px]">notifications</span>
+                                    </button>
+
+                <!-- Painel de Notificações -->
+                <div
+                    x-show="openNotifications"
+                    x-cloak
+                    x-transition:enter="transition ease-out duration-150"
+                    x-transition:enter-start="transform opacity-0 scale-95"
+                    x-transition:enter-end="transform opacity-100 scale-100"
+                    x-transition:leave="transition ease-in duration-100"
+                    x-transition:leave-start="transform opacity-100 scale-100"
+                    x-transition:leave-end="transform opacity-0 scale-95"
+                    class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white shadow-xl border border-surface-container-high z-50 overflow-hidden divide-y divide-surface-container-high/60"
+                >
+                    <!-- Cabeçalho do Dropdown -->
+                    <div class="px-4 py-3 bg-slate-50/80 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-on-surface uppercase tracking-wider">Notificações</span>
+                                                    </div>
+                                            </div>
+
+                    <!-- Conteúdo Rolável: Avisos, Mensagens e Comunicados -->
+                    <div class="max-h-96 overflow-y-auto divide-y divide-surface-container-high/40">
+                        
+                        
+                        
+                                                    <div class="p-6 text-center">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2">
+                                    <span class="material-symbols-outlined text-xl">notifications_none</span>
+                                </div>
+                                <p class="text-xs font-medium text-on-surface-variant">
+                                    Nenhuma notificação ou comunicado no momento.
+                                </p>
+                            </div>
+                                            </div>
+
+                    <!-- Rodapé do Dropdown -->
+                    <div class="p-2.5 bg-slate-50/80 flex items-center justify-between gap-2 px-4">
+                        <a
+                            href="mensagens.html"
+                            class="inline-flex items-center gap-1.5 text-xs font-bold text-institutional-dark hover:underline"
+                        >
+                            <span>Mensagens e Comunicados</span>
+                            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                        </a>
+                        <a
+                            href="suporte.html"
+                            class="text-[11px] font-semibold text-on-surface-variant hover:text-institutional-dark transition-colors"
+                        >
+                            Suporte
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <a
+                href="suporte.html"
+                class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                title="Central de Ajuda & Suporte"
+            >
+                <span class="material-symbols-outlined text-[20px]">help_outline</span>
+            </a>
+        </div>
+
+        <!-- Identificação do Candidato e Dropdown -->
+        <div class="relative pl-2 border-l border-surface-container-high" x-data="{ open: false }" @click.outside="open = false">
+            <button 
+                @click="open = !open" 
+                type="button" 
+                class="flex items-center gap-3 text-left focus:outline-none group cursor-pointer"
+            >
+                <div class="hidden sm:flex flex-col text-right">
+                    <span class="font-label-md text-label-md font-semibold text-on-surface leading-tight group-hover:text-institutional-dark transition-colors">
+                        Mariana Souza Oliveira
+                    </span>
+                    <span class="font-label-sm text-[11px] text-on-surface-variant leading-none font-mono mt-0.5">
+                        123.456.789-09
+                    </span>
+                </div>
+                
+                <div class="w-9 h-9 rounded-full bg-institutional-dark text-on-primary flex items-center justify-center font-bold text-sm shadow-xs group-hover:bg-[#004f63] transition-colors">
+                    M
+                </div>
+            </button>
+
+            <!-- Menu Dropdown -->
+            <div 
+                x-show="open" 
+                x-cloak 
+                x-transition:enter="transition ease-out duration-100"
+                x-transition:enter-start="transform opacity-0 scale-95"
+                x-transition:enter-end="transform opacity-100 scale-100"
+                x-transition:leave="transition ease-in duration-75"
+                x-transition:leave-start="transform opacity-100 scale-100"
+                x-transition:leave-end="transform opacity-0 scale-95"
+                class="absolute right-0 mt-2 w-56 rounded-xl bg-white shadow-lg border border-surface-container-high py-1.5 z-50 divide-y divide-surface-container-high/60"
+            >
+                <div class="px-4 py-2.5">
+                    <p class="text-xs font-semibold text-on-surface truncate">Mariana Souza Oliveira</p>
+                    <p class="text-[11px] text-on-surface-variant truncate font-mono">candidato.exemplo@areman.exemplo.br</p>
+                </div>
+
+                <div class="py-1">
+                    <a href="meu-cadastro.html" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">badge</span>
+                        <span>Meu Cadastro</span>
+                    </a>
+                    <a href="meus-documentos.html" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">folder_shared</span>
+                        <span>Meus Documentos</span>
+                    </a>
+                    <a href="seguranca.html" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">security</span>
+                        <span>Segurança da Conta</span>
+                    </a>
+                </div>
+
+                <div class="py-1">
+                    <form action="#" method="POST">
+                        <button type="submit" class="flex items-center gap-2.5 w-full px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors text-left">
+                            <span class="material-symbols-outlined text-[18px]">logout</span>
+                            <span>Sair</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+
+        
+        <!-- Área de Conteúdo da Página -->
+        <main id="candidato-main-content" data-demo-shell-main data-shell-scope="/candidato" data-shell-sidebar="aside.candidato-sidebar" class="w-full pt-20 sm:pt-24 pb-12 bg-background px-4 sm:px-6 lg:px-8 flex-1">
+            <div 
+    x-data="painelPagamentosCandidato({
+        temPendentes: true,
+        pendingIds: [148],
+        baseUrl: 'pagamentos.html',
+        csrfToken: 'fA690p840Nps9CFeSjaXSk9S5E2ff2PfyAETYKiY'
+    })"
+    class="max-w-7xl mx-auto space-y-6"
+>
+
+    <!-- Breadcrumb Oficial -->
+    <nav class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+        <a href="painel.html" class="hover:text-institutional-dark transition-colors">Área do Candidato</a>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <span class="text-on-surface font-semibold">Meus Pagamentos</span>
+    </nav>
+
+    <!-- Header Oficial da Página -->
+    <div class="bg-white rounded-2xl p-6 border border-surface-container-high/80 shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-institutional-dark text-[26px]">payments</span>
+                    <h1 class="text-2xl font-bold font-headline-md tracking-tight text-on-surface">
+                        Meus Pagamentos
+                    </h1>
+                </div>
+                <p class="text-sm text-on-surface-variant mt-1">
+                    Consulte os pagamentos das suas inscrições, acompanhe a confirmação e acesse as cobranças pendentes.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+                <a 
+                    href="minhas-inscricoes.html" 
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-surface-container-high text-on-surface hover:bg-surface-container-low text-xs font-semibold transition-all shadow-xs cursor-pointer"
+                >
+                    <span class="material-symbols-outlined text-[16px]">description</span>
+                    <span>Minhas Inscrições</span>
+                </a>
+                
+                <a 
+                    href="#" 
+                    class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-gray-500 hover:text-gray-800 text-xs font-medium transition-colors"
+                    title="Dúvidas & Ajuda"
+                >
+                    <span class="material-symbols-outlined text-[18px]">help_outline</span>
+                    <span class="hidden sm:inline">Ajuda</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensagens de Feedback Dinâmico -->
+    <template x-if="mensagemSucesso">
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center justify-between gap-3 shadow-xs animate-fadeIn">
+            <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-emerald-600 text-[24px]">verified</span>
+                <div>
+                    <strong class="font-bold block text-sm" x-text="mensagemSucesso"></strong>
+                    <span class="text-xs text-emerald-700">A situação financeira das suas inscrições foi atualizada.</span>
+                </div>
+            </div>
+            <button @click="mensagemSucesso = null" type="button" class="text-emerald-700 hover:text-emerald-900 text-xs font-semibold p-1 cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+        </div>
+    </template>
+
+    <template x-if="mensagemErro">
+        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 flex items-center justify-between gap-3 shadow-xs animate-fadeIn">
+            <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-rose-600 text-[24px]">error</span>
+                <div>
+                    <strong class="font-bold block text-sm">Atenção</strong>
+                    <span class="text-xs text-rose-700" x-text="mensagemErro"></span>
+                </div>
+            </div>
+            <button @click="mensagemErro = null" type="button" class="text-rose-700 hover:text-rose-900 text-xs font-semibold p-1 cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+        </div>
+    </template>
+
+    
+    
+    <!-- 4 Cards de Resumo Financeiro Superior -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <!-- Card 1: Total de Cobranças -->
+        <div class="bg-white rounded-2xl p-5 border border-surface-container-high/80 shadow-xs flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[26px]">receipt_long</span>
+            </div>
+            <div class="min-w-0">
+                <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider block">Total de Cobranças</span>
+                <span class="text-2xl font-extrabold text-gray-900 font-headline-md tracking-tight block mt-0.5">
+                    1
+                </span>
+                <span class="text-[11px] text-gray-500">Inscrições com taxa</span>
+            </div>
+        </div>
+
+        <!-- Card 2: Pagamentos Confirmados -->
+        <div class="bg-white rounded-2xl p-5 border border-surface-container-high/80 shadow-xs flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/60 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[26px]">check_circle</span>
+            </div>
+            <div class="min-w-0">
+                <span class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block">Confirmados</span>
+                <span class="text-2xl font-extrabold text-emerald-900 font-headline-md tracking-tight block mt-0.5">
+                    0
+                </span>
+                <span class="text-[11px] text-emerald-700">Taxas compensadas</span>
+            </div>
+        </div>
+
+        <!-- Card 3: Pagamentos Pendentes -->
+        <div class="bg-white rounded-2xl p-5 border border-surface-container-high/80 shadow-xs flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/60 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[26px]">schedule</span>
+            </div>
+            <div class="min-w-0">
+                <span class="text-[11px] font-bold text-amber-800 uppercase tracking-wider block">Pendentes</span>
+                <span class="text-2xl font-extrabold text-amber-900 font-headline-md tracking-tight block mt-0.5">
+                    1
+                </span>
+                <span class="text-[11px] text-amber-700">Aguardando pagamento</span>
+            </div>
+        </div>
+
+        <!-- Card 4: Valor Pendente -->
+        <div class="bg-white rounded-2xl p-5 border border-surface-container-high/80 shadow-xs flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-700 border border-rose-200/60 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[26px]">payments</span>
+            </div>
+            <div class="min-w-0">
+                <span class="text-[11px] font-bold text-rose-800 uppercase tracking-wider block">Valor Pendente</span>
+                <span class="text-2xl font-extrabold text-rose-900 font-headline-md tracking-tight block mt-0.5">
+                    R$ 450,00
+                </span>
+                <span class="text-[11px] text-rose-700">Total a quitar</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Banner Orientativo para Pagamento em Processamento / Recém Efetuado -->
+            <div class="bg-gradient-to-r from-sky-50 to-indigo-50/70 border border-sky-200/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-2xs">
+            <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-800 flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-[20px]">info</span>
+                </div>
+                <div class="text-xs text-sky-950 space-y-0.5">
+                    <strong class="font-bold block text-sm">Já efetuou o pagamento via Pix ou Cartão?</strong>
+                    <p class="text-sky-800 leading-relaxed">
+                        Se você já realizou o pagamento, aguarde a confirmação. O sistema verificará automaticamente a situação junto ao PagBank sem a necessidade de recarregar a página.
+                    </p>
+                </div>
+            </div>
+            <div class="shrink-0 flex items-center gap-2 self-end sm:self-auto">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/80 text-sky-800 border border-sky-200 shadow-2xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Monitorando em tempo real</span>
+                </span>
+            </div>
+        </div>
+    
+    <!-- Barra de Filtros e Busca -->
+    <div class="bg-white rounded-2xl p-4 border border-surface-container-high/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+        
+        <!-- Pílulas de Filtro de Situação -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 text-xs scrollbar-none">
+            
+                            <a 
+                    href="pagamentos.html?filtro=todos" 
+                    class="px-3.5 py-1.5 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer bg-institutional-dark text-white shadow-xs"
+                >
+                    Todos
+                </a>
+                            <a 
+                    href="pagamentos.html?filtro=pendentes" 
+                    class="px-3.5 py-1.5 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                >
+                    Pendentes
+                </a>
+                            <a 
+                    href="pagamentos.html?filtro=pagos" 
+                    class="px-3.5 py-1.5 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                >
+                    Pagos
+                </a>
+                            <a 
+                    href="pagamentos.html?filtro=processando" 
+                    class="px-3.5 py-1.5 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                >
+                    Em processamento
+                </a>
+                            <a 
+                    href="pagamentos.html?filtro=vencidos" 
+                    class="px-3.5 py-1.5 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                >
+                    Vencidos
+                </a>
+                            <a 
+                    href="pagamentos.html?filtro=isentos" 
+                    class="px-3.5 py-1.5 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                >
+                    Isentos
+                </a>
+                            <a 
+                    href="pagamentos.html?filtro=cancelados" 
+                    class="px-3.5 py-1.5 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                >
+                    Cancelados
+                </a>
+                    </div>
+
+        <!-- Campo de Busca por Protocolo ou Processo -->
+        <form method="GET" action="pagamentos.html" data-demo-partial-form class="relative w-full md:w-72 shrink-0">
+            <input type="hidden" name="filtro" value="todos">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[18px]">search</span>
+            <input 
+                type="text" 
+                name="busca"
+                value=""
+                placeholder="Buscar por protocolo ou certame..."
+                class="w-full pl-9 pr-8 py-1.5 text-xs rounded-xl border border-surface-container-high bg-surface-container-lowest focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark outline-none transition-all placeholder:text-gray-400"
+            >
+                    </form>
+
+    </div>
+
+    <!-- Listagem Principal de Pagamentos Agrupados por Inscrição -->
+    <div data-partial-container>
+            <!-- Tabela Estruturada (Desktop) e Cards (Mobile) -->
+        <div class="bg-white rounded-2xl border border-surface-container-high/80 shadow-xs overflow-hidden">
+            
+            <!-- Visão Tabela Desktop -->
+<div class="hidden lg:block overflow-x-auto">
+    <table class="w-full text-left border-collapse text-xs">
+        <thead>
+            <tr class="bg-surface-container-low/60 border-b border-surface-container-high text-gray-600 font-semibold uppercase tracking-wider text-[10px]">
+                <th class="py-3.5 px-4">Protocolo / Certame</th>
+                <th class="py-3.5 px-4">Programa / Edital</th>
+                <th class="py-3.5 px-4 text-right">Valor</th>
+                <th class="py-3.5 px-4">Forma</th>
+                <th class="py-3.5 px-4">Situação</th>
+                <th class="py-3.5 px-4">Vencimento</th>
+                <th class="py-3.5 px-4 text-center">Ações</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+                                            <tr class="hover:bg-slate-50/70 transition-colors" data-inscricao-id="148">
+                    <!-- Protocolo / Certame -->
+                    <td class="py-4 px-4 align-top">
+                        <span class="font-mono font-bold text-gray-900 block select-all">
+                            INS-2026-DEMO01
+                        </span>
+                        <span class="text-[11px] text-gray-600 block mt-0.5 max-w-xs truncate" title="Processo Seletivo Unificado de Residência Médica 2026 (Exemplo)">
+                            Processo Seletivo Unificado de Residência Médica 2026 (Exemplo)
+                        </span>
+                        <span class="text-[10px] text-gray-400 block mt-0.5">
+                            Criado em 05/12/2026
+                        </span>
+                    </td>
+
+                    <!-- Programa / Edital -->
+                    <td class="py-4 px-4 align-top">
+                        <span class="font-semibold text-gray-800 block max-w-xs truncate" title="Clínica Médica">
+                            Clínica Médica
+                        </span>
+                        <span class="text-[11px] text-gray-500 block mt-0.5">
+                            Edital 01/2026/2026
+                        </span>
+                        <span class="text-[10px] text-gray-400 block">
+                            Ampla Concorrência
+                        </span>
+                    </td>
+
+                    <!-- Valor -->
+                    <td class="py-4 px-4 align-top text-right whitespace-nowrap">
+                        <span class="font-mono font-extrabold text-sm text-gray-900 block">
+                            R$ 450,00
+                        </span>
+                                            </td>
+
+                    <!-- Forma de Pagamento -->
+                    <td class="py-4 px-4 align-top whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 text-gray-700 font-medium">
+                                                            <span class="material-symbols-outlined text-[16px] text-gray-400">payments</span>
+                                <span>PagBank — PIX, Cartão de crédito, Boleto bancário</span>
+                                                    </span>
+                    </td>
+
+                    <!-- Situação -->
+                    <td class="py-4 px-4 align-top whitespace-nowrap">
+                                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                                <span class="material-symbols-outlined text-[14px]">schedule</span>
+                                <span>PENDENTE</span>
+                            </span>
+                                            </td>
+
+                    <!-- Vencimento -->
+                    <td class="py-4 px-4 align-top whitespace-nowrap">
+                        <span class="text-xs font-semibold text-gray-700 block">
+                            30/12/2026 22:04
+                        </span>
+                                            </td>
+
+                    <!-- Ações -->
+                    <td class="py-4 px-4 align-top text-center whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1.5">
+                            
+                            <!-- Botão Pagar Agora (se pendente e prazo válido): Aciona Mini Modal com passo a passo -->
+                                                            <button 
+                                    type="button" 
+                                    @click="iniciarCheckoutSeguro(148, 'INS-2026-DEMO01', false)"
+                                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs hover:shadow transition-all cursor-pointer"
+                                    title="Pagar agora com PagBank (Verifica e abre checkout ativo)"
+                                >
+                                    <span class="material-symbols-outlined text-[16px]">payment</span>
+                                    <span>Pagar</span>
+                                </button>
+
+                                <button 
+                                    type="button" 
+                                    @click="iniciarCheckoutSeguro(148, 'INS-2026-DEMO01', true)"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs transition-all shadow-2xs cursor-pointer"
+                                    title="Forçar novo link de pagamento se desejar reiniciar a sessão no PagBank"
+                                >
+                                    <span class="material-symbols-outlined text-[15px]">refresh</span>
+                                    <span class="hidden 2xl:inline">Novo Link</span>
+                                </button>
+                            
+                            <!-- Botão Visualizar Comprovante (se pago) -->
+                            
+                            <!-- Botão Detalhes (Sempre Presente) -->
+                            <button 
+                                @click="abrirDetalhes(148)" 
+                                type="button" 
+                                class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors cursor-pointer"
+                                title="Visualizar Detalhes e Histórico"
+                            >
+                                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                            </button>
+
+                        </div>
+                    </td>
+                </tr>
+                    </tbody>
+    </table>
+</div>
+
+
+            <!-- Visão Mobile (Cards Verticais) -->
+<div class="lg:hidden divide-y divide-gray-100">
+                    <div class="p-4 space-y-3" data-inscricao-id="148">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <span class="font-mono font-bold text-gray-900 block select-all">
+                        INS-2026-DEMO01
+                    </span>
+                    <span class="text-xs font-semibold text-gray-800 block mt-0.5 line-clamp-1">
+                        Processo Seletivo Unificado de Residência Médica 2026 (Exemplo)
+                    </span>
+                </div>
+                <span class="font-mono font-extrabold text-sm text-gray-900 shrink-0">
+                    R$ 450,00
+                </span>
+            </div>
+
+            <div class="text-xs text-gray-600 space-y-0.5">
+                <div>Programa: <strong class="text-gray-800">Clínica Médica</strong></div>
+                <div>Vencimento: <strong class="text-gray-800">30/12/2026 22:04</strong></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-gray-100">
+                <div>
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                            <span>PENDENTE</span>
+                        </span>
+                                    </div>
+
+                <div class="flex items-center gap-2">
+                                            <button 
+                            type="button" 
+                            @click="iniciarCheckoutSeguro(148, 'INS-2026-DEMO01', false)"
+                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs"
+                            title="Pagar agora com PagBank (Verifica e abre checkout ativo)"
+                        >
+                            <span class="material-symbols-outlined text-[16px]">payment</span>
+                            <span>Pagar</span>
+                        </button>
+
+                        <button 
+                            type="button" 
+                            @click="iniciarCheckoutSeguro(148, 'INS-2026-DEMO01', true)"
+                            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs shadow-2xs"
+                            title="Forçar novo link de pagamento se desejar reiniciar a sessão no PagBank"
+                        >
+                            <span class="material-symbols-outlined text-[15px]">refresh</span>
+                            <span>Novo Link</span>
+                        </button>
+                    
+                    
+                    <button 
+                        @click="abrirDetalhes(148)" 
+                        type="button" 
+                        class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900 cursor-pointer"
+                        title="Visualizar Detalhes"
+                    >
+                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+            <!-- Paginação -->
+            
+        </div>
+        </div>
+
+    <!-- Modal de Detalhes -->
+    <!-- ============================================================== -->
+<!-- MODAL DE DETALHES DO PAGAMENTO (BLADE + ALPINE RESPONSIVO)     -->
+<!-- ============================================================== -->
+<div 
+    x-show="modalAberto" 
+    x-cloak 
+    class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn"
+    @keydown.escape.window="fecharDetalhes()"
+>
+    <div 
+        @click.away="fecharDetalhes()" 
+        class="bg-white rounded-2xl max-w-2xl w-full border border-surface-container-high/90 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+    >
+        
+        <!-- Cabeçalho do Modal -->
+        <div class="p-5 border-b border-gray-100 flex items-center justify-between gap-3 shrink-0 bg-slate-50/70">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-institutional-dark text-white flex items-center justify-center shadow-xs">
+                    <span class="material-symbols-outlined text-[22px]">receipt_long</span>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-gray-900 font-headline-md tracking-tight">
+                        Detalhes do Pagamento
+                    </h3>
+                    <p class="text-xs text-gray-500" x-show="detalhes && detalhes.inscricao">
+                        Inscrição: <strong class="font-mono text-gray-800" x-text="detalhes?.inscricao?.protocolo"></strong>
+                    </p>
+                </div>
+            </div>
+            <button @click="fecharDetalhes()" type="button" class="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+        </div>
+
+        <!-- Estado de Carregamento -->
+        <div x-show="carregandoDetalhes" class="p-12 text-center space-y-3">
+            <div class="w-10 h-10 border-3 border-institutional-dark border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <p class="text-xs text-gray-500 font-medium">Carregando detalhes da cobrança...</p>
+        </div>
+
+        <!-- Conteúdo do Modal (Scrollável) -->
+        <div x-show="!carregandoDetalhes && detalhes" class="p-5 overflow-y-auto space-y-6 text-xs flex-1">
+            
+            <!-- Bloco 1: Certame e Programa -->
+            <div class="bg-slate-50/70 rounded-xl p-4 border border-slate-200/70 space-y-2">
+                <h4 class="font-bold text-gray-800 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-institutional-dark">apartment</span>
+                    <span>Dados do Certame</span>
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-600">
+                    <div>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-wider block font-semibold">Processo Seletivo</span>
+                        <span class="font-bold text-gray-900" x-text="detalhes?.processo?.nome"></span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-wider block font-semibold">Edital</span>
+                        <span class="font-bold text-gray-900" x-text="detalhes?.processo?.edital || 'Edital Geral'"></span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-wider block font-semibold">Programa</span>
+                        <span class="font-bold text-gray-900" x-text="detalhes?.processo?.programa || 'Não definido'"></span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-wider block font-semibold">Modalidade</span>
+                        <span class="font-bold text-gray-900" x-text="detalhes?.processo?.cota || 'Ampla Concorrência'"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloco 2: Situação Financeira -->
+            <div class="bg-slate-50/70 rounded-xl p-4 border border-slate-200/70 space-y-3">
+                <h4 class="font-bold text-gray-800 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-institutional-dark">payments</span>
+                    <span>Dados da Cobrança</span>
+                </h4>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-wider block font-semibold">Valor da Taxa</span>
+                        <span class="text-base font-extrabold text-gray-900 font-mono" x-text="formatarMoeda(detalhes?.inscricao?.valor_taxa)">
+                        </span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-wider block font-semibold">Situação</span>
+                        <span 
+                            class="font-bold text-xs uppercase" 
+                            :class="detalhes?.inscricao?.status_pagamento === 'PAGO' ? 'text-emerald-700' : 'text-amber-700'"
+                            x-text="detalhes?.inscricao?.status_pagamento === 'PAGO' ? 'PAGO' : (detalhes?.pagamento_ativo?.status === 'EXPIRADO' ? 'Gere novamente o link de pagamento' : (detalhes?.inscricao?.status_pagamento || 'PENDENTE'))"
+                        >
+                        </span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-wider block font-semibold">Prazo Oficial</span>
+                        <span class="font-semibold text-gray-800" x-text="detalhes?.processo?.data_limite_pagamento || 'Não informado'">
+                        </span>
+                    </div>
+                    <template x-if="detalhes?.pagamento_ativo?.codigo_transacao">
+                        <div class="col-span-2 sm:col-span-3 pt-2 border-t border-slate-200/60">
+                            <span class="text-[10px] text-gray-400 uppercase tracking-wider block font-semibold">Identificador da Transação (PagBank)</span>
+                            <span class="font-mono text-gray-800 select-all font-semibold" x-text="detalhes?.pagamento_ativo?.codigo_transacao">
+                            </span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Bloco 3: Linha do Tempo da Cobrança -->
+            <div class="space-y-3" x-show="detalhes?.timeline && detalhes.timeline.length > 0">
+                <h4 class="font-bold text-gray-800 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-institutional-dark">timeline</span>
+                    <span>Histórico da Candidatura & Pagamento</span>
+                </h4>
+
+                <div class="border-l-2 border-slate-200 ml-2 space-y-4 pl-4 py-1">
+                    <template x-for="(item, idx) in (detalhes?.timeline || [])" :key="idx">
+                        <div class="relative group">
+                            <div class="absolute -left-[23px] top-0.5 w-3.5 h-3.5 rounded-full bg-white border-2 border-institutional-dark"></div>
+                            <div class="text-[10px] text-gray-400 font-semibold" x-text="item.data"></div>
+                            <div class="font-bold text-gray-900 text-xs" x-text="item.titulo"></div>
+                            <div class="text-gray-600 text-[11px]" x-text="item.descricao"></div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Bloco 4: Histórico de Tentativas de Checkout -->
+            <template x-if="detalhes?.tentativas && detalhes.tentativas.length > 1">
+                <div class="space-y-2 pt-2 border-t border-gray-100">
+                    <h4 class="font-bold text-gray-800 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[16px] text-gray-500">history</span>
+                        <span>Tentativas Anteriores de Checkout</span>
+                    </h4>
+                    <div class="space-y-1.5">
+                        <template x-for="tentativa in detalhes.tentativas" :key="tentativa.id">
+                            <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-between text-[11px]">
+                                <div class="space-y-0.5">
+                                    <span class="font-mono text-gray-700 font-semibold" x-text="'Tentativa #' + tentativa.id"></span>
+                                    <span class="text-gray-400 block text-[10px]" x-text="tentativa.data_criacao"></span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-bold text-gray-800 font-mono" x-text="formatarMoeda(tentativa.valor)"></span>
+                                    <span 
+                                        class="text-[10px] uppercase font-semibold block" 
+                                        :class="tentativa.status === 'PAGO' ? 'text-emerald-700' : 'text-gray-500'"
+                                        x-text="tentativa.status === 'EXPIRADO' ? (detalhes?.inscricao?.status_pagamento === 'PAGO' ? 'SUBSTITUÍDO' : 'EXPIRADO') : tentativa.status"
+                                    >
+                                    </span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+        </div>
+
+        <!-- Rodapé de Ações do Modal -->
+        <div class="p-4 border-t border-gray-100 bg-gray-50 flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <button @click="fecharDetalhes()" type="button" class="px-4 py-2 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 font-semibold text-xs cursor-pointer">
+                Fechar
+            </button>
+
+            <div class="flex items-center gap-2" x-show="detalhes">
+                <!-- Gerar Novo Checkout se permitido -->
+                <template x-if="detalhes?.pagamento_ativo?.permite_novo_checkout && detalhes?.inscricao?.status_pagamento !== 'PAGO'">
+                    <button 
+                        type="button" 
+                        @click="fecharDetalhes(); iniciarCheckoutSeguro(detalhes.inscricao.id, detalhes.inscricao.protocolo, true)"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs transition-all shadow-xs cursor-pointer"
+                        title="Gerar nova sessão de pagamento no PagBank"
+                    >
+                        <span class="material-symbols-outlined text-[16px]">refresh</span>
+                        <span>Gerar novo checkout</span>
+                    </button>
+                </template>
+
+                <!-- Pagar Agora se pendente -->
+                <template x-if="detalhes?.inscricao?.status_pagamento !== 'PAGO' && !detalhes?.processo?.prazo_encerrado && !detalhes?.inscricao?.isento">
+                    <button 
+                        type="button" 
+                        @click="fecharDetalhes(); iniciarCheckoutSeguro(detalhes.inscricao.id, detalhes.inscricao.protocolo, false)"
+                        class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all shadow-xs cursor-pointer"
+                        title="Verificar validade e abrir checkout seguro no PagBank"
+                    >
+                        <span class="material-symbols-outlined text-[18px]">payment</span>
+                        <span>Pagar agora</span>
+                    </button>
+                </template>
+
+                <!-- Ver Comprovante se pago -->
+                <template x-if="detalhes?.inscricao?.status_pagamento === 'PAGO'">
+                    <a 
+                        :href="baseUrl + '/' + detalhes.inscricao.id + '/comprovante'" 
+                        target="_blank"
+                        class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-institutional-dark hover:bg-primary text-white font-bold text-xs transition-all shadow-xs"
+                    >
+                        <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+                        <span>Baixar Comprovante (PDF)</span>
+                    </a>
+                </template>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+    <!-- Mini Modal de Processamento Inteligente de Checkout -->
+    <!-- ============================================================== -->
+<!-- MINI MODAL DE PROCESSAMENTO INTELIGENTE DE CHECKOUT PAGBANK    -->
+<!-- ============================================================== -->
+<div 
+    x-show="modalCheckoutAberto" 
+    x-cloak 
+    class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs animate-fadeIn"
+    @keydown.escape.window="if(checkoutPasso === 'concluido' || checkoutErro) fecharModalCheckout()"
+>
+    <div 
+        @click.away="if(checkoutPasso === 'concluido' || checkoutErro) fecharModalCheckout()" 
+        class="bg-white rounded-2xl max-w-md w-full border border-surface-container-high shadow-2xl overflow-hidden flex flex-col animate-scaleUp"
+    >
+        <!-- Topo com Ícone e Título -->
+        <div class="p-5 border-b border-gray-100 flex items-center justify-between gap-3 bg-slate-50/80">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+                    <span class="material-symbols-outlined text-[22px]">lock_reset</span>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-gray-900 font-headline-md tracking-tight">
+                        Conexão Segura PagBank
+                    </h3>
+                    <p class="text-[11px] text-gray-500">
+                        Inscrição: <strong class="font-mono text-gray-800" x-text="checkoutInscricaoProtocolo || 'Carregando...'"></strong>
+                    </p>
+                </div>
+            </div>
+            
+            <button 
+                x-show="checkoutPasso === 'concluido' || checkoutErro" 
+                @click="fecharModalCheckout()" 
+                type="button" 
+                class="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg transition-colors cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+        </div>
+
+        <!-- Corpo com as Etapas Visuais -->
+        <div class="p-6 space-y-5">
+            <p class="text-xs text-gray-600 leading-relaxed">
+                Estamos preparando o seu ambiente de pagamento seguro junto ao PagBank.
+            </p>
+
+            <!-- Lista de Processos / Linha do Tempo -->
+            <div class="space-y-3.5 border-l-2 border-slate-200 ml-3 pl-4 py-1">
+                
+                <!-- Passo 1: Verificar checkout anterior -->
+                <div class="relative flex items-start gap-3">
+                    <div 
+                        class="absolute -left-[23px] top-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px]"
+                        :class="{
+                            'bg-emerald-600 text-white': checkoutPassoIdx >= 1 && !checkoutErro,
+                            'bg-amber-500 text-white animate-pulse': checkoutPassoIdx === 0 && !checkoutErro,
+                            'bg-slate-200 text-slate-500': checkoutPassoIdx < 0
+                        }"
+                    >
+                        <template x-if="checkoutPassoIdx > 0">
+                            <span class="material-symbols-outlined text-[12px] font-bold">check</span>
+                        </template>
+                        <template x-if="checkoutPassoIdx === 0 && !checkoutErro">
+                            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                        </template>
+                    </div>
+
+                    <div>
+                        <h4 
+                            class="text-xs font-bold" 
+                            :class="checkoutPassoIdx >= 0 ? 'text-gray-900' : 'text-gray-400'"
+                        >
+                            1. Verificando checkout anterior
+                        </h4>
+                        <p class="text-[11px] text-gray-500 mt-0.5" x-text="checkoutMsgPasso1">
+                            Consultando validade da sessão existente (< 30 min)...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Passo 2: Ação Tomada (Reutilizar ou Gerar Novo) -->
+                <div class="relative flex items-start gap-3">
+                    <div 
+                        class="absolute -left-[23px] top-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px]"
+                        :class="{
+                            'bg-emerald-600 text-white': checkoutPassoIdx >= 2 && !checkoutErro,
+                            'bg-amber-500 text-white animate-pulse': checkoutPassoIdx === 1 && !checkoutErro,
+                            'bg-slate-200 text-slate-500': checkoutPassoIdx < 1
+                        }"
+                    >
+                        <template x-if="checkoutPassoIdx >= 2">
+                            <span class="material-symbols-outlined text-[12px] font-bold">check</span>
+                        </template>
+                        <template x-if="checkoutPassoIdx === 1 && !checkoutErro">
+                            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                        </template>
+                    </div>
+
+                    <div>
+                        <h4 
+                            class="text-xs font-bold" 
+                            :class="checkoutPassoIdx >= 1 ? 'text-gray-900' : 'text-gray-400'"
+                            x-text="checkoutTituloPasso2"
+                        >
+                            2. Validação da sessão de pagamento
+                        </h4>
+                        <p class="text-[11px] text-gray-500 mt-0.5" x-text="checkoutMsgPasso2">
+                            Aguardando verificação do checkout...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Passo 3: Redirecionamento -->
+                <div class="relative flex items-start gap-3">
+                    <div 
+                        class="absolute -left-[23px] top-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px]"
+                        :class="{
+                            'bg-emerald-600 text-white': checkoutPassoIdx >= 3 && !checkoutErro,
+                            'bg-amber-500 text-white animate-pulse': checkoutPassoIdx === 2 && !checkoutErro,
+                            'bg-slate-200 text-slate-500': checkoutPassoIdx < 2
+                        }"
+                    >
+                        <template x-if="checkoutPassoIdx >= 3">
+                            <span class="material-symbols-outlined text-[12px] font-bold">check</span>
+                        </template>
+                        <template x-if="checkoutPassoIdx === 2 && !checkoutErro">
+                            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                        </template>
+                    </div>
+
+                    <div>
+                        <h4 
+                            class="text-xs font-bold" 
+                            :class="checkoutPassoIdx >= 2 ? 'text-gray-900' : 'text-gray-400'"
+                        >
+                            3. Redirecionando para o PagBank
+                        </h4>
+                        <p class="text-[11px] text-gray-500 mt-0.5" x-text="checkoutMsgPasso3">
+                            Abrindo tela segura de pagamento em nova aba...
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Alerta de Erro caso ocorra falha -->
+            <div x-show="checkoutErro" class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start gap-2.5 shadow-xs animate-shake">
+                <span class="material-symbols-outlined text-rose-600 text-[18px] shrink-0 mt-0.5">error</span>
+                <div class="space-y-1">
+                    <strong class="font-bold block">Falha ao processar checkout</strong>
+                    <span class="text-rose-700 block text-[11px]" x-text="checkoutErro"></span>
+                </div>
+            </div>
+
+            <!-- Botão de Abertura em Nova Aba (também atua como fallback se o bloqueador de popup impedir) -->
+            <div x-show="checkoutUrl && !checkoutErro" class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-center space-y-2.5">
+                <p
+                    class="text-[11px] text-emerald-900 font-medium leading-relaxed"
+                    x-text="checkoutPopupBloqueado
+                        ? 'O navegador bloqueou a abertura automática da nova aba. Clique no botão abaixo para ir ao PagBank em uma nova aba:'
+                        : 'Se a nova aba não abriu automaticamente, clique no botão abaixo:'"
+                ></p>
+                <a 
+                    :href="checkoutUrl" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-all w-full cursor-pointer"
+                >
+                    <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                    <span>Ir para Pagamento com PagBank</span>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Rodapé do Modal -->
+        <div class="p-4 border-t border-gray-100 bg-gray-50 flex items-center justify-between gap-3 shrink-0">
+            <span class="text-[10px] text-gray-400 flex items-center gap-1 font-mono">
+                <span class="material-symbols-outlined text-[13px] text-emerald-600">verified_user</span>
+                Ambiente criptografado SSL 256-bit
+            </span>
+
+            <button 
+                x-show="checkoutPasso === 'concluido' || checkoutErro"
+                @click="fecharModalCheckout()" 
+                type="button" 
+                class="px-4 py-1.5 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-100 font-semibold text-xs transition-colors cursor-pointer"
+            >
+                Fechar
+            </button>
+        </div>
+    </div>
+</div>
+
+</div>
+        </main>
+
+        <!-- Footer Oficial Stitch -->
+        <footer class="w-full bg-[#001f24] text-gray-300 text-xs py-4 px-6 sm:px-8 border-t border-[#00343d] flex flex-col sm:flex-row items-center justify-between gap-3 mt-auto">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-white tracking-wider">AREMAM</span>
+                <span>•</span>
+                <span>&copy; 2026 Sistema de Seleção AREMAM. Todos os direitos reservados.</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-gray-400">
+                <a href="#" class="hover:text-white transition-colors">Ajuda</a>
+                <a href="#" class="hover:text-white transition-colors">Termos de Uso</a>
+                <a href="#" class="hover:text-white transition-colors">Privacidade</a>
+                <a href="#" class="hover:text-white transition-colors flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+                    <span>Portal Público</span>
+                </a>
+                <span class="hidden sm:inline-block h-3.5 w-px bg-white/15" aria-hidden="true"></span>
+                <span class="inline-flex items-center px-1.5 py-1 print:hidden"><img src="../../assets/sistema/illis-tech-logo.png" alt="Illis Tech" class="h-3.5 w-auto object-contain opacity-80"></span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+document.addEventListener('alpine:init', () => {
+    Alpine.data('painelPagamentosCandidato', (config) => ({
+        modalAberto: false,
+        carregandoDetalhes: false,
+        enviandoPagamento: false,
+        detalhes: null,
+        mensagemSucesso: null,
+        mensagemErro: null,
+        pollingTimer: null,
+        baseUrl: config.baseUrl,
+        csrfToken: config.csrfToken,
+
+        // Estado do Mini Modal de Checkout
+        modalCheckoutAberto: false,
+        checkoutInscricaoId: null,
+        checkoutInscricaoProtocolo: null,
+        checkoutPassoIdx: 0,
+        checkoutPasso: 'iniciando',
+        checkoutTituloPasso2: '2. Validação da sessão de pagamento',
+        checkoutMsgPasso1: 'Consultando validade da sessão existente (< 30 min)...',
+        checkoutMsgPasso2: 'Aguardando verificação do checkout...',
+        checkoutMsgPasso3: 'Preparando redirecionamento seguro...',
+        checkoutUrl: null,
+        checkoutErro: null,
+        checkoutPopupBloqueado: false,
+
+        init() {
+            if (config.temPendentes && Array.isArray(config.pendingIds) && config.pendingIds.length > 0) {
+                this.iniciarMonitoramento(config.pendingIds);
+            }
+        },
+
+        async iniciarCheckoutSeguro(inscricaoId, protocolo, forcarNovo = false) {
+            this.modalCheckoutAberto = true;
+            this.checkoutInscricaoId = inscricaoId;
+            this.checkoutInscricaoProtocolo = protocolo;
+            this.checkoutPassoIdx = 0;
+            this.checkoutPasso = 'verificando';
+            this.checkoutTituloPasso2 = '2. Validação da sessão de pagamento';
+            this.checkoutMsgPasso1 = forcarNovo ? 'Cancelando sessão anterior...' : 'Consultando validade da sessão (< 30 min)...';
+            this.checkoutMsgPasso2 = 'Aguardando verificação...';
+            this.checkoutMsgPasso3 = 'Preparando link seguro em nova aba...';
+            this.checkoutUrl = null;
+            this.checkoutErro = null;
+            this.checkoutPopupBloqueado = false;
+
+            try {
+                // Etapa 1: Consulta da validade da sessão (pausa curta para leitura no modal)
+                await new Promise(r => setTimeout(r, 600));
+
+                const rota = forcarNovo ? `${this.baseUrl}/${inscricaoId}/novo-checkout` : `${this.baseUrl}/${inscricaoId}/pagar`;
+                const resposta = await window.__aremanDemoFetch(rota, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': this.csrfToken,
+                        'X-Requested-With': 'DemoLocal'
+                    }
+                });
+
+                const dados = await resposta.json();
+
+                if (!resposta.ok || !dados.sucesso || !dados.url_checkout) {
+                    throw new Error(dados.mensagem || 'Falha ao processar o checkout no PagBank.');
+                }
+
+                // Etapa 2: Exibe claramente se reutilizou o antigo válido ou se gerou um novo
+                this.checkoutPassoIdx = 1;
+                if (dados.reutilizado) {
+                    this.checkoutTituloPasso2 = '2. Sessão anterior válida (< 30 min)';
+                    this.checkoutMsgPasso2 = 'Sessão anterior ainda está ativa. Reutilizando link seguro...';
+                } else {
+                    this.checkoutTituloPasso2 = '2. Nova sessão gerada com sucesso';
+                    this.checkoutMsgPasso2 = 'Sessão anterior expirada ou renovada. Nova guia pronta no PagBank.';
+                }
+
+                await new Promise(r => setTimeout(r, 700));
+
+                // Etapa 3: Abre o PagBank em nova aba sem substituir a tela de pagamentos do AREMAM
+                this.checkoutPassoIdx = 2;
+                this.checkoutUrl = dados.url_checkout;
+                this.checkoutMsgPasso3 = 'Tudo pronto! Abrindo PagBank em nova aba...';
+
+                await new Promise(r => setTimeout(r, 500));
+                this.checkoutPassoIdx = 3;
+                this.checkoutPasso = 'concluido';
+
+                const novaAba = window.open(dados.url_checkout, '_blank');
+                if (novaAba) {
+                    try { novaAba.opener = null; } catch (_) {}
+                    this.checkoutPopupBloqueado = false;
+                    this.checkoutMsgPasso3 = 'Ambiente de pagamento aberto em nova aba.';
+                } else {
+                    this.checkoutPopupBloqueado = true;
+                    this.checkoutMsgPasso3 = 'Link pronto! Clique no botão abaixo para abrir o PagBank em nova aba.';
+                }
+
+            } catch (err) {
+                this.checkoutErro = err.message || 'Erro de comunicação ao validar checkout.';
+                this.checkoutPasso = 'erro';
+            }
+        },
+
+        fecharModalCheckout() {
+            this.modalCheckoutAberto = false;
+            this.checkoutPassoIdx = 0;
+            this.checkoutErro = null;
+            this.checkoutUrl = null;
+            this.checkoutPopupBloqueado = false;
+        },
+
+        iniciarMonitoramento(pendingIds) {
+            this.pollingTimer = setInterval(() => {
+                if (document.visibilityState !== 'visible') {
+                    return;
+                }
+                this.verificarStatusPendentes(pendingIds);
+            }, 25000);
+        },
+
+        async verificarStatusPendentes(pendingIds) {
+            for (const id of pendingIds) {
+                try {
+                    const res = await window.__aremanDemoFetch(`${this.baseUrl}/${id}/status`, {
+                        headers: { 
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'DemoLocal'
+                        }
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.pago === true) {
+                            this.mensagemSucesso = 'Pagamento confirmado com sucesso!';
+                            setTimeout(() => window.location.reload(), 1500);
+                            break;
+                        }
+                    }
+                } catch (e) {
+                    // Falha silenciosa de rede transitória
+                }
+            }
+        },
+
+        async abrirDetalhes(id) {
+            this.carregandoDetalhes = true;
+            this.modalAberto = true;
+            this.detalhes = null;
+            this.mensagemErro = null;
+
+            try {
+                const res = await window.__aremanDemoFetch(`${this.baseUrl}/${id}`, {
+                    headers: { 
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'DemoLocal'
+                    }
+                });
+
+                if (!res.ok) {
+                    throw new Error('Não foi possível carregar os detalhes.');
+                }
+
+                const json = await res.json();
+                if (json.sucesso && json.dados) {
+                    this.detalhes = json.dados;
+                } else {
+                    throw new Error('Formato de resposta inválido.');
+                }
+            } catch (e) {
+                this.mensagemErro = 'Não foi possível carregar os detalhes do pagamento.';
+            } finally {
+                this.carregandoDetalhes = false;
+            }
+        },
+
+        fecharDetalhes() {
+            this.modalAberto = false;
+            this.detalhes = null;
+        },
+
+        formatarMoeda(valor) {
+            const num = parseFloat(valor) || 0;
+            return 'R$ ' + num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        },
+
+        destroy() {
+            if (this.pollingTimer) {
+                clearInterval(this.pollingTimer);
+            }
+        }
+    }));
+});
+</script>
+</body>
+</html>
+

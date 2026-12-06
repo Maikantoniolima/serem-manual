@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Validador automatizado de segurança, LGPD, links e isolamento do Manual AREMAN.
+Validador automatizado de segurança, LGPD, domínio institucional, links e isolamento do Manual AREMAN.
 """
 
 from __future__ import annotations
@@ -27,6 +27,7 @@ FORBIDDEN_PATTERNS = [
     (re.compile(r"APP_KEY\s*=|DB_PASSWORD\s*=|PAGBANK_TOKEN\s*=|SENDPULSE_SECRET\s*="), "Possível credencial ou variável .env detectada"),
     (re.compile(r"127\.0\.0\.1|localhost(?::\d+)?/", re.IGNORECASE), "URL local hardcoded detectada em docs/"),
     (re.compile(r"viacep\.com\.br|brasilapi\.com\.br|api\.pagseguro|api\.sendpulse|google\.com/recaptcha", re.IGNORECASE), "Endpoint externo real detectado em docs/"),
+    (re.compile(r"maikantoniolima\.github\.io/serem-manual", re.IGNORECASE), "URL antiga do GitHub Pages detectada em docs/ (use caminhos relativos ou https://manual.cermam.com.br/)"),
 ]
 
 # Chamadas de rede reais não permitidas em telas estáticas e adaptadores
@@ -66,14 +67,13 @@ def check_docs_content() -> list[str]:
 
         if path.suffix.lower() in {".md", ".html"}:
             if ROOT_LINK_PATTERN.search(text):
-                errors.append(f"[GITHUB PAGES] {rel}: caminho absoluto a partir da raiz ('/...') quebra sob /serem-manual/.")
+                errors.append(f"[PORTABILIDADE] {rel}: caminho absoluto a partir da raiz ('/...') deve ser relativo.")
 
         if path.suffix.lower() in {".html", ".js"} and ("telas" in path.parts or "adaptador" in path.name):
             for regex, msg in REAL_NETWORK_PATTERNS:
                 if regex.search(text):
                     errors.append(f"[ISOLAMENTO] {rel}: {msg}")
 
-    # Auditoria mínima do CSS compilado reaproveitado em docs/assets/sistema/app.css
     sys_css = DOCS / "assets" / "sistema" / "app.css"
     if not sys_css.exists():
         errors.append("[ASSET] CSS compilado oficial ausente: docs/assets/sistema/app.css")
@@ -93,6 +93,9 @@ def check_mkdocs_assets() -> list[str]:
     content = MKDOCS_YML.read_text(encoding="utf-8")
     if re.search(r"^\s*repo_url:|^\s*repo_name:", content, flags=re.M):
         errors.append("[VISUAL] mkdocs.yml não deve expor repo_url/repo_name (link GitHub no cabeçalho).")
+
+    if "site_url: https://manual.cermam.com.br/" not in content:
+        errors.append("[DOMÍNIO] mkdocs.yml deve definir site_url: https://manual.cermam.com.br/")
 
     local_refs = re.findall(r"(?:logo|favicon|path):\s*([^\s#]+)", content)
     local_refs += re.findall(r"^\s*-\s+(assets/[^\s#]+)", content, flags=re.M)
@@ -123,7 +126,7 @@ def main() -> int:
             print(f"  - {err}")
         return 1
 
-    print("OK — Manual AREMAN validado (segurança, LGPD, isolamento das telas reais, assets e GitHub Pages).")
+    print("OK — Manual AREMAN validado (segurança, LGPD, domínio manual.cermam.com.br, isolamento das telas reais e assets).")
     return 0
 
 

@@ -36,20 +36,34 @@ Para participar de um processo seletivo, crie sua conta com CPF e e-mail válido
 
 ## Verificação de e-mail <span class="doc-tag doc-tag--cond">Condicional</span>
 
-Quando a verificação de e-mail estiver ativa no sistema, após criar a conta você será direcionado à tela **Confirme seu endereço de e-mail**:
+Quando a verificação de e-mail estiver ativa no sistema, após criar a conta você é direcionado à tela **Confirme seu endereço de e-mail**:
 
-1. Localize na sua caixa de entrada (ou spam) o código numérico de 6 dígitos.
+1. Localize na sua caixa de entrada (ou pasta de spam/lixo eletrônico) o código numérico de 6 dígitos.
 2. Informe os 6 dígitos nos campos exibidos e clique em **Confirmar e Ativar Conta**.
-3. Caso tenha digitado o e-mail incorretamente, clique em **Corrigir e-mail**, informe o novo endereço e clique em **Atualizar e Reenviar**.
-4. Se o código não chegar após o tempo indicado no contador (padrão de 60 segundos), clique em **Não recebeu o código? Clique para reenviar**.
+3. Se digitou o e-mail incorretamente, clique em **Corrigir e-mail**, informe o novo endereço e clique em **Atualizar e Reenviar**. Após a verificação concluída, a alteração de e-mail só pode ser solicitada pela Central de Suporte.
+4. Se o código não chegar após o contador (padrão de 60 segundos), clique em **Não recebeu o código? Clique para reenviar**.
 
-Enquanto a verificação estiver pendente, as demais páginas da Área do Candidato permanecem bloqueadas. Cada código tem validade padrão de 10 minutos e permite até 5 tentativas.
+Enquanto a verificação estiver pendente, as demais páginas da Área do Candidato permanecem bloqueadas. Cada código tem validade padrão de 10 minutos e permite até 5 tentativas de validação.
+
+<div class="areman-tela">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../telas/candidato/verificar-email.html" data-src="../../../telas/candidato/verificar-email.html" title="Tela Verificação de E-mail" style="height: 760px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Nenhum e-mail real é enviado.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
 
 ## Acesso ao Portal (Login)
 
 1. Informe seu CPF (com ou sem pontuação) ou e-mail cadastrado no campo **CPF ou E-mail**.
 2. Informe sua senha e clique em **Já tem login? Clique aqui**.
-3. Para recuperar a senha, clique em **Esqueci minha senha**, informe seu CPF ou e-mail e utilize o link recebido (válido por 30 minutos).
+3. Opcionalmente, marque **Lembrar de mim neste dispositivo** quando estiver em equipamento pessoal.
+4. Caso tenha esquecido sua senha, siga as orientações de [Recuperar senha](recuperar-senha.md).
 
 <div class="areman-tela">
   <div class="areman-tela__frame-wrap">
@@ -64,17 +78,19 @@ Enquanto a verificação estiver pendente, as demais páginas da Área do Candid
   </div>
 </div>
 
-## Dúvidas frequentes e erros comuns
+## Dúvidas frequentes
 
 ??? question "Este CPF já está cadastrado no sistema"
-    Já existe uma conta vinculada ao CPF informado. Volte à tela de login e entre com seu CPF/e-mail ou utilize **Esqueci minha senha**.
+    Já existe uma conta vinculada ao CPF informado. Volte à tela de login e entre com seu CPF/e-mail ou utilize [Recuperar senha](recuperar-senha.md).
 
 ??? question "Muitas tentativas de acesso"
     Após 5 tentativas incorretas de senha, o login é bloqueado temporariamente por 15 minutos por segurança. Aguarde o prazo ou redefina sua senha.
 
-??? question "Posso alterar meu CPF depois de criar a conta?"
-    Não. O CPF identifica o candidato de forma única. Caso haja erro no cadastro inicial, abra um chamado em **Suporte**.
+??? question "Posso alterar meu CPF ou e-mail depois de ativar a conta?"
+    Não diretamente pelo perfil. Para preservar a validade jurídica das inscrições, alterações de CPF ou e-mail após a verificação exigem abertura de chamado na [Central de Suporte](../comunicacao/suporte-e-chamados.md) com validação de titularidade.
 
-## Próximo passo
+## Veja também
 
+- [Recuperar senha](recuperar-senha.md)
 - [Meu Cadastro](meu-cadastro.md)
+- [Solução de problemas: Acesso e cadastro](../solucao-de-problemas/acesso-e-cadastro.md)

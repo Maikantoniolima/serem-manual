@@ -1,21 +1,21 @@
-# Acompanhamento, Comprovante e Reescolha
+# Minhas Inscrições
 
-Em **Minhas Inscrições**, você acompanha todos os rascunhos e inscrições finalizadas, baixa o comprovante oficial em PDF, verifica detalhes completos e atende eventuais solicitações da comissão.
+Em **Visão Geral → Minhas Inscrições**, você acompanha todos os seus rascunhos e inscrições finalizadas, consulta os detalhes completos em 5 abas, acessa o comprovante oficial em PDF, verifica solicitações de reenvio documental e acompanha eventuais autorizações de alteração de escolhas.
 
-## Minhas Inscrições
+## 1. Listagem de Minhas Inscrições
 
-1. No menu lateral, clique em **Minhas Inscrições**.
-2. Use os filtros de busca (protocolo, processo ou edital), ano e situação da inscrição quando necessário.
-3. No cartão de cada inscrição, utilize as ações disponíveis:
-   - **Continuar Inscrição:** retoma um rascunho na próxima etapa pendente (enquanto o prazo estiver aberto).
-   - **Ver Detalhes:** abre a visão completa em 5 abas.
-   - **Comprovante:** gera o Comprovante Oficial de Inscrição em PDF com protocolo e chave de autenticação.
-   - **Ir para Pagamento:** exibido quando há taxa pendente.
+1. No menu lateral esquerdo, clique em **Minhas Inscrições**.
+2. Use os filtros de busca (protocolo, processo ou edital), ano e situação da inscrição.
+3. No cartão de cada inscrição, utilize as ações disponíveis conforme o status:
+   - **Continuar Inscrição:** retoma um rascunho na próxima etapa pendente (enquanto o prazo do edital estiver aberto).
+   - **Ver Detalhes:** abre a visão completa da inscrição em 5 abas.
+   - **Comprovante:** emite o **Comprovante Oficial de Inscrição em PDF** com protocolo e chave SHA-256.
+   - **Ir para Pagamento:** exibido quando há taxa pendente dentro do prazo.
    - **Resultado da Prova** <span class="doc-tag doc-tag--cond">Condicional</span>: exibido após publicação oficial pelo edital.
 
 <div class="areman-tela">
   <div class="areman-tela__frame-wrap">
-    <iframe class="areman-tela__iframe" src="../../../telas/candidato/minhas-inscricoes.html" data-src="../../../telas/candidato/minhas-inscricoes.html" title="Tela Minhas Inscrições" style="height: 760px;" loading="lazy"></iframe>
+    <iframe class="areman-tela__iframe" src="../../../telas/candidato/minhas-inscricoes.html" data-src="../../../telas/candidato/minhas-inscricoes.html" title="Tela Minhas Inscrições" style="height: 760px;"></iframe>
   </div>
   <div class="areman-tela__bar">
     <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios.</p>
@@ -26,15 +26,15 @@ Em **Minhas Inscrições**, você acompanha todos os rascunhos e inscrições fi
   </div>
 </div>
 
-## Detalhes da Inscrição (5 abas)
+## 2. Detalhes da Inscrição (5 abas)
 
-Ao clicar em **Ver Detalhes**, a inscrição é organizada em cinco abas:
+Ao clicar em **Ver Detalhes**, a inscrição abre sempre na aba **1. Resumo** e disponibiliza 5 abas:
 
-1. **1. Resumo:** situação da inscrição (`FINALIZADA`, `HOMOLOGADA`, `COM_PENDENCIA`, `INDEFERIDA` ou `CANCELADA`), situação documental, situação financeira, dados de identificação (com CPF parcialmente mascarado) e ordem de preferência das instituições.
-2. **2. Documentos:** lista dos arquivos enviados com versão e download. Quando a comissão solicitar correção de algum item (`Reenvio Solicitado`), o botão **Enviar Nova Versão** aparece diretamente nessa aba.
-3. **3. Pagamento:** resumo da taxa, código da transação e atalho para o módulo de pagamentos.
-4. **4. Histórico:** linha do tempo cronológica dos principais eventos registrados na inscrição.
-5. **5. Mensagens:** chamados de suporte vinculados à inscrição.
+1. **1. Resumo:** situação geral da inscrição (`Finalizada`, `Em análise`, `Com pendência`, `Homologada`, `Indeferida` ou `Cancelada`), situação documental, situação financeira, dados de identificação e ordem de preferência das instituições.
+2. **2. Documentos:** seção **Documentos Submetidos na Inscrição**, organizada em **Documentação Geral Obrigatória** (incluindo documentos de isenção quando houver), **Comprovação de Modalidade de Cota**, **Documentação Específica do Programa** e **Bonificações e Pontuação Adicional**. Quando um arquivo estiver em **Reenvio Solicitado**, o botão **Enviar Documento** / **Enviar Nova Versão** aparece diretamente nessa aba.
+3. **3. Pagamento:** resumo financeiro e atalho para **Pagamentos**.
+4. **4. Histórico:** linha do tempo dos eventos auditáveis da inscrição (incluindo homologação, reavaliação, retificações de reescolha e eventos complementares de bonificação).
+5. **5. Mensagens:** chamados de suporte vinculados a esta inscrição.
 
 <div class="areman-tela">
   <div class="areman-tela__frame-wrap">
@@ -49,15 +49,82 @@ Ao clicar em **Ver Detalhes**, a inscrição é organizada em cinco abas:
   </div>
 </div>
 
-## Reescolha Excepcional e Cancelamento <span class="doc-tag doc-tag--cond">Condicional</span>
+## 3. Comprovante Oficial de Inscrição (PDF) {#comprovante-oficial-de-inscricao-pdf}
 
-Quando a comissão organizadora autorizar excepcionalmente a alteração de uma inscrição já finalizada (por exemplo, em caso de retirada de oferta), um aviso em destaque aparece no Painel, em Minhas Inscrições e nos Detalhes com o botão **Alterar Minhas Escolhas**:
+Ao clicar em **Comprovante**, o sistema gera o documento oficial em formato A4 contendo:
 
-1. Ajuste apenas os campos autorizados pela comissão (especialidade, instituições e/ou cota); os demais permanecem preservados.
-2. Envie eventuais documentos obrigatórios exigidos pelas novas escolhas, aceite o termo e clique em **Confirmar Novas Escolhas**. Seu protocolo e pagamento (ou isenção) são preservados integralmente.
-3. Se preferir desistir durante a reescolha, clique em **Não desejo outras vagas: Solicitar Cancelamento e Reembolso**, informe o motivo e, caso a taxa tenha sido paga, preencha o tipo e a chave PIX para devolução.
+1. **Cabeçalho institucional** e selo *Via do Candidato*;
+2. **Protocolo Oficial**, **Data e Hora de Registro** e **Situação Cadastral**;
+3. **1. Identificação do Candidato** (nome, CPF, data de nascimento, e-mail, telefone e CRM);
+4. **2. Opção de Especialidade e Modalidade de Concorrência**;
+5. **3. Ordem de Preferência das Instituições Ofertantes**;
+6. **4. Documentação Comprobatória Vinculada** (quando houver arquivos enviados, listando tipo, nome do arquivo, versão e data);
+7. **5. Situação Financeira da Inscrição** (`Status Financeiro`, `Valor da Taxa` e `Vencimento`);
+8. **Declaração e Chave de Autenticação Digital (SHA-256)** de 32 caracteres com o endereço do [Autenticador Público de Documentos](../servicos/autenticidade-de-documentos.md).
 
-## Dúvidas frequentes
+### Diferenças no Comprovante conforme a situação financeira
 
-??? question "Posso editar minha inscrição depois de finalizada?"
-    Não diretamente. Alterações pós-finalização ocorrem apenas quando a comissão abre uma liberação excepcional de reescolha ou solicita reenvio de um documento específico.
+| Situação Financeira | Status exibido no PDF | Observação |
+|---|---|---|
+| **Pendente** | `AGUARDANDO PAGAMENTO` | Exibe o valor da taxa e o vencimento |
+| **Isenção em análise (Etapa 5)** | `AGUARDANDO PAGAMENTO` | Enquanto aguarda julgamento da comissão, o PDF ainda exibe `AGUARDANDO PAGAMENTO` |
+| **Paga** | `PAGO / LIQUIDADO` *(ou `PAGAMENTO CONFIRMADO` na impressão web)* | Reflete a quitação confirmada |
+| **Isenta ou gratuita** | `ISENTO / GRATUITO` | Reflete a gratuidade ou isenção deferida/concedida administrativamente |
+
+Veja abaixo exemplos reais sanitizados do Comprovante Oficial nos três estados financeiros:
+
+#### Exemplo 1 — Comprovante com pagamento pendente (`AGUARDANDO PAGAMENTO`)
+
+<div class="areman-tela">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../telas/candidato/comprovante-pendente.html" data-src="../../../telas/candidato/comprovante-pendente.html" title="Comprovante Oficial — Aguardando Pagamento" style="height: 860px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Documento demonstrativo sanitizado (situação financeira: AGUARDANDO PAGAMENTO).</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
+#### Exemplo 2 — Comprovante com taxa paga (`PAGO / LIQUIDADO`)
+
+<div class="areman-tela">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../telas/candidato/comprovante-pago.html" data-src="../../../telas/candidato/comprovante-pago.html" title="Comprovante Oficial — Pago / Liquidado" style="height: 860px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Documento demonstrativo sanitizado (situação financeira: PAGO / LIQUIDADO).</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
+#### Exemplo 3 — Comprovante com isenção confirmada (`ISENTO / GRATUITO`)
+
+<div class="areman-tela">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../telas/candidato/comprovante-isento.html" data-src="../../../telas/candidato/comprovante-isento.html" title="Comprovante Oficial — Isento / Gratuito" style="height: 860px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Documento demonstrativo sanitizado (situação financeira: ISENTO / GRATUITO).</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
+## 4. Alteração de Inscrição (Reescolha Excepcional) <span class="doc-tag doc-tag--cond">Condicional</span>
+
+Inscrições finalizadas não podem ser editadas diretamente pelo candidato. Quando a comissão autoriza uma alteração excepcional de escolhas, um aviso em destaque aparece no **Painel**, em **Minhas Inscrições**, em **Pendências** e nos **Detalhes** com o botão **Alterar Minhas Escolhas**. Consulte o guia completo em [Alteração de inscrição](alteracao-de-inscricao.md).
+
+## Veja também
+
+- [Alteração de inscrição](alteracao-de-inscricao.md)
+- [Autenticidade de documentos](../servicos/autenticidade-de-documentos.md)
+- [Pagamentos](pagamento-da-taxa.md)
+- [Pendências](homologacao-e-pendencias.md)

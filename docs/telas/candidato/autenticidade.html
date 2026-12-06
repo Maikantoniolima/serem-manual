@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html data-areman-tela="autenticidade.html" class="light" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Verificação de Autenticidade de Documentos — Sistema de Seleção AREMAM</title>
+
+    <meta name="description" content="Informações institucionais, processos seletivos e orientações.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="http://areman.exemplo.br/autenticidade">
+
+    <!-- Favicon Oficial Refletido -->
+    <link rel="icon" type="image/x-icon" href="../../assets/sistema/favicon.png">
+
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <!-- Assets Compilados Vite (Tailwind CSS v4 + Alpine.js + Scripts) -->
+    
+    <style>
+      .material-symbols-outlined {
+        font-family: 'Material Symbols Outlined';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-smoothing: antialiased;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+
+    <link rel="stylesheet" href="../../assets/sistema/app.css" />
+    <script src="../../assets/telas/adaptador-tela.js"></script>
+    <script defer src="../../assets/js/vendor/alpine.min.js"></script>
+</head>
+<body id="top" class="bg-[#f6f7f9] font-sans text-[#0f1c24] antialiased min-h-screen flex flex-col">
+    <a href="#conteudo-principal" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-[#0c1f29] focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">Ir para o conteúdo principal</a>
+
+    
+    
+    <header class="bg-white border-b border-[#e2e5ea] sticky top-0 z-30" x-data="{ open: false }">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4 lg:gap-5">
+            <a href="#" class="flex items-center gap-2.5 min-w-0 shrink-0" aria-label="AREMAM — início">
+                                    <img src="../../assets/sistema/logo-areman.png" alt="Sistema de Seleção AREMAM" class="h-10 max-w-[165px] object-contain">
+                            </a>
+
+            <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 mx-auto min-w-0" aria-label="Navegação principal">
+                <a
+                    href="#"
+                                        class="relative whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[14px] xl:text-[14.5px] transition-colors text-[#3b434c] font-medium hover:bg-[#eef0f3] hover:text-[#0f1c24]"
+                >Início</a>
+
+                                    <a
+                        href="#"
+                                                class="relative whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[14px] xl:text-[14.5px] transition-colors text-[#3b434c] font-medium hover:bg-[#eef0f3] hover:text-[#0f1c24]"
+                    >Processos seletivos</a>
+                    <a
+                        href="#"
+                                                class="relative whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[14px] xl:text-[14.5px] transition-colors text-[#3b434c] font-medium hover:bg-[#eef0f3] hover:text-[#0f1c24]"
+                    >Publicações Oficiais</a>
+                    <a
+                        href="#"
+                                                class="relative whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[14px] xl:text-[14.5px] transition-colors text-[#3b434c] font-medium hover:bg-[#eef0f3] hover:text-[#0f1c24]"
+                    >Resultados</a>
+                    <a
+                        href="#"
+                                                class="relative whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[14px] xl:text-[14.5px] transition-colors text-[#3b434c] font-medium hover:bg-[#eef0f3] hover:text-[#0f1c24]"
+                    >Comunicados</a>
+                    <a
+                        href="#"
+                                                class="relative whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[14px] xl:text-[14.5px] transition-colors text-[#3b434c] font-medium hover:bg-[#eef0f3] hover:text-[#0f1c24]"
+                    >Central de ajuda</a>
+                            </nav>
+
+            <div class="flex items-center gap-3 shrink-0">
+                <a
+                    href="login.html"
+                    class="hidden sm:inline-flex items-center justify-center gap-2 px-4 xl:px-5 py-2.5 rounded-[10px] bg-[#0c1f29] hover:bg-[#1a3a4c] text-white font-semibold text-[14px] xl:text-[14.5px] whitespace-nowrap transition-colors"
+                >
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+                    <span>Entrar</span>
+                </a>
+                <button
+                    type="button"
+                    @click="open = !open"
+                    class="lg:hidden p-2 rounded-lg border border-[#e2e5ea] text-[#0f1c24] hover:bg-[#f6f7f9] cursor-pointer"
+                    aria-label="Abrir menu"
+                    :aria-expanded="open"
+                >
+                    <span class="material-symbols-outlined" x-text="open ? 'close' : 'menu'">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <nav x-show="open" x-cloak class="lg:hidden border-t border-[#e2e5ea] bg-white px-6 py-4 space-y-2 text-[14.5px]" aria-label="Menu móvel">
+            <a href="#" class="block py-2 font-semibold text-[#0f1c24]">Início</a>
+                            <a href="#" class="block py-2 text-[#3b434c]">Processos seletivos</a>
+                <a href="#" class="block py-2 text-[#3b434c]">Publicações Oficiais</a>
+                <a href="#" class="block py-2 text-[#3b434c]">Resultados</a>
+                <a href="#" class="block py-2 text-[#3b434c]">Comunicados</a>
+                <a href="#" class="block py-2 text-[#3b434c]">Central de ajuda</a>
+                        <div class="pt-3 border-t border-[#eef0f3]">
+                <a href="login.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#0c1f29] text-white font-semibold text-sm">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+                    <span>Entrar no sistema</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="conteudo-principal" class="flex-1"><section class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+
+    
+    <nav aria-label="Breadcrumb" class="text-sm text-on-surface-variant flex items-center gap-2">
+        <a class="underline hover:text-institutional-dark transition-colors" href="#">Início</a>
+        <span>/</span>
+        <span class="text-on-surface font-semibold">Autenticidade de Documentos</span>
+    </nav>
+
+    
+    <div class="bg-gradient-to-br from-slate-900 via-institutional-dark to-slate-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-xs text-xs font-semibold text-emerald-300 border border-white/10">
+                <span class="material-symbols-outlined text-[16px]">verified</span>
+                <span>Validação Digital Oficial</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-headline-lg font-bold tracking-tight">
+                Verificação de Autenticidade Documental
+            </h1>
+            <p class="text-slate-300 text-sm leading-relaxed">
+                Consulte e valide a autenticidade jurídica e a integridade de comprovantes de inscrição e de protocolo de recursos administrativos emitidos eletronicamente pelo Sistema de Seleção.
+            </p>
+        </div>
+        <div class="absolute -right-10 -bottom-10 w-60 h-60 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    </div>
+
+    
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <span class="material-symbols-outlined text-institutional-dark">search_check</span>
+                <span>Consultar Chave de Autenticação</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">
+                Informe a Chave de Autenticação Digital (SHA-256) localizada no rodapé do comprovante impresso ou em PDF.
+            </p>
+        </div>
+
+        
+        <form method="POST" action="http://areman.exemplo.br/autenticidade" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                
+                <div class="md:col-span-2 space-y-1.5">
+                    <label for="codigo" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        Chave de Autenticação Digital (SHA-256) *
+                    </label>
+                    <input
+                        type="text"
+                        id="codigo"
+                        name="codigo"
+                        value=""
+                        placeholder="Ex: 043A-2C58-A6CA-2B74-626B-FF8B-F4D5-1D48"
+                        maxlength="45"
+                        class="w-full font-mono uppercase bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:border-institutional-dark focus:ring-2 focus:ring-institutional-dark/20 transition-all outline-hidden placeholder:font-sans placeholder:normal-case placeholder:text-slate-400 placeholder:text-xs"
+                    >
+                    <p class="text-[11px] text-slate-400">
+                        Código de 32 caracteres hexadecimais (com ou sem hífens).
+                    </p>
+                </div>
+
+                
+                <div class="space-y-1.5">
+                    <label for="protocolo" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                        Protocolo (Opcional)
+                    </label>
+                    <input
+                        type="text"
+                        id="protocolo"
+                        name="protocolo"
+                        value=""
+                        placeholder="Ex: INS-2027-NHJHWZ ou REC-000001"
+                        maxlength="35"
+                        class="w-full font-mono uppercase bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:bg-white focus:border-institutional-dark focus:ring-2 focus:ring-institutional-dark/20 transition-all outline-hidden placeholder:font-sans placeholder:normal-case placeholder:text-slate-400 placeholder:text-xs"
+                    >
+                    <p class="text-[11px] text-slate-400">
+                        Auxilia na validação cruzada do documento.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <div class="flex items-center gap-1.5 text-xs text-slate-500">
+                    <span class="material-symbols-outlined text-[16px] text-slate-400">lock</span>
+                    <span>Consulta segura e criptografada (LGPD)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                                        <button
+                        type="submit"
+                        class="px-6 py-2.5 rounded-xl bg-institutional-dark hover:bg-[#003d4d] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+                    >
+                        <span class="material-symbols-outlined text-[18px]">verified</span>
+                        <span>Verificar Documento</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    
+    
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-institutional-dark/10 text-institutional-dark flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">fingerprint</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">Assinatura Digital SHA-256</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+                Cada documento possui uma chave criptográfica única e imutável baseada no identificador do candidato, protocolo e carimbo de tempo.
+            </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-institutional-dark/10 text-institutional-dark flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">security</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">Conformidade com a LGPD</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+                O portal atesta a autenticidade oficial para hospitais, bancas e órgãos de auditoria sem expor dados pessoais ou arquivos do candidato.
+            </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-institutional-dark/10 text-institutional-dark flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">help</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">Dúvidas ou Divergências</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+                Em caso de divergência cadastral ou necessidade de confirmação pela comissão, utilize nossa <a href="#" class="underline text-institutional-dark font-semibold">Central de Ajuda</a>.
+            </p>
+        </div>
+    </div>
+
+</section>
+</main>
+
+    <footer class="bg-[#0c1f29] text-[#b9c8d1] pt-14 pb-7 mt-12">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-10 pb-10 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3.5">
+                                                    <img src="../../assets/sistema/logo-areman.png" alt="Sistema de Seleção AREMAM" class="h-8 max-w-[160px] object-contain brightness-0 invert">
+                                            </div>
+                    <p class="text-[14px] leading-relaxed text-[#b9c8d1] max-w-[320px]">
+                        Sistema de Seleção AREMAM — gestão de editais e processos seletivos.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-[12px] font-bold uppercase tracking-[0.08em] mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-[14px]">
+                        <li><a href="#" class="hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Processos seletivos</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Publicações Oficiais</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Resultados</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Comunicados</a></li>
+                                            </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-[12px] font-bold uppercase tracking-[0.08em] mb-4">Atendimento</h4>
+                    <ul class="space-y-2.5 text-[14px]">
+                        <li><a href="#" class="hover:text-white transition-colors">Central de ajuda</a></li>
+                        <li><a href="suporte.html" class="hover:text-white transition-colors">Pedidos de ajuda</a></li>
+                        <li>
+                            <a href="http://areman.exemplo.br/autenticidade" class="inline-flex items-center gap-1.5 text-[#7fd8b3] hover:text-white font-medium transition-colors">
+                                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+                                <span>Verificar Autenticidade</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-[12px] font-bold uppercase tracking-[0.08em] mb-4">Área do candidato</h4>
+                    <ul class="space-y-2.5 text-[14px]">
+                        <li><a href="login.html" class="hover:text-white transition-colors">Meu painel</a></li>
+                                                    <li><a href="cadastro.html" class="hover:text-white transition-colors">Criar conta</a></li>
+                            <li><a href="esqueci-senha.html" class="hover:text-white transition-colors">Recuperar senha</a></li>
+                                            </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#9fb3be]">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1">
+                    <span>© 2026 AREMAM AM. Todos os direitos reservados.</span>
+                                                                            </div>
+                <span class="inline-flex items-center px-1.5 py-1 print:hidden"><img src="../../assets/sistema/illis-tech-logo.png" alt="Illis Tech" class="h-3.5 w-auto object-contain opacity-80"></span>
+            </div>
+        </div>
+    </footer>
+    </body>
+</html>

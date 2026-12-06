@@ -74,7 +74,16 @@
     reportHeight();
   }
 
-  // Substituto 100% local para chamadas de rede presentes nos templates reais (CEP, upload, boleto, remoção)
+  function makeJsonResponse(data) {
+    return Promise.resolve({
+      ok: true,
+      status: 200,
+      json: function () { return Promise.resolve(data); },
+      text: function () { return Promise.resolve(JSON.stringify(data)); }
+    });
+  }
+
+  // Substituto 100% local para chamadas de rede presentes nos templates reais
   window.__aremanDemoFetch = function (url) {
     const strUrl = String(url || '');
     const cepMatch = strUrl.match(/(\d{8})/);
@@ -91,11 +100,82 @@
         city: 'Manaus',
         state: 'AM'
       };
-      return Promise.resolve({
+      return makeJsonResponse(data);
+    }
+
+    if (strUrl.indexOf('demo://email/status') === 0) {
+      return makeJsonResponse({
+        sucesso: true,
+        status: 'ENVIADO',
+        status_label: 'Código enviado para o e-mail informado (demonstração)',
+        atualizado_em: 'Agora'
+      });
+    }
+
+    if (strUrl.indexOf('demo://mensagens/abrir') === 0) {
+      return makeJsonResponse({
         ok: true,
-        status: 200,
-        json: function () { return Promise.resolve(data); },
-        text: function () { return Promise.resolve(JSON.stringify(data)); }
+        total_nao_lidas: 1
+      });
+    }
+
+    if (strUrl.indexOf('demo://pagamentos/detalhes') === 0) {
+      return makeJsonResponse({
+        sucesso: true,
+        inscricao: {
+          id: 1,
+          protocolo: 'INS-2026-DEMO01',
+          processo: 'Processo Seletivo Unificado de Residência Médica 2026 (Exemplo)',
+          edital: 'Edital nº 01/2026 — Acesso Direto (Exemplo)',
+          programa: 'Clínica Médica',
+          valor_taxa_formatado: 'R$ 450,00',
+          status_pagamento: 'PENDENTE',
+          isento: false,
+          prazo_limite_pagamento: '30/12/2026 às 23:59',
+          prazo_encerrado: false
+        },
+        pagamento_ativo: {
+          status: 'PENDENTE',
+          valor_formatado: 'R$ 450,00',
+          meio_pagamento: 'PagBank (PIX / Cartão de Crédito)',
+          gateway: 'PAGBANK',
+          checkout_url: '#pagbank-demo',
+          expira_em: '30 minutos após geração'
+        },
+        timeline: [
+          { titulo: 'Inscrição iniciada', data: 'Hoje', concluido: true },
+          { titulo: 'Inscrição finalizada', data: 'Hoje', concluido: true },
+          { titulo: 'Checkout gerado (PagBank)', data: 'Hoje', concluido: true }
+        ],
+        tentativas: []
+      });
+    }
+
+    if (strUrl.indexOf('demo://pagamentos/pagar') === 0 || strUrl.indexOf('demo://pagamentos/novo-checkout') === 0) {
+      showInlineNotice('No sistema real, o checkout seguro do PagBank é gerado (validade de 30 minutos) e aberto em nova aba para pagamento via PIX ou Cartão de Crédito.', 'success');
+      return makeJsonResponse({
+        sucesso: true,
+        success: true,
+        url: '#pagbank-demo',
+        checkout_url: '#pagbank-demo',
+        mensagem: 'Checkout demonstrativo simulado localmente.'
+      });
+    }
+
+    if (strUrl.indexOf('demo://pagamentos/status') === 0) {
+      return makeJsonResponse({
+        sucesso: true,
+        status: 'PENDENTE',
+        pago: false
+      });
+    }
+
+    if (strUrl.indexOf('demo://curricular/') === 0) {
+      showInlineNotice('Operação da Avaliação Curricular executada no ambiente demonstrativo (nenhum arquivo real é enviado).', 'success');
+      return makeJsonResponse({
+        sucesso: true,
+        success: true,
+        message: 'Atualização curricular registrada no ambiente demonstrativo.'
       });
     }
 
@@ -115,12 +195,7 @@
       }
     };
 
-    return Promise.resolve({
-      ok: true,
-      status: 200,
-      json: function () { return Promise.resolve(payload); },
-      text: function () { return Promise.resolve(JSON.stringify(payload)); }
-    });
+    return makeJsonResponse(payload);
   };
 
   // Substituto 100% local para uploads assíncronos (simula barra de progresso 0% -> 100% sem rede)
@@ -143,23 +218,32 @@
       send: function (body) {
         let fileName = 'documento_exemplo.pdf';
         let fileSize = 214000;
+        let tipoDocId = null;
+        let procDocId = null;
         if (body && typeof body.get === 'function') {
           const f = body.get('arquivo');
           if (f && f.name) {
             fileName = f.name;
             fileSize = f.size || 214000;
           }
+          if (body.get('tipo_documento_id')) tipoDocId = Number(body.get('tipo_documento_id'));
+          if (body.get('processo_documento_id')) procDocId = Number(body.get('processo_documento_id'));
         }
+        const kb = Math.max(1, Math.round(fileSize / 1024));
         const resp = {
           sucesso: true,
           success: true,
+          mensagem: "Documento '" + fileName + "' enviado com sucesso (demonstração).",
           message: "Documento '" + fileName + "' enviado com sucesso (demonstração).",
           documento: {
             id: Math.floor(Math.random() * 9000) + 100,
             uuid: 'demo-doc-' + Date.now(),
+            tipo_documento_id: tipoDocId,
+            processo_documento_id: procDocId,
             nome_original: fileName,
             tamanho_bytes: fileSize,
-            tamanho_kb: Math.max(1, Math.round(fileSize / 1024)),
+            tamanho_kb: kb,
+            tamanho_formatado: kb.toLocaleString('pt-BR') + ' KB',
             versao: 1,
             status: 'ENVIADO',
             enviado_em: 'Agora (Demo)',
@@ -185,7 +269,7 @@
   function reportHeight() {
     if (window.parent && window.parent !== window) {
       const tela = document.documentElement.getAttribute('data-areman-tela') || '';
-      const isAuth = tela === 'cadastro.html' || tela === 'login.html';
+      const isAuth = tela === 'cadastro.html' || tela === 'login.html' || tela === 'esqueci-senha.html' || tela === 'verificar-email.html';
       const h = isAuth
         ? 820
         : Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, 820);
@@ -202,15 +286,84 @@
       (form.querySelector('input[name="acao"]') && form.querySelector('input[name="acao"]').value === 'salvar_rascunho')
     );
 
-    // Formulários de filtro (GET) permanecem na mesma tela
     if (method === 'GET' || form.hasAttribute('data-demo-partial-form')) {
       showInlineNotice('Filtro aplicado no ambiente demonstrativo.', 'success');
       return;
     }
 
-    // Formulários de saída (Sair) na sidebar/topbar
     if (action === '#' && /sair/i.test(form.textContent || '')) {
       navigateTo('login.html', 'Sessão encerrada com sucesso.', 'success');
+      return;
+    }
+
+    // Tela: Autenticador Público de Documentos (100% local, sem acesso à produção)
+    if (tela === 'autenticidade.html') {
+      const codigoRaw = (form.querySelector('[name="codigo"]')?.value || '').trim();
+      const protoRaw = (form.querySelector('[name="protocolo"]')?.value || '').trim().toUpperCase();
+      const codigoClean = codigoRaw.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+
+      const oldResult = document.getElementById('areman-auth-result');
+      if (oldResult) oldResult.remove();
+
+      const container = document.createElement('div');
+      container.id = 'areman-auth-result';
+      container.className = 'mt-6';
+
+      if (!codigoClean && !protoRaw) {
+        showInlineNotice('Informe a Chave de Autenticação Digital ou o Protocolo para consultar.', 'error');
+        return;
+      }
+
+      const isDemoInsc = (
+        (codigoClean === 'DEMO2026AREM0001SIMULACA0000TEST' && (!protoRaw || protoRaw === 'INS-2026-DEMO01')) ||
+        (!codigoClean && protoRaw === 'INS-2026-DEMO01')
+      );
+      const isDemoRec = (
+        (codigoClean === 'REC02026AREM0001SIMULACA0000TEST' && (!protoRaw || protoRaw === 'REC-000001')) ||
+        (!codigoClean && protoRaw === 'REC-000001')
+      );
+
+      if (isDemoInsc || isDemoRec) {
+        const docTipo = isDemoInsc ? 'Comprovante Oficial de Inscrição' : 'Comprovante Oficial de Protocolo de Recurso Administrativo';
+        const proto = isDemoInsc ? 'INS-2026-DEMO01' : 'REC-000001';
+        const sit = isDemoInsc ? 'Inscrição Confirmada com Isenção Deferida' : 'Em Análise pela Comissão';
+        const chave = isDemoInsc ? 'DEMO-2026-AREM-0001-SIMU-LACA-0000-TEST' : 'REC0-2026-AREM-0001-SIMU-LACA-0000-TEST';
+        container.innerHTML =
+          '<div class="bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden">' +
+            '<div class="bg-emerald-600 text-white px-6 py-4 flex items-center gap-3">' +
+              '<span class="material-symbols-outlined text-2xl">verified</span>' +
+              '<div><p class="text-xs uppercase tracking-wider opacity-90">Autenticidade Confirmada (Demonstração)</p>' +
+              '<h3 class="text-base font-bold">DOCUMENTO OFICIAL AUTÊNTICO E VÁLIDO</h3></div>' +
+            '</div>' +
+            '<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">' +
+              '<div><span class="text-xs text-slate-500 block">Documento Verificado</span><strong>' + docTipo + '</strong></div>' +
+              '<div><span class="text-xs text-slate-500 block">Situação Registrada</span><span class="inline-flex px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">' + sit + '</span></div>' +
+              '<div><span class="text-xs text-slate-500 block">Protocolo Oficial</span><strong>' + proto + '</strong></div>' +
+              '<div><span class="text-xs text-slate-500 block">Chave SHA-256 Confirmada</span><code class="text-xs font-mono">' + chave + '</code></div>' +
+              '<div><span class="text-xs text-slate-500 block">Nome do Candidato (LGPD)</span><strong>M****** S**** O*******</strong></div>' +
+              '<div><span class="text-xs text-slate-500 block">CPF do Titular (LGPD)</span><strong>***.456.789-**</strong></div>' +
+              '<div><span class="text-xs text-slate-500 block">Processo Seletivo</span><strong>PSU-RM 2026 — Processo Seletivo Unificado de Residência Médica 2026 (Exemplo)</strong></div>' +
+              '<div><span class="text-xs text-slate-500 block">Programa / Especialidade</span><strong>Clínica Médica (Ampla Concorrência)</strong></div>' +
+            '</div>' +
+          '</div>';
+      } else {
+        container.innerHTML =
+          '<div class="bg-white rounded-2xl border border-rose-200 shadow-sm p-6">' +
+            '<p class="text-xs font-bold uppercase tracking-wider text-rose-600">Consulta Não Confirmada</p>' +
+            '<h3 class="text-base font-bold text-slate-900 mt-1">Documento Não Localizado ou Chave Inválida</h3>' +
+            '<p class="text-sm text-slate-600 mt-2">Nenhum registro oficial foi localizado para a chave de autenticação ou protocolo informado. Certifique-se de que os dados foram digitados exatamente como constam no rodapé do comprovante.</p>' +
+            '<p class="text-xs text-slate-500 mt-3">Para testar uma consulta válida nesta demonstração, informe o protocolo <strong>INS-2026-DEMO01</strong> (ou chave <code>DEMO-2026-AREM-0001-SIMU-LACA-0000-TEST</code>) ou <strong>REC-000001</strong>.</p>' +
+          '</div>';
+      }
+
+      const card = form.closest('div') || form.parentElement;
+      if (card && card.parentElement) {
+        card.parentElement.insertBefore(container, card.nextSibling);
+      } else {
+        document.body.appendChild(container);
+      }
+      container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      reportHeight();
       return;
     }
 
@@ -249,18 +402,48 @@
         showInlineNotice(!login ? 'Informe seu CPF ou E-mail.' : 'Informe sua senha de acesso.', 'error');
         return;
       }
-      navigateTo('processos.html', 'Acesso realizado com sucesso no ambiente demonstrativo.', 'success');
+      navigateTo('painel.html', 'Acesso realizado com sucesso no ambiente demonstrativo.', 'success');
       return;
     }
 
-    // Rascunho em qualquer etapa mantém na própria tela
+    // Tela: Recuperar senha
+    if (tela === 'esqueci-senha.html') {
+      const email = (form.querySelector('input[type="email"]')?.value || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showInlineNotice('Informe um endereço de e-mail válido para receber as instruções de redefinição.', 'error');
+        return;
+      }
+      showInlineNotice('Se o e-mail informado estiver cadastrado, enviaremos um link temporário para redefinição de senha (demonstração).', 'success');
+      return;
+    }
+
+    // Tela: Verificação de e-mail
+    if (tela === 'verificar-email.html') {
+      const emailInput = form.querySelector('input[name="email"]');
+      if (emailInput) {
+        showInlineNotice('E-mail atualizado e novo código de 6 dígitos enviado (demonstração).', 'success');
+        return;
+      }
+      const codeInput = form.querySelector('input[name="codigo"], input[name="code"]');
+      if (codeInput) {
+        const digits = (codeInput.value || '').replace(/\D/g, '');
+        if (digits.length !== 6) {
+          showInlineNotice('Informe o código numérico completo de 6 dígitos enviado para seu e-mail.', 'error');
+          return;
+        }
+        navigateTo('painel.html', 'E-mail verificado com sucesso! Bem-vindo(a) ao Painel do Candidato.', 'success');
+        return;
+      }
+      showInlineNotice('Novo código de 6 dígitos reenviado para seu e-mail (demonstração).', 'success');
+      return;
+    }
+
     if (isDraft) {
       showInlineNotice('Rascunho salvo com sucesso no ambiente demonstrativo.', 'success');
       return;
     }
 
-    // Fluxo contínuo real da jornada de inscrição:
-    // Processos -> Etapa 1 -> Etapa 2 -> Etapa 3 -> Etapa 4 -> Etapa 5 -> Conclusão & Pagamento
+    // Fluxo contínuo da jornada de inscrição
     if (tela === 'processos.html') {
       navigateTo('etapa1-conferencia.html', 'Inscrição iniciada com sucesso.', 'success');
       return;
@@ -290,6 +473,124 @@
       return;
     }
 
+    // Tela: Pendências (reenvio inline) e reenvio em Detalhes
+    if (tela === 'pendencias.html' || tela === 'pendencias-excepcionais.html' || action === '#documento-reenviar') {
+      showInlineNotice('Documento enviado com sucesso no ambiente demonstrativo! A versão anterior foi preservada no histórico e a nova versão seguiu para conferência da comissão.', 'success');
+      return;
+    }
+
+    // Tela: Declaração complementar de bonificação administrativa
+    if (action === '#bonificacao-declaracao') {
+      const aceite = form.querySelector('[name="declaracao_aceita"]');
+      if (aceite && !aceite.checked) {
+        showInlineNotice('Marque a caixa de confirmação da declaração complementar antes de continuar.', 'error');
+        return;
+      }
+      showInlineNotice('Declaração complementar de elegibilidade confirmada com sucesso no ambiente demonstrativo.', 'success');
+      return;
+    }
+
+    // Tela: Reescolha Excepcional — Confirmar novas escolhas ou solicitar cancelamento
+    if (action === '#reescolha-confirmar' || tela === 'reescolha-autorizada.html') {
+      if (action === '#reescolha-cancelar') {
+        const mot = (form.querySelector('[name="motivo"]')?.value || '').trim();
+        if (mot.length < 5) {
+          showInlineNotice('Informe o motivo do cancelamento (mínimo de 5 caracteres).', 'error');
+          return;
+        }
+        showInlineNotice('Solicitação de cancelamento registrada no ambiente demonstrativo. No sistema real, o status da inscrição muda imediatamente para Cancelada.', 'success');
+        return;
+      }
+      navigateTo('detalhes-retificada.html', 'Retificação de escolhas confirmada com sucesso! Versão 2 do snapshot registrada (demonstração).', 'success');
+      return;
+    }
+
+    // Tela: Recursos — Solicitar
+    if (tela === 'recursos-solicitar.html') {
+      const assunto = (form.querySelector('[name="assunto"]')?.value || '').trim();
+      const fund = (form.querySelector('[name="fundamentacao"]')?.value || '').trim();
+      const pedido = (form.querySelector('[name="pedido"]')?.value || '').trim();
+      const erros = [];
+      if (!assunto) erros.push('Informe o assunto do recurso.');
+      if (fund.length < 10) erros.push('A fundamentação deve conter pelo menos 10 caracteres.');
+      if (pedido.length < 3) erros.push('Informe o pedido objetivo do recurso.');
+      if (erros.length > 0) {
+        showInlineNotice(erros.join(' '), 'error');
+        return;
+      }
+      navigateTo('recursos-detalhe.html', 'Recurso protocolado com sucesso! Protocolo: REC-000001 (demonstração).', 'success');
+      return;
+    }
+
+    // Tela: Mensagens — Marcar todas como lidas
+    if (tela === 'mensagens.html' || action === '#ler-todas-demo') {
+      showInlineNotice('Todas as mensagens foram marcadas como lidas.', 'success');
+      return;
+    }
+
+    // Tela: Suporte
+    if (action === '#suporte-preferencias') {
+      showInlineNotice('Preferência de comunicação salva.', 'success');
+      return;
+    }
+    if (action === '#suporte-responder') {
+      const msg = (form.querySelector('[name="mensagem"]')?.value || '').trim();
+      if (!msg) {
+        showInlineNotice('Preencha este campo antes de enviar sua resposta.', 'error');
+        return;
+      }
+      showInlineNotice('Mensagem registrada.', 'success');
+      return;
+    }
+    if (action === '#suporte-reabrir') {
+      const mot = (form.querySelector('[name="motivo"]')?.value || '').trim();
+      if (!mot) {
+        showInlineNotice('Informe o motivo da reabertura.', 'error');
+        return;
+      }
+      showInlineNotice('Chamado atualizado.', 'success');
+      return;
+    }
+    if (tela === 'suporte.html' || tela === 'suporte-novo.html') {
+      const titulo = (form.querySelector('[name="titulo"]')?.value || '').trim();
+      const msg = (form.querySelector('[name="mensagem"]')?.value || '').trim();
+      if (!titulo || !msg) {
+        showInlineNotice('Preencha o assunto, a categoria e a descrição da sua dúvida ou solicitação.', 'error');
+        return;
+      }
+      navigateTo('suporte-detalhe.html', 'Chamado aberto. Guarde o protocolo SUP-000001 (demonstração).', 'success');
+      return;
+    }
+
+    // Tela: Segurança
+    if (tela === 'seguranca.html') {
+      const atual = form.querySelector('[name="senha_atual"]');
+      const nova = form.querySelector('[name="password"]');
+      const conf = form.querySelector('[name="password_confirmation"]');
+      if (atual && nova) {
+        if (!atual.value) {
+          showInlineNotice('Informe a sua senha atual.', 'error');
+          return;
+        }
+        if ((nova.value || '').length < 8) {
+          showInlineNotice('A nova senha deve conter no mínimo 8 caracteres.', 'error');
+          return;
+        }
+        if (nova.value === atual.value) {
+          showInlineNotice('A nova senha não pode ser igual à senha atual.', 'error');
+          return;
+        }
+        if (conf && nova.value !== conf.value) {
+          showInlineNotice('A confirmação da nova senha não confere.', 'error');
+          return;
+        }
+        showInlineNotice('Sua senha de acesso foi atualizada com sucesso! Por segurança, as outras sessões ativas foram desconectadas.', 'success');
+        return;
+      }
+      showInlineNotice('As demais sessões ativas em outros dispositivos foram encerradas com sucesso.', 'success');
+      return;
+    }
+
     showInlineNotice('Operação executada no ambiente demonstrativo.', 'success');
   }
 
@@ -297,7 +598,6 @@
     if (window.__aremanFormsIntercepted) return;
     window.__aremanFormsIntercepted = true;
 
-    // Intercepta chamadas programáticas form.submit() feitas por Alpine após validações/modais reais
     if (typeof HTMLFormElement !== 'undefined' && HTMLFormElement.prototype) {
       HTMLFormElement.prototype.submit = function () {
         handleFormSubmission(this, null);
@@ -314,12 +614,23 @@
   }
 
   function interceptLinks() {
+    const DEMO_NOTICES = {
+      '#comprovante-demo': 'No sistema real, este botão abre o Comprovante Oficial de Inscrição em PDF com protocolo e chave de autenticação.',
+      '#pagbank-demo': 'No sistema real, este botão redireciona para o ambiente seguro do PagBank para pagamento via PIX ou Cartão de Crédito (nenhuma cobrança real é feita nesta demonstração).',
+      '#cartao-resposta-demo': 'No sistema real, este botão abre ou baixa o Cartão-Resposta digitalizado da sua prova teórica.',
+      '#comprovante-recurso-demo': 'No sistema real, este botão gera o Comprovante de Protocolo do Recurso em PDF com número REC e chave SHA-256.',
+      '#comprovante-pagamento-demo': 'No sistema real, este botão baixa o Comprovante Oficial de Pagamento da Taxa em PDF.',
+      '#documento-demo': 'No sistema real, este link abre o documento anexado em visualização segura.',
+      '#comunicado-demo': 'No sistema real, este botão abre a página completa do comunicado oficial com eventuais anexos públicos.',
+      '#notificacao-demo': 'No sistema real, esta opção abre a notificação em página dedicada e registra automaticamente a leitura.'
+    };
+
     document.querySelectorAll('a[href="#"], a[href^="#"]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         const href = a.getAttribute('href') || '#';
-        if (href === '#comprovante-demo') {
+        if (DEMO_NOTICES[href]) {
           e.preventDefault();
-          showInlineNotice('No sistema real, este botão abre o Comprovante Oficial de Inscrição em PDF com protocolo e chave de autenticação.', 'success');
+          showInlineNotice(DEMO_NOTICES[href], 'success');
         } else if (href === '#') {
           e.preventDefault();
         }

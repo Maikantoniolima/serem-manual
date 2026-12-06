@@ -36,6 +36,14 @@ A tela **Meu Cadastro** reúne suas informações pessoais, endereço residencia
 - Candidatos concluintes que ainda não possuem CRM podem deixar os campos de registro profissional em branco sem impedir os 100% do cadastro.
 - Caso o CEP não seja localizado automaticamente, os campos de endereço podem ser preenchidos manualmente.
 
+## Alteração de e-mail e CPF (campos protegidos)
+
+Em **Meu Cadastro**, o campo **CPF** aparece bloqueado com o selo **Protegido** e o campo **E-mail** não é editável. Essa proteção existe para garantir a validade jurídica das suas inscrições e dos comprovantes emitidos.
+
+- **Se você ainda está na tela inicial de verificação de e-mail** (antes de validar o código de 6 dígitos): utilize o botão **Corrigir e-mail** na própria tela de verificação (veja [Criar conta, verificação e login](criar-conta-e-login.md)).
+- **Se sua conta já está ativa e precisa corrigir e-mail ou CPF:** abra um chamado na [Central de Suporte](../comunicacao/suporte-e-chamados.md#como-solicitar-alteracao-de-e-mail-ou-cpf) com validação de titularidade — **não crie uma segunda conta**.
+- **Se você perdeu acesso ao e-mail cadastrado:** veja as orientações específicas em [Solução de problemas: Acesso e cadastro](../solucao-de-problemas/acesso-e-cadastro.md#nao-tenho-mais-acesso-ao-e-mail-cadastrado).
+
 ## Dúvidas frequentes
 
 ??? question "Por que o percentual continua abaixo de 100% após salvar?"

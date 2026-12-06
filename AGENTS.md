@@ -1,10 +1,21 @@
-# AGENTS.md — Governança de Manutenção do Manual AREMAN (`serem-manual`)
+# AGENTS.md — Governança Permanente do Manual AREMAN (`serem-manual`)
 
-Este documento estabelece as regras permanentes para qualquer agente de IA ou colaborador que mantiver o repositório público **Manual AREMAN** (`serem-manual`).
+Este documento estabelece as regras permanentes para qualquer agente de IA ou colaborador que mantiver o repositório público **Manual AREMAN** (`serem-manual`), publicado em `https://manual.cermam.com.br/`.
 
 ---
 
-## 1. Regra fundamental de fidelidade visual
+## 1. Código real como fonte única de verdade
+
+- O código-fonte atual e o comportamento efetivamente observado no sistema principal (`../novo`) são as fontes oficiais da documentação.
+- Nunca utilizar regras do sistema legado como se estivessem presentes no sistema atual.
+- **Nunca inventar** telas, menus, campos, botões, status, mensagens, validações, regras de negócio, permissões, prazos (SLAs) ou funcionalidades inexistentes.
+- Quando uma funcionalidade não existir na Área do Candidato (ex.: tabela de classificação interna, notas por critério na Avaliação Curricular ou botão de encerrar chamado pelo candidato), documentar isso com transparência e clareza.
+- Ao documentar fluxos do candidato, auditar também as ações administrativas correspondentes no sistema principal para confirmar impactos reais (alertas, notificações, e-mails, pendências e regras de homologação), mantendo sempre o texto na perspectiva do usuário final.
+- Manter atualizadas as matrizes de controle fora de `docs/` (`gestao/matriz-cobertura-candidato.md` e `gestao/matriz-conhecimento-suporte.md`) sempre que telas, fluxos excepcionais ou regras forem incluídas ou alteradas.
+
+---
+
+## 2. Regra inviolável de fidelidade visual
 
 > **A interface real é a fonte única de verdade visual. Nenhuma tela existente poderá ser redesenhada, reinterpretada ou substituída por uma interface similar.**
 
@@ -13,30 +24,29 @@ Este documento estabelece as regras permanentes para qualquer agente de IA ou co
 - **Produzir cada tela** a partir do HTML efetivamente renderizado pelo Laravel com dados 100% fictícios, devidamente sanitizado e isolado em `<iframe>` (`docs/telas/<area>/<tela>.html`).
 - **Remover quaisquer controles artificiais** dentro da tela reproduzida: não incluir seletores de modo guiado/livre, seletores de cenários, botões "Simular erros" ou "Preencher exemplo", barras artificiais de etapas nem cabeçalhos de simulador.
 - **Controles externos permitidos:** exclusivamente uma barra discreta **fora** do `<iframe>` contendo a legenda de ambiente demonstrativo e os botões **Reiniciar** e **Expandir**.
-- **Validação visual obrigatória:** toda reprodução deve ser validada visualmente contra a aplicação real (mesmas dimensões de viewport, mesmo tema e estado equivalente, em desktop e mobile). Caso uma tela real não possa ser acessada, não inventar interface substituta — registrar o impedimento.
+- **Validação visual obrigatória:** toda reprodução deve ser validada visualmente contra a aplicação real (desktop e mobile, temas claro e escuro). Caso uma tela real não possa ser acessada, não inventar interface substituta — registrar o impedimento.
 
 ---
 
-## 2. Padrão visual e estrutural do manual
+## 3. Padrão visual, navegação e escrita institucional
 
-- Visual institucional sóbrio, compacto, funcional e orientado à leitura (evitar estética de landing page comercial, gradientes decorativos, banners gigantes, excesso de sombras, bordas exageradamente arredondadas, cards decorativos, badges promocionais e emojis decorativos).
+- Visual institucional sóbrio, compacto, funcional e orientado à leitura (sem estética de landing page comercial, gradientes decorativos, banners gigantes, excesso de sombras, cards decorativos, badges promocionais ou emojis decorativos).
 - Não exibir link de repositório GitHub, stars ou forks no cabeçalho.
-- Manter busca e alternância entre temas claro e escuro.
+- Manter busca em português, alternância entre temas claro e escuro e botão discreto para mostrar/ocultar o índice lateral.
 - Escala tipográfica de referência (fonte `Inter`):
   - `H1`: 26px · `H2`: 20px · `H3`: 16px · Texto normal: 14px–15px
   - Menu superior e menu lateral: 13px · Índice lateral: 12px–13px · Legendas: 12px
 - **Navegação superior padrão:** `Início`, `Candidato`, `Administrador`, `Avaliador`, `Portal Público` e `Novidades`.
-- **Sem seção independente de tutoriais:** toda documentação deve integrar texto instrucional e interface interativa na mesma página, posicionando a tela reproduzida diretamente na seção correspondente. Perguntas frequentes devem ficar integradas às respectivas páginas e áreas.
-
----
-
-## 3. Conteúdo textual
-
-- Linguagem direta, objetiva e orientada ao usuário final em português do Brasil.
-- Utilizar exatamente os nomes reais dos botões, menus, abas, campos e mensagens exibidos pelo sistema.
-- Sinalizar funcionalidades condicionais ao processo seletivo ou edital com `<span class="doc-tag doc-tag--cond">Condicional</span>`.
-- Evitar introduções longas, repetições, excesso de negrito e jargões técnicos voltados ao usuário final (não explicar `sessionStorage`, JavaScript, Alpine ou arquitetura interna do manual nas páginas de uso).
-- Nunca inventar regras de negócio, campos, etapas ou status.
+- **Alinhamento ao menu real do sistema:** a árvore lateral do manual deve acompanhar a nomenclatura, os grupos e a ordem efetivamente renderizados pelo sistema (preservando seções auxiliares como `Primeiros Passos`, `Serviços Complementares` e `Ajuda`, sem quebrar URLs já publicadas).
+- **Estados normais e excepcionais:** toda funcionalidade deve documentar tanto o fluxo regular quanto os estados excepcionais e intervenções administrativas (sob a perspectiva do candidato).
+- **Sincronização transversal obrigatória:**
+  - Revisar a **Central de Pendências** sempre que um novo fluxo gerar ações ou itens para o candidato.
+  - Avaliar impactos financeiros, documentais e acadêmicos sempre que um status for alterado.
+  - Avaliar novos e-mails, mensagens internas e alertas do painel para inclusão em **E-mails e notificações** e nas páginas correspondentes.
+  - Manter documentação integrada para serviços públicos vinculados aos documentos do candidato (como **Autenticidade de documentos**).
+- **Sem seção independente de tutoriais:** texto instrucional e interface interativa coexistem na mesma página.
+- **Autoatendimento e status:** manter atualizadas as seções **Solução de problemas** (estrutura padronizada: Problema, Possíveis causas, O que fazer, Quando procurar o suporte, Veja também) e **Entenda os status do sistema** (com cores e rótulos idênticos aos reais).
+- Linguagem direta em português do Brasil, usando os nomes exatos dos botões/menus/mensagens, sinalizando itens condicionais com `<span class="doc-tag doc-tag--cond">Condicional</span>`, evitando excesso de negrito e jargões técnicos voltados ao usuário final.
 
 ---
 
@@ -45,22 +55,21 @@ Este documento estabelece as regras permanentes para qualquer agente de IA ou co
 É **expressamente proibido** publicar neste repositório:
 
 - Código PHP privado, arquivos Blade completos com lógica interna ou bundles JS privados do Laravel sem revisão.
-- Tokens CSRF (`_token`, `csrf-token`), chaves de reCAPTCHA, sessões reais, credenciais, `.env`, dumps SQL ou logs.
-- Dados reais de candidatos, avaliadores, administradores ou equipe (usar apenas dados fictícios: CPF `123.456.789-09`, e-mail `@areman.exemplo.br`, CEP `69000-000`, protocolo `INS-2026-DEMO01`).
-- Documentos reais, URLs assinadas ou endereços internos (`localhost`, `127.0.0.1`).
-- Chamadas reais de rede (`fetch`, `XMLHttpRequest`, APIs externas ou envio de formulários ao backend) dentro das telas reproduzidas.
+- Tokens CSRF (`_token`, `csrf-token`), chaves de reCAPTCHA, sessões reais, credenciais, `.env`, dumps SQL, logs ou créditos/nomes pessoais da equipe.
+- Dados reais de candidatos, avaliadores, administradores ou equipe (usar apenas dados 100% fictícios: CPF `123.456.789-09`, e-mail `@areman.exemplo.br`, CEP `69000-000`, IP RFC 5737 `203.0.113.10`, protocolo `INS-2026-DEMO01`, recurso `REC-000001`, chamado `SUP-000001`).
+- Documentos reais, URLs assinadas, endereços internos (`localhost`, `127.0.0.1`) ou chamadas reais de rede (`fetch`, `XMLHttpRequest`, APIs externas) dentro das telas reproduzidas.
+- Documentos técnicos internos, matrizes de cobertura ou capturas de comparação visual dentro de `docs/` (manter fora de `docs/`, ex.: `gestao/`).
 
 ---
 
-## 5. Fronteira entre repositórios e validação obrigatória
+## 5. Domínio, fronteira entre repositórios e validação obrigatória
 
-- **Sistema principal (privado):** `../novo` — somente leitura durante tarefas de documentação (nunca alterar código ou deploy do sistema principal sem autorização).
-- **Compatibilidade GitHub Pages:** usar exclusivamente caminhos relativos compatíveis com o subdiretório `/serem-manual/`.
+- **Sistema principal (privado):** `../novo` — somente leitura durante tarefas de documentação (nunca alterar código, banco de produção ou workflow de deploy do sistema principal sem autorização).
+- **Domínio institucional:** `https://manual.cermam.com.br/` (`site_url` em `mkdocs.yml`). Utilizar exclusivamente caminhos relativos em `docs/` e não manter links absolutos apontando para `/serem-manual/`.
 - Antes de encerrar qualquer alteração, executar obrigatoriamente:
   ```powershell
   .venv\Scripts\python.exe scripts\validar_manual.py
   .venv\Scripts\mkdocs.exe build --strict
   node scripts\testar_simulador.mjs
   ```
-- Comparar capturas da tela original e da reprodução no manual em desktop e mobile.
-- Nunca executar `git commit` ou `git push` sem autorização expressa.
+- Nunca executar `git commit` ou `git push` sem autorização expressa do usuário.

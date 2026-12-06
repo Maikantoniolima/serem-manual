@@ -1,34 +1,39 @@
 ---
 name: serem-manual
-description: Skill de manutenção sincronizada do Manual AREMAN (repositório público serem-manual) com reprodução fiel das telas reais do sistema principal Laravel (novo). Aplicar sempre que telas da Área do Candidato, Portal Público, Administrador ou Avaliador forem criadas ou alteradas e precisarem ser refletidas na documentação.
+description: Skill permanente de manutenção sincronizada do Manual AREMAN (repositório público serem-manual, publicado em https://manual.cermam.com.br/) com reprodução fiel das telas reais do sistema principal Laravel (novo). Aplicar sempre que funcionalidades, fluxos, status ou telas da Área do Candidato, Portal Público, Administrador ou Avaliador forem criadas ou alteradas.
 ---
 
 # Skill `serem-manual` — Manutenção Fiel do Manual AREMAN
 
-## Princípio inviolável
+## Princípios invioláveis
 
-A interface real do sistema em `C:\xampp-new\htdocs\project\pessoal\serem\novo` é a **fonte única de verdade visual**. Nenhuma tela existente pode ser redesenhada, reinterpretada ou substituída por uma interface aproximada.
+1. **Código atual como fonte de verdade:** nunca inventar telas, campos, botões, status, mensagens, prazos ou regras de negócio.
+2. **Fidelidade visual absoluta:** a interface real do sistema em `C:\xampp-new\htdocs\project\pessoal\serem\novo` é a fonte única de verdade visual. Nenhuma tela existente pode ser redesenhada ou reinterpretada.
+3. **Repositório público seguro (LGPD):** zero dados reais, zero tokens/CSRF/reCAPTCHA, zero chamadas reais de rede nas telas estáticas, zero artefatos internos dentro de `docs/`.
 
-## Caminhos
+## Caminhos e endereço oficial
 
 - **Sistema principal (privado — somente leitura):** `C:\xampp-new\htdocs\project\pessoal\serem\novo`
 - **Manual AREMAN (público — destino das edições):** `C:\xampp-new\htdocs\project\pessoal\serem\serem-manual`
+- **Domínio institucional:** `https://manual.cermam.com.br/`
+- **Matrizes técnicas de controle (fora de `docs/`):** `gestao/matriz-cobertura-candidato.md` e `gestao/matriz-conhecimento-suporte.md`
 
-## Procedimento obrigatório por tela
+## Procedimento obrigatório por alteração ou nova tela
 
-1. **Inspecionar a tela real:** localizar rota, controller, request, service e view Blade em `novo`.
-2. **Capturar o HTML real renderizado com dados fictícios:** executar em ambiente local/teste isolado (transação revertida ou base de testes), nunca com dados reais.
-3. **Capturar screenshot de referência** da tela real (desktop e mobile).
-4. **Sanitizar o HTML e reaproveitar o CSS compilado oficial:**
-   - Reutilizar `docs/assets/sistema/app.css` (após revisão de segurança) e imagens institucionais aprovadas.
-   - Remover `_token`, `csrf-token`, dev loggers, reCAPTCHA, bundles JS privados, dados pessoais e URLs locais/reais.
-   - Substituir apenas o comportamento de backend/rede via `docs/assets/telas/adaptador-tela.js` e Alpine local.
-   - Não inserir nenhum controle artificial dentro da tela reproduzida.
-5. **Integrar diretamente na página do manual:**
-   - Incorporar via `<div class="areman-tela">` com `<iframe>` na seção correspondente, contendo apenas legenda demonstrativa + botões **Reiniciar** e **Expandir** fora da interface.
-   - Não criar categorias independentes de tutoriais interativos.
-   - Seguir o padrão visual sóbrio/compacto e tipografia definidos em `serem-manual/AGENTS.md`.
-6. **Validar antes de entregar:**
-   - Executar `scripts/validar_manual.py`, `mkdocs build --strict` e `node scripts/testar_simulador.mjs`.
-   - Capturar screenshot da reprodução no mesmo viewport/tema e comparar visualmente com a tela original (desktop e mobile).
-   - Não alterar o sistema principal nem executar `git commit`/`git push` sem autorização.
+1. **Auditar o código real em `novo`:** localizar rota, controller, request, service, model e view Blade — incluindo ações administrativas que gerem alertas, pendências, notificações, e-mails ou liberações excepcionais para o candidato. Confirmar exatamente o que existe e o que não existe.
+2. **Capturar o HTML real renderizado com dados 100% fictícios:** executar em transação revertida sobre a base de testes (`serem_test`), jamais contra produção e jamais com dados pessoais reais.
+3. **Sanitizar e reaproveitar o CSS oficial:**
+   - Reutilizar `docs/assets/sistema/app.css` e imagens institucionais aprovadas.
+   - Remover `_token`, `csrf-token`, dev loggers, reCAPTCHA, bundles JS privados, modal de créditos com nomes pessoais, URLs `localhost`/`127.0.0.1` e endereços IP locais (substituir por IP RFC 5737 `203.0.113.10`).
+   - Substituir apenas interações de rede/formulário por respostas locais via `docs/assets/telas/adaptador-tela.js` e Alpine local.
+   - Não inserir controles artificiais dentro da tela reproduzida.
+4. **Integrar ao conteúdo, menu real, autoatendimento e glossário:**
+   - Preservar o alinhamento do menu lateral à estrutura real do sistema (`Primeiros Passos`, `Visão Geral`, `Meus Dados`, `Acompanhamento`, `Minha Conta`, `Serviços Complementares` e `Ajuda`) sem quebrar URLs existentes.
+   - Incorporar via `<div class="areman-tela">` com `<iframe>` (apenas legenda demonstrativa + **Reiniciar** e **Expandir** fora da interface), cobrindo estados normais e excepcionais sem seletores artificiais de cenário.
+   - Revisar a **Central de Pendências**, **E-mails e notificações**, **Solução de Problemas** (5 blocos padronizados), **Entenda os status do sistema** e serviços públicos vinculados (como **Autenticidade de documentos**) sempre que houver novos fluxos, efeitos financeiros/documentais/acadêmicos ou comunicações.
+   - Atualizar as matrizes de cobertura em `gestao/`.
+   - Usar apenas caminhos relativos (compatíveis com `https://manual.cermam.com.br/`).
+5. **Validar antes de encerrar:**
+   - Executar `.venv\Scripts\python.exe scripts\validar_manual.py`, `.venv\Scripts\mkdocs.exe build --strict` e `node scripts\testar_simulador.mjs`.
+   - Validar visualmente desktop e mobile (e temas claro/escuro) com capturas limpas comparadas às telas reais.
+   - Confirmar que `novo` permanece sem alterações (`git status --short` vazio) e não executar `git commit`/`git push` sem autorização expressa.

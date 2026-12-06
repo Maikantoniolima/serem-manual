@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html data-areman-tela="verificar-email.html" class="light" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Verificação de E-mail - AREMAM</title>
+
+    <!-- Favicon Oficial Refletido -->
+    <link rel="icon" type="image/x-icon" href="../../assets/sistema/favicon.png">
+
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+
+    <!-- Assets Compilados Vite (Tailwind CSS v4 + Alpine.js + Scripts) -->
+    
+    <style>
+        [x-cloak] { display: none !important; }
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+    
+    <link rel="stylesheet" href="../../assets/sistema/app.css" />
+    <script src="../../assets/telas/adaptador-tela.js"></script>
+    <script defer src="../../assets/js/vendor/alpine.min.js"></script>
+</head>
+<body class="font-['Inter'] bg-white antialiased text-gray-900 min-h-screen lg:h-screen lg:overflow-hidden">
+    <div class="min-h-screen lg:h-screen w-full flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
+        
+        <!-- Painel Esquerdo: Imagem Institucional e Destaque Oficial -->
+        <div class="hidden lg:flex lg:w-1/2 relative bg-[#0D232E] overflow-hidden h-full select-none">
+            <img 
+                src="../../assets/sistema/login-banner.png" 
+                alt="Sistema de Seleção AREMAM" 
+                class="w-full h-full object-cover object-top"
+            />
+            
+            <!-- Conteúdo Institucional Sobreposto -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0D232E] via-[#0D232E]/55 to-[#0D232E]/20 flex flex-col justify-end p-8 sm:p-10 lg:p-12 xl:p-14 text-white">
+                <div class="max-w-lg pointer-events-none">
+                    <h1 class="font-['Outfit'] text-3xl sm:text-4xl lg:text-[38px] font-bold tracking-tight leading-tight mb-3 text-white drop-shadow-sm">
+                        Excelência em Seleção Acadêmica.
+                    </h1>
+                    <p class="text-gray-200 text-sm sm:text-base leading-relaxed font-normal drop-shadow-sm">
+                        O sistema AREMAM garante transparência, rigor e eficiência em todas as etapas do processo seletivo institucional.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel Direito: Formulário de Acesso e Cadastro -->
+        <div class="w-full lg:w-1/2 flex flex-col justify-between items-center px-6 sm:px-10 lg:px-14 py-4 sm:py-6 min-h-screen lg:h-full overflow-y-auto bg-white">
+            
+            <!-- Top bar / Link Voltar à Home e Badge de Segurança -->
+            <div class="w-full max-w-md flex justify-between items-center mb-2 sm:mb-3 shrink-0">
+                <a href="#" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gray-500 hover:text-[#0D232E] transition-colors">
+                    <span class="material-symbols-outlined text-base">arrow_back</span>
+                    <span>Voltar ao Portal Público</span>
+                </a>
+                <span class="inline-flex items-center gap-1.5 text-xs text-emerald-600 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Ambiente Seguro
+                </span>
+            </div>
+
+            <!-- Card Central -->
+            <div class="w-full max-w-md my-auto py-2">
+                
+                <!-- Logo Oficial Refletida -->
+                                    <div class="mb-4">
+                        <img src="../../assets/sistema/logo-areman.png" alt="AREMAM" class="h-12 sm:h-14 w-auto max-h-14 max-w-[210px] object-contain">
+                    </div>
+                
+                <div 
+    x-data="{
+        digits: ['', '', '', '', '', ''],
+        loading: false,
+        reenviando: false,
+        mostrarEditarEmail: false,
+        tempoRestante: 0,
+        timerInterval: null,
+        
+        // Status local do envio (atualizado pela fila e por webhooks sem consultar a API externa no polling)
+        statusEnvio: 'enviando',
+        statusRotulo: 'Enviando',
+        statusDescricao: 'E-mail a caminho da caixa postal...',
+        lidoEm: '',
+        pollingTimer: null,
+        consultandoStatus: false,
+        consultasRealizadas: 0,
+        maxConsultasStatus: 24,
+        errosConsecutivosStatus: 0,
+        maxErrosConsecutivosStatus: 3,
+        estadosTerminais: ['lido', 'falha', 'incerto'],
+        visibilityHandler: null,
+        unloadHandler: null,
+        
+        get codigoCompleto() {
+            return this.digits.join('');
+        },
+
+        init() {
+            this.iniciarContador();
+            this.visibilityHandler = () => {
+                if (document.hidden) {
+                    this.pararPollingStatus();
+                } else {
+                    this.iniciarPollingStatus();
+                }
+            };
+            this.unloadHandler = () => {
+                this.pararPollingStatus();
+            };
+            document.addEventListener('visibilitychange', this.visibilityHandler);
+            window.addEventListener('pagehide', this.unloadHandler);
+            window.addEventListener('beforeunload', this.unloadHandler);
+            this.iniciarPollingStatus();
+            this.$nextTick(() => {
+                if (this.$refs.digit0) {
+                    this.$refs.digit0.focus();
+                }
+            });
+        },
+
+        iniciarContador() {
+            if (this.timerInterval) {
+                clearInterval(this.timerInterval);
+            }
+            if (this.tempoRestante > 0) {
+                this.timerInterval = setInterval(() => {
+                    if (this.tempoRestante > 0) {
+                        this.tempoRestante--;
+                    } else {
+                        clearInterval(this.timerInterval);
+                    }
+                }, 1000);
+            }
+        },
+
+        deveContinuarPolling() {
+            if (document.hidden) {
+                return false;
+            }
+            if (this.estadosTerminais.includes(this.statusEnvio)) {
+                return false;
+            }
+            if (this.consultasRealizadas >= this.maxConsultasStatus) {
+                return false;
+            }
+            if (this.errosConsecutivosStatus >= this.maxErrosConsecutivosStatus) {
+                return false;
+            }
+            return true;
+        },
+
+        pararPollingStatus() {
+            if (this.pollingTimer) {
+                clearTimeout(this.pollingTimer);
+                this.pollingTimer = null;
+            }
+        },
+
+        agendarProximaConsulta() {
+            this.pararPollingStatus();
+            if (! this.deveContinuarPolling()) {
+                return;
+            }
+            const intervaloMs = this.statusEnvio === 'enviando' ? 5000 : 8000;
+            this.pollingTimer = setTimeout(() => {
+                this.pollingTimer = null;
+                this.consultarStatusEnvio();
+            }, intervaloMs);
+        },
+
+        async consultarStatusEnvio() {
+            if (this.consultandoStatus || ! this.deveContinuarPolling()) {
+                return;
+            }
+
+            this.consultandoStatus = true;
+            this.consultasRealizadas++;
+
+            try {
+                const res = await window.__aremanDemoFetch('demo://email/status', {
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (res.ok) {
+                    this.errosConsecutivosStatus = 0;
+                    const data = await res.json();
+                    if (data.sucesso && data.status) {
+                        this.statusEnvio = data.status;
+                        this.statusRotulo = data.rotulo || '';
+                        this.statusDescricao = data.descricao || '';
+                        this.lidoEm = data.lido_em || '';
+                    }
+                } else {
+                    this.errosConsecutivosStatus++;
+                }
+            } catch (e) {
+                this.errosConsecutivosStatus++;
+            } finally {
+                this.consultandoStatus = false;
+                this.agendarProximaConsulta();
+            }
+        },
+
+        iniciarPollingStatus() {
+            if (! this.deveContinuarPolling()) {
+                this.pararPollingStatus();
+                return;
+            }
+            if (! this.consultandoStatus && ! this.pollingTimer) {
+                this.agendarProximaConsulta();
+            }
+        },
+
+        formatarTempo(segundos) {
+            const mins = Math.floor(segundos / 60);
+            const secs = segundos % 60;
+            return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+        },
+
+        handleInput(index, event) {
+            const val = event.target.value.replace(/\D/g, '');
+            if (val.length > 0) {
+                this.digits[index] = val.slice(-1);
+                if (index < 5) {
+                    const nextInput = this.$refs['digit' + (index + 1)];
+                    if (nextInput) nextInput.focus();
+                }
+            } else {
+                this.digits[index] = '';
+            }
+        },
+
+        handleKeyDown(index, event) {
+            if (event.key === 'Backspace' && !this.digits[index] && index > 0) {
+                const prevInput = this.$refs['digit' + (index - 1)];
+                if (prevInput) {
+                    prevInput.focus();
+                    this.digits[index - 1] = '';
+                }
+            }
+        },
+
+        handlePaste(event) {
+            event.preventDefault();
+            const pasteData = (event.clipboardData || window.clipboardData).getData('text');
+            const cleanDigits = pasteData.replace(/\D/g, '').slice(0, 6);
+            if (cleanDigits.length > 0) {
+                for (let i = 0; i < 6; i++) {
+                    this.digits[i] = cleanDigits[i] || '';
+                }
+                const targetIndex = Math.min(cleanDigits.length, 5);
+                const targetInput = this.$refs['digit' + targetIndex];
+                if (targetInput) targetInput.focus();
+            }
+        },
+
+        submeterVerificacao(event) {
+            if (this.codigoCompleto.length !== 6) {
+                event.preventDefault();
+                return;
+            }
+            this.loading = true;
+        }
+    }"
+    class="w-full flex flex-col justify-center"
+>
+    <!-- Cabeçalho -->
+    <div class="mb-5">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[11px] font-semibold mb-2.5 border border-teal-200/80">
+            <span class="material-symbols-outlined text-[15px] text-[#006A6A]">verified_user</span>
+            <span>Segurança da Conta — Etapa Obrigatória</span>
+        </div>
+        <h2 class="font-['Outfit'] text-2xl font-bold text-[#0D232E] tracking-tight mb-1.5">
+            Confirme seu endereço de e-mail
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+            Enviamos um código de segurança de <strong>6 dígitos</strong> para o e-mail cadastrado.
+        </p>
+    </div>
+
+    <!-- Alertas de Feedback -->
+    
+    
+    
+    
+    <!-- Card de Exibição e Edição de E-mail com Checks do SendPulse -->
+    <div class="mb-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 flex flex-col gap-2.5 shadow-2xs">
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0 flex-wrap">
+                <span class="material-symbols-outlined text-gray-500 text-[18px] shrink-0">mail</span>
+                <span class="text-xs sm:text-sm font-semibold text-gray-800 truncate" title="candidato.exemplo@areman.exemplo.br">
+                    candidato.exemplo@areman.exemplo.br
+                </span>
+
+                <!-- Checks locais do envio (atualizados por fila/webhook sem consultar a API externa no polling) -->
+                <div class="inline-flex items-center gap-1 select-none" :title="statusDescricao">
+                    <!-- 1. 🕒 Enviando / Aguardando processamento na fila -->
+                    <span 
+                        x-show="statusEnvio === 'enviando'" 
+                                                class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200"
+                    >
+                        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <polyline points="12 7 12 12 15 13.5" stroke-linecap="round"></polyline>
+                        </svg>
+                        <span class="text-[10px] font-mono">Enviando</span>
+                    </span>
+
+                    <!-- 2. ✓ Aceito pelo provedor (aguardando confirmação de entrega) -->
+                    <span 
+                        x-show="statusEnvio === 'aceito'" 
+                         style="display: none;"                         class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-800 border border-teal-200/90 shadow-2xs"
+                    >
+                        <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-[10px] font-semibold">Aceito</span>
+                    </span>
+
+                    <!-- 3. ✓ E-mail Entregue na Caixa Postal (Single Check Verde) -->
+                    <span 
+                        x-show="statusEnvio === 'entregue'" 
+                         style="display: none;"                         class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/90 shadow-2xs"
+                    >
+                        <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-[10px] font-semibold">Entregue</span>
+                    </span>
+
+                    <!-- 4. ✓✓ E-mail Lido / Aberto pelo Destinatário (Double Check Verde) -->
+                    <span 
+                        x-show="statusEnvio === 'lido'" 
+                         style="display: none;"                         class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-2xs"
+                    >
+                        <span class="inline-flex items-center text-emerald-600">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <svg class="w-3.5 h-3.5 -ml-2" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </span>
+                        <span class="text-[10px]" x-text="lidoEm ? 'Lido às ' + lidoEm : 'E-mail Lido'">
+                            E-mail Lido
+                        </span>
+                    </span>
+
+                    <!-- 5. ⚠️ Resultado Incerto (sem confirmação do provedor) -->
+                    <span 
+                        x-show="statusEnvio === 'incerto'" 
+                         style="display: none;"                         class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200"
+                    >
+                        <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12" stroke-linecap="round"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16" stroke-linecap="round"></line>
+                        </svg>
+                        <span class="text-[10px]">Incerto</span>
+                    </span>
+
+                    <!-- 6. ⚠️ Falha na Entrega / E-mail Inexistente ou Rejeitado (Círculo de Alerta Vermelho) -->
+                    <span 
+                        x-show="statusEnvio === 'falha'" 
+                         style="display: none;"                         class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-50 text-red-700 border border-red-200"
+                    >
+                        <svg class="w-3.5 h-3.5 text-red-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12" stroke-linecap="round"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16" stroke-linecap="round"></line>
+                        </svg>
+                        <span class="text-[10px]">Falha</span>
+                    </span>
+                </div>
+            </div>
+
+            <button 
+                type="button" 
+                @click="mostrarEditarEmail = !mostrarEditarEmail" 
+                class="text-xs font-semibold text-[#006A6A] hover:text-[#004D4D] hover:underline shrink-0 cursor-pointer flex items-center gap-1"
+            >
+                <span class="material-symbols-outlined text-[14px]">edit</span>
+                <span x-text="mostrarEditarEmail ? 'Cancelar' : 'Corrigir e-mail'">Corrigir e-mail</span>
+            </button>
+        </div>
+
+        <!-- Indicador de Status Local do Envio -->
+        <div class="flex items-center justify-between text-[11px] text-gray-500 pt-1.5 border-t border-slate-200/70">
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span 
+                    class="w-2 h-2 rounded-full shrink-0 bg-amber-400 animate-ping"
+                    :class="{
+                        'bg-amber-400 animate-ping': statusEnvio === 'enviando',
+                        'bg-teal-500': statusEnvio === 'aceito',
+                        'bg-emerald-500': statusEnvio === 'entregue',
+                        'bg-emerald-600': statusEnvio === 'lido',
+                        'bg-amber-500': statusEnvio === 'incerto',
+                        'bg-red-500': statusEnvio === 'falha'
+                    }"
+                ></span>
+                <span class="font-medium text-slate-700 truncate" x-text="statusDescricao">
+                    E-mail a caminho da caixa postal...
+                </span>
+            </div>
+            <span class="text-[10px] text-slate-400 font-mono flex items-center gap-1 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span>Status do envio</span>
+            </span>
+        </div>
+
+        <!-- Formulário Oculto de Correção de E-mail -->
+        <div x-show="mostrarEditarEmail" x-cloak x-transition class="pt-2.5 border-t border-slate-200">
+            <form method="POST" action="verificar-email.html" class="flex flex-col sm:flex-row gap-2">
+                <input 
+                    type="email" 
+                    name="email" 
+                    value="candidato.exemplo@areman.exemplo.br" 
+                    required 
+                    placeholder="Novo endereço de e-mail"
+                    class="flex-1 px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#006A6A] focus:border-transparent"
+                >
+                <button 
+                    type="submit" 
+                    class="px-3.5 py-2 text-xs font-semibold text-white bg-[#006A6A] hover:bg-[#005050] rounded-lg transition-colors cursor-pointer shrink-0 shadow-xs"
+                >
+                    Atualizar e Reenviar
+                </button>
+            </form>
+            <p class="text-[11px] text-gray-500 mt-1.5">
+                Caso tenha digitado seu e-mail incorretamente no cadastro, altere acima para receber o código no endereço correto.
+            </p>
+        </div>
+    </div>
+
+    <!-- Formulário de Digitação do Código de 6 Dígitos -->
+    <form method="POST" action="verificar-email.html" @submit="submeterVerificacao($event)" class="space-y-5">
+        <input type="hidden" name="codigo" :value="codigoCompleto" id="input_codigo_hidden">
+
+        <div>
+            <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2 text-center">
+                Digite o código de 6 dígitos recebido
+            </label>
+
+            <!-- 6 Caixas Individuais de Dígitos -->
+            <div class="flex items-center justify-center gap-2 sm:gap-3" @paste="handlePaste($event)">
+                <template x-for="(digit, index) in digits" :key="index">
+                    <input 
+                        type="text" 
+                        inputmode="numeric" 
+                        maxlength="1" 
+                        pattern="[0-9]*"
+                        :x-ref="'digit' + index"
+                        :value="digits[index]"
+                        @input="handleInput(index, $event)"
+                        @keydown="handleKeyDown(index, $event)"
+                        class="w-11 h-13 sm:w-12 sm:h-14 text-center text-xl sm:text-2xl font-bold font-mono text-[#0D232E] bg-white border-2 rounded-xl shadow-xs transition-all duration-150 focus:outline-none"
+                        :class="digits[index] ? 'border-[#006A6A] bg-teal-50/20 ring-1 ring-[#006A6A]' : 'border-slate-300 hover:border-slate-400 focus:border-[#006A6A] focus:ring-2 focus:ring-[#006A6A]/20'"
+                    >
+                </template>
+            </div>
+            <p class="text-[11px] text-gray-500 text-center mt-2.5">
+                Dica: você também pode copiar e colar o código de 6 dígitos diretamente nesta tela.
+            </p>
+        </div>
+
+        <!-- Botão de Confirmação -->
+        <button 
+            type="submit" 
+            :disabled="loading || codigoCompleto.length !== 6" 
+            class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-sm text-white transition-all shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-[#006A6A] hover:bg-[#005050] active:scale-[0.99]"
+        >
+            <template x-if="loading">
+                <span class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span>
+                    <span>Validando código...</span>
+                </span>
+            </template>
+            <template x-if="!loading">
+                <span class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                    <span>Confirmar e Ativar Conta</span>
+                </span>
+            </template>
+        </button>
+    </form>
+
+    <!-- Seção de Reenvio e Temporizador -->
+    <div class="mt-6 pt-5 border-t border-slate-200/80 flex flex-col items-center gap-3">
+        <form method="POST" action="verificar-email.html" class="w-full text-center">
+            <template x-if="tempoRestante > 0">
+                <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-500 bg-slate-100 py-2.5 px-4 rounded-lg">
+                    <span class="material-symbols-outlined text-[18px] text-gray-400">schedule</span>
+                    <span>Aguarde <strong class="font-mono text-[#0D232E]" x-text="formatarTempo(tempoRestante)"></strong> para solicitar um novo código</span>
+                </div>
+            </template>
+
+            <template x-if="tempoRestante <= 0">
+                <button 
+                    type="submit" 
+                    class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#006A6A] hover:text-[#004D4D] hover:underline cursor-pointer transition-colors"
+                >
+                    <span class="material-symbols-outlined text-[16px]">refresh</span>
+                    <span>Não recebeu o código? Clique para reenviar</span>
+                </button>
+            </template>
+        </form>
+
+        <!-- Botão Sair / Logout -->
+        <form method="POST" action="#" class="w-full text-center mt-1">
+            <button 
+                type="submit" 
+                class="text-xs text-gray-500 hover:text-red-600 transition-colors cursor-pointer flex items-center justify-center gap-1 mx-auto"
+            >
+                <span class="material-symbols-outlined text-[15px]">logout</span>
+                <span>Sair da conta e verificar mais tarde</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+            </div>
+
+            <!-- Rodapé Institucional -->
+            <footer class="w-full max-w-md pt-3 border-t border-gray-100 shrink-0 mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+                <p class="text-[11px] sm:text-xs text-gray-400">
+                    © 2026 AREMAM AM. Todos os direitos reservados.
+                </p>
+                <span class="inline-flex items-center px-1.5 py-1 print:hidden"><img src="../../assets/sistema/illis-tech-logo.png" alt="Illis Tech" class="h-3.5 w-auto object-contain opacity-80"></span>
+            </footer>
+
+        </div>
+
+    </div>
+
+    </body>
+</html>
+

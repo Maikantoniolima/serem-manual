@@ -1,13 +1,13 @@
 # Portal Público
 
-<span class="doc-tag doc-tag--prep">Em preparação</span>
+A documentação completa do **Portal Público** está em preparação. Os conteúdos serão incorporados de forma incremental com base no comportamento real do sistema.
 
-O manual do Portal Público será publicado nas próximas etapas desta documentação, refletindo as páginas institucionais acessíveis sem login.
+## Serviços já documentados
 
-## Assuntos previstos
+- [Autenticidade de Documentos](autenticidade-de-documentos.md) — consulta pública da Chave de Autenticação Digital (SHA-256) de comprovantes oficiais de inscrição e de protocolo de recurso.
 
-- Consulta a processos seletivos, editais em PDF e cronogramas.
-- Acompanhamento de avisos, comunicados e publicações oficiais.
-- Consulta de resultados e validação de autenticidade de comprovantes.
+## Escopo previsto para as próximas etapas
 
-Enquanto esta seção está em preparação, consulte a documentação disponível da [Área do Candidato](../candidato/index.md).
+- Consulta a processos seletivos, editais e retificações.
+- Cronogramas, publicações oficiais e resultados divulgados.
+- Comunicados, avisos e perguntas frequentes públicas.
