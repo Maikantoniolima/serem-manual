@@ -179,6 +179,104 @@
       });
     }
 
+    // Operações locais da Ficha de Avaliação Curricular (Avaliador de Banca)
+    if (strUrl.indexOf('demo://avaliador/heartbeat') === 0) {
+      return makeJsonResponse({ ok: true, renovado: true });
+    }
+
+    if (strUrl.indexOf('demo://avaliador/item/') === 0 && strUrl.indexOf('/avaliar') !== -1) {
+      const m = strUrl.match(/\/item\/(\d+)\/avaliar/);
+      const cid = m ? Number(m[1]) : 1;
+      const body = arguments[1] && arguments[1].body;
+      const decisao = (body && typeof body.get === 'function' ? String(body.get('decisao') || 'VALIDO') : 'VALIDO').toUpperCase();
+      const notaRaw = body && typeof body.get === 'function' ? Number(body.get('nota_atribuida') || 0) : 0;
+      const parecer = body && typeof body.get === 'function' ? String(body.get('parecer') || '').trim() : '';
+      const notaEfetiva = decisao === 'INVALIDO' ? 0 : Math.max(0, Number.isFinite(notaRaw) ? notaRaw : 0);
+
+      if (decisao === 'INVALIDO' && !parecer) {
+        return Promise.resolve({
+          ok: false,
+          status: 422,
+          json: function () { return Promise.resolve({ message: 'Informe o parecer / justificativa obrigatória para invalidar ou indeferir o item.' }); }
+        });
+      }
+
+      const notaFmt = notaEfetiva.toFixed(2).replace('.', ',');
+      const totalNovo = Number((1.50 + notaEfetiva).toFixed(2));
+      const totalFmt = totalNovo.toFixed(2).replace('.', ',');
+      return makeJsonResponse({
+        sucesso: true,
+        mensagem: decisao === 'INVALIDO' ? 'Item invalidado com justificativa registrada (demonstração).' : 'Decisão e pontuação salvas com sucesso (demonstração)!',
+        item: {
+          criterio_id: cid,
+          status_validacao: decisao,
+          nota_atribuida: notaEfetiva,
+          nota_atribuida_formatada: notaFmt,
+          nota_efetiva: notaEfetiva,
+          nota_efetiva_formatada: notaFmt,
+          nota_anterior_invalidacao: decisao === 'INVALIDO' ? notaRaw : null,
+          versao_decisao: 2,
+          parecer: parecer,
+          avaliado_em: 'Agora (Demo)',
+          avaliador_por_nome: 'Dr. Carlos Eduardo Mendes'
+        },
+        avaliacao: {
+          nota_total: totalNovo,
+          nota_total_formatada: totalFmt,
+          status_avaliacao: 'EM_ANALISE',
+          concluida: false
+        },
+        painel_controle: {
+          itens_avaliados: 3,
+          itens_enviados: 3
+        }
+      });
+    }
+
+    if (strUrl.indexOf('demo://avaliador/item/') === 0 && strUrl.indexOf('/solicitar-comprovacao') !== -1) {
+      const m = strUrl.match(/\/item\/(\d+)\/solicitar-comprovacao/);
+      const cid = m ? Number(m[1]) : 1;
+      const body = arguments[1] && arguments[1].body;
+      const just = body && typeof body.get === 'function' ? String(body.get('justificativa') || '').trim() : '';
+      if (just.length < 5) {
+        return Promise.resolve({
+          ok: false,
+          status: 422,
+          json: function () { return Promise.resolve({ message: 'Informe uma justificativa com pelo menos 5 caracteres.' }); }
+        });
+      }
+      return makeJsonResponse({
+        sucesso: true,
+        mensagem: 'Solicitação de comprovação complementar enviada ao candidato (demonstração).',
+        solicitacao: {
+          criterio_id: cid,
+          justificativa: just,
+          prazo_limite_formatado: 'Em 3 dias às 17:00'
+        }
+      });
+    }
+
+    if (strUrl.indexOf('demo://avaliador/rascunho') === 0) {
+      return makeJsonResponse({
+        sucesso: true,
+        mensagem: 'Rascunho e observação geral salvos com sucesso (demonstração).',
+        avaliacao: { status_avaliacao: 'EM_ANALISE' }
+      });
+    }
+
+    if (strUrl.indexOf('demo://avaliador/finalizar') === 0) {
+      return makeJsonResponse({
+        sucesso: true,
+        mensagem: 'Avaliação curricular finalizada e consolidada com sucesso (demonstração)!',
+        avaliacao: {
+          nota_total: 4.50,
+          nota_total_formatada: '4,50',
+          status_avaliacao: 'CONCLUIDA',
+          concluida: true
+        }
+      });
+    }
+
     const payload = {
       ok: true,
       sucesso: true,
@@ -562,8 +660,8 @@
       return;
     }
 
-    // Tela: Segurança
-    if (tela === 'seguranca.html') {
+    // Tela: Segurança (Candidato e Avaliador de Banca)
+    if (tela === 'seguranca.html' || tela === 'banca-perfil-seguranca.html' || action === '#avaliador-senha' || action === '#avaliador-sessoes') {
       const atual = form.querySelector('[name="senha_atual"]');
       const nova = form.querySelector('[name="password"]');
       const conf = form.querySelector('[name="password_confirmation"]');
@@ -587,7 +685,91 @@
         showInlineNotice('Sua senha de acesso foi atualizada com sucesso! Por segurança, as outras sessões ativas foram desconectadas.', 'success');
         return;
       }
+      if (action === '#avaliador-sessoes' || form.querySelector('[name="senha_confirmacao"]')) {
+        const sc = form.querySelector('[name="senha_confirmacao"]');
+        if (sc && !sc.value) {
+          showInlineNotice('Informe sua senha atual para confirmar o encerramento das outras sessões.', 'error');
+          return;
+        }
+        showInlineNotice('Foram encerradas 1 sessão(ões) ativa(s) em outros dispositivos com sucesso (demonstração).', 'success');
+        return;
+      }
+      if (tela === 'banca-perfil-seguranca.html') {
+        showInlineNotice('Seus dados de perfil foram atualizados com sucesso (demonstração).', 'success');
+        return;
+      }
       showInlineNotice('As demais sessões ativas em outros dispositivos foram encerradas com sucesso.', 'success');
+      return;
+    }
+
+    // Telas do Avaliador de Recursos (2FA, Tramitação, Notas, Parecer, Decisão e Convocação)
+    if (action === '#2fa-verificar' || tela === 'recursos-2fa.html') {
+      if (action === '#2fa-reenviar') {
+        showInlineNotice('Novo código numérico de 6 dígitos reenviado para seu e-mail (demonstração).', 'success');
+        return;
+      }
+      const cod = (form.querySelector('input[name="codigo"], input[name="code"]')?.value || '').replace(/\D/g, '');
+      if (cod.length !== 6) {
+        showInlineNotice('Informe o código numérico completo de 6 dígitos enviado para o seu e-mail.', 'error');
+        return;
+      }
+      navigateTo('recursos-fila.html', 'Verificação em dois fatores concluída com sucesso (demonstração).', 'success');
+      return;
+    }
+    if (action === '#recurso-status') {
+      showInlineNotice('Situação da tramitação atualizada com sucesso no ambiente demonstrativo.', 'success');
+      return;
+    }
+    if (action === '#recurso-nota') {
+      const nota = (form.querySelector('[name="nota"]')?.value || '').trim();
+      if (nota.length < 3) {
+        showInlineNotice('Informe a nota interna (mínimo de 3 caracteres).', 'error');
+        return;
+      }
+      showInlineNotice('Nota interna registrada no histórico restrito da equipe (não visível ao candidato).', 'success');
+      return;
+    }
+    if (action === '#recurso-parecer') {
+      const txt = (form.querySelector('[name="texto"]')?.value || '').trim();
+      if (txt.length < 10) {
+        showInlineNotice('O texto do parecer técnico deve conter pelo menos 10 caracteres.', 'error');
+        return;
+      }
+      const isRasc = (submitter && submitter.value === 'rascunho');
+      showInlineNotice(isRasc ? 'Rascunho privado de parecer salvo com sucesso (demonstração).' : 'Parecer técnico formal registrado e versionado com sucesso (demonstração).', 'success');
+      return;
+    }
+    if (action === '#recurso-julgar') {
+      const fund = (form.querySelector('[name="fundamentacao_decisao"]')?.value || '').trim();
+      const confBox = form.querySelector('[name="confirmacao"]');
+      const motRev = form.querySelector('[name="motivo_revisao"]');
+      if (fund.length < 20) {
+        showInlineNotice('A fundamentação da decisão formal deve conter pelo menos 20 caracteres.', 'error');
+        return;
+      }
+      if (motRev && (motRev.value || '').trim().length < 10) {
+        showInlineNotice('Informe o motivo da alteração ou reversão da decisão (mínimo de 10 caracteres).', 'error');
+        return;
+      }
+      if (confBox && !confBox.checked) {
+        showInlineNotice('Marque a caixa de confirmação antes de registrar a decisão formal.', 'error');
+        return;
+      }
+      showInlineNotice('Decisão formal registrada (status Julgado). A decisão permanece restrita até publicação oficial pela gestão.', 'success');
+      return;
+    }
+    if (action === '#recurso-convocar' || action === '#recurso-convocacao-reagendar' || action === '#recurso-convocacao-cancelar' || action === '#recurso-convocacao-comparecimento') {
+      const labels = {
+        '#recurso-convocar': 'Convocação presencial registrada. O status passa para Aguardando comparecimento e o candidato é notificado (demonstração).',
+        '#recurso-convocacao-reagendar': 'Convocação reagendada e novo aviso registrado para o candidato (demonstração).',
+        '#recurso-convocacao-cancelar': 'Convocação cancelada e situação do recurso restaurada (demonstração).',
+        '#recurso-convocacao-comparecimento': 'Comparecimento registrado com sucesso. O recurso retorna para Em análise (demonstração).'
+      };
+      showInlineNotice(labels[action], 'success');
+      return;
+    }
+    if (action === 'banca-avaliacoes.html') {
+      navigateTo('banca-avaliacoes.html', 'Reserva exclusiva liberada ao retornar para a fila (demonstração).', 'success');
       return;
     }
 
@@ -622,7 +804,10 @@
       '#comprovante-pagamento-demo': 'No sistema real, este botão baixa o Comprovante Oficial de Pagamento da Taxa em PDF.',
       '#documento-demo': 'No sistema real, este link abre o documento anexado em visualização segura.',
       '#comunicado-demo': 'No sistema real, este botão abre a página completa do comunicado oficial com eventuais anexos públicos.',
-      '#notificacao-demo': 'No sistema real, esta opção abre a notificação em página dedicada e registra automaticamente a leitura.'
+      '#notificacao-demo': 'No sistema real, esta opção abre a notificação em página dedicada e registra automaticamente a leitura.',
+      '#ajuda-publica-demo': 'No sistema real, este link abre a Central de Ajuda pública (/ajuda) com perguntas frequentes.',
+      '#pagina-institucional-demo': 'No sistema real, este link abre a página institucional correspondente (Termos de Uso ou Política de Privacidade).',
+      '#portal-publico-demo': 'No sistema real, este link abre o Portal Público do processo seletivo em nova aba.'
     };
 
     document.querySelectorAll('a[href="#"], a[href^="#"]').forEach(function (a) {

@@ -1,0 +1,3547 @@
+<!DOCTYPE html>
+<html data-areman-tela="recursos-fila.html" lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="web_dashboard" name="shell-type">
+    <title>Recursos Recebidos — Painel Administrativo - Sistema de Gestão</title>
+
+    <!-- Favicon Oficial Refletido -->
+    <link rel="icon" type="image/x-icon" href="../../assets/sistema/favicon.png">
+
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+
+    <style>
+        [x-cloak] { display: none !important; }
+
+        /* Previne quebra de layout de ligaduras dos ícones Material Symbols durante carregamento */
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            max-width: 20px;
+            overflow: hidden;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            font-feature-settings: 'liga';
+            font-display: block;
+        }
+
+        /* Desabilita transições durante o primeiro carregamento da tela para evitar flicker ou animação involuntária */
+        .preload, .preload * {
+            -webkit-transition: none !important;
+            -moz-transition: none !important;
+            -ms-transition: none !important;
+            -o-transition: none !important;
+            transition: none !important;
+        }
+
+        /* Estado colapsado pré-computado para prevenir Layout Shift antes do Alpine montar */
+        html:not(.sidebar-collapsed-init) aside.admin-sidebar [x-show="sidebarCollapsed"] {
+            display: none !important;
+        }
+        html:not(.sidebar-collapsed-init) aside.admin-sidebar span[x-show="!sidebarCollapsed"] {
+            display: inline-block !important;
+        }
+        html:not(.sidebar-collapsed-init) aside.admin-sidebar div[x-show="!sidebarCollapsed"] {
+            display: flex !important;
+        }
+        html.sidebar-collapsed-init aside.admin-sidebar {
+            width: 5rem !important;
+        }
+        html.sidebar-collapsed-init aside.admin-sidebar [x-show="!sidebarCollapsed"] {
+            display: none !important;
+        }
+        html.sidebar-collapsed-init aside.admin-sidebar [x-show="sidebarCollapsed"] {
+            display: flex !important;
+        }
+        html.sidebar-collapsed-init .admin-main-wrapper {
+            padding-left: 5rem !important;
+        }
+        html.sidebar-collapsed-init .admin-topbar {
+            left: 5rem !important;
+        }
+        html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-header {
+            padding: 1rem 0.75rem !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            gap: 0.5rem !important;
+        }
+        html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-create {
+            padding: 0.25rem 0.75rem 0.75rem 0.75rem !important;
+        }
+        html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-create-btn {
+            width: 2.5rem !important;
+            height: 2.5rem !important;
+            padding: 0 !important;
+            justify-content: center !important;
+            margin: 0 auto !important;
+        }
+        html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-scroll {
+            padding-left: 0.5rem !important;
+            padding-right: 0.5rem !important;
+        }
+        html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-scroll nav a,
+        html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-scroll nav button {
+            width: 2.5rem !important;
+            height: 2.5rem !important;
+            padding: 0.625rem !important;
+            justify-content: center !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            gap: 0 !important;
+        }
+        html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-footer {
+            padding: 0.5rem !important;
+            align-items: center !important;
+        }
+        html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-footer a,
+        html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-footer button {
+            width: 2.5rem !important;
+            height: 2.5rem !important;
+            padding: 0 !important;
+            justify-content: center !important;
+            margin: 0 auto !important;
+        }
+        html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-footer form {
+            width: 2.5rem !important;
+            margin: 0 auto !important;
+        }
+
+        /* Garante espaçamento e alinhamento consistentes na sidebar expandida */
+        aside.admin-sidebar:not(.w-20) .admin-sidebar-scroll nav a,
+        aside.admin-sidebar:not(.w-20) .admin-sidebar-scroll nav button,
+        aside.admin-sidebar:not(.w-20) .admin-sidebar-footer a,
+        aside.admin-sidebar:not(.w-20) .admin-sidebar-footer button {
+            gap: 0.75rem !important;
+            width: 100% !important;
+        }
+
+        @layer base {
+            html, body { margin:0; padding:0; }
+            body { overscroll-behavior: none; }
+            main > :first-child { margin-top: 0 !important; }
+            main > :last-child { margin-bottom: 0 !important; }
+        }
+        /* Scrollbar suave, discreta e leve */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(100, 116, 139, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(100, 116, 139, 0.6);
+        }
+        .no-scrollbar::-webkit-scrollbar,
+        .scrollbar-none::-webkit-scrollbar {
+            display: none !important;
+        }
+        .no-scrollbar,
+        .scrollbar-none {
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
+
+        /* Scrollbar suave e visível apenas para a navegação do sidebar */
+        .custom-sidebar-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(13, 35, 46, 0.25) transparent;
+        }
+        .custom-sidebar-scroll::-webkit-scrollbar {
+            width: 5px !important;
+            display: block !important;
+        }
+        .custom-sidebar-scroll::-webkit-scrollbar-track {
+            background: transparent !important;
+        }
+        .custom-sidebar-scroll::-webkit-scrollbar-thumb {
+            background: rgba(13, 35, 46, 0.25) !important;
+            border-radius: 4px !important;
+        }
+        .custom-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(13, 35, 46, 0.45) !important;
+        }
+
+        /* Scrollbar e navegacao horizontal de abas do painel */
+        .custom-tabs-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(13, 35, 46, 0.25) transparent;
+        }
+        .custom-tabs-scroll::-webkit-scrollbar {
+            height: 4px !important;
+            display: block !important;
+        }
+        .custom-tabs-scroll::-webkit-scrollbar-track {
+            background: transparent !important;
+        }
+        .custom-tabs-scroll::-webkit-scrollbar-thumb {
+            background: rgba(13, 35, 46, 0.25) !important;
+            border-radius: 4px !important;
+        }
+        .custom-tabs-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(13, 35, 46, 0.45) !important;
+        }
+    </style>
+
+    <!-- Script síncrono para aplicar estado colapsado antes da renderização -->
+    <script>
+        (function() {
+            try {
+                if (localStorage.getItem('cermam_sidebar_collapsed') === 'true') {
+                    document.documentElement.classList.add('sidebar-collapsed-init');
+                } else {
+                    document.documentElement.classList.remove('sidebar-collapsed-init');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <style data-sidebar-boot-styles>
+    @keyframes cermamSidebarPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.48; }
+    }
+
+    :root {
+        --cermam-notice-bar-h: 0px;
+    }
+
+    html.cermam-notice-bar-dismissed .cermam-notice-bar-fixed {
+        display: none !important;
+    }
+
+    aside.admin-sidebar,
+    aside.avaliador-sidebar,
+    aside.candidato-sidebar {
+        position: fixed;
+        left: 0;
+        top: var(--cermam-notice-bar-h, 0px) !important;
+        height: calc(100vh - var(--cermam-notice-bar-h, 0px)) !important;
+        width: 18rem;
+        background-color: #ffffff;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+    }
+
+    header.admin-topbar,
+    header.avaliador-topbar,
+    header.candidato-topbar {
+        top: var(--cermam-notice-bar-h, 0px) !important;
+    }
+
+    .admin-main-wrapper,
+    .avaliador-main-wrapper,
+    .candidato-main-wrapper {
+        padding-top: var(--cermam-notice-bar-h, 0px);
+    }
+
+    #admin-shell-progress {
+        top: var(--cermam-notice-bar-h, 0px) !important;
+    }
+
+    aside.admin-sidebar.w-20,
+    aside.avaliador-sidebar.w-20,
+    aside.candidato-sidebar.w-20,
+    html.sidebar-collapsed-init aside.admin-sidebar,
+    html.sidebar-collapsed-init aside.avaliador-sidebar,
+    html.sidebar-collapsed-init aside.candidato-sidebar {
+        width: 5rem;
+    }
+
+    /* Oculta visualmente a barra de rolagem apenas no modo minimizado para não comprimir os ícones */
+    aside.admin-sidebar.w-20 .admin-sidebar-scroll,
+    aside.avaliador-sidebar.w-20 .avaliador-sidebar-scroll,
+    aside.candidato-sidebar.w-20 .candidato-sidebar-scroll,
+    html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-scroll,
+    html.sidebar-collapsed-init aside.avaliador-sidebar .avaliador-sidebar-scroll,
+    html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-scroll {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+    aside.admin-sidebar.w-20 .admin-sidebar-scroll::-webkit-scrollbar,
+    aside.avaliador-sidebar.w-20 .avaliador-sidebar-scroll::-webkit-scrollbar,
+    aside.candidato-sidebar.w-20 .candidato-sidebar-scroll::-webkit-scrollbar,
+    html.sidebar-collapsed-init aside.admin-sidebar .admin-sidebar-scroll::-webkit-scrollbar,
+    html.sidebar-collapsed-init aside.avaliador-sidebar .avaliador-sidebar-scroll::-webkit-scrollbar,
+    html.sidebar-collapsed-init aside.candidato-sidebar .candidato-sidebar-scroll::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Skeleton de primeiro carregamento (não aparece em navegação parcial X-Admin-Shell) */
+    .sidebar-boot-skeleton {
+        position: absolute;
+        inset: 0;
+        z-index: 60;
+        background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 180ms ease, visibility 180ms ease;
+    }
+
+    html.sidebar-booting .sidebar-boot-skeleton {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    html.sidebar-booting aside.admin-sidebar > *:not(.sidebar-boot-skeleton),
+    html.sidebar-booting aside.avaliador-sidebar > *:not(.sidebar-boot-skeleton),
+    html.sidebar-booting aside.candidato-sidebar > *:not(.sidebar-boot-skeleton) {
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    .sbs-pulse {
+        background-color: #e6ecef;
+        border-radius: 0.5rem;
+        animation: cermamSidebarPulse 1.4s ease-in-out infinite;
+    }
+    .sbs-pulse-dark {
+        background-color: #d6e2e7;
+        border-radius: 0.75rem;
+        animation: cermamSidebarPulse 1.4s ease-in-out infinite;
+    }
+    .sbs-top {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+    .sbs-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        gap: 0.75rem;
+    }
+    .sbs-logo-wide {
+        height: 2.1rem;
+        width: 8.5rem;
+        border-radius: 0.5rem;
+    }
+    .sbs-logo-mini {
+        display: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.75rem;
+    }
+    .sbs-toggle {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.5rem;
+        flex-shrink: 0;
+    }
+    .sbs-cta-wrap {
+        padding: 0.25rem 1.25rem 0.75rem 1.25rem;
+    }
+    .sbs-cta {
+        width: 100%;
+        height: 2.5rem;
+    }
+    .sbs-nav {
+        padding: 0.5rem 1rem 1.5rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.125rem;
+        overflow: hidden;
+    }
+    .sbs-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+    }
+    .sbs-group-title {
+        height: 0.7rem;
+        width: 5.5rem;
+        margin: 0.25rem 0.75rem;
+        border-radius: 9999px;
+    }
+    .sbs-divider {
+        display: none;
+        height: 1px;
+        background-color: #e6ecef;
+        margin: 0.25rem 0.5rem;
+    }
+    .sbs-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0.75rem;
+    }
+    .sbs-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 0.375rem;
+        flex-shrink: 0;
+    }
+    .sbs-label {
+        height: 0.8rem;
+        border-radius: 0.375rem;
+        flex: 1 1 auto;
+    }
+    .sbs-footer {
+        padding: 0.875rem 1rem;
+        border-top: 1px solid #e6ecef;
+        background-color: #f6f9fa;
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+        flex-shrink: 0;
+    }
+
+    /* Variante minimizada (80px) quando o usuário já estava com a sidebar recolhida */
+    html.sidebar-collapsed-init .sbs-header {
+        padding: 1rem 0.75rem;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    html.sidebar-collapsed-init .sbs-logo-wide {
+        display: none;
+    }
+    html.sidebar-collapsed-init .sbs-logo-mini {
+        display: block;
+    }
+    html.sidebar-collapsed-init .sbs-cta-wrap {
+        padding: 0.25rem 0.75rem 0.75rem 0.75rem;
+        display: flex;
+        justify-content: center;
+    }
+    html.sidebar-collapsed-init .sbs-cta {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+    html.sidebar-collapsed-init .sbs-nav {
+        padding: 0.5rem 0.5rem 1.5rem 0.5rem;
+        gap: 0.75rem;
+        align-items: center;
+    }
+    html.sidebar-collapsed-init .sbs-group {
+        width: 100%;
+        align-items: center;
+    }
+    html.sidebar-collapsed-init .sbs-group-title,
+    html.sidebar-collapsed-init .sbs-label,
+    html.sidebar-collapsed-init .sbs-row-extra {
+        display: none;
+    }
+    html.sidebar-collapsed-init .sbs-divider {
+        display: block;
+        width: 2.5rem;
+    }
+    html.sidebar-collapsed-init .sbs-row {
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        justify-content: center;
+        gap: 0;
+    }
+    html.sidebar-collapsed-init .sbs-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 0.5rem;
+    }
+    html.sidebar-collapsed-init .sbs-footer {
+        padding: 0.5rem;
+        align-items: center;
+    }
+
+    @media print {
+        :root {
+            --cermam-notice-bar-h: 0px;
+        }
+        .sidebar-boot-skeleton,
+        .cermam-notice-bar-fixed {
+            display: none !important;
+        }
+    }
+</style>
+
+
+
+    <!-- Assets Compilados Vite (Tailwind CSS v4 + Alpine.js + Scripts) -->
+    <link rel="stylesheet" href="../../assets/sistema/app.css"><link rel="stylesheet" href="../../assets/sistema/app.css"></head>
+<body 
+    class="bg-background font-body-md text-on-surface antialiased min-h-screen preload"
+    x-data="{
+        sidebarCollapsed: localStorage.getItem('cermam_sidebar_collapsed') === 'true',
+        toggleSidebar() {
+            this.sidebarCollapsed = !this.sidebarCollapsed;
+            localStorage.setItem('cermam_sidebar_collapsed', this.sidebarCollapsed);
+            if (this.sidebarCollapsed) {
+                document.documentElement.classList.add('sidebar-collapsed-init');
+            } else {
+                document.documentElement.classList.remove('sidebar-collapsed-init');
+            }
+        }
+    }"
+    x-init="$nextTick(() => { 
+        document.body.classList.remove('preload');
+        if (!sidebarCollapsed) {
+            document.documentElement.classList.remove('sidebar-collapsed-init');
+        }
+        if (window.__finishSidebarBoot) {
+            window.__finishSidebarBoot();
+        }
+    })"
+>
+            <script data-notice-bar-boot>document.documentElement.style.setProperty('--cermam-notice-bar-h','36px');</script>
+    
+    <div
+        data-cermam-notice-bar
+        data-portal-key="recursos"
+        data-dismissible="true"
+        class="cermam-notice-bar-fixed fixed top-0 left-0 right-0 z-[60] h-[36px] print:hidden"
+        x-data="{
+            sigs: JSON.parse('[\u00229702a1307ba5\u0022,\u0022b9101cc41e4e\u0022]'),
+            storageKey: 'cermam_dismissed_notices_recursos',
+            dismissible: true,
+            fixedTop: true,
+            rotateMs: 12000,
+            speed: 55,
+            dismissed: [],
+            idx: 0,
+            paused: false,
+            timer: null,
+            get visibleSigs() {
+                if (!this.dismissible) return this.sigs;
+                return this.sigs.filter((s) => !this.dismissed.includes(s));
+            },
+            get activeSig() {
+                const list = this.visibleSigs;
+                if (!list.length) return null;
+                return list[this.idx % list.length];
+            },
+            get isVisible() {
+                return this.visibleSigs.length > 0;
+            },
+            syncLayoutHeight() {
+                if (!this.fixedTop) return;
+                document.documentElement.style.setProperty('--cermam-notice-bar-h', this.isVisible ? '36px' : '0px');
+                document.documentElement.classList.toggle('cermam-notice-bar-dismissed', !this.isVisible);
+            },
+            calibrar() {
+                this.$nextTick(() => {
+                    const activeSlide = this.$el.querySelector('[data-notice-sig=\'' + this.activeSig + '\']');
+                    if (!activeSlide) return;
+                    const track = activeSlide.querySelector('.cermam-portal-ticker-track');
+                    const grupo = activeSlide.querySelector('.cermam-portal-ticker-group');
+                    if (!track || !grupo) return;
+                    const largura = grupo.getBoundingClientRect().width;
+                    if (largura > 0) {
+                        const duracao = Math.max(12, largura / this.speed);
+                        track.style.setProperty('--ticker-duration', duracao.toFixed(2) + 's');
+                    }
+                });
+            },
+            reiniciarTimer() {
+                if (this.timer) {
+                    window.clearInterval(this.timer);
+                    this.timer = null;
+                }
+                if (this.visibleSigs.length > 1) {
+                    this.timer = window.setInterval(() => {
+                        if (!this.paused && this.visibleSigs.length > 1) {
+                            this.idx = (this.idx + 1) % this.visibleSigs.length;
+                            this.calibrar();
+                        }
+                    }, this.rotateMs);
+                }
+            },
+            proximo() {
+                if (this.visibleSigs.length <= 1) return;
+                this.idx = (this.idx + 1) % this.visibleSigs.length;
+                this.calibrar();
+                this.reiniciarTimer();
+            },
+            fecharAtual() {
+                if (!this.dismissible || !this.activeSig) return;
+                if (!this.dismissed.includes(this.activeSig)) {
+                    this.dismissed = [...this.dismissed, this.activeSig];
+                    try {
+                        
+                    } catch (e) {}
+                }
+                if (this.visibleSigs.length > 0) {
+                    this.idx = this.idx % this.visibleSigs.length;
+                    this.calibrar();
+                    this.reiniciarTimer();
+                } else {
+                    if (this.timer) {
+                        window.clearInterval(this.timer);
+                        this.timer = null;
+                    }
+                }
+                this.syncLayoutHeight();
+            },
+            init() {
+                if (this.dismissible) {
+                    try {
+                        const raw = null;
+                        const parsed = raw ? JSON.parse(raw) : [];
+                        if (Array.isArray(parsed)) {
+                            this.dismissed = parsed;
+                        }
+                    } catch (e) {}
+                }
+                this.syncLayoutHeight();
+                this.calibrar();
+                this.reiniciarTimer();
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(() => this.calibrar());
+                }
+                window.addEventListener('resize', () => this.calibrar(), { passive: true });
+            }
+        }"
+        x-show="isVisible"
+        @mouseenter="paused = true"
+        @mouseleave="paused = false"
+    >
+                    <section
+                data-notice-sig="9702a1307ba5"
+                data-nivel="importante"
+                aria-label="Aviso — Importante"
+                x-show="activeSig === '9702a1307ba5'"
+                                class="cermam-portal-ticker relative w-full h-[36px] overflow-hidden flex items-center text-[13.5px] font-semibold bg-[#f5b93a] text-[#2a1b00] "
+            >
+                                    <div class="relative z-10 h-full inline-flex items-center gap-1.5 px-3 sm:px-4 shrink-0 text-[11.5px] font-extrabold tracking-[0.08em] uppercase bg-[#1f2d36] text-[#f5b93a]">
+                        <span class="material-symbols-outlined text-[15px] " aria-hidden="true">warning</span>
+                        <span class="hidden sm:inline">Importante</span>
+                        <span class="pointer-events-none absolute top-0 -right-5 w-5 h-full" style="background: linear-gradient(90deg, #f5b93a, transparent);" aria-hidden="true"></span>
+                    </div>
+                
+                <div class="flex-1 min-w-0 overflow-hidden h-full flex items-center">
+                    <div class="cermam-portal-ticker-track" style="--ticker-duration: 39.56s;">
+                                                    <div class="cermam-portal-ticker-group" >
+                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap" >
+                                        <span class="inline-flex items-center gap-2">
+                                                                                            <strong class="font-bold">Lote de Recursos Liberado:</strong>
+                                                                                                                                        <span class="font-medium">Novos protocolos foram atribuídos para análise e parecer técnico no módulo de Recursos Recebidos.</span>
+                                                                                    </span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
+                                    </span>
+                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap"  aria-hidden="true" >
+                                        <span class="inline-flex items-center gap-2">
+                                                                                            <strong class="font-bold">Lote de Recursos Liberado:</strong>
+                                                                                                                                        <span class="font-medium">Novos protocolos foram atribuídos para análise e parecer técnico no módulo de Recursos Recebidos.</span>
+                                                                                    </span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
+                                    </span>
+                                                            </div>
+                                                    <div class="cermam-portal-ticker-group"  aria-hidden="true" >
+                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap"  aria-hidden="true" >
+                                        <span class="inline-flex items-center gap-2">
+                                                                                            <strong class="font-bold">Lote de Recursos Liberado:</strong>
+                                                                                                                                        <span class="font-medium">Novos protocolos foram atribuídos para análise e parecer técnico no módulo de Recursos Recebidos.</span>
+                                                                                    </span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
+                                    </span>
+                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap"  aria-hidden="true" >
+                                        <span class="inline-flex items-center gap-2">
+                                                                                            <strong class="font-bold">Lote de Recursos Liberado:</strong>
+                                                                                                                                        <span class="font-medium">Novos protocolos foram atribuídos para análise e parecer técnico no módulo de Recursos Recebidos.</span>
+                                                                                    </span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
+                                    </span>
+                                                            </div>
+                                            </div>
+                </div>
+
+                                    <div class="relative z-10 h-full inline-flex items-center gap-1.5 pl-2 pr-2.5 sm:pr-3 shrink-0 bg-[#f5b93a] text-[#2a1b00]">
+                        <span class="pointer-events-none absolute top-0 -left-6 w-6 h-full" style="background: linear-gradient(270deg, #f5b93a, transparent);" aria-hidden="true"></span>
+
+                        <button
+                            type="button"
+                            x-show="visibleSigs.length > 1"
+                            x-cloak
+                            @click="proximo()"
+                            class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold opacity-80 hover:opacity-100 hover:bg-black/10 transition-all cursor-pointer tabular-nums"
+                            title="Alternar para o próximo aviso"
+                            aria-label="Alternar para o próximo aviso"
+                        >
+                            <span x-text="((idx % visibleSigs.length) + 1) + '/' + visibleSigs.length"></span>
+                        </button>
+
+                        <span class="w-px h-3.5 bg-current opacity-30" aria-hidden="true"></span>
+
+                        <button
+                            type="button"
+                            @click="fecharAtual()"
+                            data-notice-close
+                            class="inline-flex items-center justify-center w-6 h-6 rounded hover:bg-black/10 opacity-85 hover:opacity-100 transition-all cursor-pointer"
+                            title="Fechar aviso"
+                            aria-label="Fechar aviso"
+                        >
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                        </button>
+                    </div>
+                            </section>
+                    <section
+                data-notice-sig="b9101cc41e4e"
+                data-nivel="normal"
+                aria-label="Aviso do portal"
+                x-show="activeSig === 'b9101cc41e4e'"
+                 x-cloak                 class="cermam-portal-ticker relative w-full h-[36px] overflow-hidden flex items-center text-[13.5px] font-semibold bg-[#a6c544] text-[#0c1f29] "
+            >
+                
+                <div class="flex-1 min-w-0 overflow-hidden h-full flex items-center">
+                    <div class="cermam-portal-ticker-track" style="--ticker-duration: 38.69s;">
+                                                    <div class="cermam-portal-ticker-group" >
+                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap" >
+                                        <span class="inline-flex items-center gap-2">
+                                                                                            <strong class="font-bold">Sigilo Pré-Publicação:</strong>
+                                                                                                                                        <span class="font-medium">Decisões registradas como Julgado somente ficam visíveis ao candidato após publicação pela gestão.</span>
+                                                                                    </span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#0c1f29]/50" aria-hidden="true"></span>
+                                    </span>
+                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap"  aria-hidden="true" >
+                                        <span class="inline-flex items-center gap-2">
+                                                                                            <strong class="font-bold">Sigilo Pré-Publicação:</strong>
+                                                                                                                                        <span class="font-medium">Decisões registradas como Julgado somente ficam visíveis ao candidato após publicação pela gestão.</span>
+                                                                                    </span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#0c1f29]/50" aria-hidden="true"></span>
+                                    </span>
+                                                            </div>
+                                                    <div class="cermam-portal-ticker-group"  aria-hidden="true" >
+                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap"  aria-hidden="true" >
+                                        <span class="inline-flex items-center gap-2">
+                                                                                            <strong class="font-bold">Sigilo Pré-Publicação:</strong>
+                                                                                                                                        <span class="font-medium">Decisões registradas como Julgado somente ficam visíveis ao candidato após publicação pela gestão.</span>
+                                                                                    </span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#0c1f29]/50" aria-hidden="true"></span>
+                                    </span>
+                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap"  aria-hidden="true" >
+                                        <span class="inline-flex items-center gap-2">
+                                                                                            <strong class="font-bold">Sigilo Pré-Publicação:</strong>
+                                                                                                                                        <span class="font-medium">Decisões registradas como Julgado somente ficam visíveis ao candidato após publicação pela gestão.</span>
+                                                                                    </span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#0c1f29]/50" aria-hidden="true"></span>
+                                    </span>
+                                                            </div>
+                                            </div>
+                </div>
+
+                                    <div class="relative z-10 h-full inline-flex items-center gap-1.5 pl-2 pr-2.5 sm:pr-3 shrink-0 bg-[#a6c544] text-[#0c1f29]">
+                        <span class="pointer-events-none absolute top-0 -left-6 w-6 h-full" style="background: linear-gradient(270deg, #a6c544, transparent);" aria-hidden="true"></span>
+
+                        <button
+                            type="button"
+                            x-show="visibleSigs.length > 1"
+                            x-cloak
+                            @click="proximo()"
+                            class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold opacity-80 hover:opacity-100 hover:bg-black/10 transition-all cursor-pointer tabular-nums"
+                            title="Alternar para o próximo aviso"
+                            aria-label="Alternar para o próximo aviso"
+                        >
+                            <span x-text="((idx % visibleSigs.length) + 1) + '/' + visibleSigs.length"></span>
+                        </button>
+
+                        <span class="w-px h-3.5 bg-current opacity-30" aria-hidden="true"></span>
+
+                        <button
+                            type="button"
+                            @click="fecharAtual()"
+                            data-notice-close
+                            class="inline-flex items-center justify-center w-6 h-6 rounded hover:bg-black/10 opacity-85 hover:opacity-100 transition-all cursor-pointer"
+                            title="Fechar aviso"
+                            aria-label="Fechar aviso"
+                        >
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                        </button>
+                    </div>
+                            </section>
+            </div>
+    
+    <div id="admin-shell-progress" class="fixed top-0 left-0 h-[2px] w-0 bg-primary z-[9999] opacity-0 transition-all duration-200 pointer-events-none"></div>
+
+    <aside 
+    class="admin-sidebar w-72 fixed left-0 top-0 h-screen bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-hidden transition-all duration-300 ease-in-out"
+    :class="sidebarCollapsed ? 'w-20' : 'w-72'"
+>
+    <div class="flex flex-col flex-1 min-h-0">
+        
+        
+        <div 
+            class="admin-sidebar-header py-4 px-5 justify-between bg-surface-container-lowest flex items-center transition-all duration-300" 
+            :class="sidebarCollapsed ? 'px-3 justify-center flex-col gap-2' : 'px-5 justify-between'"
+        >
+            
+            <div x-show="!sidebarCollapsed" x-cloak class="flex items-center gap-3 overflow-hidden flex-1 min-w-0 pr-1">
+                                    <div class="w-11 h-11 rounded-xl bg-institutional-dark flex items-center justify-center text-on-primary font-headline-md font-bold tracking-wider shadow-sm shrink-0">
+                        S
+                    </div>
+                    <div class="flex flex-col overflow-hidden whitespace-nowrap">
+                        <span class="font-headline-md text-title-lg tracking-tight text-institutional-dark font-bold leading-tight">Sistema de Gestão</span>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant font-medium leading-none">Ambiente Administrativo</span>
+                    </div>
+                            </div>
+
+            
+            <div x-show="sidebarCollapsed" x-cloak class="flex items-center justify-center">
+                                    <div class="w-11 h-11 rounded-xl bg-surface-container-low flex items-center justify-center p-1.5 shadow-sm border border-surface-container-high shrink-0 overflow-hidden">
+                        <img src="http://favicon.svg" alt="Sistema de Gestão" class="w-8 h-8 object-contain">
+                    </div>
+                            </div>
+
+            
+            <button 
+                @click="toggleSidebar()" 
+                type="button" 
+                class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors shrink-0 cursor-pointer"
+                :title="sidebarCollapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'"
+            >
+                <span class="material-symbols-outlined text-[22px]">menu</span>
+            </button>
+        </div>
+
+        
+        
+        
+        <div 
+            id="admin-sidebar-scroll-container"
+            class="admin-sidebar-scroll flex-1 min-h-0 overflow-y-auto py-2 px-4 space-y-5 transition-all duration-300 custom-sidebar-scroll pb-6" 
+            :class="sidebarCollapsed ? '!px-2 no-scrollbar' : 'px-4'"
+            x-init="$nextTick(() => {
+                const container = $el;
+                const activeEl = container.querySelector('[data-sidebar-active=\'true\']');
+                if (activeEl) {
+                    const cTop = container.scrollTop;
+                    const cHeight = container.clientHeight;
+                    const elTop = activeEl.offsetTop;
+                    const elHeight = activeEl.offsetHeight;
+                    if (elTop < cTop || (elTop + elHeight) > (cTop + cHeight)) {
+                        container.scrollTop = Math.max(0, elTop - (cHeight / 2) + (elHeight / 2));
+                    }
+                }
+            })"
+        >
+            <nav class="space-y-4">
+                                    <div class="space-y-1">
+                        <div x-show="!sidebarCollapsed" x-cloak class="px-3 py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold whitespace-nowrap overflow-hidden transition-all duration-300">
+                            Recursos
+                        </div>
+                        <div x-show="sidebarCollapsed" x-cloak class="my-2 border-t border-surface-container-high mx-2"></div>
+                                                <a
+                            href="recursos-fila.html"
+                             data-sidebar-active="true"                             data-shell-skeleton="admin-recursos"
+                            class="w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors font-label-md text-label-md bg-secondary-container text-on-secondary-container font-semibold"
+                            :class="sidebarCollapsed ? '!justify-center !p-2.5 !mx-auto !w-10 !h-10 !gap-0' : 'w-full gap-3 px-3 py-2'"
+                            :title="sidebarCollapsed ? 'Recursos Recebidos' : ''"
+                        >
+                            <span class="material-symbols-outlined text-[20px] shrink-0">gavel</span>
+                            <span x-show="!sidebarCollapsed" x-cloak class="whitespace-nowrap transition-all duration-300">Recursos Recebidos</span>
+                        </a>
+                        <template data-shell-skeleton="admin-recursos"><div class="flex flex-col w-full space-y-4 animate-pulse motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Carregando Recursos..."><span class="sr-only">Carregando Recursos...</span><div class="h-7 w-56 rounded-lg bg-surface-container-high/80"></div><div class="h-56 rounded-2xl bg-white border border-surface-container-high/80" aria-hidden="true"></div></div></template>
+                    </div>
+                            </nav>
+        </div>
+    </div>
+
+    
+    <div class="admin-sidebar-footer p-4 transition-all duration-300 bg-surface-container-low flex flex-col gap-1 shrink-0 border-t border-surface-container-high/80 z-20 shadow-[0_-2px_6px_rgba(0,0,0,0.03)]" :class="sidebarCollapsed ? '!p-2 !items-center' : 'p-4'">
+        
+        
+        <a 
+            class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" 
+            :class="sidebarCollapsed ? '!w-10 !h-10 !justify-center !p-0 !gap-0' : 'w-full gap-3 px-3 py-2'"
+            href="#portal-publico-demo"
+            target="_blank"
+            :title="sidebarCollapsed ? 'Ir para site' : ''"
+        >
+            <span class="material-symbols-outlined text-[20px] shrink-0">public</span>
+            <span x-show="!sidebarCollapsed" x-cloak class="whitespace-nowrap transition-all duration-300">Ir para site</span>
+        </a>
+
+        <form method="POST" action="#" class="m-0 p-0 w-full" :class="sidebarCollapsed ? '!w-10' : 'w-full'">
+                        <button 
+                type="submit" 
+                class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors font-label-md text-label-md text-left cursor-pointer"
+                :class="sidebarCollapsed ? '!w-10 !h-10 !justify-center !p-0 !gap-0' : 'w-full gap-3 px-3 py-2'"
+                :title="sidebarCollapsed ? 'Sair' : ''"
+            >
+                <span class="material-symbols-outlined text-[20px] shrink-0">logout</span>
+                <span x-show="!sidebarCollapsed" x-cloak class="whitespace-nowrap transition-all duration-300">Sair</span>
+            </button>
+        </form>
+    </div>
+
+    <div id="sidebar-boot-skeleton" class="sidebar-boot-skeleton" aria-hidden="true">
+    <div class="sbs-top">
+        <div class="sbs-header">
+            <div class="sbs-pulse sbs-logo-wide"></div>
+            <div class="sbs-pulse sbs-logo-mini"></div>
+            <div class="sbs-pulse sbs-toggle"></div>
+        </div>
+
+        <div class="sbs-cta-wrap">
+            <div class="sbs-pulse-dark sbs-cta"></div>
+        </div>
+
+        <div class="sbs-nav">
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 4.75rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 7.5rem;"></div>
+                </div>
+            </div>
+
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 7.5rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 9.5rem;"></div>
+                </div>
+                <div class="sbs-row sbs-row-extra">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 6rem;"></div>
+                </div>
+                <div class="sbs-row sbs-row-extra">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 10.25rem;"></div>
+                </div>
+                <div class="sbs-row sbs-row-extra">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 7.75rem;"></div>
+                </div>
+            </div>
+
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 6.75rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 6.75rem;"></div>
+                </div>
+            </div>
+
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 6.25rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 8rem;"></div>
+                </div>
+            </div>
+
+            <div class="sbs-group">
+                <div class="sbs-pulse sbs-group-title" style="width: 5.5rem;"></div>
+                <div class="sbs-divider"></div>
+                <div class="sbs-row">
+                    <div class="sbs-pulse sbs-icon"></div>
+                    <div class="sbs-pulse sbs-label" style="max-width: 7.25rem;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sbs-footer">
+        <div class="sbs-row">
+            <div class="sbs-pulse sbs-icon"></div>
+            <div class="sbs-pulse sbs-label" style="max-width: 5rem;"></div>
+        </div>
+        <div class="sbs-row">
+            <div class="sbs-pulse sbs-icon"></div>
+            <div class="sbs-pulse sbs-label" style="max-width: 6.25rem;"></div>
+        </div>
+        <div class="sbs-row">
+            <div class="sbs-pulse sbs-icon"></div>
+            <div class="sbs-pulse sbs-label" style="max-width: 3.5rem;"></div>
+        </div>
+    </div>
+</div>
+</aside>
+
+    <div 
+        class="admin-main-wrapper pl-72 transition-all duration-300 ease-in-out flex flex-col min-h-screen"
+        :class="sidebarCollapsed ? 'pl-20' : 'pl-72'"
+    >
+        <!-- Header Superior Stitch Oficial com Posição Dinâmica (Fundo Branco) -->
+<header 
+    class="admin-topbar left-72 fixed top-0 right-0 h-16 bg-white border-b border-surface-container-high/80 shadow-[0_1px_8px_rgba(0,0,0,0.03)] z-40 flex items-center justify-between px-8 transition-all duration-300 ease-in-out"
+    :class="sidebarCollapsed ? 'left-20' : 'left-72'"
+>
+    <div class="flex items-center">
+        <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 pointer-events-none">search</span>
+            <input 
+                type="text" 
+                placeholder="Buscar no painel..." 
+                class="bg-white border border-surface-container-high text-on-surface font-body-md text-label-md rounded-lg pl-9 pr-4 py-1.5 focus:outline-none focus:ring-1 focus:ring-status-open focus:border-status-open w-72 transition-all shadow-sm"
+            >
+        </div>
+    </div>
+
+    <div class="flex items-center gap-5">
+        <div class="flex items-center gap-1">
+            <!-- Dropdown do Sininho de Notificações -->
+            <div class="relative flex items-center" x-data="{ openNotifications: false }" @click.outside="openNotifications = false">
+                <button 
+                    @click="openNotifications = !openNotifications"
+                    class="relative w-9 h-9 inline-flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer focus:outline-none" 
+                    type="button" 
+                    title="Notificações"
+                >
+                    <span class="material-symbols-outlined text-[20px] leading-none">notifications</span>
+                                    </button>
+
+                <!-- Painel de Notificações -->
+                <div 
+                    x-show="openNotifications" 
+                    x-cloak 
+                    x-transition:enter="transition ease-out duration-150"
+                    x-transition:enter-start="transform opacity-0 scale-95"
+                    x-transition:enter-end="transform opacity-100 scale-100"
+                    x-transition:leave="transition ease-in duration-100"
+                    x-transition:leave-start="transform opacity-100 scale-100"
+                    x-transition:leave-end="transform opacity-0 scale-95"
+                    class="absolute right-0 top-full mt-2 w-80 sm:w-96 rounded-2xl bg-white shadow-xl border border-surface-container-high z-50 overflow-hidden divide-y divide-surface-container-high/60"
+                >
+                    <!-- Cabeçalho do Dropdown -->
+                    <div class="px-4 py-3 bg-slate-50/80 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-on-surface uppercase tracking-wider">Notificações</span>
+                                                    </div>
+                                            </div>
+
+                    <!-- Lista de Notificações Recentes -->
+                    <div class="max-h-80 overflow-y-auto divide-y divide-surface-container-high/40">
+                                                    <div class="p-6 text-center">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2">
+                                    <span class="material-symbols-outlined text-xl">notifications_none</span>
+                                </div>
+                                <p class="text-xs font-medium text-on-surface-variant">
+                                    Nenhuma notificação no momento.
+                                </p>
+                            </div>
+                                            </div>
+
+                                    </div>
+            </div>
+
+                            <a 
+                    href="https://manual.cermam.com.br/avaliador/" 
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors" 
+                    title="Manual do Avaliador"
+                    aria-label="Manual do Avaliador"
+                >
+                    <span class="material-symbols-outlined text-[20px] leading-none">help_outline</span>
+                </a>
+                    </div>
+
+        <!-- Identificação do Administrador e Menu Dropdown (Padrão Candidato) -->
+                <div class="relative pl-3 border-l border-surface-container-high" x-data="{ open: false }" @click.outside="open = false">
+            <button 
+                @click="open = !open" 
+                type="button" 
+                class="flex items-center gap-3 text-left focus:outline-none group cursor-pointer"
+            >
+                <div class="hidden sm:flex flex-col text-right">
+                    <span class="font-label-md text-label-md font-semibold text-on-surface leading-tight group-hover:text-institutional-dark transition-colors">
+                        Dra. Patrícia Almeida Co...
+                    </span>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant leading-none mt-0.5">
+                        Analista de Recursos
+                    </span>
+                </div>
+                
+                <div class="w-9 h-9 rounded-full bg-institutional-dark text-on-primary flex items-center justify-center font-bold text-sm shadow-xs group-hover:bg-primary transition-colors">
+                    D
+                </div>
+            </button>
+
+            <!-- Menu Dropdown -->
+            <div 
+                x-show="open" 
+                x-cloak 
+                x-transition:enter="transition ease-out duration-100"
+                x-transition:enter-start="transform opacity-0 scale-95"
+                x-transition:enter-end="transform opacity-100 scale-100"
+                x-transition:leave="transition ease-in duration-75"
+                x-transition:leave-start="transform opacity-100 scale-100"
+                x-transition:leave-end="transform opacity-0 scale-95"
+                class="absolute right-0 mt-2 w-56 rounded-xl bg-white shadow-lg border border-surface-container-high py-1.5 z-50 divide-y divide-surface-container-high/60"
+            >
+                <div class="px-4 py-2.5">
+                    <p class="text-xs font-semibold text-on-surface truncate">Dra. Patrícia Almeida Costa</p>
+                    <p class="text-[11px] text-on-surface-variant truncate font-mono">analista.recursos@areman.exemplo.br</p>
+                </div>
+
+                
+                <div class="py-1">
+                    <form action="#" method="POST">
+                                                <button type="submit" class="flex items-center gap-2.5 w-full px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors text-left cursor-pointer">
+                            <span class="material-symbols-outlined text-[18px]">logout</span>
+                            <span>Sair</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+        <main id="admin-main-content" data-demo-shell-main data-shell-scope="/admin" data-shell-sidebar="aside.admin-sidebar" class="w-full pt-20 sm:pt-24 bg-background px-margin-desktop pb-12 flex-1">
+                            <div
+    class="flex flex-col w-full"
+    x-data="adminRecursosTabs({
+        abaInicial: 'recebidos',
+        titulos: JSON.parse('{\u0022recebidos\u0022:\u0022Recursos Recebidos \\u2014 Painel Administrativo\u0022}')    })"
+>
+    <div x-data="{ modalAjudaRecursosAberto: false }">
+    <div class="relative flex flex-col gap-4 sm:gap-5 mb-6">
+    
+            <nav class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant pt-1 sm:pt-1.5 pb-0.5">
+                            
+                
+                                    <span class="hover:text-on-surface transition-colors">Análise e Resultados</span>
+                                            
+                                    <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                
+                                    <span class="text-institutional-dark font-semibold">Recursos Administrativos</span>
+                                    </nav>
+    
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+            <div class="flex items-center gap-3 flex-wrap">
+                <h1 class="font-headline-lg text-headline-lg font-bold text-institutional-dark tracking-tight">
+                    Recursos Administrativos
+                </h1>
+                            </div>
+                            <p class="font-body-md text-label-md text-on-surface-variant max-w-3xl">
+                    Protocolos de recurso atribuídos a você para análise.
+                </p>
+                    </div>
+
+            </div>
+</div>
+
+
+    
+    <nav class="w-full bg-surface-container-lowest rounded-2xl shadow-xs border border-surface-container-high/80 p-1.5 flex items-center gap-1.5 mb-6 overflow-x-auto custom-tabs-scroll" aria-label="Seções de Recursos Administrativos" role="tablist">
+                                                <a
+                    href="recursos-fila.html"
+                    role="tab"
+                    data-no-shell-nav
+                    :aria-selected="abaAtiva === 'recebidos' ? 'true' : 'false'"
+                    :aria-current="abaAtiva === 'recebidos' ? 'page' : null"
+                    @click.prevent="trocarAba('recebidos', 'recursos-fila.html')"
+                    :class="abaAtiva === 'recebidos' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'"
+                    class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-md text-xs font-bold transition-all shrink-0 cursor-pointer"
+                >
+                    <span class="material-symbols-outlined text-[18px]">inbox</span>
+                    <span>Recursos Recebidos</span>
+                </a>
+                        </nav>
+
+    </div>
+
+
+
+
+    
+    <div class="relative w-full">
+        <div
+            x-show="carregandoAba"
+            x-cloak
+            class="w-full"
+            role="status"
+            aria-live="polite"
+            aria-label="Carregando conteúdo da aba de recursos..."
+        >
+            <span class="sr-only">Carregando recursos...</span>
+
+            
+            <div x-show="abaAtiva === 'recebidos'">
+                <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 mb-6">
+                                            <div class="p-4 rounded-2xl bg-white border border-surface-container-high/80 shadow-xs animate-pulse motion-reduce:animate-none flex items-center gap-3" aria-hidden="true">
+                            <div class="w-10 h-10 rounded-xl bg-surface-container-high/70 shrink-0"></div>
+                            <div class="space-y-1.5 flex-1 min-w-0">
+                                <div class="h-2.5 bg-surface-container-high/60 rounded w-4/5"></div>
+                                <div class="h-5 bg-surface-container-high/80 rounded w-10"></div>
+                            </div>
+                        </div>
+                                            <div class="p-4 rounded-2xl bg-white border border-surface-container-high/80 shadow-xs animate-pulse motion-reduce:animate-none flex items-center gap-3" aria-hidden="true">
+                            <div class="w-10 h-10 rounded-xl bg-surface-container-high/70 shrink-0"></div>
+                            <div class="space-y-1.5 flex-1 min-w-0">
+                                <div class="h-2.5 bg-surface-container-high/60 rounded w-4/5"></div>
+                                <div class="h-5 bg-surface-container-high/80 rounded w-10"></div>
+                            </div>
+                        </div>
+                                            <div class="p-4 rounded-2xl bg-white border border-surface-container-high/80 shadow-xs animate-pulse motion-reduce:animate-none flex items-center gap-3" aria-hidden="true">
+                            <div class="w-10 h-10 rounded-xl bg-surface-container-high/70 shrink-0"></div>
+                            <div class="space-y-1.5 flex-1 min-w-0">
+                                <div class="h-2.5 bg-surface-container-high/60 rounded w-4/5"></div>
+                                <div class="h-5 bg-surface-container-high/80 rounded w-10"></div>
+                            </div>
+                        </div>
+                                            <div class="p-4 rounded-2xl bg-white border border-surface-container-high/80 shadow-xs animate-pulse motion-reduce:animate-none flex items-center gap-3" aria-hidden="true">
+                            <div class="w-10 h-10 rounded-xl bg-surface-container-high/70 shrink-0"></div>
+                            <div class="space-y-1.5 flex-1 min-w-0">
+                                <div class="h-2.5 bg-surface-container-high/60 rounded w-4/5"></div>
+                                <div class="h-5 bg-surface-container-high/80 rounded w-10"></div>
+                            </div>
+                        </div>
+                                            <div class="p-4 rounded-2xl bg-white border border-surface-container-high/80 shadow-xs animate-pulse motion-reduce:animate-none flex items-center gap-3" aria-hidden="true">
+                            <div class="w-10 h-10 rounded-xl bg-surface-container-high/70 shrink-0"></div>
+                            <div class="space-y-1.5 flex-1 min-w-0">
+                                <div class="h-2.5 bg-surface-container-high/60 rounded w-4/5"></div>
+                                <div class="h-5 bg-surface-container-high/80 rounded w-10"></div>
+                            </div>
+                        </div>
+                                            <div class="p-4 rounded-2xl bg-white border border-surface-container-high/80 shadow-xs animate-pulse motion-reduce:animate-none flex items-center gap-3" aria-hidden="true">
+                            <div class="w-10 h-10 rounded-xl bg-surface-container-high/70 shrink-0"></div>
+                            <div class="space-y-1.5 flex-1 min-w-0">
+                                <div class="h-2.5 bg-surface-container-high/60 rounded w-4/5"></div>
+                                <div class="h-5 bg-surface-container-high/80 rounded w-10"></div>
+                            </div>
+                        </div>
+                                    </div>
+                <div class="bg-white rounded-2xl p-4 border border-surface-container-high/80 shadow-xs mb-5 animate-pulse motion-reduce:animate-none" aria-hidden="true">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div class="h-9 bg-surface-container-high/70 rounded-xl sm:col-span-2"></div>
+            <div class="h-9 bg-surface-container-high/60 rounded-xl"></div>
+            <div class="h-9 bg-surface-container-high/80 rounded-xl"></div>
+        </div>
+    </div>
+                <div class="bg-white rounded-2xl border border-surface-container-high/80 shadow-xs overflow-hidden animate-pulse motion-reduce:animate-none" role="status" aria-live="polite">
+        <span class="sr-only">Carregando registros...</span>
+        <div class="px-5 py-3.5 border-b border-surface-container-high/60 flex items-center justify-between gap-4">
+            <div class="h-4 bg-surface-container-high/80 rounded w-40"></div>
+            <div class="h-7 bg-surface-container-high/60 rounded-lg w-24"></div>
+        </div>
+        <div class="divide-y divide-surface-container-high/50">
+                            <div class="p-4 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="h-3.5 bg-surface-container-high/80 rounded w-2/3"></div>
+                        <div class="h-2.5 bg-surface-container-high/50 rounded w-1/3"></div>
+                    </div>
+                    <div class="h-6 bg-surface-container-high/70 rounded-full w-20"></div>
+                </div>
+                            <div class="p-4 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="h-3.5 bg-surface-container-high/80 rounded w-2/3"></div>
+                        <div class="h-2.5 bg-surface-container-high/50 rounded w-1/3"></div>
+                    </div>
+                    <div class="h-6 bg-surface-container-high/70 rounded-full w-20"></div>
+                </div>
+                            <div class="p-4 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="h-3.5 bg-surface-container-high/80 rounded w-2/3"></div>
+                        <div class="h-2.5 bg-surface-container-high/50 rounded w-1/3"></div>
+                    </div>
+                    <div class="h-6 bg-surface-container-high/70 rounded-full w-20"></div>
+                </div>
+                    </div>
+    </div>
+            </div>
+
+            
+            <div x-show="abaAtiva !== 'recebidos'">
+                <div class="bg-white rounded-2xl p-4 border border-surface-container-high/80 shadow-xs mb-5 animate-pulse motion-reduce:animate-none" aria-hidden="true">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div class="h-9 bg-surface-container-high/70 rounded-xl sm:col-span-2"></div>
+            <div class="h-9 bg-surface-container-high/60 rounded-xl"></div>
+            <div class="h-9 bg-surface-container-high/80 rounded-xl"></div>
+        </div>
+    </div>
+                <div class="bg-white rounded-2xl border border-surface-container-high/80 shadow-xs overflow-hidden animate-pulse motion-reduce:animate-none" role="status" aria-live="polite">
+        <span class="sr-only">Carregando registros...</span>
+        <div class="px-5 py-3.5 border-b border-surface-container-high/60 flex items-center justify-between gap-4">
+            <div class="h-4 bg-surface-container-high/80 rounded w-40"></div>
+            <div class="h-7 bg-surface-container-high/60 rounded-lg w-24"></div>
+        </div>
+        <div class="divide-y divide-surface-container-high/50">
+                            <div class="p-4 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="h-3.5 bg-surface-container-high/80 rounded w-2/3"></div>
+                        <div class="h-2.5 bg-surface-container-high/50 rounded w-1/3"></div>
+                    </div>
+                    <div class="h-6 bg-surface-container-high/70 rounded-full w-20"></div>
+                </div>
+                            <div class="p-4 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="h-3.5 bg-surface-container-high/80 rounded w-2/3"></div>
+                        <div class="h-2.5 bg-surface-container-high/50 rounded w-1/3"></div>
+                    </div>
+                    <div class="h-6 bg-surface-container-high/70 rounded-full w-20"></div>
+                </div>
+                            <div class="p-4 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="h-3.5 bg-surface-container-high/80 rounded w-2/3"></div>
+                        <div class="h-2.5 bg-surface-container-high/50 rounded w-1/3"></div>
+                    </div>
+                    <div class="h-6 bg-surface-container-high/70 rounded-full w-20"></div>
+                </div>
+                    </div>
+    </div>
+            </div>
+        </div>
+
+        <div
+            x-ref="abaConteudo"
+            id="recursos-tab-body"
+            x-show="!carregandoAba"
+        >
+            <div
+    class="flex flex-col w-full"
+    x-data="{
+        mais: false,
+        statusAtivo: &quot;&quot;,
+        analistasDisponiveis: [],
+        modalAtribuicaoAberto: false,
+        enviandoAtribuicao: false,
+        encerrandoId: null,
+        encerrarAbertoId: null,
+        motivoEncerramento: '',
+        mensagemSucesso: '',
+        mensagemErro: '',
+        recursoAtribuicao: {
+            uuid: '',
+            protocolo: '',
+            candidato: '',
+            assunto: '',
+            action_atribuir: '',
+            lock_version: 0,
+            exige_comissao_distinta: false,
+            impedidos: [],
+            atribuicoes: []
+        },
+        formAtribuicao: {
+            user_id: '',
+            papel: 'RELATOR',
+            pode_decidir: false,
+            motivo: ''
+        },
+        abrirModalAtribuicao(dados) {
+            this.recursoAtribuicao = {
+                uuid: dados.uuid || '',
+                protocolo: dados.protocolo || '',
+                candidato: dados.candidato || '',
+                assunto: dados.assunto || '',
+                action_atribuir: dados.action_atribuir || '',
+                lock_version: Number(dados.lock_version || 0),
+                exige_comissao_distinta: Boolean(dados.exige_comissao_distinta),
+                impedidos: Array.isArray(dados.impedidos) ? dados.impedidos.map(Number) : [],
+                atribuicoes: Array.isArray(dados.atribuicoes) ? dados.atribuicoes : []
+            };
+            this.formAtribuicao = {
+                user_id: '',
+                papel: 'RELATOR',
+                pode_decidir: false,
+                motivo: ''
+            };
+            this.encerrarAbertoId = null;
+            this.motivoEncerramento = '';
+            this.mensagemSucesso = '';
+            this.mensagemErro = '';
+            this.modalAtribuicaoAberto = true;
+        },
+        fecharModalAtribuicao() {
+            this.modalAtribuicaoAberto = false;
+            this.encerrarAbertoId = null;
+            this.motivoEncerramento = '';
+        },
+        temRelatorAtivo() {
+            return this.recursoAtribuicao.atribuicoes.some((a) => a.papel === 'RELATOR');
+        },
+        analistasElegiveis() {
+            const jaAtribuidos = new Set(this.recursoAtribuicao.atribuicoes.map((a) => Number(a.user_id)));
+            return this.analistasDisponiveis.filter((u) => !jaAtribuidos.has(Number(u.id)));
+        },
+        analistaImpedido(userId) {
+            return this.recursoAtribuicao.impedidos.includes(Number(userId));
+        },
+        recarregarTabelaParcial() {
+            const container = this.$refs.tabelaContainer;
+            if (container && typeof window.cermamLoadPartial === 'function') {
+                window.cermamLoadPartial(container, window.location.href, 'table');
+            }
+        },
+        async salvarAtribuicao() {
+            if (this.enviandoAtribuicao || !this.recursoAtribuicao.action_atribuir) return;
+            this.enviandoAtribuicao = true;
+            this.mensagemSucesso = '';
+            this.mensagemErro = '';
+
+            try {
+                const payload = new FormData();
+                payload.append('_token', 'yvttO8Rws34QCjgcclaQofpr9HOmi3PBEmla4OWU');
+                payload.append('user_id', this.formAtribuicao.user_id);
+                payload.append('papel', this.formAtribuicao.papel);
+                if (this.formAtribuicao.pode_decidir) {
+                    payload.append('pode_decidir', '1');
+                }
+                payload.append('motivo', this.formAtribuicao.motivo || '');
+                payload.append('lock_version', String(this.recursoAtribuicao.lock_version));
+
+                const res = await window.__aremanDemoFetch(this.recursoAtribuicao.action_atribuir, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': 'yvttO8Rws34QCjgcclaQofpr9HOmi3PBEmla4OWU'
+                    },
+                    body: payload,
+                    credentials: 'same-origin'
+                });
+
+                const data = await res.json().catch(() => null);
+                if (!res.ok || !data || !data.ok) {
+                    const primeiroErro = data && data.errors
+                        ? Object.values(data.errors).flat()[0]
+                        : (data && data.message ? data.message : 'Não foi possível concluir a atribuição.');
+                    this.mensagemErro = primeiroErro;
+                    return;
+                }
+
+                this.recursoAtribuicao.lock_version = Number(data.lock_version);
+                this.recursoAtribuicao.atribuicoes = Array.isArray(data.atribuicoes) ? data.atribuicoes : [];
+                this.formAtribuicao = {
+                    user_id: '',
+                    papel: this.recursoAtribuicao.exige_comissao_distinta ? 'MEMBRO' : 'RELATOR',
+                    pode_decidir: false,
+                    motivo: ''
+                };
+                this.mensagemSucesso = data.mensagem || 'Recurso atribuído com sucesso.';
+                this.recarregarTabelaParcial();
+            } catch (_) {
+                this.mensagemErro = 'Falha de comunicação ao atribuir o recurso. Tente novamente.';
+            } finally {
+                this.enviandoAtribuicao = false;
+            }
+        },
+        async confirmarEncerramento(atribuicao) {
+            if (this.encerrandoId !== null || !atribuicao.encerrar_url) return;
+            this.encerrandoId = atribuicao.id;
+            this.mensagemSucesso = '';
+            this.mensagemErro = '';
+
+            try {
+                const payload = new FormData();
+                payload.append('_token', 'yvttO8Rws34QCjgcclaQofpr9HOmi3PBEmla4OWU');
+                payload.append('motivo_encerramento', this.motivoEncerramento || '');
+                payload.append('lock_version', String(this.recursoAtribuicao.lock_version));
+
+                const res = await window.__aremanDemoFetch(atribuicao.encerrar_url, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': 'yvttO8Rws34QCjgcclaQofpr9HOmi3PBEmla4OWU'
+                    },
+                    body: payload,
+                    credentials: 'same-origin'
+                });
+
+                const data = await res.json().catch(() => null);
+                if (!res.ok || !data || !data.ok) {
+                    const primeiroErro = data && data.errors
+                        ? Object.values(data.errors).flat()[0]
+                        : (data && data.message ? data.message : 'Não foi possível encerrar a atribuição.');
+                    this.mensagemErro = primeiroErro;
+                    return;
+                }
+
+                this.recursoAtribuicao.lock_version = Number(data.lock_version);
+                this.recursoAtribuicao.atribuicoes = Array.isArray(data.atribuicoes) ? data.atribuicoes : [];
+                this.encerrarAbertoId = null;
+                this.motivoEncerramento = '';
+                this.mensagemSucesso = data.mensagem || 'Atribuição encerrada.';
+                this.recarregarTabelaParcial();
+            } catch (_) {
+                this.mensagemErro = 'Falha de comunicação ao encerrar a atribuição. Tente novamente.';
+            } finally {
+                this.encerrandoId = null;
+            }
+        },
+        filtrarPorStatus(status) {
+            const proximo = this.statusAtivo === status ? '' : status;
+            this.statusAtivo = proximo;
+
+            const inputStatus = document.getElementById('f-status');
+            if (inputStatus) {
+                inputStatus.value = proximo;
+                inputStatus.closest('[data-multi-select]')?.dispatchEvent(new CustomEvent('cermam:multiselect-sync', { detail: { value: proximo } }));
+            }
+
+            const form = this.$refs.formFiltros;
+            const container = this.$refs.tabelaContainer;
+            if (form && container && typeof window.cermamLoadPartial === 'function') {
+                const url = new URL(form.getAttribute('action') || window.location.href, window.location.href);
+                url.search = '';
+                const fd = new FormData(form);
+                for (const [k, v] of fd.entries()) {
+                    const val = String(v || '').trim();
+                    if (val !== '') {
+                        url.searchParams.append(k, val);
+                    }
+                }
+                window.cermamLoadPartial(container, url.toString(), 'all');
+            } else if (form) {
+                form.requestSubmit();
+            }
+        }
+    }"
+    >
+    
+    <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 mb-6">
+                    <a href="recursos-fila.html" class="bg-surface-container-lowest rounded-xl p-3.5 border shadow-xs flex flex-col justify-between border-surface-container-high hover:border-institutional-dark/40 transition-colors cursor-pointer" data-no-shell-nav="data-no-shell-nav" @click.prevent="filtrarPorStatus('RECEBIDO')" :class="statusAtivo === 'RECEBIDO' ? 'border-institutional-dark ring-1 ring-institutional-dark/30' : 'border-surface-container-high'">
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider leading-tight">
+                Recebidos
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-sky-700 shrink-0 " aria-hidden="true">
+                inbox
+            </span>
+        </div>
+        <div class="mt-2">
+            <span
+                class="text-xl font-bold font-headline-md tracking-tight block leading-none text-sky-700"
+                            >0</span>
+                            <span
+                    class="text-[10px] text-gray-500 block mt-1 truncate"
+                                         title="Aguardando triagem"                 >Aguardando triagem</span>
+                        
+        </div>
+    </a>
+                    <a href="recursos-fila.html" class="bg-surface-container-lowest rounded-xl p-3.5 border shadow-xs flex flex-col justify-between border-surface-container-high hover:border-institutional-dark/40 transition-colors cursor-pointer" data-no-shell-nav="data-no-shell-nav" @click.prevent="filtrarPorStatus('EM_TRIAGEM')" :class="statusAtivo === 'EM_TRIAGEM' ? 'border-institutional-dark ring-1 ring-institutional-dark/30' : 'border-surface-container-high'">
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider leading-tight">
+                Em triagem
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-institutional-dark shrink-0 " aria-hidden="true">
+                filter_alt
+            </span>
+        </div>
+        <div class="mt-2">
+            <span
+                class="text-xl font-bold font-headline-md tracking-tight block leading-none text-institutional-dark"
+                            >0</span>
+                            <span
+                    class="text-[10px] text-gray-500 block mt-1 truncate"
+                                         title="Em conferência inicial"                 >Em conferência inicial</span>
+                        
+        </div>
+    </a>
+                    <a href="recursos-fila.html" class="bg-surface-container-lowest rounded-xl p-3.5 border shadow-xs flex flex-col justify-between border-surface-container-high hover:border-institutional-dark/40 transition-colors cursor-pointer" data-no-shell-nav="data-no-shell-nav" @click.prevent="filtrarPorStatus('EM_ANALISE')" :class="statusAtivo === 'EM_ANALISE' ? 'border-institutional-dark ring-1 ring-institutional-dark/30' : 'border-surface-container-high'">
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider leading-tight">
+                Em análise
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-amber-700 shrink-0 " aria-hidden="true">
+                manage_search
+            </span>
+        </div>
+        <div class="mt-2">
+            <span
+                class="text-xl font-bold font-headline-md tracking-tight block leading-none text-amber-700"
+                            >2</span>
+                            <span
+                    class="text-[10px] text-gray-500 block mt-1 truncate"
+                                         title="Com comissão avaliadora"                 >Com comissão avaliadora</span>
+                        
+        </div>
+    </a>
+                    <a href="recursos-fila.html" class="bg-surface-container-lowest rounded-xl p-3.5 border shadow-xs flex flex-col justify-between border-surface-container-high hover:border-institutional-dark/40 transition-colors cursor-pointer" data-no-shell-nav="data-no-shell-nav" @click.prevent="filtrarPorStatus('AGUARDANDO_COMPARECIMENTO')" :class="statusAtivo === 'AGUARDANDO_COMPARECIMENTO' ? 'border-institutional-dark ring-1 ring-institutional-dark/30' : 'border-surface-container-high'">
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider leading-tight">
+                Aguard. comparec.
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-purple-700 shrink-0 " aria-hidden="true">
+                event_available
+            </span>
+        </div>
+        <div class="mt-2">
+            <span
+                class="text-xl font-bold font-headline-md tracking-tight block leading-none text-purple-700"
+                            >1</span>
+                            <span
+                    class="text-[10px] text-gray-500 block mt-1 truncate"
+                                         title="Convocação agendada"                 >Convocação agendada</span>
+                        
+        </div>
+    </a>
+                    <a href="recursos-fila.html" class="bg-surface-container-lowest rounded-xl p-3.5 border shadow-xs flex flex-col justify-between border-surface-container-high hover:border-institutional-dark/40 transition-colors cursor-pointer" data-no-shell-nav="data-no-shell-nav" @click.prevent="filtrarPorStatus('JULGADO')" :class="statusAtivo === 'JULGADO' ? 'border-institutional-dark ring-1 ring-institutional-dark/30' : 'border-surface-container-high'">
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider leading-tight">
+                Julgados
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-indigo-700 shrink-0 " aria-hidden="true">
+                balance
+            </span>
+        </div>
+        <div class="mt-2">
+            <span
+                class="text-xl font-bold font-headline-md tracking-tight block leading-none text-indigo-700"
+                            >1</span>
+                            <span
+                    class="text-[10px] text-gray-500 block mt-1 truncate"
+                                         title="Decisão registrada"                 >Decisão registrada</span>
+                        
+        </div>
+    </a>
+                    <a href="recursos-fila.html" class="bg-surface-container-lowest rounded-xl p-3.5 border shadow-xs flex flex-col justify-between border-surface-container-high hover:border-institutional-dark/40 transition-colors cursor-pointer" data-no-shell-nav="data-no-shell-nav" @click.prevent="filtrarPorStatus('DECISAO_PUBLICADA')" :class="statusAtivo === 'DECISAO_PUBLICADA' ? 'border-institutional-dark ring-1 ring-institutional-dark/30' : 'border-surface-container-high'">
+        <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider leading-tight">
+                Decisões publicadas
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-emerald-700 shrink-0 " aria-hidden="true">
+                campaign
+            </span>
+        </div>
+        <div class="mt-2">
+            <span
+                class="text-xl font-bold font-headline-md tracking-tight block leading-none text-emerald-700"
+                            >1</span>
+                            <span
+                    class="text-[10px] text-gray-500 block mt-1 truncate"
+                                         title="Visíveis ao candidato"                 >Visíveis ao candidato</span>
+                        
+        </div>
+    </a>
+            </div>
+
+    
+    <div class="bg-white rounded-2xl p-6 border border-surface-container-high/80 shadow-xs mb-6">
+        <form
+            x-ref="formFiltros"
+            method="GET"
+            action="recursos-fila.html"
+            data-demo-partial-form
+            @submit="statusAtivo = (document.getElementById('f-status')?.value || '')"
+            class="space-y-4"
+        >
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="md:col-span-2">
+                    <label for="f-busca" class="block text-xs font-bold text-on-surface mb-1.5">Pesquisar</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant" aria-hidden="true">search</span>
+                        <input id="f-busca" type="text" name="busca" value="" placeholder="Protocolo, nome, CPF, inscrição ou assunto" class="w-full px-3 py-2 text-xs rounded-xl border border-surface-container-high bg-surface-container-lowest focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark pl-9">
+                    </div>
+                </div>
+                <div>
+                    <label for="f-processo" class="block text-xs font-bold text-on-surface mb-1.5">Processo seletivo</label>
+                    <div
+    class="relative w-full"
+    data-multi-select
+    data-multi-select-name="processo_id"
+    x-data="{
+        aberto: false,
+        busca: '',
+        placeholder: &quot;Todos os processos&quot;,
+        exibirBuscaExplicito: null,
+        opcoes: [{&quot;value&quot;:&quot;13&quot;,&quot;label&quot;:&quot;Processo Seletivo Unificado de Residência Médica 2026 (Exemplo)&quot;}],
+        selecionados: [],
+        get valorCsv() {
+            return this.selecionados.join(',');
+        },
+        get deveExibirBusca() {
+            return this.exibirBuscaExplicito !== null ? Boolean(this.exibirBuscaExplicito) : this.opcoes.length >= 8;
+        },
+        get opcoesFiltradas() {
+            const termo = (this.busca || '').trim().toLowerCase();
+            if (!termo) return this.opcoes;
+            return this.opcoes.filter((o) => String(o.label || '').toLowerCase().includes(termo));
+        },
+        get rotulosSelecionados() {
+            const mapa = new Map(this.opcoes.map((o) => [String(o.value), String(o.label)]));
+            return this.selecionados.map((v) => mapa.get(String(v)) || String(v));
+        },
+        get textoResumo() {
+            const rotulos = this.rotulosSelecionados;
+            if (rotulos.length === 0) return this.placeholder;
+            if (rotulos.length === 1) return rotulos[0];
+            if (rotulos.length === 2) return rotulos[0] + ' + ' + rotulos[1];
+            return rotulos[0] + ' + ' + (rotulos.length - 1) + ' mais';
+        },
+        estaSelecionado(val) {
+            return this.selecionados.includes(String(val));
+        },
+        notificarMudanca() {
+            this.$nextTick(() => {
+                if (this.$refs.hiddenInput) {
+                    this.$refs.hiddenInput.value = this.valorCsv;
+                    this.$refs.hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+                this.$dispatch('cermam-multiselect-changed', {
+                    name: 'processo_id',
+                    value: this.valorCsv,
+                    values: [...this.selecionados],
+                });
+            });
+        },
+        alternar(val) {
+            const strVal = String(val);
+            const idx = this.selecionados.indexOf(strVal);
+            if (idx >= 0) {
+                this.selecionados.splice(idx, 1);
+            } else {
+                this.selecionados.push(strVal);
+            }
+            this.notificarMudanca();
+        },
+        selecionarTodos() {
+            this.selecionados = this.opcoesFiltradas.map((o) => String(o.value));
+            this.notificarMudanca();
+        },
+        limpar() {
+            if (this.selecionados.length === 0) return;
+            this.selecionados = [];
+            this.notificarMudanca();
+        },
+        sincronizar(valorBruto) {
+            let lista = [];
+            if (Array.isArray(valorBruto)) {
+                lista = valorBruto.map((v) => String(v).trim()).filter(Boolean);
+            } else if (valorBruto !== null && valorBruto !== undefined && String(valorBruto).trim() !== '') {
+                lista = String(valorBruto).split(',').map((v) => v.trim()).filter(Boolean);
+            }
+            const validos = new Set(this.opcoes.map((o) => String(o.value)));
+            this.selecionados = [...new Set(lista.filter((v) => validos.has(v)))];
+            if (this.$refs.hiddenInput) {
+                this.$refs.hiddenInput.value = this.valorCsv;
+            }
+        },
+        atualizarOpcoes(novasOpcoes) {
+            const normalizadas = [];
+            if (Array.isArray(novasOpcoes)) {
+                novasOpcoes.forEach((item) => {
+                    if (item && typeof item === 'object' && 'value' in item && String(item.value) !== '') {
+                        normalizadas.push({ value: String(item.value), label: String(item.label ?? item.value) });
+                    }
+                });
+            } else if (novasOpcoes && typeof novasOpcoes === 'object') {
+                Object.entries(novasOpcoes).forEach(([k, v]) => {
+                    if (String(k) !== '') {
+                        normalizadas.push({ value: String(k), label: String(v) });
+                    }
+                });
+            }
+            this.opcoes = normalizadas;
+            const validos = new Set(normalizadas.map((o) => o.value));
+            this.selecionados = this.selecionados.filter((v) => validos.has(v));
+            if (this.$refs.hiddenInput) {
+                this.$refs.hiddenInput.value = this.valorCsv;
+            }
+        }
+    }"
+    @click.outside="aberto = false"
+    @keydown.escape.window="aberto = false"
+    @cermam:multiselect-clear.self="selecionados = []; if ($refs.hiddenInput) { $refs.hiddenInput.value = ''; }"
+    @cermam:multiselect-sync.self="sincronizar($event.detail?.value ?? '')"
+    @cermam:multiselect-options.self="atualizarOpcoes($event.detail?.options ?? [])"
+    >
+    
+    <input
+        type="hidden"
+        x-ref="hiddenInput"
+        id="f-processo"
+        name="processo_id"
+        :value="valorCsv"
+        value=""
+        data-multi-select-input
+    >
+
+    <button
+        type="button"
+        id="f-processo-btn"
+        @click="aberto = !aberto; if (aberto) { busca = ''; }"
+        :aria-expanded="aberto.toString()"
+        aria-haspopup="listbox"
+        :title="rotulosSelecionados.length > 0 ? rotulosSelecionados.join(', ') : placeholder"
+        class="w-full px-3 py-2 text-xs rounded-xl border bg-surface-container-lowest focus:outline-none focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark text-on-surface flex items-center justify-between gap-2 text-left cursor-pointer transition-all "
+        :class="selecionados.length > 0 ? 'border-institutional-dark/60 bg-white' : 'border-surface-container-high'"
+    >
+        <span
+            class="truncate flex-1"
+            :class="selecionados.length > 0 ? 'font-semibold text-institutional-dark' : 'text-on-surface'"
+            x-text="textoResumo"
+        >Todos os processos</span>
+
+        <span class="flex items-center gap-1 shrink-0">
+            <template x-if="selecionados.length > 1">
+                <span
+                    class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-institutional-dark text-white text-[10px] font-bold leading-none"
+                    x-text="selecionados.length"
+                ></span>
+            </template>
+            <span
+                class="material-symbols-outlined text-[16px] text-on-surface-variant transition-transform duration-150"
+                :class="aberto ? 'rotate-180' : ''"
+                aria-hidden="true"
+            >expand_more</span>
+        </span>
+    </button>
+
+    <div
+        x-show="aberto"
+        x-cloak
+        x-transition.opacity.duration.100ms
+        role="listbox"
+        aria-multiselectable="true"
+        class="absolute left-0 right-0 mt-1.5 z-40 bg-white rounded-xl border border-surface-container-high shadow-lg overflow-hidden min-w-[210px]"
+    >
+        <template x-if="deveExibirBusca">
+            <div class="p-2 border-b border-surface-container-high/70 bg-surface-container-lowest">
+                <div class="relative">
+                    <span class="material-symbols-outlined text-[15px] text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                    <input
+                        type="text"
+                        x-model="busca"
+                        @click.stop
+                        @keydown.enter.prevent
+                        placeholder="Filtrar opções..."
+                        class="w-full pl-8 pr-2.5 py-1.5 text-[11px] rounded-lg border border-surface-container-high bg-white focus:outline-none focus:border-institutional-dark text-on-surface"
+                    >
+                </div>
+            </div>
+        </template>
+
+        <div class="flex items-center justify-between px-2.5 py-1.5 border-b border-surface-container-high/60 bg-surface-container-low/50 text-[10.5px]">
+            <span class="font-semibold text-on-surface-variant" x-text="selecionados.length === 0 ? 'Nenhum marcado (todos)' : (selecionados.length + ' selecionado(s)')"></span>
+            <div class="flex items-center gap-2">
+                <button
+                    type="button"
+                    @click.stop="selecionarTodos()"
+                    x-show="opcoesFiltradas.length > 0 && selecionados.length < opcoesFiltradas.length"
+                    class="font-bold text-institutional-dark hover:underline cursor-pointer"
+                >Marcar todos</button>
+                <button
+                    type="button"
+                    @click.stop="limpar()"
+                    x-show="selecionados.length > 0"
+                    class="font-bold text-rose-700 hover:underline cursor-pointer"
+                >Limpar</button>
+            </div>
+        </div>
+
+        <div class="max-h-60 overflow-y-auto py-1 divide-y divide-surface-container-low/50">
+            <template x-if="opcoesFiltradas.length === 0">
+                <div class="px-3 py-2.5 text-[11px] text-on-surface-variant text-center">
+                    Nenhuma opção encontrada.
+                </div>
+            </template>
+
+            <template x-for="opt in opcoesFiltradas" :key="opt.value">
+                <button
+                    type="button"
+                    role="option"
+                    :aria-selected="estaSelecionado(opt.value).toString()"
+                    @click.stop="alternar(opt.value)"
+                    class="w-full px-3 py-2 text-left text-xs flex items-center gap-2.5 transition-colors cursor-pointer"
+                    :class="estaSelecionado(opt.value) ? 'bg-emerald-50/70 text-institutional-dark font-semibold' : 'text-on-surface hover:bg-surface-container-low/70'"
+                >
+                    <span
+                        class="w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors"
+                        :class="estaSelecionado(opt.value) ? 'bg-institutional-dark border-institutional-dark text-white' : 'bg-white border-gray-300'"
+                    >
+                        <span
+                            x-show="estaSelecionado(opt.value)"
+                            class="material-symbols-outlined text-[13px] font-bold leading-none"
+                            aria-hidden="true"
+                        >check</span>
+                    </span>
+                    <span class="leading-snug break-words" x-text="opt.label"></span>
+                </button>
+            </template>
+        </div>
+    </div>
+</div>
+                </div>
+                <div>
+                    <label for="f-status" class="block text-xs font-bold text-on-surface mb-1.5">Situação</label>
+                    <div
+    class="relative w-full"
+    data-multi-select
+    data-multi-select-name="status"
+    x-data="{
+        aberto: false,
+        busca: '',
+        placeholder: &quot;Todas as situações&quot;,
+        exibirBuscaExplicito: null,
+        opcoes: [{&quot;value&quot;:&quot;RECEBIDO&quot;,&quot;label&quot;:&quot;Recebido&quot;},{&quot;value&quot;:&quot;EM_TRIAGEM&quot;,&quot;label&quot;:&quot;Em triagem&quot;},{&quot;value&quot;:&quot;EM_ANALISE&quot;,&quot;label&quot;:&quot;Em análise&quot;},{&quot;value&quot;:&quot;AGUARDANDO_COMPARECIMENTO&quot;,&quot;label&quot;:&quot;Aguardando comparecimento&quot;},{&quot;value&quot;:&quot;JULGADO&quot;,&quot;label&quot;:&quot;Julgado&quot;},{&quot;value&quot;:&quot;DECISAO_PUBLICADA&quot;,&quot;label&quot;:&quot;Decisão publicada&quot;},{&quot;value&quot;:&quot;ENCERRADO&quot;,&quot;label&quot;:&quot;Encerrado&quot;}],
+        selecionados: [],
+        get valorCsv() {
+            return this.selecionados.join(',');
+        },
+        get deveExibirBusca() {
+            return this.exibirBuscaExplicito !== null ? Boolean(this.exibirBuscaExplicito) : this.opcoes.length >= 8;
+        },
+        get opcoesFiltradas() {
+            const termo = (this.busca || '').trim().toLowerCase();
+            if (!termo) return this.opcoes;
+            return this.opcoes.filter((o) => String(o.label || '').toLowerCase().includes(termo));
+        },
+        get rotulosSelecionados() {
+            const mapa = new Map(this.opcoes.map((o) => [String(o.value), String(o.label)]));
+            return this.selecionados.map((v) => mapa.get(String(v)) || String(v));
+        },
+        get textoResumo() {
+            const rotulos = this.rotulosSelecionados;
+            if (rotulos.length === 0) return this.placeholder;
+            if (rotulos.length === 1) return rotulos[0];
+            if (rotulos.length === 2) return rotulos[0] + ' + ' + rotulos[1];
+            return rotulos[0] + ' + ' + (rotulos.length - 1) + ' mais';
+        },
+        estaSelecionado(val) {
+            return this.selecionados.includes(String(val));
+        },
+        notificarMudanca() {
+            this.$nextTick(() => {
+                if (this.$refs.hiddenInput) {
+                    this.$refs.hiddenInput.value = this.valorCsv;
+                    this.$refs.hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+                this.$dispatch('cermam-multiselect-changed', {
+                    name: 'status',
+                    value: this.valorCsv,
+                    values: [...this.selecionados],
+                });
+            });
+        },
+        alternar(val) {
+            const strVal = String(val);
+            const idx = this.selecionados.indexOf(strVal);
+            if (idx >= 0) {
+                this.selecionados.splice(idx, 1);
+            } else {
+                this.selecionados.push(strVal);
+            }
+            this.notificarMudanca();
+        },
+        selecionarTodos() {
+            this.selecionados = this.opcoesFiltradas.map((o) => String(o.value));
+            this.notificarMudanca();
+        },
+        limpar() {
+            if (this.selecionados.length === 0) return;
+            this.selecionados = [];
+            this.notificarMudanca();
+        },
+        sincronizar(valorBruto) {
+            let lista = [];
+            if (Array.isArray(valorBruto)) {
+                lista = valorBruto.map((v) => String(v).trim()).filter(Boolean);
+            } else if (valorBruto !== null && valorBruto !== undefined && String(valorBruto).trim() !== '') {
+                lista = String(valorBruto).split(',').map((v) => v.trim()).filter(Boolean);
+            }
+            const validos = new Set(this.opcoes.map((o) => String(o.value)));
+            this.selecionados = [...new Set(lista.filter((v) => validos.has(v)))];
+            if (this.$refs.hiddenInput) {
+                this.$refs.hiddenInput.value = this.valorCsv;
+            }
+        },
+        atualizarOpcoes(novasOpcoes) {
+            const normalizadas = [];
+            if (Array.isArray(novasOpcoes)) {
+                novasOpcoes.forEach((item) => {
+                    if (item && typeof item === 'object' && 'value' in item && String(item.value) !== '') {
+                        normalizadas.push({ value: String(item.value), label: String(item.label ?? item.value) });
+                    }
+                });
+            } else if (novasOpcoes && typeof novasOpcoes === 'object') {
+                Object.entries(novasOpcoes).forEach(([k, v]) => {
+                    if (String(k) !== '') {
+                        normalizadas.push({ value: String(k), label: String(v) });
+                    }
+                });
+            }
+            this.opcoes = normalizadas;
+            const validos = new Set(normalizadas.map((o) => o.value));
+            this.selecionados = this.selecionados.filter((v) => validos.has(v));
+            if (this.$refs.hiddenInput) {
+                this.$refs.hiddenInput.value = this.valorCsv;
+            }
+        }
+    }"
+    @click.outside="aberto = false"
+    @keydown.escape.window="aberto = false"
+    @cermam:multiselect-clear.self="selecionados = []; if ($refs.hiddenInput) { $refs.hiddenInput.value = ''; }"
+    @cermam:multiselect-sync.self="sincronizar($event.detail?.value ?? '')"
+    @cermam:multiselect-options.self="atualizarOpcoes($event.detail?.options ?? [])"
+    >
+    
+    <input
+        type="hidden"
+        x-ref="hiddenInput"
+        id="f-status"
+        name="status"
+        :value="valorCsv"
+        value=""
+        data-multi-select-input
+    >
+
+    <button
+        type="button"
+        id="f-status-btn"
+        @click="aberto = !aberto; if (aberto) { busca = ''; }"
+        :aria-expanded="aberto.toString()"
+        aria-haspopup="listbox"
+        :title="rotulosSelecionados.length > 0 ? rotulosSelecionados.join(', ') : placeholder"
+        class="w-full px-3 py-2 text-xs rounded-xl border bg-surface-container-lowest focus:outline-none focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark text-on-surface flex items-center justify-between gap-2 text-left cursor-pointer transition-all "
+        :class="selecionados.length > 0 ? 'border-institutional-dark/60 bg-white' : 'border-surface-container-high'"
+    >
+        <span
+            class="truncate flex-1"
+            :class="selecionados.length > 0 ? 'font-semibold text-institutional-dark' : 'text-on-surface'"
+            x-text="textoResumo"
+        >Todas as situações</span>
+
+        <span class="flex items-center gap-1 shrink-0">
+            <template x-if="selecionados.length > 1">
+                <span
+                    class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-institutional-dark text-white text-[10px] font-bold leading-none"
+                    x-text="selecionados.length"
+                ></span>
+            </template>
+            <span
+                class="material-symbols-outlined text-[16px] text-on-surface-variant transition-transform duration-150"
+                :class="aberto ? 'rotate-180' : ''"
+                aria-hidden="true"
+            >expand_more</span>
+        </span>
+    </button>
+
+    <div
+        x-show="aberto"
+        x-cloak
+        x-transition.opacity.duration.100ms
+        role="listbox"
+        aria-multiselectable="true"
+        class="absolute left-0 right-0 mt-1.5 z-40 bg-white rounded-xl border border-surface-container-high shadow-lg overflow-hidden min-w-[210px]"
+    >
+        <template x-if="deveExibirBusca">
+            <div class="p-2 border-b border-surface-container-high/70 bg-surface-container-lowest">
+                <div class="relative">
+                    <span class="material-symbols-outlined text-[15px] text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                    <input
+                        type="text"
+                        x-model="busca"
+                        @click.stop
+                        @keydown.enter.prevent
+                        placeholder="Filtrar opções..."
+                        class="w-full pl-8 pr-2.5 py-1.5 text-[11px] rounded-lg border border-surface-container-high bg-white focus:outline-none focus:border-institutional-dark text-on-surface"
+                    >
+                </div>
+            </div>
+        </template>
+
+        <div class="flex items-center justify-between px-2.5 py-1.5 border-b border-surface-container-high/60 bg-surface-container-low/50 text-[10.5px]">
+            <span class="font-semibold text-on-surface-variant" x-text="selecionados.length === 0 ? 'Nenhum marcado (todos)' : (selecionados.length + ' selecionado(s)')"></span>
+            <div class="flex items-center gap-2">
+                <button
+                    type="button"
+                    @click.stop="selecionarTodos()"
+                    x-show="opcoesFiltradas.length > 0 && selecionados.length < opcoesFiltradas.length"
+                    class="font-bold text-institutional-dark hover:underline cursor-pointer"
+                >Marcar todos</button>
+                <button
+                    type="button"
+                    @click.stop="limpar()"
+                    x-show="selecionados.length > 0"
+                    class="font-bold text-rose-700 hover:underline cursor-pointer"
+                >Limpar</button>
+            </div>
+        </div>
+
+        <div class="max-h-60 overflow-y-auto py-1 divide-y divide-surface-container-low/50">
+            <template x-if="opcoesFiltradas.length === 0">
+                <div class="px-3 py-2.5 text-[11px] text-on-surface-variant text-center">
+                    Nenhuma opção encontrada.
+                </div>
+            </template>
+
+            <template x-for="opt in opcoesFiltradas" :key="opt.value">
+                <button
+                    type="button"
+                    role="option"
+                    :aria-selected="estaSelecionado(opt.value).toString()"
+                    @click.stop="alternar(opt.value)"
+                    class="w-full px-3 py-2 text-left text-xs flex items-center gap-2.5 transition-colors cursor-pointer"
+                    :class="estaSelecionado(opt.value) ? 'bg-emerald-50/70 text-institutional-dark font-semibold' : 'text-on-surface hover:bg-surface-container-low/70'"
+                >
+                    <span
+                        class="w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors"
+                        :class="estaSelecionado(opt.value) ? 'bg-institutional-dark border-institutional-dark text-white' : 'bg-white border-gray-300'"
+                    >
+                        <span
+                            x-show="estaSelecionado(opt.value)"
+                            class="material-symbols-outlined text-[13px] font-bold leading-none"
+                            aria-hidden="true"
+                        >check</span>
+                    </span>
+                    <span class="leading-snug break-words" x-text="opt.label"></span>
+                </button>
+            </template>
+        </div>
+    </div>
+</div>
+                </div>
+            </div>
+
+            <div x-show="mais" x-cloak class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label for="f-edital" class="block text-xs font-bold text-on-surface mb-1.5">Edital</label>
+                    <div
+    class="relative w-full"
+    data-multi-select
+    data-multi-select-name="edital_id"
+    x-data="{
+        aberto: false,
+        busca: '',
+        placeholder: &quot;Todos os editais&quot;,
+        exibirBuscaExplicito: null,
+        opcoes: [{&quot;value&quot;:&quot;13&quot;,&quot;label&quot;:&quot;Edital nº 01/2026 — Acesso Direto (Exemplo)&quot;}],
+        selecionados: [],
+        get valorCsv() {
+            return this.selecionados.join(',');
+        },
+        get deveExibirBusca() {
+            return this.exibirBuscaExplicito !== null ? Boolean(this.exibirBuscaExplicito) : this.opcoes.length >= 8;
+        },
+        get opcoesFiltradas() {
+            const termo = (this.busca || '').trim().toLowerCase();
+            if (!termo) return this.opcoes;
+            return this.opcoes.filter((o) => String(o.label || '').toLowerCase().includes(termo));
+        },
+        get rotulosSelecionados() {
+            const mapa = new Map(this.opcoes.map((o) => [String(o.value), String(o.label)]));
+            return this.selecionados.map((v) => mapa.get(String(v)) || String(v));
+        },
+        get textoResumo() {
+            const rotulos = this.rotulosSelecionados;
+            if (rotulos.length === 0) return this.placeholder;
+            if (rotulos.length === 1) return rotulos[0];
+            if (rotulos.length === 2) return rotulos[0] + ' + ' + rotulos[1];
+            return rotulos[0] + ' + ' + (rotulos.length - 1) + ' mais';
+        },
+        estaSelecionado(val) {
+            return this.selecionados.includes(String(val));
+        },
+        notificarMudanca() {
+            this.$nextTick(() => {
+                if (this.$refs.hiddenInput) {
+                    this.$refs.hiddenInput.value = this.valorCsv;
+                    this.$refs.hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+                this.$dispatch('cermam-multiselect-changed', {
+                    name: 'edital_id',
+                    value: this.valorCsv,
+                    values: [...this.selecionados],
+                });
+            });
+        },
+        alternar(val) {
+            const strVal = String(val);
+            const idx = this.selecionados.indexOf(strVal);
+            if (idx >= 0) {
+                this.selecionados.splice(idx, 1);
+            } else {
+                this.selecionados.push(strVal);
+            }
+            this.notificarMudanca();
+        },
+        selecionarTodos() {
+            this.selecionados = this.opcoesFiltradas.map((o) => String(o.value));
+            this.notificarMudanca();
+        },
+        limpar() {
+            if (this.selecionados.length === 0) return;
+            this.selecionados = [];
+            this.notificarMudanca();
+        },
+        sincronizar(valorBruto) {
+            let lista = [];
+            if (Array.isArray(valorBruto)) {
+                lista = valorBruto.map((v) => String(v).trim()).filter(Boolean);
+            } else if (valorBruto !== null && valorBruto !== undefined && String(valorBruto).trim() !== '') {
+                lista = String(valorBruto).split(',').map((v) => v.trim()).filter(Boolean);
+            }
+            const validos = new Set(this.opcoes.map((o) => String(o.value)));
+            this.selecionados = [...new Set(lista.filter((v) => validos.has(v)))];
+            if (this.$refs.hiddenInput) {
+                this.$refs.hiddenInput.value = this.valorCsv;
+            }
+        },
+        atualizarOpcoes(novasOpcoes) {
+            const normalizadas = [];
+            if (Array.isArray(novasOpcoes)) {
+                novasOpcoes.forEach((item) => {
+                    if (item && typeof item === 'object' && 'value' in item && String(item.value) !== '') {
+                        normalizadas.push({ value: String(item.value), label: String(item.label ?? item.value) });
+                    }
+                });
+            } else if (novasOpcoes && typeof novasOpcoes === 'object') {
+                Object.entries(novasOpcoes).forEach(([k, v]) => {
+                    if (String(k) !== '') {
+                        normalizadas.push({ value: String(k), label: String(v) });
+                    }
+                });
+            }
+            this.opcoes = normalizadas;
+            const validos = new Set(normalizadas.map((o) => o.value));
+            this.selecionados = this.selecionados.filter((v) => validos.has(v));
+            if (this.$refs.hiddenInput) {
+                this.$refs.hiddenInput.value = this.valorCsv;
+            }
+        }
+    }"
+    @click.outside="aberto = false"
+    @keydown.escape.window="aberto = false"
+    @cermam:multiselect-clear.self="selecionados = []; if ($refs.hiddenInput) { $refs.hiddenInput.value = ''; }"
+    @cermam:multiselect-sync.self="sincronizar($event.detail?.value ?? '')"
+    @cermam:multiselect-options.self="atualizarOpcoes($event.detail?.options ?? [])"
+    >
+    
+    <input
+        type="hidden"
+        x-ref="hiddenInput"
+        id="f-edital"
+        name="edital_id"
+        :value="valorCsv"
+        value=""
+        data-multi-select-input
+    >
+
+    <button
+        type="button"
+        id="f-edital-btn"
+        @click="aberto = !aberto; if (aberto) { busca = ''; }"
+        :aria-expanded="aberto.toString()"
+        aria-haspopup="listbox"
+        :title="rotulosSelecionados.length > 0 ? rotulosSelecionados.join(', ') : placeholder"
+        class="w-full px-3 py-2 text-xs rounded-xl border bg-surface-container-lowest focus:outline-none focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark text-on-surface flex items-center justify-between gap-2 text-left cursor-pointer transition-all "
+        :class="selecionados.length > 0 ? 'border-institutional-dark/60 bg-white' : 'border-surface-container-high'"
+    >
+        <span
+            class="truncate flex-1"
+            :class="selecionados.length > 0 ? 'font-semibold text-institutional-dark' : 'text-on-surface'"
+            x-text="textoResumo"
+        >Todos os editais</span>
+
+        <span class="flex items-center gap-1 shrink-0">
+            <template x-if="selecionados.length > 1">
+                <span
+                    class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-institutional-dark text-white text-[10px] font-bold leading-none"
+                    x-text="selecionados.length"
+                ></span>
+            </template>
+            <span
+                class="material-symbols-outlined text-[16px] text-on-surface-variant transition-transform duration-150"
+                :class="aberto ? 'rotate-180' : ''"
+                aria-hidden="true"
+            >expand_more</span>
+        </span>
+    </button>
+
+    <div
+        x-show="aberto"
+        x-cloak
+        x-transition.opacity.duration.100ms
+        role="listbox"
+        aria-multiselectable="true"
+        class="absolute left-0 right-0 mt-1.5 z-40 bg-white rounded-xl border border-surface-container-high shadow-lg overflow-hidden min-w-[210px]"
+    >
+        <template x-if="deveExibirBusca">
+            <div class="p-2 border-b border-surface-container-high/70 bg-surface-container-lowest">
+                <div class="relative">
+                    <span class="material-symbols-outlined text-[15px] text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                    <input
+                        type="text"
+                        x-model="busca"
+                        @click.stop
+                        @keydown.enter.prevent
+                        placeholder="Filtrar opções..."
+                        class="w-full pl-8 pr-2.5 py-1.5 text-[11px] rounded-lg border border-surface-container-high bg-white focus:outline-none focus:border-institutional-dark text-on-surface"
+                    >
+                </div>
+            </div>
+        </template>
+
+        <div class="flex items-center justify-between px-2.5 py-1.5 border-b border-surface-container-high/60 bg-surface-container-low/50 text-[10.5px]">
+            <span class="font-semibold text-on-surface-variant" x-text="selecionados.length === 0 ? 'Nenhum marcado (todos)' : (selecionados.length + ' selecionado(s)')"></span>
+            <div class="flex items-center gap-2">
+                <button
+                    type="button"
+                    @click.stop="selecionarTodos()"
+                    x-show="opcoesFiltradas.length > 0 && selecionados.length < opcoesFiltradas.length"
+                    class="font-bold text-institutional-dark hover:underline cursor-pointer"
+                >Marcar todos</button>
+                <button
+                    type="button"
+                    @click.stop="limpar()"
+                    x-show="selecionados.length > 0"
+                    class="font-bold text-rose-700 hover:underline cursor-pointer"
+                >Limpar</button>
+            </div>
+        </div>
+
+        <div class="max-h-60 overflow-y-auto py-1 divide-y divide-surface-container-low/50">
+            <template x-if="opcoesFiltradas.length === 0">
+                <div class="px-3 py-2.5 text-[11px] text-on-surface-variant text-center">
+                    Nenhuma opção encontrada.
+                </div>
+            </template>
+
+            <template x-for="opt in opcoesFiltradas" :key="opt.value">
+                <button
+                    type="button"
+                    role="option"
+                    :aria-selected="estaSelecionado(opt.value).toString()"
+                    @click.stop="alternar(opt.value)"
+                    class="w-full px-3 py-2 text-left text-xs flex items-center gap-2.5 transition-colors cursor-pointer"
+                    :class="estaSelecionado(opt.value) ? 'bg-emerald-50/70 text-institutional-dark font-semibold' : 'text-on-surface hover:bg-surface-container-low/70'"
+                >
+                    <span
+                        class="w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors"
+                        :class="estaSelecionado(opt.value) ? 'bg-institutional-dark border-institutional-dark text-white' : 'bg-white border-gray-300'"
+                    >
+                        <span
+                            x-show="estaSelecionado(opt.value)"
+                            class="material-symbols-outlined text-[13px] font-bold leading-none"
+                            aria-hidden="true"
+                        >check</span>
+                    </span>
+                    <span class="leading-snug break-words" x-text="opt.label"></span>
+                </button>
+            </template>
+        </div>
+    </div>
+</div>
+                </div>
+                <div>
+                    <label for="f-cadastro" class="block text-xs font-bold text-on-surface mb-1.5">Cadastro de recurso</label>
+                    <div
+    class="relative w-full"
+    data-multi-select
+    data-multi-select-name="cadastro_id"
+    x-data="{
+        aberto: false,
+        busca: '',
+        placeholder: &quot;Todos os cadastros&quot;,
+        exibirBuscaExplicito: null,
+        opcoes: [{&quot;value&quot;:&quot;11&quot;,&quot;label&quot;:&quot;Recursos — PSU-RM 2026 (Exemplo)&quot;}],
+        selecionados: [],
+        get valorCsv() {
+            return this.selecionados.join(',');
+        },
+        get deveExibirBusca() {
+            return this.exibirBuscaExplicito !== null ? Boolean(this.exibirBuscaExplicito) : this.opcoes.length >= 8;
+        },
+        get opcoesFiltradas() {
+            const termo = (this.busca || '').trim().toLowerCase();
+            if (!termo) return this.opcoes;
+            return this.opcoes.filter((o) => String(o.label || '').toLowerCase().includes(termo));
+        },
+        get rotulosSelecionados() {
+            const mapa = new Map(this.opcoes.map((o) => [String(o.value), String(o.label)]));
+            return this.selecionados.map((v) => mapa.get(String(v)) || String(v));
+        },
+        get textoResumo() {
+            const rotulos = this.rotulosSelecionados;
+            if (rotulos.length === 0) return this.placeholder;
+            if (rotulos.length === 1) return rotulos[0];
+            if (rotulos.length === 2) return rotulos[0] + ' + ' + rotulos[1];
+            return rotulos[0] + ' + ' + (rotulos.length - 1) + ' mais';
+        },
+        estaSelecionado(val) {
+            return this.selecionados.includes(String(val));
+        },
+        notificarMudanca() {
+            this.$nextTick(() => {
+                if (this.$refs.hiddenInput) {
+                    this.$refs.hiddenInput.value = this.valorCsv;
+                    this.$refs.hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+                this.$dispatch('cermam-multiselect-changed', {
+                    name: 'cadastro_id',
+                    value: this.valorCsv,
+                    values: [...this.selecionados],
+                });
+            });
+        },
+        alternar(val) {
+            const strVal = String(val);
+            const idx = this.selecionados.indexOf(strVal);
+            if (idx >= 0) {
+                this.selecionados.splice(idx, 1);
+            } else {
+                this.selecionados.push(strVal);
+            }
+            this.notificarMudanca();
+        },
+        selecionarTodos() {
+            this.selecionados = this.opcoesFiltradas.map((o) => String(o.value));
+            this.notificarMudanca();
+        },
+        limpar() {
+            if (this.selecionados.length === 0) return;
+            this.selecionados = [];
+            this.notificarMudanca();
+        },
+        sincronizar(valorBruto) {
+            let lista = [];
+            if (Array.isArray(valorBruto)) {
+                lista = valorBruto.map((v) => String(v).trim()).filter(Boolean);
+            } else if (valorBruto !== null && valorBruto !== undefined && String(valorBruto).trim() !== '') {
+                lista = String(valorBruto).split(',').map((v) => v.trim()).filter(Boolean);
+            }
+            const validos = new Set(this.opcoes.map((o) => String(o.value)));
+            this.selecionados = [...new Set(lista.filter((v) => validos.has(v)))];
+            if (this.$refs.hiddenInput) {
+                this.$refs.hiddenInput.value = this.valorCsv;
+            }
+        },
+        atualizarOpcoes(novasOpcoes) {
+            const normalizadas = [];
+            if (Array.isArray(novasOpcoes)) {
+                novasOpcoes.forEach((item) => {
+                    if (item && typeof item === 'object' && 'value' in item && String(item.value) !== '') {
+                        normalizadas.push({ value: String(item.value), label: String(item.label ?? item.value) });
+                    }
+                });
+            } else if (novasOpcoes && typeof novasOpcoes === 'object') {
+                Object.entries(novasOpcoes).forEach(([k, v]) => {
+                    if (String(k) !== '') {
+                        normalizadas.push({ value: String(k), label: String(v) });
+                    }
+                });
+            }
+            this.opcoes = normalizadas;
+            const validos = new Set(normalizadas.map((o) => o.value));
+            this.selecionados = this.selecionados.filter((v) => validos.has(v));
+            if (this.$refs.hiddenInput) {
+                this.$refs.hiddenInput.value = this.valorCsv;
+            }
+        }
+    }"
+    @click.outside="aberto = false"
+    @keydown.escape.window="aberto = false"
+    @cermam:multiselect-clear.self="selecionados = []; if ($refs.hiddenInput) { $refs.hiddenInput.value = ''; }"
+    @cermam:multiselect-sync.self="sincronizar($event.detail?.value ?? '')"
+    @cermam:multiselect-options.self="atualizarOpcoes($event.detail?.options ?? [])"
+    >
+    
+    <input
+        type="hidden"
+        x-ref="hiddenInput"
+        id="f-cadastro"
+        name="cadastro_id"
+        :value="valorCsv"
+        value=""
+        data-multi-select-input
+    >
+
+    <button
+        type="button"
+        id="f-cadastro-btn"
+        @click="aberto = !aberto; if (aberto) { busca = ''; }"
+        :aria-expanded="aberto.toString()"
+        aria-haspopup="listbox"
+        :title="rotulosSelecionados.length > 0 ? rotulosSelecionados.join(', ') : placeholder"
+        class="w-full px-3 py-2 text-xs rounded-xl border bg-surface-container-lowest focus:outline-none focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark text-on-surface flex items-center justify-between gap-2 text-left cursor-pointer transition-all "
+        :class="selecionados.length > 0 ? 'border-institutional-dark/60 bg-white' : 'border-surface-container-high'"
+    >
+        <span
+            class="truncate flex-1"
+            :class="selecionados.length > 0 ? 'font-semibold text-institutional-dark' : 'text-on-surface'"
+            x-text="textoResumo"
+        >Todos os cadastros</span>
+
+        <span class="flex items-center gap-1 shrink-0">
+            <template x-if="selecionados.length > 1">
+                <span
+                    class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-institutional-dark text-white text-[10px] font-bold leading-none"
+                    x-text="selecionados.length"
+                ></span>
+            </template>
+            <span
+                class="material-symbols-outlined text-[16px] text-on-surface-variant transition-transform duration-150"
+                :class="aberto ? 'rotate-180' : ''"
+                aria-hidden="true"
+            >expand_more</span>
+        </span>
+    </button>
+
+    <div
+        x-show="aberto"
+        x-cloak
+        x-transition.opacity.duration.100ms
+        role="listbox"
+        aria-multiselectable="true"
+        class="absolute left-0 right-0 mt-1.5 z-40 bg-white rounded-xl border border-surface-container-high shadow-lg overflow-hidden min-w-[210px]"
+    >
+        <template x-if="deveExibirBusca">
+            <div class="p-2 border-b border-surface-container-high/70 bg-surface-container-lowest">
+                <div class="relative">
+                    <span class="material-symbols-outlined text-[15px] text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                    <input
+                        type="text"
+                        x-model="busca"
+                        @click.stop
+                        @keydown.enter.prevent
+                        placeholder="Filtrar opções..."
+                        class="w-full pl-8 pr-2.5 py-1.5 text-[11px] rounded-lg border border-surface-container-high bg-white focus:outline-none focus:border-institutional-dark text-on-surface"
+                    >
+                </div>
+            </div>
+        </template>
+
+        <div class="flex items-center justify-between px-2.5 py-1.5 border-b border-surface-container-high/60 bg-surface-container-low/50 text-[10.5px]">
+            <span class="font-semibold text-on-surface-variant" x-text="selecionados.length === 0 ? 'Nenhum marcado (todos)' : (selecionados.length + ' selecionado(s)')"></span>
+            <div class="flex items-center gap-2">
+                <button
+                    type="button"
+                    @click.stop="selecionarTodos()"
+                    x-show="opcoesFiltradas.length > 0 && selecionados.length < opcoesFiltradas.length"
+                    class="font-bold text-institutional-dark hover:underline cursor-pointer"
+                >Marcar todos</button>
+                <button
+                    type="button"
+                    @click.stop="limpar()"
+                    x-show="selecionados.length > 0"
+                    class="font-bold text-rose-700 hover:underline cursor-pointer"
+                >Limpar</button>
+            </div>
+        </div>
+
+        <div class="max-h-60 overflow-y-auto py-1 divide-y divide-surface-container-low/50">
+            <template x-if="opcoesFiltradas.length === 0">
+                <div class="px-3 py-2.5 text-[11px] text-on-surface-variant text-center">
+                    Nenhuma opção encontrada.
+                </div>
+            </template>
+
+            <template x-for="opt in opcoesFiltradas" :key="opt.value">
+                <button
+                    type="button"
+                    role="option"
+                    :aria-selected="estaSelecionado(opt.value).toString()"
+                    @click.stop="alternar(opt.value)"
+                    class="w-full px-3 py-2 text-left text-xs flex items-center gap-2.5 transition-colors cursor-pointer"
+                    :class="estaSelecionado(opt.value) ? 'bg-emerald-50/70 text-institutional-dark font-semibold' : 'text-on-surface hover:bg-surface-container-low/70'"
+                >
+                    <span
+                        class="w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors"
+                        :class="estaSelecionado(opt.value) ? 'bg-institutional-dark border-institutional-dark text-white' : 'bg-white border-gray-300'"
+                    >
+                        <span
+                            x-show="estaSelecionado(opt.value)"
+                            class="material-symbols-outlined text-[13px] font-bold leading-none"
+                            aria-hidden="true"
+                        >check</span>
+                    </span>
+                    <span class="leading-snug break-words" x-text="opt.label"></span>
+                </button>
+            </template>
+        </div>
+    </div>
+</div>
+                </div>
+                <div>
+                    <label for="f-periodo" class="block text-xs font-bold text-on-surface mb-1.5">Período</label>
+                    <div
+    class="relative w-full"
+    data-multi-select
+    data-multi-select-name="periodo_id"
+    x-data="{
+        aberto: false,
+        busca: '',
+        placeholder: &quot;Todos os períodos&quot;,
+        exibirBuscaExplicito: null,
+        opcoes: [{&quot;value&quot;:&quot;11&quot;,&quot;label&quot;:&quot;Recurso contra Gabarito e Resultado Preliminar&quot;}],
+        selecionados: [],
+        get valorCsv() {
+            return this.selecionados.join(',');
+        },
+        get deveExibirBusca() {
+            return this.exibirBuscaExplicito !== null ? Boolean(this.exibirBuscaExplicito) : this.opcoes.length >= 8;
+        },
+        get opcoesFiltradas() {
+            const termo = (this.busca || '').trim().toLowerCase();
+            if (!termo) return this.opcoes;
+            return this.opcoes.filter((o) => String(o.label || '').toLowerCase().includes(termo));
+        },
+        get rotulosSelecionados() {
+            const mapa = new Map(this.opcoes.map((o) => [String(o.value), String(o.label)]));
+            return this.selecionados.map((v) => mapa.get(String(v)) || String(v));
+        },
+        get textoResumo() {
+            const rotulos = this.rotulosSelecionados;
+            if (rotulos.length === 0) return this.placeholder;
+            if (rotulos.length === 1) return rotulos[0];
+            if (rotulos.length === 2) return rotulos[0] + ' + ' + rotulos[1];
+            return rotulos[0] + ' + ' + (rotulos.length - 1) + ' mais';
+        },
+        estaSelecionado(val) {
+            return this.selecionados.includes(String(val));
+        },
+        notificarMudanca() {
+            this.$nextTick(() => {
+                if (this.$refs.hiddenInput) {
+                    this.$refs.hiddenInput.value = this.valorCsv;
+                    this.$refs.hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+                this.$dispatch('cermam-multiselect-changed', {
+                    name: 'periodo_id',
+                    value: this.valorCsv,
+                    values: [...this.selecionados],
+                });
+            });
+        },
+        alternar(val) {
+            const strVal = String(val);
+            const idx = this.selecionados.indexOf(strVal);
+            if (idx >= 0) {
+                this.selecionados.splice(idx, 1);
+            } else {
+                this.selecionados.push(strVal);
+            }
+            this.notificarMudanca();
+        },
+        selecionarTodos() {
+            this.selecionados = this.opcoesFiltradas.map((o) => String(o.value));
+            this.notificarMudanca();
+        },
+        limpar() {
+            if (this.selecionados.length === 0) return;
+            this.selecionados = [];
+            this.notificarMudanca();
+        },
+        sincronizar(valorBruto) {
+            let lista = [];
+            if (Array.isArray(valorBruto)) {
+                lista = valorBruto.map((v) => String(v).trim()).filter(Boolean);
+            } else if (valorBruto !== null && valorBruto !== undefined && String(valorBruto).trim() !== '') {
+                lista = String(valorBruto).split(',').map((v) => v.trim()).filter(Boolean);
+            }
+            const validos = new Set(this.opcoes.map((o) => String(o.value)));
+            this.selecionados = [...new Set(lista.filter((v) => validos.has(v)))];
+            if (this.$refs.hiddenInput) {
+                this.$refs.hiddenInput.value = this.valorCsv;
+            }
+        },
+        atualizarOpcoes(novasOpcoes) {
+            const normalizadas = [];
+            if (Array.isArray(novasOpcoes)) {
+                novasOpcoes.forEach((item) => {
+                    if (item && typeof item === 'object' && 'value' in item && String(item.value) !== '') {
+                        normalizadas.push({ value: String(item.value), label: String(item.label ?? item.value) });
+                    }
+                });
+            } else if (novasOpcoes && typeof novasOpcoes === 'object') {
+                Object.entries(novasOpcoes).forEach(([k, v]) => {
+                    if (String(k) !== '') {
+                        normalizadas.push({ value: String(k), label: String(v) });
+                    }
+                });
+            }
+            this.opcoes = normalizadas;
+            const validos = new Set(normalizadas.map((o) => o.value));
+            this.selecionados = this.selecionados.filter((v) => validos.has(v));
+            if (this.$refs.hiddenInput) {
+                this.$refs.hiddenInput.value = this.valorCsv;
+            }
+        }
+    }"
+    @click.outside="aberto = false"
+    @keydown.escape.window="aberto = false"
+    @cermam:multiselect-clear.self="selecionados = []; if ($refs.hiddenInput) { $refs.hiddenInput.value = ''; }"
+    @cermam:multiselect-sync.self="sincronizar($event.detail?.value ?? '')"
+    @cermam:multiselect-options.self="atualizarOpcoes($event.detail?.options ?? [])"
+    >
+    
+    <input
+        type="hidden"
+        x-ref="hiddenInput"
+        id="f-periodo"
+        name="periodo_id"
+        :value="valorCsv"
+        value=""
+        data-multi-select-input
+    >
+
+    <button
+        type="button"
+        id="f-periodo-btn"
+        @click="aberto = !aberto; if (aberto) { busca = ''; }"
+        :aria-expanded="aberto.toString()"
+        aria-haspopup="listbox"
+        :title="rotulosSelecionados.length > 0 ? rotulosSelecionados.join(', ') : placeholder"
+        class="w-full px-3 py-2 text-xs rounded-xl border bg-surface-container-lowest focus:outline-none focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark text-on-surface flex items-center justify-between gap-2 text-left cursor-pointer transition-all "
+        :class="selecionados.length > 0 ? 'border-institutional-dark/60 bg-white' : 'border-surface-container-high'"
+    >
+        <span
+            class="truncate flex-1"
+            :class="selecionados.length > 0 ? 'font-semibold text-institutional-dark' : 'text-on-surface'"
+            x-text="textoResumo"
+        >Todos os períodos</span>
+
+        <span class="flex items-center gap-1 shrink-0">
+            <template x-if="selecionados.length > 1">
+                <span
+                    class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-institutional-dark text-white text-[10px] font-bold leading-none"
+                    x-text="selecionados.length"
+                ></span>
+            </template>
+            <span
+                class="material-symbols-outlined text-[16px] text-on-surface-variant transition-transform duration-150"
+                :class="aberto ? 'rotate-180' : ''"
+                aria-hidden="true"
+            >expand_more</span>
+        </span>
+    </button>
+
+    <div
+        x-show="aberto"
+        x-cloak
+        x-transition.opacity.duration.100ms
+        role="listbox"
+        aria-multiselectable="true"
+        class="absolute left-0 right-0 mt-1.5 z-40 bg-white rounded-xl border border-surface-container-high shadow-lg overflow-hidden min-w-[210px]"
+    >
+        <template x-if="deveExibirBusca">
+            <div class="p-2 border-b border-surface-container-high/70 bg-surface-container-lowest">
+                <div class="relative">
+                    <span class="material-symbols-outlined text-[15px] text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                    <input
+                        type="text"
+                        x-model="busca"
+                        @click.stop
+                        @keydown.enter.prevent
+                        placeholder="Filtrar opções..."
+                        class="w-full pl-8 pr-2.5 py-1.5 text-[11px] rounded-lg border border-surface-container-high bg-white focus:outline-none focus:border-institutional-dark text-on-surface"
+                    >
+                </div>
+            </div>
+        </template>
+
+        <div class="flex items-center justify-between px-2.5 py-1.5 border-b border-surface-container-high/60 bg-surface-container-low/50 text-[10.5px]">
+            <span class="font-semibold text-on-surface-variant" x-text="selecionados.length === 0 ? 'Nenhum marcado (todos)' : (selecionados.length + ' selecionado(s)')"></span>
+            <div class="flex items-center gap-2">
+                <button
+                    type="button"
+                    @click.stop="selecionarTodos()"
+                    x-show="opcoesFiltradas.length > 0 && selecionados.length < opcoesFiltradas.length"
+                    class="font-bold text-institutional-dark hover:underline cursor-pointer"
+                >Marcar todos</button>
+                <button
+                    type="button"
+                    @click.stop="limpar()"
+                    x-show="selecionados.length > 0"
+                    class="font-bold text-rose-700 hover:underline cursor-pointer"
+                >Limpar</button>
+            </div>
+        </div>
+
+        <div class="max-h-60 overflow-y-auto py-1 divide-y divide-surface-container-low/50">
+            <template x-if="opcoesFiltradas.length === 0">
+                <div class="px-3 py-2.5 text-[11px] text-on-surface-variant text-center">
+                    Nenhuma opção encontrada.
+                </div>
+            </template>
+
+            <template x-for="opt in opcoesFiltradas" :key="opt.value">
+                <button
+                    type="button"
+                    role="option"
+                    :aria-selected="estaSelecionado(opt.value).toString()"
+                    @click.stop="alternar(opt.value)"
+                    class="w-full px-3 py-2 text-left text-xs flex items-center gap-2.5 transition-colors cursor-pointer"
+                    :class="estaSelecionado(opt.value) ? 'bg-emerald-50/70 text-institutional-dark font-semibold' : 'text-on-surface hover:bg-surface-container-low/70'"
+                >
+                    <span
+                        class="w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors"
+                        :class="estaSelecionado(opt.value) ? 'bg-institutional-dark border-institutional-dark text-white' : 'bg-white border-gray-300'"
+                    >
+                        <span
+                            x-show="estaSelecionado(opt.value)"
+                            class="material-symbols-outlined text-[13px] font-bold leading-none"
+                            aria-hidden="true"
+                        >check</span>
+                    </span>
+                    <span class="leading-snug break-words" x-text="opt.label"></span>
+                </button>
+            </template>
+        </div>
+    </div>
+</div>
+                </div>
+                <div>
+                    <label for="f-categoria" class="block text-xs font-bold text-on-surface mb-1.5">Categoria</label>
+                    <div
+    class="relative w-full"
+    data-multi-select
+    data-multi-select-name="categoria_id"
+    x-data="{
+        aberto: false,
+        busca: '',
+        placeholder: &quot;Todas as categorias&quot;,
+        exibirBuscaExplicito: null,
+        opcoes: [{&quot;value&quot;:&quot;1&quot;,&quot;label&quot;:&quot;Questões&quot;},{&quot;value&quot;:&quot;2&quot;,&quot;label&quot;:&quot;Prova&quot;},{&quot;value&quot;:&quot;3&quot;,&quot;label&quot;:&quot;Impugnação&quot;},{&quot;value&quot;:&quot;4&quot;,&quot;label&quot;:&quot;Resultado&quot;},{&quot;value&quot;:&quot;5&quot;,&quot;label&quot;:&quot;PcD&quot;},{&quot;value&quot;:&quot;6&quot;,&quot;label&quot;:&quot;Heteroidentificação&quot;},{&quot;value&quot;:&quot;7&quot;,&quot;label&quot;:&quot;Isenção&quot;},{&quot;value&quot;:&quot;8&quot;,&quot;label&quot;:&quot;Inscrição&quot;}],
+        selecionados: [],
+        get valorCsv() {
+            return this.selecionados.join(',');
+        },
+        get deveExibirBusca() {
+            return this.exibirBuscaExplicito !== null ? Boolean(this.exibirBuscaExplicito) : this.opcoes.length >= 8;
+        },
+        get opcoesFiltradas() {
+            const termo = (this.busca || '').trim().toLowerCase();
+            if (!termo) return this.opcoes;
+            return this.opcoes.filter((o) => String(o.label || '').toLowerCase().includes(termo));
+        },
+        get rotulosSelecionados() {
+            const mapa = new Map(this.opcoes.map((o) => [String(o.value), String(o.label)]));
+            return this.selecionados.map((v) => mapa.get(String(v)) || String(v));
+        },
+        get textoResumo() {
+            const rotulos = this.rotulosSelecionados;
+            if (rotulos.length === 0) return this.placeholder;
+            if (rotulos.length === 1) return rotulos[0];
+            if (rotulos.length === 2) return rotulos[0] + ' + ' + rotulos[1];
+            return rotulos[0] + ' + ' + (rotulos.length - 1) + ' mais';
+        },
+        estaSelecionado(val) {
+            return this.selecionados.includes(String(val));
+        },
+        notificarMudanca() {
+            this.$nextTick(() => {
+                if (this.$refs.hiddenInput) {
+                    this.$refs.hiddenInput.value = this.valorCsv;
+                    this.$refs.hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+                this.$dispatch('cermam-multiselect-changed', {
+                    name: 'categoria_id',
+                    value: this.valorCsv,
+                    values: [...this.selecionados],
+                });
+            });
+        },
+        alternar(val) {
+            const strVal = String(val);
+            const idx = this.selecionados.indexOf(strVal);
+            if (idx >= 0) {
+                this.selecionados.splice(idx, 1);
+            } else {
+                this.selecionados.push(strVal);
+            }
+            this.notificarMudanca();
+        },
+        selecionarTodos() {
+            this.selecionados = this.opcoesFiltradas.map((o) => String(o.value));
+            this.notificarMudanca();
+        },
+        limpar() {
+            if (this.selecionados.length === 0) return;
+            this.selecionados = [];
+            this.notificarMudanca();
+        },
+        sincronizar(valorBruto) {
+            let lista = [];
+            if (Array.isArray(valorBruto)) {
+                lista = valorBruto.map((v) => String(v).trim()).filter(Boolean);
+            } else if (valorBruto !== null && valorBruto !== undefined && String(valorBruto).trim() !== '') {
+                lista = String(valorBruto).split(',').map((v) => v.trim()).filter(Boolean);
+            }
+            const validos = new Set(this.opcoes.map((o) => String(o.value)));
+            this.selecionados = [...new Set(lista.filter((v) => validos.has(v)))];
+            if (this.$refs.hiddenInput) {
+                this.$refs.hiddenInput.value = this.valorCsv;
+            }
+        },
+        atualizarOpcoes(novasOpcoes) {
+            const normalizadas = [];
+            if (Array.isArray(novasOpcoes)) {
+                novasOpcoes.forEach((item) => {
+                    if (item && typeof item === 'object' && 'value' in item && String(item.value) !== '') {
+                        normalizadas.push({ value: String(item.value), label: String(item.label ?? item.value) });
+                    }
+                });
+            } else if (novasOpcoes && typeof novasOpcoes === 'object') {
+                Object.entries(novasOpcoes).forEach(([k, v]) => {
+                    if (String(k) !== '') {
+                        normalizadas.push({ value: String(k), label: String(v) });
+                    }
+                });
+            }
+            this.opcoes = normalizadas;
+            const validos = new Set(normalizadas.map((o) => o.value));
+            this.selecionados = this.selecionados.filter((v) => validos.has(v));
+            if (this.$refs.hiddenInput) {
+                this.$refs.hiddenInput.value = this.valorCsv;
+            }
+        }
+    }"
+    @click.outside="aberto = false"
+    @keydown.escape.window="aberto = false"
+    @cermam:multiselect-clear.self="selecionados = []; if ($refs.hiddenInput) { $refs.hiddenInput.value = ''; }"
+    @cermam:multiselect-sync.self="sincronizar($event.detail?.value ?? '')"
+    @cermam:multiselect-options.self="atualizarOpcoes($event.detail?.options ?? [])"
+    >
+    
+    <input
+        type="hidden"
+        x-ref="hiddenInput"
+        id="f-categoria"
+        name="categoria_id"
+        :value="valorCsv"
+        value=""
+        data-multi-select-input
+    >
+
+    <button
+        type="button"
+        id="f-categoria-btn"
+        @click="aberto = !aberto; if (aberto) { busca = ''; }"
+        :aria-expanded="aberto.toString()"
+        aria-haspopup="listbox"
+        :title="rotulosSelecionados.length > 0 ? rotulosSelecionados.join(', ') : placeholder"
+        class="w-full px-3 py-2 text-xs rounded-xl border bg-surface-container-lowest focus:outline-none focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark text-on-surface flex items-center justify-between gap-2 text-left cursor-pointer transition-all "
+        :class="selecionados.length > 0 ? 'border-institutional-dark/60 bg-white' : 'border-surface-container-high'"
+    >
+        <span
+            class="truncate flex-1"
+            :class="selecionados.length > 0 ? 'font-semibold text-institutional-dark' : 'text-on-surface'"
+            x-text="textoResumo"
+        >Todas as categorias</span>
+
+        <span class="flex items-center gap-1 shrink-0">
+            <template x-if="selecionados.length > 1">
+                <span
+                    class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-institutional-dark text-white text-[10px] font-bold leading-none"
+                    x-text="selecionados.length"
+                ></span>
+            </template>
+            <span
+                class="material-symbols-outlined text-[16px] text-on-surface-variant transition-transform duration-150"
+                :class="aberto ? 'rotate-180' : ''"
+                aria-hidden="true"
+            >expand_more</span>
+        </span>
+    </button>
+
+    <div
+        x-show="aberto"
+        x-cloak
+        x-transition.opacity.duration.100ms
+        role="listbox"
+        aria-multiselectable="true"
+        class="absolute left-0 right-0 mt-1.5 z-40 bg-white rounded-xl border border-surface-container-high shadow-lg overflow-hidden min-w-[210px]"
+    >
+        <template x-if="deveExibirBusca">
+            <div class="p-2 border-b border-surface-container-high/70 bg-surface-container-lowest">
+                <div class="relative">
+                    <span class="material-symbols-outlined text-[15px] text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                    <input
+                        type="text"
+                        x-model="busca"
+                        @click.stop
+                        @keydown.enter.prevent
+                        placeholder="Filtrar opções..."
+                        class="w-full pl-8 pr-2.5 py-1.5 text-[11px] rounded-lg border border-surface-container-high bg-white focus:outline-none focus:border-institutional-dark text-on-surface"
+                    >
+                </div>
+            </div>
+        </template>
+
+        <div class="flex items-center justify-between px-2.5 py-1.5 border-b border-surface-container-high/60 bg-surface-container-low/50 text-[10.5px]">
+            <span class="font-semibold text-on-surface-variant" x-text="selecionados.length === 0 ? 'Nenhum marcado (todos)' : (selecionados.length + ' selecionado(s)')"></span>
+            <div class="flex items-center gap-2">
+                <button
+                    type="button"
+                    @click.stop="selecionarTodos()"
+                    x-show="opcoesFiltradas.length > 0 && selecionados.length < opcoesFiltradas.length"
+                    class="font-bold text-institutional-dark hover:underline cursor-pointer"
+                >Marcar todos</button>
+                <button
+                    type="button"
+                    @click.stop="limpar()"
+                    x-show="selecionados.length > 0"
+                    class="font-bold text-rose-700 hover:underline cursor-pointer"
+                >Limpar</button>
+            </div>
+        </div>
+
+        <div class="max-h-60 overflow-y-auto py-1 divide-y divide-surface-container-low/50">
+            <template x-if="opcoesFiltradas.length === 0">
+                <div class="px-3 py-2.5 text-[11px] text-on-surface-variant text-center">
+                    Nenhuma opção encontrada.
+                </div>
+            </template>
+
+            <template x-for="opt in opcoesFiltradas" :key="opt.value">
+                <button
+                    type="button"
+                    role="option"
+                    :aria-selected="estaSelecionado(opt.value).toString()"
+                    @click.stop="alternar(opt.value)"
+                    class="w-full px-3 py-2 text-left text-xs flex items-center gap-2.5 transition-colors cursor-pointer"
+                    :class="estaSelecionado(opt.value) ? 'bg-emerald-50/70 text-institutional-dark font-semibold' : 'text-on-surface hover:bg-surface-container-low/70'"
+                >
+                    <span
+                        class="w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors"
+                        :class="estaSelecionado(opt.value) ? 'bg-institutional-dark border-institutional-dark text-white' : 'bg-white border-gray-300'"
+                    >
+                        <span
+                            x-show="estaSelecionado(opt.value)"
+                            class="material-symbols-outlined text-[13px] font-bold leading-none"
+                            aria-hidden="true"
+                        >check</span>
+                    </span>
+                    <span class="leading-snug break-words" x-text="opt.label"></span>
+                </button>
+            </template>
+        </div>
+    </div>
+</div>
+                </div>
+                                <div>
+                    <label for="f-de" class="block text-xs font-bold text-on-surface mb-1.5">Protocolado de</label>
+                    <input id="f-de" type="date" name="de" value="" class="w-full px-3 py-2 text-xs rounded-xl border border-surface-container-high bg-surface-container-lowest focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark">
+                </div>
+                <div>
+                    <label for="f-ate" class="block text-xs font-bold text-on-surface mb-1.5">até</label>
+                    <input id="f-ate" type="date" name="ate" value="" class="w-full px-3 py-2 text-xs rounded-xl border border-surface-container-high bg-surface-container-lowest focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark">
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-surface-container-high/60">
+                <button type="button" @click="mais = !mais" class="inline-flex items-center gap-1 text-xs font-semibold text-institutional-dark hover:underline cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true" x-text="mais ? 'expand_less' : 'tune'"></span>
+                    <span x-text="mais ? 'Menos filtros' : 'Mais filtros'"></span>
+                </button>
+                <div class="flex items-center gap-2">
+                    <a
+                        href="recursos-fila.html"
+                        data-partial-clear
+                        @click="statusAtivo = ''"
+                        class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-surface-container-high text-xs font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
+                    >
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_alt_off</span>
+                        <span>Limpar Filtros</span>
+                    </a>
+                    <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-institutional-dark hover:bg-primary text-white text-xs font-bold shadow-xs transition-all cursor-pointer">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+                        <span>Filtrar</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    
+    <div x-ref="tabelaContainer" data-demo-partial-container data-partial-skeleton="tabela">
+        <div
+    data-cermam-table-root
+     data-table-key="admin.recursos.recebidos"     class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-high"
+>
+            <div class="px-5 py-4 border-b border-surface-container-high/80 bg-surface-container-lowest rounded-t-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-t-xl">
+    
+    <div class="flex items-center gap-2.5 flex-wrap min-w-0">
+                    <span class="material-symbols-outlined text-[20px] text-institutional-dark shrink-0">list_alt</span>
+                <h2 class="text-sm sm:text-base font-bold text-on-surface leading-tight">Protocolos</h2>
+
+        
+            </div>
+
+    
+    <div class="flex items-center gap-3 flex-wrap justify-between sm:justify-end">
+        <span class="text-xs text-on-surface-variant font-medium">
+                            Exibindo <strong class="text-on-surface">5</strong> de <strong class="text-on-surface">5</strong> protocolos
+                    </span>
+
+                    <div class="flex items-center gap-2">
+                <label for="tbl_per_page_protocolos_9feded" class="text-xs text-on-surface-variant font-medium whitespace-nowrap">Por página:</label>
+                <select
+                    id="tbl_per_page_protocolos_9feded"
+                    data-table-per-page
+                    data-per-page-param="per_page"
+                    class="h-8 px-2.5 text-xs font-semibold rounded-lg border border-surface-container-high bg-surface-container-lowest text-on-surface focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark cursor-pointer"
+                >
+                                            <option value="15" selected>15</option>
+                                            <option value="25" >25</option>
+                                            <option value="50" >50</option>
+                                            <option value="100" >100</option>
+                                    </select>
+            </div>
+        
+        
+                    <div class="relative" data-table-columns-wrap>
+                <button
+                    type="button"
+                    data-table-columns-toggle
+                    aria-expanded="false"
+                    class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-surface-container-high bg-white hover:bg-surface-container-low text-on-surface-variant hover:text-institutional-dark transition-colors cursor-pointer"
+                    title="Configurar colunas da listagem"
+                >
+                    <span class="material-symbols-outlined text-[18px]">settings</span>
+                </button>
+
+                <div
+                    data-table-columns-popover
+                    class="hidden absolute right-0 mt-2 w-64 max-w-[90vw] bg-white rounded-2xl shadow-xl border border-surface-container-high p-3.5 z-40 space-y-2.5 text-left"
+                >
+                    <div class="flex items-center justify-between gap-3 pb-2 border-b border-surface-container-high/70">
+                        <span class="text-xs font-bold text-institutional-dark">Colunas da listagem</span>
+                        <button
+                            type="button"
+                            data-table-columns-reset
+                            class="text-[11px] font-semibold text-on-surface-variant hover:text-institutional-dark underline cursor-pointer whitespace-nowrap"
+                        >
+                            Restaurar padrão
+                        </button>
+                    </div>
+
+                    <div data-table-columns-list class="grid grid-cols-1 gap-x-3 gap-y-1.5 text-xs text-on-surface"></div>
+                </div>
+            </div>
+            </div>
+</div>
+    
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+                            <thead>
+                    <tr class="bg-surface-container-low/60 border-b border-surface-container-high text-on-surface-variant font-label-sm text-[11px] uppercase tracking-wider">
+                        <th scope="col" class="py-3.5 px-4 font-bold" data-col-key="protocolo" data-col-fixed="true">Protocolo &amp; Assunto</th>
+        <th scope="col" class="py-3.5 px-4 font-bold" data-col-key="candidato">Candidato / Inscrição</th>
+        <th scope="col" class="py-3.5 px-4 font-bold" data-col-key="processo">Processo / Período</th>
+        <th scope="col" class="py-3.5 px-4 font-bold" data-col-key="categoria">Categoria</th>
+        <th scope="col" class="py-3.5 px-4 font-bold" data-col-key="responsavel">Responsável</th>
+        <th scope="col" class="py-3.5 px-4 font-bold" data-col-key="situacao">Situação</th>
+        <th scope="col" class="py-3.5 px-4 font-bold text-right" data-col-key="acoes" data-col-fixed="true">Ações</th>
+                    </tr>
+                </thead>
+                        <tbody class="divide-y divide-surface-container-high/60 font-body-md text-label-md">
+                <tr class="hover:bg-surface-container-lowest/50 transition-colors align-top">
+                        <td class="py-3 px-4 max-w-[260px]">
+                <span class="font-mono font-bold text-teal-800">REC-000028</span>
+                <p class="text-on-surface font-semibold mt-0.5 line-clamp-2">Revisão de pontuação curricular — Comprovante de estágio</p>
+                <p class="text-[11px] text-on-surface-variant mt-0.5">04/12/2026 14:39 · 0 anexo(s)</p>
+            </td>
+            <td class="py-3 px-4">
+                <p class="font-semibold text-on-surface">Mariana Souza Oliveira</p>
+                <p class="text-[11px] text-on-surface-variant font-mono">INS-2026-DEMO01</p>
+            </td>
+            <td class="py-3 px-4 max-w-[240px]">
+                <p class="text-on-surface line-clamp-2">PSU-RM 2026</p>
+                <p class="text-[11px] text-on-surface-variant">Recurso contra Gabarito e Resultado Preliminar</p>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+                Resultado            </td>
+            <td class="py-3 px-4">
+                                    <p class="whitespace-nowrap font-semibold text-on-surface">Dra. Patrícia Almeida Costa</p>
+                            </td>
+            <td class="py-3 px-4">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border bg-teal-50 text-teal-800 border-teal-200">
+    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">campaign</span>
+    <span>Decisão publicada</span>
+</span>
+                                    <div class="mt-1"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border bg-emerald-50 text-emerald-800 border-emerald-200">
+    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check_circle</span>
+    <span>Deferido</span>
+</span>
+</div>
+                            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center justify-end gap-1 text-on-surface-variant">
+                                        <a
+                        href="http://localhostrecursos-ficha-publicado.html"
+                        data-shell-skeleton="admin-recurso-show"
+                        class="p-1.5 hover:text-secondary hover:bg-secondary-container/40 rounded-lg transition-colors cursor-pointer"
+                        title="Analisar recurso"
+                        aria-label="Analisar recurso REC-000028"
+                    >
+                        <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+                    </a>
+                </div>
+            </td>
+        </tr>
+            <tr class="hover:bg-surface-container-lowest/50 transition-colors align-top">
+                        <td class="py-3 px-4 max-w-[260px]">
+                <span class="font-mono font-bold text-teal-800">REC-000027</span>
+                <p class="text-on-surface font-semibold mt-0.5 line-clamp-2">Recurso contra indeferimento preliminar de isenção de taxa</p>
+                <p class="text-[11px] text-on-surface-variant mt-0.5">04/12/2026 14:39 · 0 anexo(s)</p>
+            </td>
+            <td class="py-3 px-4">
+                <p class="font-semibold text-on-surface">Mariana Souza Oliveira</p>
+                <p class="text-[11px] text-on-surface-variant font-mono">INS-2026-DEMO01</p>
+            </td>
+            <td class="py-3 px-4 max-w-[240px]">
+                <p class="text-on-surface line-clamp-2">PSU-RM 2026</p>
+                <p class="text-[11px] text-on-surface-variant">Recurso contra Gabarito e Resultado Preliminar</p>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+                Isenção            </td>
+            <td class="py-3 px-4">
+                                    <p class="whitespace-nowrap font-semibold text-on-surface">Dra. Patrícia Almeida Costa</p>
+                            </td>
+            <td class="py-3 px-4">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border bg-indigo-50 text-indigo-800 border-indigo-200">
+    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">balance</span>
+    <span>Julgado</span>
+</span>
+                                    <div class="mt-1"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border bg-lime-50 text-lime-800 border-lime-200">
+    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">rule</span>
+    <span>Deferido parcialmente</span>
+</span>
+</div>
+                            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center justify-end gap-1 text-on-surface-variant">
+                                        <a
+                        href="http://localhostrecursos-ficha-julgado.html"
+                        data-shell-skeleton="admin-recurso-show"
+                        class="p-1.5 hover:text-secondary hover:bg-secondary-container/40 rounded-lg transition-colors cursor-pointer"
+                        title="Analisar recurso"
+                        aria-label="Analisar recurso REC-000027"
+                    >
+                        <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+                    </a>
+                </div>
+            </td>
+        </tr>
+            <tr class="hover:bg-surface-container-lowest/50 transition-colors align-top">
+                        <td class="py-3 px-4 max-w-[260px]">
+                <span class="font-mono font-bold text-teal-800">REC-000026</span>
+                <p class="text-on-surface font-semibold mt-0.5 line-clamp-2">Recurso contra resultado preliminar da comissão de heteroidentificação</p>
+                <p class="text-[11px] text-on-surface-variant mt-0.5">04/12/2026 14:39 · 0 anexo(s)</p>
+            </td>
+            <td class="py-3 px-4">
+                <p class="font-semibold text-on-surface">Mariana Souza Oliveira</p>
+                <p class="text-[11px] text-on-surface-variant font-mono">INS-2026-DEMO01</p>
+            </td>
+            <td class="py-3 px-4 max-w-[240px]">
+                <p class="text-on-surface line-clamp-2">PSU-RM 2026</p>
+                <p class="text-[11px] text-on-surface-variant">Recurso contra Gabarito e Resultado Preliminar</p>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+                Heteroidentificação            </td>
+            <td class="py-3 px-4">
+                                    <p class="whitespace-nowrap font-semibold text-on-surface">Dra. Patrícia Almeida Costa</p>
+                                    <p class="whitespace-nowrap text-on-surface-variant">Dr. Carlos Eduardo Mendes</p>
+                                    <p class="whitespace-nowrap text-on-surface-variant">Dra. Helena Vasconcelos</p>
+                            </td>
+            <td class="py-3 px-4">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border bg-purple-50 text-purple-800 border-purple-200">
+    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">event_available</span>
+    <span>Aguardando comparecimento</span>
+</span>
+                            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center justify-end gap-1 text-on-surface-variant">
+                                        <a
+                        href="http://localhostrecursos-ficha-convocacao.html"
+                        data-shell-skeleton="admin-recurso-show"
+                        class="p-1.5 hover:text-secondary hover:bg-secondary-container/40 rounded-lg transition-colors cursor-pointer"
+                        title="Analisar recurso"
+                        aria-label="Analisar recurso REC-000026"
+                    >
+                        <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+                    </a>
+                </div>
+            </td>
+        </tr>
+            <tr class="hover:bg-surface-container-lowest/50 transition-colors align-top">
+                        <td class="py-3 px-4 max-w-[260px]">
+                <span class="font-mono font-bold text-teal-800">REC-000025</span>
+                <p class="text-on-surface font-semibold mt-0.5 line-clamp-2">Revisão da pontuação preliminar na etapa curricular — Item 2.1</p>
+                <p class="text-[11px] text-on-surface-variant mt-0.5">04/12/2026 14:39 · 0 anexo(s)</p>
+            </td>
+            <td class="py-3 px-4">
+                <p class="font-semibold text-on-surface">Mariana Souza Oliveira</p>
+                <p class="text-[11px] text-on-surface-variant font-mono">INS-2026-DEMO01</p>
+            </td>
+            <td class="py-3 px-4 max-w-[240px]">
+                <p class="text-on-surface line-clamp-2">PSU-RM 2026</p>
+                <p class="text-[11px] text-on-surface-variant">Recurso contra Gabarito e Resultado Preliminar</p>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+                Resultado            </td>
+            <td class="py-3 px-4">
+                                    <p class="whitespace-nowrap font-semibold text-on-surface">Dra. Patrícia Almeida Costa</p>
+                            </td>
+            <td class="py-3 px-4">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border bg-amber-50 text-amber-800 border-amber-200">
+    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">manage_search</span>
+    <span>Em análise</span>
+</span>
+                            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center justify-end gap-1 text-on-surface-variant">
+                                        <a
+                        href="http://localhostrecursos-ficha-decisao.html"
+                        data-shell-skeleton="admin-recurso-show"
+                        class="p-1.5 hover:text-secondary hover:bg-secondary-container/40 rounded-lg transition-colors cursor-pointer"
+                        title="Analisar recurso"
+                        aria-label="Analisar recurso REC-000025"
+                    >
+                        <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+                    </a>
+                </div>
+            </td>
+        </tr>
+            <tr class="hover:bg-surface-container-lowest/50 transition-colors align-top">
+                        <td class="py-3 px-4 max-w-[260px]">
+                <span class="font-mono font-bold text-teal-800">REC-000024</span>
+                <p class="text-on-surface font-semibold mt-0.5 line-clamp-2">Pedido de revisão do gabarito preliminar — Questão 14 (Clínica Médica)</p>
+                <p class="text-[11px] text-on-surface-variant mt-0.5">04/12/2026 14:39 · 1 anexo(s)</p>
+            </td>
+            <td class="py-3 px-4">
+                <p class="font-semibold text-on-surface">Mariana Souza Oliveira</p>
+                <p class="text-[11px] text-on-surface-variant font-mono">INS-2026-DEMO01</p>
+            </td>
+            <td class="py-3 px-4 max-w-[240px]">
+                <p class="text-on-surface line-clamp-2">PSU-RM 2026</p>
+                <p class="text-[11px] text-on-surface-variant">Recurso contra Gabarito e Resultado Preliminar</p>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+                Questões · Q. 14            </td>
+            <td class="py-3 px-4">
+                                    <p class="whitespace-nowrap font-semibold text-on-surface">Dra. Patrícia Almeida Costa</p>
+                            </td>
+            <td class="py-3 px-4">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border bg-amber-50 text-amber-800 border-amber-200">
+    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">manage_search</span>
+    <span>Em análise</span>
+</span>
+                            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center justify-end gap-1 text-on-surface-variant">
+                                        <a
+                        href="http://localhostrecursos-ficha-parecer.html"
+                        data-shell-skeleton="admin-recurso-show"
+                        class="p-1.5 hover:text-secondary hover:bg-secondary-container/40 rounded-lg transition-colors cursor-pointer"
+                        title="Analisar recurso"
+                        aria-label="Analisar recurso REC-000024"
+                    >
+                        <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+                    </a>
+                </div>
+            </td>
+        </tr>
+            </tbody>
+        </table>
+    </div>
+
+                </div>
+    </div>
+
+    </div>
+        </div>
+    </div>
+</div>
+
+        </main>
+
+        <!-- Footer Oficial Stitch -->
+        <footer class="w-full bg-[#001f24] text-gray-300 text-xs py-4 px-6 sm:px-8 border-t border-[#00343d] flex flex-col sm:flex-row items-center justify-between gap-3 mt-auto">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-white tracking-wider">Sistema de Gestão</span>
+                <span>•</span>
+                <span>&copy; 2026 Sistema de Gestão. Todos os direitos reservados.</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-gray-400">
+                <a href="#ajuda-publica-demo" class="hover:text-white transition-colors">Ajuda</a>
+                <a href="#pagina-institucional-demo" class="hover:text-white transition-colors">Termos de Uso</a>
+                <a href="#pagina-institucional-demo" class="hover:text-white transition-colors">Privacidade</a>
+                <a href="#portal-publico-demo" class="hover:text-white transition-colors flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+                    <span>Portal Público</span>
+                </a>
+                <span class="hidden sm:inline-block h-3.5 w-px bg-white/15" aria-hidden="true"></span>
+                <span class="inline-flex items-center print:hidden"><img src="../../assets/sistema/illis-tech-logo.png" alt="Illis Tech" class="h-3.5 w-auto object-contain brightness-125 opacity-85"></span>
+            </div>
+        </footer>
+    </div>
+
+    <template data-module-skeleton="tabela">
+        <div class="bg-white rounded-2xl border border-surface-container-high/80 shadow-xs overflow-hidden animate-pulse motion-reduce:animate-none" role="status" aria-live="polite">
+        <span class="sr-only">Carregando registros...</span>
+        <div class="px-5 py-3.5 border-b border-surface-container-high/60 flex items-center justify-between gap-4">
+            <div class="h-4 bg-surface-container-high/80 rounded w-40"></div>
+            <div class="h-7 bg-surface-container-high/60 rounded-lg w-24"></div>
+        </div>
+        <div class="divide-y divide-surface-container-high/50">
+                            <div class="p-4 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="h-3.5 bg-surface-container-high/80 rounded w-2/3"></div>
+                        <div class="h-2.5 bg-surface-container-high/50 rounded w-1/3"></div>
+                    </div>
+                    <div class="h-6 bg-surface-container-high/70 rounded-full w-20"></div>
+                </div>
+                            <div class="p-4 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="h-3.5 bg-surface-container-high/80 rounded w-2/3"></div>
+                        <div class="h-2.5 bg-surface-container-high/50 rounded w-1/3"></div>
+                    </div>
+                    <div class="h-6 bg-surface-container-high/70 rounded-full w-20"></div>
+                </div>
+                            <div class="p-4 flex items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="h-3.5 bg-surface-container-high/80 rounded w-2/3"></div>
+                        <div class="h-2.5 bg-surface-container-high/50 rounded w-1/3"></div>
+                    </div>
+                    <div class="h-6 bg-surface-container-high/70 rounded-full w-20"></div>
+                </div>
+                    </div>
+    </div>
+    </template>
+
+    <template data-shell-skeleton="admin-recurso-show">
+    <div class="flex flex-col w-full space-y-5 animate-pulse motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Carregando Recurso...">
+        <span class="sr-only">Carregando Recurso...</span>
+        <div class="h-7 w-60 rounded-lg bg-surface-container-high/80"></div>
+        <div class="h-72 rounded-2xl bg-white border border-surface-container-high/80" aria-hidden="true"></div>
+    </div>
+</template>
+    <template data-shell-skeleton="admin-avaliacao-ficha">
+    <div class="flex flex-col w-full space-y-5 animate-pulse motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Carregando Ficha de Avaliação...">
+        <span class="sr-only">Carregando Ficha de Avaliação...</span>
+        <div class="h-7 w-64 rounded-lg bg-surface-container-high/80"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5" aria-hidden="true">
+            <div class="lg:col-span-5 h-96 rounded-2xl bg-white border border-surface-container-high/80"></div>
+            <div class="lg:col-span-7 h-96 rounded-2xl bg-white border border-surface-container-high/80"></div>
+        </div>
+    </div>
+</template>
+    <template data-shell-skeleton="admin-avaliacao-builder"><div class="flex flex-col w-full space-y-4 animate-pulse motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Carregando Construtor de Barema..."><span class="sr-only">Carregando Construtor...</span><div class="h-7 w-56 rounded-lg bg-surface-container-high/80"></div><div class="h-56 rounded-2xl bg-white border border-surface-container-high/80" aria-hidden="true"></div></div></template>
+    <template data-shell-skeleton="admin-processo-show">
+    <div class="flex flex-col w-full space-y-5 animate-pulse motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Carregando Processo...">
+        <span class="sr-only">Carregando Processo...</span>
+        <div class="h-7 w-64 rounded-lg bg-surface-container-high/80"></div>
+        <div class="h-64 rounded-2xl bg-white border border-surface-container-high/80" aria-hidden="true"></div>
+    </div>
+</template>
+    <template data-shell-skeleton="admin-processo-wizard"><div class="flex flex-col w-full space-y-4 animate-pulse motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Carregando Wizard de Processo..."><span class="sr-only">Carregando Processo...</span><div class="h-7 w-56 rounded-lg bg-surface-container-high/80"></div><div class="h-56 rounded-2xl bg-white border border-surface-container-high/80" aria-hidden="true"></div></div></template>
+    <template data-shell-skeleton="admin-portal-form"><div class="flex flex-col w-full space-y-4 animate-pulse motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Carregando Formulário do Portal..."><span class="sr-only">Carregando Formulário...</span><div class="h-7 w-56 rounded-lg bg-surface-container-high/80"></div><div class="h-56 rounded-2xl bg-white border border-surface-container-high/80" aria-hidden="true"></div></div></template>
+    <template data-shell-skeleton="admin-portal-banner-form"><div class="flex flex-col w-full space-y-4 animate-pulse motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Carregando Banner do Portal..."><span class="sr-only">Carregando Banner...</span><div class="h-7 w-56 rounded-lg bg-surface-container-high/80"></div><div class="h-56 rounded-2xl bg-white border border-surface-container-high/80" aria-hidden="true"></div></div></template>
+
+            
+    
+    <script>
+window.adminRecursosTabs = function (config) {
+    return {
+        abaAtiva: config.abaInicial || 'recebidos',
+        titulos: config.titulos || {},
+        carregandoAba: false,
+        abortCtrl: null,
+
+        async trocarAba(slug, url) {
+            if (this.abaAtiva === slug) {
+                return;
+            }
+
+            if (this.abortCtrl) {
+                this.abortCtrl.abort();
+            }
+            this.abortCtrl = new AbortController();
+
+            const abaAnterior = this.abaAtiva;
+            this.abaAtiva = slug;
+            this.carregandoAba = true;
+
+            try {
+                const response = await window.__aremanDemoFetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'X-Tab-Partial': '1',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'text/html',
+                    },
+                    credentials: 'same-origin',
+                    signal: this.abortCtrl.signal,
+                });
+
+                if (!response.ok) {
+                    window.location.href = url;
+                    return;
+                }
+
+                const html = await response.text();
+                if (html.includes('<!DOCTYPE html>') || html.includes('<html')) {
+                    window.location.href = url;
+                    return;
+                }
+
+                const alvo = this.$refs.abaConteudo;
+                if (window.Alpine && typeof window.Alpine.destroyTree === 'function') {
+                    window.Alpine.destroyTree(alvo);
+                }
+
+                alvo.innerHTML = html;
+
+                if (window.Alpine && typeof window.Alpine.initTree === 'function') {
+                    window.Alpine.initTree(alvo);
+                }
+
+                if (typeof window.cermamInitTableToolbars === 'function') {
+                    window.cermamInitTableToolbars(alvo);
+                }
+
+                if (this.titulos[slug]) {
+                    const sufixo = document.title.includes(' - ') ? document.title.split(' - ').slice(1).join(' - ') : '';
+                    document.title = sufixo ? `${this.titulos[slug]} - ${sufixo}` : this.titulos[slug];
+                }
+
+                window.history.pushState({ adminShell: true, recursosAba: slug, url }, '', url);
+                document.dispatchEvent(new CustomEvent('cermam:partial-updated', { detail: { container: alvo, url } }));
+            } catch (err) {
+                if (err && err.name === 'AbortError') {
+                    return;
+                }
+                this.abaAtiva = abaAnterior;
+                window.location.href = url;
+            } finally {
+                this.carregandoAba = false;
+            }
+        }
+    };
+};
+</script>
+
+    <script src="../../assets/telas/adaptador-tela.js"></script>
+    <script defer src="../../assets/js/vendor/alpine.min.js"></script>
+</body>
+</html>

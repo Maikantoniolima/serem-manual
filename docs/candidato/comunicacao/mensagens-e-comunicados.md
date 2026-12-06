@@ -16,7 +16,10 @@ Você pode abrir suas mensagens de três formas na Área do Candidato:
 ## Estrutura da tela
 
 1. **Cartões de resumo:** exibem o total de **Mensagens Recebidas**, **Não Lidas** e **Comunicados e Avisos**.
-2. **Avisos Importantes:** faixa destacada no topo para avisos globais ou do seu processo seletivo, conforme prioridade (`Urgente`, `Importante` ou `Normal`).
+2. **Faixa superior de avisos (em toda a Área do Candidato):** quando há avisos ativos publicados pela comissão para candidatos, eles aparecem em uma **única faixa fixa no topo da tela, acima de todo o cabeçalho e do menu lateral** — sem duplicação dentro da página de Mensagens.
+   - **Um aviso por vez:** o sistema nunca empilha duas faixas. A cor e o rótulo acompanham a prioridade do aviso exibido (`Urgente` em vermelho, `Importante` em âmbar ou `Normal` em verde).
+   - **Alternância automática e manual:** quando existem dois ou mais avisos ativos para candidatos, a faixa alterna automaticamente entre eles após alguns segundos (pausando ao passar o mouse) e exibe o seletor **`1/N`** para avançar manualmente.
+   - **Botão fechar (`×`):** permite dispensar o aviso exibido na sessão atual. Se houver outro aviso ativo, a faixa passa imediatamente para o seguinte; ao fechar o último aviso, a faixa é recolhida e o cabeçalho retorna ao topo. Os avisos continuam consultáveis pelo ícone do **sino de notificações**.
 3. **Mensagens para Você:** lista paginada (15 por página) exibindo **categoria** (`Inscrição`, `Documentação`, `Pagamento`, `Avaliação Curricular`, `Recurso`, `Suporte`, `Conta e Acesso` ou `Comunicado`), **data e hora**, **assunto**, **prévia do conteúdo**, status de leitura (`Não lida` / `Lida`) e o botão **Ler Mensagem**.
    - **Filtros:** busca por título e filtro por leitura (`Todas as mensagens`, `Não lidas`, `Lidas`).
    - **Leitura e mudança de situação:** ao clicar no título ou em **Ler Mensagem**, o conteúdo completo abre em janela na própria tela (com opção **Abrir em página dedicada**), a mensagem muda automaticamente para **Lida** e o contador de não lidas é atualizado.

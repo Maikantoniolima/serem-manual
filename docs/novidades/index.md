@@ -2,6 +2,19 @@
 
 Registro de atualizações publicadas no Manual AREMAN.
 
+## Versão 1.6 — Conclusão integral da Área do Avaliador (Banca e Recursos)
+
+- Publicação completa do manual da **Área do Avaliador** (`/avaliador/`) contemplando separadamente os dois perfis reais do sistema: **Avaliador de Banca** (`AVALIADOR`) e **Avaliador de Recursos** (`ANALISTA_RECURSOS`).
+- Captura e sanitização de **16 telas reais interativas** em `docs/telas/avaliador/`, cobrindo primeiro acesso com modal inicial, painel, fila de avaliações, ficha curricular em análise (com visualizador protegido e validação local de pontuação), ficha em modo somente consulta (lock), ficha concluída com histórico imutável, notas e pareceres, perfil/segurança, verificação 2FA, fila de recursos e fichas de parecer, decisão formal, convocação presencial, recurso julgado e decisão publicada com efeitos.
+- Inclusão da página de **Comunicações, E-mails e Intervenções Administrativas** (com exemplos sanitizados dos e-mails reais), **Suporte e Canais de Atendimento**, **Central de Solução de Problemas** (4 temas) e **Entenda os Status do Sistema** (9 domínios).
+
+## Versão 1.5 — Faixa superior de avisos, banner de primeiro acesso e menu de ajuda (`?`)
+
+- Atualização das telas interativas e orientações da Área do Candidato com a nova **faixa superior de avisos** posicionada acima de todo o cabeçalho e menu lateral (exibindo sempre 1 aviso por vez, com alternância automática/manual `1/N` e botão `×` para fechar, sem duplicação em **Mensagens**).
+- Documentação e reprodução real do banner de boas-vindas **"Primeira vez por aqui?"** no primeiro acesso ao Painel, com acesso direto ao **Manual do candidato** (`Abrir guia do candidato ↗`) e opção de dispensa.
+- Atualização do ícone de ajuda **`?`** na barra superior em todas as telas da Área do Candidato com a caixa de acesso rápido (**Manual do candidato** e **Falar com o suporte**), alinhada aos novos cartões da **Central de ajuda** no Portal Público.
+- Inclusão do alerta **Comprovação de Isenção Solicitada** no inventário de Alertas Importantes do Painel.
+
 ## Versão 1.4 — Alinhamento ao menu real, Autenticidade e E-mails
 
 - Reorganização do menu da Área do Candidato acompanhando a ordem e nomenclatura real do sistema (`Primeiros Passos`, `Visão Geral`, `Meus Dados`, `Acompanhamento`, `Minha Conta`, `Serviços Complementares` e `Ajuda`), preservando todas as URLs existentes.

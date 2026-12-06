@@ -16,7 +16,7 @@ description: Skill permanente de manutenção sincronizada do Manual AREMAN (rep
 - **Sistema principal (privado — somente leitura):** `C:\xampp-new\htdocs\project\pessoal\serem\novo`
 - **Manual AREMAN (público — destino das edições):** `C:\xampp-new\htdocs\project\pessoal\serem\serem-manual`
 - **Domínio institucional:** `https://manual.cermam.com.br/`
-- **Matrizes técnicas de controle (fora de `docs/`):** `gestao/matriz-cobertura-candidato.md` e `gestao/matriz-conhecimento-suporte.md`
+- **Matrizes técnicas de controle (fora de `docs/`):** `gestao/matriz-cobertura-candidato.md`, `gestao/matriz-cobertura-avaliador.md` e `gestao/matriz-conhecimento-suporte.md`
 
 ## Procedimento obrigatório por alteração ou nova tela
 
@@ -28,9 +28,9 @@ description: Skill permanente de manutenção sincronizada do Manual AREMAN (rep
    - Substituir apenas interações de rede/formulário por respostas locais via `docs/assets/telas/adaptador-tela.js` e Alpine local.
    - Não inserir controles artificiais dentro da tela reproduzida.
 4. **Integrar ao conteúdo, menu real, autoatendimento e glossário:**
-   - Preservar o alinhamento do menu lateral à estrutura real do sistema (`Primeiros Passos`, `Visão Geral`, `Meus Dados`, `Acompanhamento`, `Minha Conta`, `Serviços Complementares` e `Ajuda`) sem quebrar URLs existentes.
+   - Preservar o alinhamento do menu lateral à estrutura real do sistema (tanto na Área do Candidato quanto na Área do Avaliador — separando **Avaliador de Banca** e **Avaliador de Recursos**) sem quebrar URLs existentes.
    - Incorporar via `<div class="areman-tela">` com `<iframe>` (apenas legenda demonstrativa + **Reiniciar** e **Expandir** fora da interface), cobrindo estados normais e excepcionais sem seletores artificiais de cenário.
-   - Revisar a **Central de Pendências**, **E-mails e notificações**, **Solução de Problemas** (5 blocos padronizados), **Entenda os status do sistema** e serviços públicos vinculados (como **Autenticidade de documentos**) sempre que houver novos fluxos, efeitos financeiros/documentais/acadêmicos ou comunicações.
+   - Revisar **Central de Pendências** (Candidato), **Reserva Exclusiva / Critérios / Decisão Condicional / Intervenções Administrativas** (Avaliadores), **E-mails e notificações / Comunicações**, **Solução de Problemas** (5 blocos padronizados), **Entenda os status do sistema** e serviços públicos vinculados sempre que houver mudanças de interface, permissões, validações, critérios operacionais, status, alertas ou comunicações.
    - Atualizar as matrizes de cobertura em `gestao/`.
    - Usar apenas caminhos relativos (compatíveis com `https://manual.cermam.com.br/`).
 5. **Validar antes de encerrar:**

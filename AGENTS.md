@@ -11,7 +11,7 @@ Este documento estabelece as regras permanentes para qualquer agente de IA ou co
 - **Nunca inventar** telas, menus, campos, botões, status, mensagens, validações, regras de negócio, permissões, prazos (SLAs) ou funcionalidades inexistentes.
 - Quando uma funcionalidade não existir na Área do Candidato (ex.: tabela de classificação interna, notas por critério na Avaliação Curricular ou botão de encerrar chamado pelo candidato), documentar isso com transparência e clareza.
 - Ao documentar fluxos do candidato, auditar também as ações administrativas correspondentes no sistema principal para confirmar impactos reais (alertas, notificações, e-mails, pendências e regras de homologação), mantendo sempre o texto na perspectiva do usuário final.
-- Manter atualizadas as matrizes de controle fora de `docs/` (`gestao/matriz-cobertura-candidato.md` e `gestao/matriz-conhecimento-suporte.md`) sempre que telas, fluxos excepcionais ou regras forem incluídas ou alteradas.
+- Manter atualizadas as matrizes de controle fora de `docs/` (`gestao/matriz-cobertura-candidato.md`, `gestao/matriz-cobertura-avaliador.md` e `gestao/matriz-conhecimento-suporte.md`) sempre que telas, perfis, permissões, fluxos excepcionais, validações, status, alertas, comunicações ou intervenções administrativas forem incluídas ou alteradas.
 
 ---
 
@@ -39,10 +39,11 @@ Este documento estabelece as regras permanentes para qualquer agente de IA ou co
 - **Navegação superior padrão:** `Início`, `Candidato`, `Administrador`, `Avaliador`, `Portal Público` e `Novidades`.
 - **Alinhamento ao menu real do sistema:** a árvore lateral do manual deve acompanhar a nomenclatura, os grupos e a ordem efetivamente renderizados pelo sistema (preservando seções auxiliares como `Primeiros Passos`, `Serviços Complementares` e `Ajuda`, sem quebrar URLs já publicadas).
 - **Estados normais e excepcionais:** toda funcionalidade deve documentar tanto o fluxo regular quanto os estados excepcionais e intervenções administrativas (sob a perspectiva do candidato).
-- **Sincronização transversal obrigatória:**
+- **Sincronização transversal obrigatória (Candidato e Avaliadores):**
   - Revisar a **Central de Pendências** sempre que um novo fluxo gerar ações ou itens para o candidato.
+  - Em alterações que envolvam **Avaliador de Banca** (`AVALIADOR`) ou **Avaliador de Recursos** (`ANALISTA_RECURSOS`), revisar obrigatoriamente interface, permissões (`pode_decidir`, isolamento de rotas), critérios/validações, regras de reserva exclusiva (`lock`), status, alertas, comunicações/e-mails, intervenções administrativas e solução de problemas, mantendo a separação real entre os dois perfis.
   - Avaliar impactos financeiros, documentais e acadêmicos sempre que um status for alterado.
-  - Avaliar novos e-mails, mensagens internas e alertas do painel para inclusão em **E-mails e notificações** e nas páginas correspondentes.
+  - Avaliar novos e-mails, mensagens internas e alertas do painel para inclusão em **E-mails e notificações** (Candidato), **Comunicações e intervenções** (Avaliador) e nas páginas correspondentes.
   - Manter documentação integrada para serviços públicos vinculados aos documentos do candidato (como **Autenticidade de documentos**).
 - **Sem seção independente de tutoriais:** texto instrucional e interface interativa coexistem na mesma página.
 - **Autoatendimento e status:** manter atualizadas as seções **Solução de problemas** (estrutura padronizada: Problema, Possíveis causas, O que fazer, Quando procurar o suporte, Veja também) e **Entenda os status do sistema** (com cores e rótulos idênticos aos reais).

@@ -1,6 +1,9 @@
 # Suporte e Chamados
 
-No menu lateral **Suporte**, você abre chamados formais de atendimento junto à equipe organizadora, acompanha o histórico de respostas, envia réplicas com anexos, reabre chamados concluídos quando ainda houver dúvida e define sua preferência para e-mails informativos gerais.
+No menu lateral **Minha Conta → Suporte** (ou pelo ícone **`?`** na barra superior → **Falar com o suporte**), você abre chamados formais de atendimento junto à equipe organizadora, acompanha o histórico de respostas, envia réplicas com anexos, reabre chamados concluídos quando ainda houver dúvida e define sua preferência para e-mails informativos gerais.
+
+!!! tip "Manual do candidato e Central de Ajuda"
+    Antes de abrir um chamado, você pode consultar o passo a passo completo pelo ícone **`?`** na barra superior (**Manual do candidato**) ou pela **Central de ajuda** do Portal Público (`/ajuda`), que reúne os cartões **Manual do candidato ↗** e **Falar com o suporte** acima das perguntas frequentes.
 
 ## Central de Suporte
 

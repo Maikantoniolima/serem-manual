@@ -10,4 +10,4 @@ A documentação completa do **Portal Público** está em preparação. Os conte
 
 - Consulta a processos seletivos, editais e retificações.
 - Cronogramas, publicações oficiais e resultados divulgados.
-- Comunicados, avisos e perguntas frequentes públicas.
+- Comunicados oficiais, faixa única de avisos no topo (1 aviso por vez conforme prioridade) e **Central de ajuda** (`/ajuda`) com atalhos diretos para o **Manual do candidato** e **Falar com o suporte**, além das perguntas frequentes.

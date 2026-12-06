@@ -62,6 +62,23 @@ xhr.send(null);
 assert.equal(loaded, true, 'Upload simulado deve concluir sem chamada de rede');
 assert.equal(JSON.parse(xhr.responseText).sucesso, true);
 
+// Testa operações locais da Área do Avaliador (sem rede)
+const avItemResp = await sandbox.window.__aremanDemoFetch('demo://avaliador/item/2/avaliar', {
+  body: { get: (k) => ({ decisao: 'VALIDO', nota_atribuida: '2.50', parecer: 'Comprovante válido.' }[k] || '') }
+});
+const avItemJson = await avItemResp.json();
+assert.equal(avItemJson.sucesso, true, 'Avaliação de item curricular deve responder localmente');
+assert.equal(avItemJson.item.nota_efetiva_formatada, '2,50', 'Nota curricular deve usar 2 casas decimais');
+
+const avInvResp = await sandbox.window.__aremanDemoFetch('demo://avaliador/item/2/avaliar', {
+  body: { get: (k) => ({ decisao: 'INVALIDO', nota_atribuida: '0', parecer: '' }[k] || '') }
+});
+assert.equal(avInvResp.ok, false, 'Invalidação sem parecer obrigatório deve retornar erro 422');
+
+const avFinResp = await sandbox.window.__aremanDemoFetch('demo://avaliador/finalizar');
+const avFinJson = await avFinResp.json();
+assert.equal(avFinJson.avaliacao.status_avaliacao, 'CONCLUIDA', 'Finalização demonstrativa deve consolidar ficha');
+
 // 2. Auditar todos os HTML compilados em site/ e validar resolução de iframes
 const htmlFiles = [];
 function walkHtml(dir) {
@@ -74,9 +91,12 @@ function walkHtml(dir) {
 walkHtml(SITE);
 
 let iframeCount = 0;
-const telasDir = path.join(SITE, 'telas', 'candidato');
-const telasFiles = fs.readdirSync(telasDir).filter((f) => f.endsWith('.html'));
-assert.ok(telasFiles.length >= 46, `Esperadas >= 46 telas reais reproduzidas (encontradas: ${telasFiles.length})`);
+const telasCandidatoDir = path.join(SITE, 'telas', 'candidato');
+const telasAvaliadorDir = path.join(SITE, 'telas', 'avaliador');
+const telasCandidatoFiles = fs.readdirSync(telasCandidatoDir).filter((f) => f.endsWith('.html'));
+const telasAvaliadorFiles = fs.readdirSync(telasAvaliadorDir).filter((f) => f.endsWith('.html'));
+assert.ok(telasCandidatoFiles.length >= 46, `Esperadas >= 46 telas do candidato reproduzidas (encontradas: ${telasCandidatoFiles.length})`);
+assert.ok(telasAvaliadorFiles.length >= 16, `Esperadas >= 16 telas do avaliador reproduzidas (encontradas: ${telasAvaliadorFiles.length})`);
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
@@ -85,7 +105,7 @@ for (const file of htmlFiles) {
     assert.ok(!/(?:href|src)="\/(?:assets|telas)\//.test(html), `Path absoluto de raiz encontrado em ${file}`);
   }
 
-  const isTela = file.startsWith(telasDir);
+  const isTela = file.startsWith(telasCandidatoDir) || file.startsWith(telasAvaliadorDir);
   if (isTela) {
     assert.ok(html.includes('../../assets/sistema/app.css'), `Tela ${path.basename(file)} deve carregar app.css oficial`);
     assert.ok(html.includes('../../assets/telas/adaptador-tela.js'), `Tela ${path.basename(file)} deve carregar adaptador-tela.js`);
@@ -101,7 +121,7 @@ for (const file of htmlFiles) {
   }
 }
 
-assert.ok(iframeCount >= 46, `Esperados >= 46 iframes integrados nas páginas (encontrados: ${iframeCount})`);
+assert.ok(iframeCount >= 62, `Esperados >= 62 iframes integrados nas páginas (encontrados: ${iframeCount})`);
 
 // 3. Validar índice de busca do MkDocs
 const searchIndexPath = path.join(SITE, 'search', 'search_index.json');
@@ -113,9 +133,11 @@ for (const termo of [
   'pendências', 'avaliação curricular', 'recursos', 'chamado', 'cartão-resposta',
   'segurança', 'solução de problemas', 'homologada', 'estornado', 'comprovação complementar',
   'primeiro acesso', 'vinculação administrativa', 'declaração complementar', 'retificada', 'reavaliação',
-  'autenticidade', 'visão consolidada', 'prazo de solicitação de isenção encerrado', 'e-mails e notificações', 'substituir'
+  'autenticidade', 'visão consolidada', 'prazo de solicitação de isenção encerrado', 'e-mails e notificações', 'substituir',
+  'avaliador de banca', 'avaliador de recursos', 'analista de recursos', 'reserva exclusiva', 'modo somente consulta',
+  'heteroidentificação', 'parecer técnico', 'decisão formal', 'efeitos da decisão', 'convocação presencial', 'revisão pós-finalização'
 ]) {
   assert.ok(allText.includes(termo), `Termo '${termo}' deve estar indexado na pesquisa`);
 }
 
-console.log(`OK — Testes concluídos: ${telasFiles.length} telas reais sanitizadas, ${iframeCount} iframes resolvidos, ${searchData.docs.length} entradas no índice de busca.`);
+console.log(`OK — Testes concluídos: ${telasCandidatoFiles.length} telas candidato + ${telasAvaliadorFiles.length} telas avaliador sanitizadas, ${iframeCount} iframes resolvidos, ${searchData.docs.length} entradas no índice de busca.`);

@@ -121,6 +121,34 @@ nav:
       - administrador/index.md
   - Avaliador:
       - avaliador/index.md
+      - Primeiros Passos:
+          - Acesso e identificação do perfil: avaliador/primeiros-passos/acesso-e-perfis.md
+          - Primeiro acesso e alertas: avaliador/primeiros-passos/primeiro-acesso-e-alertas.md
+      - Avaliador de Banca:
+          - avaliador/banca/index.md
+          - Painel Geral: avaliador/banca/painel.md
+          - Minhas Avaliações: avaliador/banca/minhas-avaliacoes.md
+          - Avaliação Curricular: avaliador/banca/avaliacao-curricular.md
+          - Avaliação por parecer geral: avaliador/banca/avaliacao-geral.md
+          - Notas e Pareceres: avaliador/banca/notas-e-pareceres.md
+      - Avaliador de Recursos:
+          - avaliador/recursos/index.md
+          - Recursos Recebidos (Painel e Fila): avaliador/recursos/painel-e-fila.md
+          - Ficha do recurso e análise: avaliador/recursos/ficha-e-analise.md
+          - Parecer técnico e decisão: avaliador/recursos/parecer-e-decisao.md
+          - Convocação presencial e histórico: avaliador/recursos/convocacao-e-historico.md
+      - Minha Conta e Comunicação:
+          - Perfil e segurança: avaliador/minha-conta/perfil-e-seguranca.md
+          - Comunicações e intervenções: avaliador/mensagens/comunicacoes-e-intervencoes.md
+          - Suporte e atendimento: avaliador/suporte/canais-de-atendimento.md
+      - Ajuda:
+          - Solução de Problemas:
+              - avaliador/solucao-de-problemas/index.md
+              - Acesso e conta: avaliador/solucao-de-problemas/acesso-e-conta.md
+              - Banca e avaliação curricular: avaliador/solucao-de-problemas/banca-e-avaliacao-curricular.md
+              - Recursos administrativos: avaliador/solucao-de-problemas/recursos.md
+              - Problemas técnicos: avaliador/solucao-de-problemas/problemas-tecnicos.md
+          - Entenda os status do sistema: avaliador/status/entenda-os-status.md
   - Portal Público:
       - portal/index.md
       - Autenticidade de documentos: portal/autenticidade-de-documentos.md

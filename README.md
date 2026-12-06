@@ -13,7 +13,9 @@ serem-manual/
 ├── .agents/skills/serem-manual/   # Skill permanente de manutenção fiel ao sistema real
 ├── AGENTS.md                      # Regras permanentes de fidelidade visual e governança
 ├── gestao/                        # Controle técnico interno (fora de docs/, não publicado)
-│   └── matriz-cobertura-candidato.md
+│   ├── matriz-cobertura-candidato.md
+│   ├── matriz-cobertura-avaliador.md
+│   └── matriz-conhecimento-suporte.md
 ├── mkdocs.yml                     # Configuração do MkDocs Material e navegação
 ├── requirements.txt               # Dependências Python fixadas
 ├── scripts/
@@ -23,10 +25,11 @@ serem-manual/
     ├── index.md                   # Página inicial da Central de Ajuda
     ├── candidato/                 # Manual completo da Área do Candidato, Solução de Problemas e Status
     ├── administrador/             # Painel Administrativo (em preparação)
-    ├── avaliador/                 # Área do Avaliador (em preparação)
+    ├── avaliador/                 # Manual completo da Área do Avaliador (Banca e Recursos), Solução de Problemas e Status
     ├── portal/                    # Portal Público (em preparação)
     ├── novidades/                 # Histórico de atualizações
-    ├── telas/candidato/           # 32 reproduções HTML sanitizadas e isoladas das telas reais
+    ├── telas/candidato/           # 46 reproduções HTML sanitizadas e isoladas das telas reais
+    ├── telas/avaliador/           # 16 reproduções HTML sanitizadas e isoladas das telas reais (Banca e Recursos)
     └── assets/
         ├── css/areman-theme.css   # Tema institucional sóbrio (claro e escuro)
         ├── js/tela-embed.js       # Controle discreto de iframe (Reiniciar / Expandir) e índice

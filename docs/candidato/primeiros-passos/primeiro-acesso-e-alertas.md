@@ -31,7 +31,15 @@ Ao entrar pela primeira vez com uma conta recém-criada, o sistema exibe o **Pai
 - **Impede operações?** **Sim.** Bloqueia todas as demais telas da Área do Candidato até a confirmação do código.
 - **Quando desaparece:** imediatamente após validar o código de 6 dígitos.
 
-### 2. Aviso no cabeçalho: "Complete seu cadastro."
+### 2. Banner de boas-vindas: "Primeira vez por aqui?"
+
+- **Texto exibido:** título **Primeira vez por aqui?**, descrição *"Veja em 5 minutos como se inscrever, pagar a taxa e acompanhar o resultado."* e botão escuro **Abrir guia do candidato ↗** (acompanhado do botão de fechar `×`).
+- **Quando aparece:** exibido automaticamente logo abaixo da saudação (`Olá, <Nome>`) no primeiro acesso do candidato ao Painel.
+- **Onde clicar:** clique em **Abrir guia do candidato ↗** para abrir este Manual do Candidato em nova aba (`https://manual.cermam.com.br/candidato/`) ou clique em `×` para dispensar o aviso.
+- **Impede operações?** **Não.** É um atalho informativo de boas-vindas.
+- **Quando desaparece:** assim que você abre o guia ou clica em `×` para dispensar (a preferência fica salva no navegador). Depois disso, o manual continua sempre disponível pelo ícone **`?`** na barra superior.
+
+### 3. Aviso no cabeçalho: "Complete seu cadastro."
 
 - **Texto exibido:** `Complete seu cadastro.` acompanhado do link **Completar**.
 - **Quando aparece:** sempre que o perfil obrigatório ainda não atingiu 100% ou o endereço residencial ainda não foi cadastrado.
@@ -39,40 +47,41 @@ Ao entrar pela primeira vez com uma conta recém-criada, o sistema exibe o **Pai
 - **Onde clicar:** clique em **Completar** (leva para [Meu Cadastro](meu-cadastro.md)).
 - **Quando desaparece:** assim que as 3 abas de **Meu Cadastro** atingirem 100% e o endereço estiver salvo.
 
-### 3. Banner superior de pendências
+### 4. Banner superior de pendências
 
 - **Texto exibido:** *"Você possui 1 pendência que precisa de atenção."* e *"Acesse a Central de Pendências e Tarefas para regularizar documentos, pagamentos, cadastro ou rascunhos em aberto."*
 - **Quando aparece:** sempre que existe ao menos 1 item na aba **Ação necessária** da Central de Pendências (no primeiro login, corresponde ao item de cadastro incompleto).
 - **Onde clicar:** clique em **Ver Pendências** (abre [Pendências](../inscricao/homologacao-e-pendencias.md)).
 - **Quando desaparece:** quando todos os itens de **Ação necessária** forem regularizados.
 
-### 4. Cartão em "Alertas Importantes": "Cadastro Incompleto"
+### 5. Cartão em "Alertas Importantes": "Cadastro Incompleto"
 
 - **Texto exibido:** título **Cadastro Incompleto** e descrição *"Seu cadastro de dados pessoais e endereço ainda não está completo. Complete as informações para garantir suas inscrições."*
 - **Quando aparece:** enquanto o perfil não estiver 100% completo ou faltar endereço salvo.
 - **Onde clicar:** clique em **Completar Cadastro** (leva para [Meu Cadastro](meu-cadastro.md)).
 - **Quando desaparece:** ao concluir os campos obrigatórios de **Meu Cadastro**.
 
-### 5. Cartão em "Alertas Importantes": "Cronograma Oficial"
+### 6. Cartão em "Alertas Importantes": "Cronograma Oficial"
 
 - **Texto exibido:** título **Cronograma Oficial** e descrição *"Fique atento aos prazos de recursos e retificações de edital divulgados no Portal Oficial."*
 - **Quando aparece:** **sempre** — é um aviso informativo permanente exibido para todos os candidatos.
 - **Onde clicar:** clique em **Ver Comunicados** para abrir a seção de comunicados oficiais em [Mensagens e comunicados](../comunicacao/mensagens-e-comunicados.md).
 - **Quando desaparece:** não desaparece; serve como lembrete contínuo para acompanhar o cronograma.
 
-### 6. Notificação de boas-vindas no sino e botão "Mensagens e comunicados"
+### 7. Notificação de boas-vindas no sino, ícone de ajuda (`?`) e botão "Mensagens e comunicados"
 
-- **Texto exibido:** ponto colorido no ícone do sino da barra superior e botão **Mensagens e comunicados (1 não lida)** (ou 2 não lidas se houve verificação de e-mail).
-- **O que significa:** ao criar a conta, o sistema envia automaticamente a notificação de boas-vindas (*"Bem-vindo(a) ao Portal do Candidato CERMAM"*).
-- **Quando desaparece:** ao ler a mensagem ou clicar em **Marcar todas como lidas** em [Mensagens e comunicados](../comunicacao/mensagens-e-comunicados.md).
+- **Sino de notificações e botão:** ponto colorido no ícone do sino da barra superior e botão **Mensagens e comunicados (1 não lida)** (ou 2 não lidas se houve verificação de e-mail), devido à notificação automática de boas-vindas (*"Bem-vindo(a) ao Portal do Candidato CERMAM"*). Desaparece ao ler a mensagem ou clicar em **Marcar todas como lidas** em [Mensagens e comunicados](../comunicacao/mensagens-e-comunicados.md).
+- **Ícone de ajuda (`?`) na barra superior:** ao clicar no ícone `?` (ao lado do sino), o botão fica destacado e abre uma caixa rápida com dois caminhos:
+  - **Manual do candidato** (*Todos os passo a passo*) — abre o guia oficial em nova aba;
+  - **Falar com o suporte** (*Abrir ou acompanhar chamados*) — leva diretamente à [Central de Suporte](../comunicacao/suporte-e-chamados.md).
 
-### 7. Bloco central: "Nenhuma inscrição ativa no momento"
+### 8. Bloco central: "Nenhuma inscrição ativa no momento"
 
 - **Texto exibido:** *"Nenhuma inscrição ativa no momento"* e *"Você ainda não iniciou nenhuma candidatura para os certames vigentes. Consulte os editais abertos e inscreva-se agora mesmo."*
 - **Onde clicar:** clique em **Explorar Processos Disponíveis** (ou no botão **+ Nova Inscrição** do menu lateral).
 - **Quando desaparece:** assim que você inicia sua primeira inscrição.
 
-### 8. Pendência na Central de Pendências
+### 9. Pendência na Central de Pendências
 
 Ao clicar em **Ver Pendências** no primeiro login, a aba **Ação necessária** exibe o cartão **Completar Dados Cadastrais Obrigatórios** com o indicador `Completude atual do perfil: 12%` e o botão **Completar Cadastro**:
 
@@ -90,9 +99,9 @@ Ao clicar em **Ver Pendências** no primeiro login, a aba **Ação necessária**
 </div>
 
 !!! note "O que NÃO aparece automaticamente no primeiro login"
-    - Não há modal automático de boas-vindas (o botão **Ações Rápidas** só abre quando clicado).
+    - Não há janela modal bloqueante de boas-vindas — o sistema exibe apenas o banner discreto **Primeira vez por aqui?** logo abaixo da saudação (que pode ser dispensado a qualquer momento), e o botão **Ações Rápidas** só abre quando clicado.
     - Não há alerta de documentos obrigatórios antes de iniciar uma inscrição (documentos são exigidos conforme cada edital na Etapa 4).
-    - Avisos em faixa no topo só aparecem se a comissão tiver publicado avisos institucionais ativos.
+    - A **faixa superior de avisos** (posicionada acima de todo o cabeçalho e do menu lateral) só aparece quando a comissão tiver publicado avisos institucionais ativos direcionados à Área do Candidato.
 
 ## O cadastro incompleto impede iniciar uma inscrição?
 

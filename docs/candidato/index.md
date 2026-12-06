@@ -22,6 +22,14 @@ No topo da barra lateral esquerda fica o botão principal **+ Nova Inscrição**
 | **Minha Conta** | [Segurança](comunicacao/seguranca-e-conta.md) | Alteração de senha e encerramento de outras sessões ativas |
 | **Minha Conta** | [Suporte](comunicacao/suporte-e-chamados.md) | Abertura e acompanhamento de chamados (`SUP-XXXXXX`) e preferência de e-mails informativos |
 
+## Barra superior e faixa de avisos
+
+Além do menu lateral, todas as telas autenticadas da Área do Candidato compartilham três recursos permanentes no topo:
+
+- **Faixa superior de avisos (acima do cabeçalho):** aparece em largura total acima da barra superior e do menu lateral sempre que a comissão publicar avisos ativos direcionados aos candidatos. Exibe sempre **1 aviso por vez** (nunca empilha faixas), alterna automaticamente quando há mais de um aviso (`1/N`) e pode ser fechada pelo botão **`×`** (exibindo o próximo aviso ou recolhendo a faixa ao dispensar o último).
+- **Sino de notificações:** exibe ponto indicador quando há mensagens não lidas, lista avisos importantes, mensagens recentes e comunicados oficiais, e oferece o atalho **Marcar todas lidas**.
+- **Ícone de ajuda (`?`):** abre uma caixa rápida com acesso direto ao **Manual do candidato** (*Todos os passo a passo*) e à opção **Falar com o suporte** (*Abrir ou acompanhar chamados*).
+
 ## Guias complementares no manual
 
 - **Primeiros Passos:** [Criar conta, verificação e login](primeiros-passos/criar-conta-e-login.md) · [Primeiro acesso e alertas](primeiros-passos/primeiro-acesso-e-alertas.md) · [Recuperação de senha](primeiros-passos/recuperar-senha.md)

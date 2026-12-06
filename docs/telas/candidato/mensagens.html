@@ -270,6 +270,38 @@
     </script>
 
     <style data-sidebar-boot-styles>
+
+    :root {
+        --cermam-notice-bar-h: 36px;
+    }
+
+    html.cermam-notice-bar-dismissed .cermam-notice-bar-fixed {
+        display: none !important;
+    }
+
+    aside.admin-sidebar,
+    aside.avaliador-sidebar,
+    aside.candidato-sidebar {
+        top: var(--cermam-notice-bar-h, 0px) !important;
+        height: calc(100vh - var(--cermam-notice-bar-h, 0px)) !important;
+    }
+
+    header.admin-topbar,
+    header.avaliador-topbar,
+    header.candidato-topbar {
+        top: var(--cermam-notice-bar-h, 0px) !important;
+    }
+
+    .admin-main-wrapper,
+    .avaliador-main-wrapper,
+    .candidato-main-wrapper {
+        padding-top: var(--cermam-notice-bar-h, 0px);
+    }
+
+    #admin-shell-progress {
+        top: var(--cermam-notice-bar-h, 0px) !important;
+    }
+
     @keyframes cermamSidebarPulse {
         0%, 100% { opacity: 1; }
         50% { opacity: 0.48; }
@@ -564,6 +596,254 @@
         }
     })"
 >
+        <!-- Faixa Superior de Avisos (Acima do Cabeçalho e Menu Lateral — 1 aviso por vez com rotação e fechar) -->
+    <div
+        data-cermam-notice-bar
+        data-portal-key="candidato"
+        data-dismissible="true"
+        class="cermam-notice-bar-fixed fixed top-0 left-0 right-0 z-[60] h-[36px] print:hidden"
+        x-data="{
+            sigs: ['demo-aviso-1', 'demo-aviso-2'],
+            dismissed: [],
+            idx: 0,
+            paused: false,
+            timer: null,
+            speed: 55,
+            rotateMs: 12000,
+            get visibleSigs() {
+                return this.sigs.filter((s) => !this.dismissed.includes(s));
+            },
+            get activeSig() {
+                const list = this.visibleSigs;
+                if (!list.length) return null;
+                return list[this.idx % list.length];
+            },
+            get isVisible() {
+                return this.visibleSigs.length > 0;
+            },
+            syncLayoutHeight() {
+                document.documentElement.style.setProperty('--cermam-notice-bar-h', this.isVisible ? '36px' : '0px');
+                document.documentElement.classList.toggle('cermam-notice-bar-dismissed', !this.isVisible);
+            },
+            calibrar() {
+                this.$nextTick(() => {
+                    const activeSlide = this.$el.querySelector('[data-notice-sig='' + this.activeSig + '']');
+                    if (!activeSlide) return;
+                    const track = activeSlide.querySelector('.cermam-portal-ticker-track');
+                    const grupo = activeSlide.querySelector('.cermam-portal-ticker-group');
+                    if (!track || !grupo) return;
+                    const largura = grupo.getBoundingClientRect().width;
+                    if (largura > 0) {
+                        const duracao = Math.max(12, largura / this.speed);
+                        track.style.setProperty('--ticker-duration', duracao.toFixed(2) + 's');
+                    }
+                });
+            },
+            reiniciarTimer() {
+                if (this.timer) {
+                    window.clearInterval(this.timer);
+                    this.timer = null;
+                }
+                if (this.visibleSigs.length > 1) {
+                    this.timer = window.setInterval(() => {
+                        if (!this.paused && this.visibleSigs.length > 1) {
+                            this.idx = (this.idx + 1) % this.visibleSigs.length;
+                            this.calibrar();
+                        }
+                    }, this.rotateMs);
+                }
+            },
+            proximo() {
+                if (this.visibleSigs.length <= 1) return;
+                this.idx = (this.idx + 1) % this.visibleSigs.length;
+                this.calibrar();
+                this.reiniciarTimer();
+            },
+            fecharAtual() {
+                if (!this.activeSig) return;
+                if (!this.dismissed.includes(this.activeSig)) {
+                    this.dismissed = [...this.dismissed, this.activeSig];
+                }
+                if (this.visibleSigs.length > 0) {
+                    this.idx = this.idx % this.visibleSigs.length;
+                    this.calibrar();
+                    this.reiniciarTimer();
+                } else if (this.timer) {
+                    window.clearInterval(this.timer);
+                    this.timer = null;
+                }
+                this.syncLayoutHeight();
+            },
+            init() {
+                this.syncLayoutHeight();
+                this.calibrar();
+                this.reiniciarTimer();
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(() => this.calibrar());
+                }
+                window.addEventListener('resize', () => this.calibrar(), { passive: true });
+            }
+        }"
+        x-show="isVisible"
+        @mouseenter="paused = true"
+        @mouseleave="paused = false"
+    >
+        <section
+            data-notice-sig="demo-aviso-1"
+            data-nivel="importante"
+            aria-label="Aviso — Importante"
+            x-show="activeSig === 'demo-aviso-1'"
+            class="cermam-portal-ticker relative w-full h-[36px] overflow-hidden flex items-center text-[13.5px] font-semibold bg-[#f5b93a] text-[#2a1b00]"
+        >
+            <div class="relative z-10 h-full inline-flex items-center gap-1.5 px-3 sm:px-4 shrink-0 text-[11.5px] font-extrabold tracking-[0.08em] uppercase bg-[#1f2d36] text-[#f5b93a]">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                <span class="hidden sm:inline">Importante</span>
+                <span class="pointer-events-none absolute top-0 -right-5 w-5 h-full" style="background: linear-gradient(90deg, #f5b93a, transparent);" aria-hidden="true"></span>
+            </div>
+
+            <div class="flex-1 min-w-0 overflow-hidden h-full flex items-center">
+                <div class="cermam-portal-ticker-track" style="--ticker-duration: 38.00s;">
+                    <div class="cermam-portal-ticker-group">
+                        <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap">
+                            <span class="inline-flex items-center gap-2">
+                                <strong class="font-bold">Prazo de envio documental — Certame Modelo 2026:</strong>
+                                <span class="font-medium">Verifique suas pendências e notificações antes do encerramento do prazo previsto no edital.</span>
+                            </span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
+                        </span>
+                        <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap" aria-hidden="true">
+                            <span class="inline-flex items-center gap-2">
+                                <strong class="font-bold">Prazo de envio documental — Certame Modelo 2026:</strong>
+                                <span class="font-medium">Verifique suas pendências e notificações antes do encerramento do prazo previsto no edital.</span>
+                            </span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
+                        </span>
+                    </div>
+                    <div class="cermam-portal-ticker-group" aria-hidden="true">
+                        <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap" aria-hidden="true">
+                            <span class="inline-flex items-center gap-2">
+                                <strong class="font-bold">Prazo de envio documental — Certame Modelo 2026:</strong>
+                                <span class="font-medium">Verifique suas pendências e notificações antes do encerramento do prazo previsto no edital.</span>
+                            </span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
+                        </span>
+                        <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap" aria-hidden="true">
+                            <span class="inline-flex items-center gap-2">
+                                <strong class="font-bold">Prazo de envio documental — Certame Modelo 2026:</strong>
+                                <span class="font-medium">Verifique suas pendências e notificações antes do encerramento do prazo previsto no edital.</span>
+                            </span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative z-10 h-full inline-flex items-center gap-1.5 pl-2 pr-2.5 sm:pr-3 shrink-0 bg-[#f5b93a] text-[#2a1b00]">
+                <span class="pointer-events-none absolute top-0 -left-6 w-6 h-full" style="background: linear-gradient(270deg, #f5b93a, transparent);" aria-hidden="true"></span>
+
+                <button
+                    type="button"
+                    x-show="visibleSigs.length > 1"
+                    x-cloak
+                    @click="proximo()"
+                    class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold opacity-80 hover:opacity-100 hover:bg-black/10 transition-all cursor-pointer tabular-nums"
+                    title="Alternar para o próximo aviso"
+                    aria-label="Alternar para o próximo aviso"
+                >
+                    <span x-text="((idx % visibleSigs.length) + 1) + '/' + visibleSigs.length"></span>
+                </button>
+
+                <span class="w-px h-3.5 bg-current opacity-30" aria-hidden="true"></span>
+
+                <button
+                    type="button"
+                    @click="fecharAtual()"
+                    data-notice-close
+                    class="inline-flex items-center justify-center w-6 h-6 rounded hover:bg-black/10 opacity-85 hover:opacity-100 transition-all cursor-pointer"
+                    title="Fechar aviso"
+                    aria-label="Fechar aviso"
+                >
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+            </div>
+        </section>
+
+        <section
+            data-notice-sig="demo-aviso-2"
+            data-nivel="normal"
+            aria-label="Aviso do portal"
+            x-show="activeSig === 'demo-aviso-2'"
+            x-cloak
+            class="cermam-portal-ticker relative w-full h-[36px] overflow-hidden flex items-center text-[13.5px] font-semibold bg-[#a6c544] text-[#0c1f29]"
+        >
+            <div class="flex-1 min-w-0 overflow-hidden h-full flex items-center">
+                <div class="cermam-portal-ticker-track" style="--ticker-duration: 36.00s;">
+                    <div class="cermam-portal-ticker-group">
+                        <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap">
+                            <span class="inline-flex items-center gap-2">
+                                <strong class="font-bold">Atenção, candidatos!:</strong>
+                                <span class="font-medium">Acompanhe o cronograma oficial e os comunicados publicados no portal para não perder nenhum prazo.</span>
+                            </span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#0c1f29]/50" aria-hidden="true"></span>
+                        </span>
+                        <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap" aria-hidden="true">
+                            <span class="inline-flex items-center gap-2">
+                                <strong class="font-bold">Atenção, candidatos!:</strong>
+                                <span class="font-medium">Acompanhe o cronograma oficial e os comunicados publicados no portal para não perder nenhum prazo.</span>
+                            </span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#0c1f29]/50" aria-hidden="true"></span>
+                        </span>
+                    </div>
+                    <div class="cermam-portal-ticker-group" aria-hidden="true">
+                        <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap" aria-hidden="true">
+                            <span class="inline-flex items-center gap-2">
+                                <strong class="font-bold">Atenção, candidatos!:</strong>
+                                <span class="font-medium">Acompanhe o cronograma oficial e os comunicados publicados no portal para não perder nenhum prazo.</span>
+                            </span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#0c1f29]/50" aria-hidden="true"></span>
+                        </span>
+                        <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap" aria-hidden="true">
+                            <span class="inline-flex items-center gap-2">
+                                <strong class="font-bold">Atenção, candidatos!:</strong>
+                                <span class="font-medium">Acompanhe o cronograma oficial e os comunicados publicados no portal para não perder nenhum prazo.</span>
+                            </span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#0c1f29]/50" aria-hidden="true"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative z-10 h-full inline-flex items-center gap-1.5 pl-2 pr-2.5 sm:pr-3 shrink-0 bg-[#a6c544] text-[#0c1f29]">
+                <span class="pointer-events-none absolute top-0 -left-6 w-6 h-full" style="background: linear-gradient(270deg, #a6c544, transparent);" aria-hidden="true"></span>
+
+                <button
+                    type="button"
+                    x-show="visibleSigs.length > 1"
+                    x-cloak
+                    @click="proximo()"
+                    class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-bold opacity-80 hover:opacity-100 hover:bg-black/10 transition-all cursor-pointer tabular-nums"
+                    title="Alternar para o próximo aviso"
+                    aria-label="Alternar para o próximo aviso"
+                >
+                    <span x-text="((idx % visibleSigs.length) + 1) + '/' + visibleSigs.length"></span>
+                </button>
+
+                <span class="w-px h-3.5 bg-current opacity-30" aria-hidden="true"></span>
+
+                <button
+                    type="button"
+                    @click="fecharAtual()"
+                    data-notice-close
+                    class="inline-flex items-center justify-center w-6 h-6 rounded hover:bg-black/10 opacity-85 hover:opacity-100 transition-all cursor-pointer"
+                    title="Fechar aviso"
+                    aria-label="Fechar aviso"
+                >
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
     <div id="admin-shell-progress" class="fixed top-0 left-0 h-[2px] w-0 bg-primary z-[9999] opacity-0 transition-all duration-200 pointer-events-none print:hidden"></div>
 
     <!-- Sidebar do Candidato -->
@@ -934,16 +1214,16 @@
         <!-- Notificações e Ajuda -->
         <div class="flex items-center gap-1">
             <!-- Dropdown do Sininho de Notificações, Mensagens e Comunicados -->
-                        <div class="relative" x-data="{ openNotifications: false }" @click.outside="openNotifications = false">
+                        <div class="relative flex items-center" x-data="{ openNotifications: false }" @click.outside="openNotifications = false">
                 <button
                     @click="openNotifications = !openNotifications"
-                    class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer focus:outline-none"
+                    class="relative w-9 h-9 inline-flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer focus:outline-none"
                     type="button"
                     title="Notificações, Mensagens e Comunicados"
                     aria-label="Notificações, Mensagens e Comunicados"
                     :aria-expanded="openNotifications.toString()"
                 >
-                    <span class="material-symbols-outlined text-[20px]">notifications</span>
+                    <span class="material-symbols-outlined text-[20px] leading-none">notifications</span>
                                             <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-status-open ring-2 ring-white"></span>
                                     </button>
 
@@ -957,7 +1237,7 @@
                     x-transition:leave="transition ease-in duration-100"
                     x-transition:leave-start="transform opacity-100 scale-100"
                     x-transition:leave-end="transform opacity-0 scale-95"
-                    class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white shadow-xl border border-surface-container-high z-50 overflow-hidden divide-y divide-surface-container-high/60"
+                    class="absolute right-0 top-full mt-2 w-80 sm:w-96 rounded-2xl bg-white shadow-xl border border-surface-container-high z-50 overflow-hidden divide-y divide-surface-container-high/60"
                 >
                     <!-- Cabeçalho do Dropdown -->
                     <div class="px-4 py-3 bg-slate-50/80 flex items-center justify-between gap-2">
@@ -1115,13 +1395,82 @@
                 </div>
             </div>
 
-            <a
-                href="suporte.html"
-                class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors"
-                title="Central de Ajuda & Suporte"
-            >
-                <span class="material-symbols-outlined text-[20px]">help_outline</span>
-            </a>
+            <!-- Menu de Ajuda: Manual do Candidato e Suporte -->
+            <div class="relative flex items-center" x-data="{ openHelp: false }" @click.outside="openHelp = false" @keydown.escape.window="openHelp = false">
+                <button
+                    type="button"
+                    @click="openHelp = !openHelp"
+                    :class="openHelp
+                        ? 'bg-institutional-dark text-white shadow-xs'
+                        : 'text-on-surface-variant hover:bg-surface-container-high'"
+                    class="w-9 h-9 inline-flex items-center justify-center rounded-xl transition-colors cursor-pointer focus:outline-none"
+                    title="Ajuda e Manual do Candidato"
+                    aria-label="Ajuda e Manual do Candidato"
+                    aria-haspopup="menu"
+                    :aria-expanded="openHelp.toString()"
+                >
+                    <span class="material-symbols-outlined text-[20px] leading-none">help_outline</span>
+                </button>
+
+                <div
+                    x-show="openHelp"
+                    x-cloak
+                    x-transition:enter="transition ease-out duration-150"
+                    x-transition:enter-start="transform opacity-0 scale-95"
+                    x-transition:enter-end="transform opacity-100 scale-100"
+                    x-transition:leave="transition ease-in duration-100"
+                    x-transition:leave-start="transform opacity-100 scale-100"
+                    x-transition:leave-end="transform opacity-0 scale-95"
+                    role="menu"
+                    data-candidato-help-menu
+                    class="absolute right-0 top-full mt-2.5 w-72 rounded-2xl bg-white shadow-xl border border-surface-container-high z-50 overflow-hidden divide-y divide-surface-container-high/70"
+                >
+                    <a
+                        href="https://manual.cermam.com.br/candidato/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        @click="openHelp = false"
+                        role="menuitem"
+                        class="flex items-start gap-3.5 px-4 py-3.5 hover:bg-slate-50 transition-colors group"
+                    >
+                        <span class="mt-0.5 text-on-surface shrink-0" aria-hidden="true">
+                            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/>
+                                <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>
+                            </svg>
+                        </span>
+                        <div class="min-w-0">
+                            <span class="block text-sm font-bold text-on-surface group-hover:text-institutional-dark leading-snug">
+                                Manual do candidato
+                            </span>
+                            <span class="block text-xs text-on-surface-variant mt-0.5">
+                                Todos os passo a passo
+                            </span>
+                        </div>
+                    </a>
+
+                    <a
+                        href="suporte.html"
+                        @click="openHelp = false"
+                        role="menuitem"
+                        class="flex items-start gap-3.5 px-4 py-3.5 hover:bg-slate-50 transition-colors group"
+                    >
+                        <span class="mt-0.5 text-on-surface shrink-0" aria-hidden="true">
+                            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+                            </svg>
+                        </span>
+                        <div class="min-w-0">
+                            <span class="block text-sm font-bold text-on-surface group-hover:text-institutional-dark leading-snug">
+                                Falar com o suporte
+                            </span>
+                            <span class="block text-xs text-on-surface-variant mt-0.5">
+                                Abrir ou acompanhar chamados
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
         </div>
 
         <!-- Identificação do Candidato e Dropdown -->
@@ -1287,75 +1636,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Avisos Importantes da Organização (mesmo padrão letreiro do Portal Público) -->
-            <section
-        aria-label="Avisos — Importante"
-        class="cermam-portal-ticker relative w-full h-[36px] overflow-hidden flex items-center text-[13.5px] font-semibold bg-[#f5b93a] text-[#2a1b00] rounded-xl shadow-xs"
-        data-nivel="importante"
-        data-ticker-speed="55"
-        x-data
-        x-init="(() => {
-            const calibrar = () => {
-                const track = $el.querySelector('.cermam-portal-ticker-track');
-                const grupo = $el.querySelector('.cermam-portal-ticker-group');
-                if (!track || !grupo) return;
-                const largura = grupo.getBoundingClientRect().width;
-                if (largura > 0) {
-                    const duracao = Math.max(12, largura / 55);
-                    track.style.setProperty('--ticker-duration', duracao.toFixed(2) + 's');
-                }
-            };
-            calibrar();
-            if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(calibrar);
-            }
-            window.addEventListener('resize', calibrar, { passive: true });
-        })()"
-    >
-                    <div class="relative z-10 h-full inline-flex items-center gap-1.5 px-3 sm:px-4 shrink-0 text-[11.5px] font-extrabold tracking-[0.08em] uppercase bg-[#1f2d36] text-[#f5b93a]">
-                <span class="material-symbols-outlined text-[15px] " aria-hidden="true">warning</span>
-                <span class="hidden sm:inline">Importante</span>
-                <span class="pointer-events-none absolute top-0 -right-5 w-5 h-full" style="background: linear-gradient(90deg, #f5b93a, transparent);" aria-hidden="true"></span>
-            </div>
-        
-        <div class="flex-1 min-w-0 overflow-hidden h-full flex items-center">
-            <div class="cermam-portal-ticker-track" style="--ticker-duration: 50.04s;">
-                                    <div class="cermam-portal-ticker-group" >
-                                                                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap" >
-                                    <span class="inline-flex items-center gap-2">
-                                                                                <strong class="font-bold">Prazo de envio documental — Certame Modelo 2026:</strong>
-                                                                                    <span class="font-medium">Atenção candidatos: verifique suas pendências e notificações antes do encerramento do prazo previsto no edital.</span>
-                                                                            </span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
-                                </span>
-                                                                                                                                                <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap"  aria-hidden="true" >
-                                    <span class="inline-flex items-center gap-2">
-                                                                                <strong class="font-bold">Prazo de envio documental — Certame Modelo 2026:</strong>
-                                                                                    <span class="font-medium">Atenção candidatos: verifique suas pendências e notificações antes do encerramento do prazo previsto no edital.</span>
-                                                                            </span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
-                                </span>
-                                                                        </div>
-                                    <div class="cermam-portal-ticker-group"  aria-hidden="true" >
-                                                                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap"  aria-hidden="true" >
-                                    <span class="inline-flex items-center gap-2">
-                                                                                <strong class="font-bold">Prazo de envio documental — Certame Modelo 2026:</strong>
-                                                                                    <span class="font-medium">Atenção candidatos: verifique suas pendências e notificações antes do encerramento do prazo previsto no edital.</span>
-                                                                            </span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
-                                </span>
-                                                                                                                                                <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap"  aria-hidden="true" >
-                                    <span class="inline-flex items-center gap-2">
-                                                                                <strong class="font-bold">Prazo de envio documental — Certame Modelo 2026:</strong>
-                                                                                    <span class="font-medium">Atenção candidatos: verifique suas pendências e notificações antes do encerramento do prazo previsto no edital.</span>
-                                                                            </span>
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
-                                </span>
-                                                                        </div>
-                            </div>
-        </div>
-    </section>
     
     <!-- Seção Principal: Mensagens para Você -->
     <section class="bg-white rounded-2xl border border-surface-container-high/80 shadow-[0_1px_4px_rgba(0,0,0,0.02)] overflow-hidden">

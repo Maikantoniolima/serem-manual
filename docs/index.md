@@ -30,12 +30,12 @@ hide:
     <p class="doc-tile__desc">Gestão de processos seletivos, editais, ofertas, cotas, análise documental, financeiro e publicações.</p>
   </a>
 
-  <a class="doc-tile doc-tile--muted" href="avaliador/">
+  <a class="doc-tile" href="avaliador/">
     <div class="doc-tile__head">
       <p class="doc-tile__title">Área do Avaliador</p>
-      <span class="doc-tag doc-tag--prep">Em preparação</span>
+      <span class="doc-tag doc-tag--ok">Completo</span>
     </div>
-    <p class="doc-tile__desc">Acompanhamento de atribuições, avaliação curricular e registro de pareceres da banca.</p>
+    <p class="doc-tile__desc">Manuais completos para Avaliador de Banca (avaliação curricular, reserva exclusiva, pontuação e pareceres) e Avaliador de Recursos (tramitação, parecer técnico, decisão formal e convocações).</p>
   </a>
 
   <a class="doc-tile doc-tile--muted" href="portal/">
@@ -61,4 +61,4 @@ hide:
 
 ## Novidades recentes
 
-- **Alinhamento ao menu real e conclusão estrutural da Área do Candidato:** reorganização do menu em grupos idênticos ao sistema real (`Visão Geral`, `Meus Dados`, `Acompanhamento`, `Minha Conta`, `Serviços Complementares` e `Ajuda`), página dedicada do **Painel**, ampliação completa de **Pendências**, **Meus Documentos**, **Pagamentos**, **Mensagens**, **Autenticidade de documentos** e **E-mails e notificações**. [Ver histórico completo](novidades/index.md).
+- **Conclusão integral da Área do Avaliador (Banca e Recursos):** documentação completa com 16 reproduções interativas sanitizadas das telas reais cobrindo **Avaliador de Banca** (painel, fila, reserva exclusiva, visualizador PDF protegido, pontuação curricular, comprovação complementar, notas e pareceres, perfil e segurança) e **Avaliador de Recursos** (2FA, fila de recursos, anexos, tramitação, notas internas, parecer técnico, decisão formal condicional, heteroidentificação, convocação presencial, efeitos e auditoria), além de comunicações, solução de problemas e glossário de status. [Ver histórico completo](novidades/index.md).
