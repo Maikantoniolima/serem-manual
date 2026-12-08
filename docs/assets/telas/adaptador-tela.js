@@ -360,6 +360,48 @@
       });
     }
 
+    if (strUrl.indexOf('/admin/apuracoes/itens/') !== -1 && strUrl.indexOf('/memoria') !== -1) {
+      return makeJsonResponse({
+        ok: true,
+        sucesso: true,
+        item: {
+          protocolo: 'INS-2026-DEMO01',
+          candidato_nome: 'Mariana Souza Oliveira',
+          edital_nome: 'Edital nº 01/2026 — Acesso Direto (Exemplo)',
+          programa_nome: 'Clínica Médica',
+          posicao: 2,
+          situacao: 'CONSOLIDADA',
+          situacao_label: 'Consolidada',
+          nota_teorica_original: '80,000',
+          nota_teorica_normalizada: '8,0000',
+          peso_teorico: '90%',
+          nota_teorica_ponderada: '7,2000',
+          nota_curricular_original: '8,50',
+          nota_curricular_normalizada: '8,5000',
+          peso_curricular: '10%',
+          nota_curricular_ponderada: '0,8500',
+          nota_sem_bonificacao: '8,0500',
+          bonificacao_percentual: '10%',
+          total_bonificacao: '0,8050',
+          nota_final_bruta: '8,8550',
+          nota_final: '8,86',
+          teto_aplicado: false
+        },
+        memoria: {
+          normalizacao: 'Proporcional para 0 a 10',
+          arredondamento: 'Apenas na nota final (Arredondamento padrão, 2 casas)',
+          politica_teto: 'Teto fixo informado (10,00)',
+          etapas: [
+            'Teórica normalizada: (80,000 ÷ 100) × 10 = 8,0000',
+            'Curricular normalizada: (8,50 ÷ 10) × 10 = 8,5000',
+            'Ponderação: (8,0000 × 90%) + (8,5000 × 10%) = 7,2000 + 0,8500 = 8,0500',
+            'Bonificação deferida (+10%): 8,0500 × 10% = +0,8050',
+            'Nota final bruta: 8,8550 (abaixo do teto 10,00) → Nota final exibida: 8,86'
+          ]
+        }
+      });
+    }
+
     if (strUrl.indexOf('#demo/admin/processos') === 0 || strUrl.indexOf('/admin/processos') !== -1) {
       return makeJsonResponse({
         ok: true,
@@ -928,6 +970,88 @@
     });
   }
 
+  function resolveDemoRoute(href) {
+    if (!href || href.indexOf('#demo/') !== 0) return null;
+    const telaAtual = (document.documentElement && document.documentElement.getAttribute('data-areman-tela')) || '';
+    const raw = href.slice(6); // remove '#demo/'
+    const qIdx = raw.indexOf('?');
+    const pathPart = (qIdx !== -1 ? raw.slice(0, qIdx) : raw).replace(/\/+$/, '');
+    const queryPart = qIdx !== -1 ? raw.slice(qIdx + 1) : '';
+    const isAdminTela = telaAtual.indexOf('admin-') === 0;
+    const isPortalTela = telaAtual.indexOf('portal-') === 0;
+
+    // Rotas do Painel Administrativo (37 telas reais interligadas)
+    if (isAdminTela || pathPart === 'admin' || pathPart.indexOf('admin/') === 0) {
+      const p = pathPart.replace(/^admin\/?/, '');
+      const prefix = isAdminTela ? '' : '../administrador/';
+      if (p === '' || p === 'dashboard') return prefix + 'admin-painel.html';
+      if (p === 'processos/novo') return prefix + 'admin-processo-wizard.html';
+      if (/^processos\/\d+\/editar$/.test(p)) return prefix + 'admin-processo-wizard.html';
+      if (/^processos\/\d+/.test(p)) return prefix + 'admin-processo-detalhe.html';
+      if (p === 'processos') return prefix + 'admin-processos.html';
+      if (p.indexOf('editais') === 0) return prefix + 'admin-editais.html';
+      if (p.indexOf('programas') === 0) return prefix + 'admin-programas.html';
+      if (p.indexOf('instituicoes') === 0) return prefix + 'admin-instituicoes.html';
+      if (p.indexOf('ofertas-vagas') === 0 || p.indexOf('ofertas') === 0) return prefix + 'admin-ofertas.html';
+      if (p.indexOf('cotas') === 0) return prefix + 'admin-cotas.html';
+      if (p.indexOf('bonificacoes') === 0) return prefix + 'admin-bonificacoes.html';
+      if (/^inscricoes\/\d+/.test(p)) return prefix + 'admin-inscricao-detalhe.html';
+      if (p === 'inscricoes') return prefix + 'admin-inscricoes.html';
+      if (/^candidatos\/\d+/.test(p)) return prefix + 'admin-candidato-detalhe.html';
+      if (p === 'candidatos') return prefix + 'admin-candidatos.html';
+      if (p.indexOf('prova-teorica') === 0) return prefix + 'admin-prova-teorica.html';
+      if (p === 'avaliacoes/novo') return prefix + 'admin-avaliacao-criar.html';
+      if (p.indexOf('avaliacoes') === 0) return prefix + 'admin-avaliacoes.html';
+      if (p.indexOf('recursos/categorias') === 0) return prefix + 'admin-recursos-categorias.html';
+      if (/^recursos\/recebidos\/[0-9a-f-]+/i.test(p)) return prefix + 'admin-recursos-detalhe.html';
+      if (p.indexOf('recursos') === 0) return prefix + 'admin-recursos.html';
+      if (p === 'apuracoes/nova' || /^apuracoes\/\d+\/editar$/.test(p)) return prefix + 'admin-apuracao-nova.html';
+      if (p === 'apuracoes') {
+        if (queryPart.indexOf('aba=notas') !== -1) return prefix + 'admin-apuracoes-notas.html';
+        if (queryPart.indexOf('aba=classificacao') !== -1) return prefix + 'admin-apuracoes-classificacao.html';
+        if (queryPart.indexOf('aba=historico') !== -1) return prefix + 'admin-apuracoes-historico.html';
+        return prefix + 'admin-apuracoes.html';
+      }
+      if (p.indexOf('pagamentos') === 0) return prefix + 'admin-pagamentos.html';
+      if (p.indexOf('relatorios/inteligencia-gerencial') === 0) return prefix + 'admin-relatorios.html';
+      if (p.indexOf('relatorios') === 0) return prefix + 'admin-central-relatorios.html';
+      if (p.indexOf('resultados-classificacao') === 0) return prefix + 'admin-resultados-item.html';
+      if (p.indexOf('gestao-portal') === 0) return prefix + 'admin-portal.html';
+      if (p.indexOf('publicacoes-oficiais') === 0) return prefix + 'admin-publicacoes.html';
+      if (p.indexOf('emails-campanhas') === 0) return prefix + 'admin-emails.html';
+      if (/^suporte\/\d+/.test(p)) return prefix + 'admin-suporte-detalhe.html';
+      if (p.indexOf('suporte') === 0) return prefix + 'admin-suporte.html';
+      if (p.indexOf('auditoria') === 0) return prefix + 'admin-auditoria.html';
+      if (p.indexOf('configuracoes/tipos-documentos') === 0) return prefix + 'admin-tipos-documentos.html';
+      if (p.indexOf('configuracoes') === 0) return prefix + 'admin-configuracoes.html';
+    }
+
+    // Rotas do Portal Público (10 telas reais + autenticidade interligadas)
+    if (isPortalTela || !isAdminTela) {
+      const pPrefix = isPortalTela ? '' : '../portal/';
+      if (pathPart === '') return pPrefix + 'portal-inicio.html';
+      if (/^processos\/\d+/.test(pathPart)) return pPrefix + 'portal-processo-detalhe.html';
+      if (pathPart === 'processos') return pPrefix + 'portal-processos.html';
+      if (/^publicacoes\/[0-9a-f-]+/i.test(pathPart)) return pPrefix + 'portal-publicacao-detalhe.html';
+      if (pathPart === 'publicacoes') {
+        if (queryPart.indexOf('tipo=RESULTADO') !== -1) return pPrefix + 'portal-resultados.html';
+        return pPrefix + 'portal-publicacoes.html';
+      }
+      if (/^comunicados\/.+/.test(pathPart)) return pPrefix + 'portal-comunicado-detalhe.html';
+      if (pathPart === 'comunicados') return pPrefix + 'portal-comunicados.html';
+      if (pathPart === 'ajuda') return pPrefix + 'portal-ajuda.html';
+      if (pathPart === 'autenticidade') return isPortalTela ? '../candidato/autenticidade.html' : 'autenticidade.html';
+      if (pathPart.indexOf('paginas/') === 0) return pPrefix + 'portal-pagina-institucional.html';
+      if (pathPart === 'login') return '../candidato/login.html';
+      if (pathPart === 'cadastro' || pathPart === 'register') return '../candidato/cadastro.html';
+      if (pathPart === 'esqueci-senha') return '../candidato/esqueci-senha.html';
+    }
+
+    return null;
+  }
+
+  window.__aremanResolveDemoRoute = resolveDemoRoute;
+
   function interceptLinks() {
     const DEMO_NOTICES = {
       '#comprovante-demo': 'No sistema real, este botão abre o Comprovante Oficial de Inscrição em PDF com protocolo e chave de autenticação.',
@@ -943,17 +1067,29 @@
       '#portal-publico-demo': 'No sistema real, este link abre o Portal Público do processo seletivo em nova aba.'
     };
 
-    document.querySelectorAll('a[href="#"], a[href^="#"]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        const href = a.getAttribute('href') || '#';
-        if (DEMO_NOTICES[href]) {
-          e.preventDefault();
-          showInlineNotice(DEMO_NOTICES[href], 'success');
-        } else if (href === '#') {
-          e.preventDefault();
+    document.addEventListener('click', function (e) {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      const href = a.getAttribute('href') || '#';
+      if (DEMO_NOTICES[href]) {
+        e.preventDefault();
+        showInlineNotice(DEMO_NOTICES[href], 'success');
+        return;
+      }
+      if (href === '#') {
+        e.preventDefault();
+        return;
+      }
+      if (href.indexOf('#demo/') === 0) {
+        const destino = resolveDemoRoute(href);
+        e.preventDefault();
+        if (destino) {
+          window.location.href = destino;
+        } else {
+          showInlineNotice('Navegação demonstrativa local registrada (nenhuma chamada ao servidor real).', 'success');
         }
-      });
-    });
+      }
+    }, true);
   }
 
   function unlockRealSidebar() {

@@ -2,6 +2,12 @@
 
 Registro de atualizações publicadas no Manual AREMAN.
 
+## Versão 1.8 — Conclusão integral do Manual do Portal Público
+
+- Publicação completa do **Manual do Portal Público** (`/portal/`), concluindo todas as áreas principais do Manual AREMAN (**Candidato**, **Administrador**, **Avaliador de Banca e Recursos** e **Portal Público**).
+- Organização fiel à navegação real do portal (`Início`, `Processos seletivos`, `Publicações Oficiais`, `Resultados`, `Comunicados`, `Central de ajuda`, `Autenticidade de Documentos` e `Páginas Institucionais`), acrescida de **Primeiros Passos** (incluindo guia de **Navegação pelo Celular**), **Solução de Problemas** (3 temas) e **Entenda os Status do Portal Público**.
+- Captura e sanitização de **10 telas reais renderizadas pelo Laravel** em `docs/telas/portal/` (somadas à tela de Autenticidade reaproveitada) e criação de **3 PDFs demonstrativos sem validade oficial** (`edital-01-2026-demo.pdf`, `retificacao-01-edital-2026-demo.pdf` e `resultado-preliminar-2026-demo.pdf`).
+
 ## Versão 1.7 — Conclusão integral do Manual Administrativo
 
 - Publicação completa do **Manual Administrativo** (`/administrador/`) respeitando rigorosamente a hierarquia, nomenclatura e ordem dos **8 grupos reais e 27 itens** do menu lateral do Painel Administrativo (`Visão Geral`, `Processos Seletivos`, `Gestão de Candidatos`, `Etapas de Seleção`, `Gestão Financeira`, `Relatórios`, `Portal e Comunicação` e `Administração`), acrescido das seções educacionais de **Primeiros Passos**, **Solução de Problemas** (5 temas) e **Entenda os status do sistema**.

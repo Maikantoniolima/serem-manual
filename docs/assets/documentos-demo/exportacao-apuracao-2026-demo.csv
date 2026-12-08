@@ -1,0 +1,4 @@
+posicao;protocolo;candidato;edital;programa;nota_teorica;nota_curricular;bonificacao_pct;nota_bruta;teto_aplicado;nota_final;situacao
+1;INS-2026-DEMO02;Rafael Mendes Costa;Edital n 01/2026;Clinica Medica;92.000;9.50;10.00;10.1530;SIM (10.00);10.00;Consolidada
+2;INS-2026-DEMO01;Mariana Souza Oliveira;Edital n 01/2026;Clinica Medica;80.000;8.50;10.00;8.8550;NAO;8.86;Consolidada
+-;INS-2026-DEMO03;Camila Ferreira Lima;Edital n 01/2026;Clinica Medica;78.000;Ausente;0.00;-;NAO;-;Pendente

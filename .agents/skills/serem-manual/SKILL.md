@@ -16,7 +16,7 @@ description: Skill permanente de manutenção sincronizada do Manual AREMAN (rep
 - **Sistema principal (privado — somente leitura):** `C:\xampp-new\htdocs\project\pessoal\serem\novo`
 - **Manual AREMAN (público — destino das edições):** `C:\xampp-new\htdocs\project\pessoal\serem\serem-manual`
 - **Domínio institucional:** `https://manual.cermam.com.br/`
-- **Matrizes técnicas de controle (fora de `docs/`):** `gestao/matriz-cobertura-candidato.md`, `gestao/matriz-cobertura-avaliador.md`, `gestao/matriz-menu-administrador.md`, `gestao/matriz-cobertura-administrador.md`, `gestao/matriz-procedimentos-administrativos.md` e `gestao/matriz-conhecimento-suporte.md`
+- **Matrizes técnicas de controle (fora de `docs/`):** `gestao/matriz-auditoria-completude.md`, `gestao/matriz-cobertura-candidato.md`, `gestao/matriz-cobertura-avaliador.md`, `gestao/matriz-menu-administrador.md`, `gestao/matriz-cobertura-administrador.md`, `gestao/matriz-procedimentos-administrativos.md`, `gestao/matriz-menu-portal.md`, `gestao/matriz-cobertura-portal.md` e `gestao/matriz-conhecimento-suporte.md`
 
 ## Procedimento obrigatório por alteração ou nova tela
 

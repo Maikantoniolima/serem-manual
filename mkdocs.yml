@@ -212,7 +212,26 @@ nav:
           - Entenda os status do sistema: avaliador/status/entenda-os-status.md
   - Portal Público:
       - portal/index.md
+      - Primeiros Passos:
+          - Como usar e acessar áreas autenticadas: portal/primeiros-passos/como-usar-e-acessar.md
+          - Navegação pelo celular: portal/primeiros-passos/navegacao-no-celular.md
+      - Início: portal/pagina-inicial.md
+      - Processos seletivos:
+          - Listagem e filtros: portal/processos-seletivos.md
+          - Detalhes, cronograma e editais: portal/detalhes-do-processo.md
+      - Publicações Oficiais: portal/publicacoes-oficiais.md
+      - Resultados: portal/resultados-e-classificacoes.md
+      - Comunicados e Avisos: portal/comunicados-e-avisos.md
+      - Central de ajuda: portal/central-de-ajuda.md
       - Autenticidade de documentos: portal/autenticidade-de-documentos.md
+      - Páginas institucionais: portal/paginas-institucionais.md
+      - Ajuda:
+          - Solução de Problemas:
+              - portal/solucao-de-problemas/index.md
+              - Processos, Editais e Resultados: portal/solucao-de-problemas/processos-editais-e-resultados.md
+              - Acesso e Autenticidade: portal/solucao-de-problemas/acesso-e-autenticidade.md
+              - Problemas Técnicos e Celular: portal/solucao-de-problemas/problemas-tecnicos.md
+          - Entenda os status do Portal Público: portal/status/entenda-os-status.md
   - Novidades:
       - novidades/index.md
 

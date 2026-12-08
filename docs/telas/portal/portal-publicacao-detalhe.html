@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html data-areman-tela="portal-publicacao-detalhe.html" class="light" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Edital nº 01/2026 — Abertura do Processo Seletivo Unificado (Exemplo)</title>
+
+    <meta name="description" content="Publicação oficial demonstrativa contendo o edital completo e o cronograma.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="#demo/publicacoes/32e58fd5-0052-4bbd-b023-bf9b97918772">
+
+    <!-- Favicon Oficial Refletido -->
+    <link rel="icon" type="image/x-icon" href="../../assets/sistema/favicon.png">
+
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <!-- Assets Compilados Vite (Tailwind CSS v4 + Alpine.js + Scripts) -->
+    <link rel="preload" as="style" href="../../assets/sistema/app.css" /><link rel="stylesheet" href="../../assets/sistema/app.css" /><script defer src="../../assets/js/vendor/alpine.min.js"></script>
+    <style>
+      .material-symbols-outlined {
+        font-family: 'Material Symbols Outlined';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-smoothing: antialiased;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+    <script src="../../assets/telas/adaptador-tela.js" defer></script>
+</head>
+<body id="top" class="bg-[#f6f7f9] font-sans text-[#0f1c24] antialiased min-h-screen flex flex-col">
+    <a href="#conteudo-principal" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-[#0c1f29] focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">Ir para o conteúdo principal</a>
+
+            <div
+        data-cermam-notice-bar
+        data-portal-key="publico"
+        data-dismissible="false"
+        class="relative w-full"
+        x-data="{
+            sigs: JSON.parse('[\u0022ecaa086c6877\u0022]'),
+            storageKey: 'cermam_dismissed_notices_publico',
+            dismissible: false,
+            fixedTop: false,
+            rotateMs: 12000,
+            speed: 55,
+            dismissed: [],
+            idx: 0,
+            paused: false,
+            timer: null,
+            get visibleSigs() {
+                if (!this.dismissible) return this.sigs;
+                return this.sigs.filter((s) => !this.dismissed.includes(s));
+            },
+            get activeSig() {
+                const list = this.visibleSigs;
+                if (!list.length) return null;
+                return list[this.idx % list.length];
+            },
+            get isVisible() {
+                return this.visibleSigs.length > 0;
+            },
+            syncLayoutHeight() {
+                if (!this.fixedTop) return;
+                document.documentElement.style.setProperty('--cermam-notice-bar-h', this.isVisible ? '36px' : '0px');
+                document.documentElement.classList.toggle('cermam-notice-bar-dismissed', !this.isVisible);
+            },
+            calibrar() {
+                this.$nextTick(() => {
+                    const activeSlide = this.$el.querySelector('[data-notice-sig=\'' + this.activeSig + '\']');
+                    if (!activeSlide) return;
+                    const track = activeSlide.querySelector('.cermam-portal-ticker-track');
+                    const grupo = activeSlide.querySelector('.cermam-portal-ticker-group');
+                    if (!track || !grupo) return;
+                    const largura = grupo.getBoundingClientRect().width;
+                    if (largura > 0) {
+                        const duracao = Math.max(12, largura / this.speed);
+                        track.style.setProperty('--ticker-duration', duracao.toFixed(2) + 's');
+                    }
+                });
+            },
+            reiniciarTimer() {
+                if (this.timer) {
+                    window.clearInterval(this.timer);
+                    this.timer = null;
+                }
+                if (this.visibleSigs.length > 1) {
+                    this.timer = window.setInterval(() => {
+                        if (!this.paused && this.visibleSigs.length > 1) {
+                            this.idx = (this.idx + 1) % this.visibleSigs.length;
+                            this.calibrar();
+                        }
+                    }, this.rotateMs);
+                }
+            },
+            proximo() {
+                if (this.visibleSigs.length <= 1) return;
+                this.idx = (this.idx + 1) % this.visibleSigs.length;
+                this.calibrar();
+                this.reiniciarTimer();
+            },
+            fecharAtual() {
+                if (!this.dismissible || !this.activeSig) return;
+                if (!this.dismissed.includes(this.activeSig)) {
+                    this.dismissed = [...this.dismissed, this.activeSig];
+                    try {
+                        sessionStorage.setItem(this.storageKey, JSON.stringify(this.dismissed));
+                    } catch (e) {}
+                }
+                if (this.visibleSigs.length > 0) {
+                    this.idx = this.idx % this.visibleSigs.length;
+                    this.calibrar();
+                    this.reiniciarTimer();
+                } else {
+                    if (this.timer) {
+                        window.clearInterval(this.timer);
+                        this.timer = null;
+                    }
+                }
+                this.syncLayoutHeight();
+            },
+            init() {
+                if (this.dismissible) {
+                    try {
+                        const raw = sessionStorage.getItem(this.storageKey);
+                        const parsed = raw ? JSON.parse(raw) : [];
+                        if (Array.isArray(parsed)) {
+                            this.dismissed = parsed;
+                        }
+                    } catch (e) {}
+                }
+                this.syncLayoutHeight();
+                this.calibrar();
+                this.reiniciarTimer();
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(() => this.calibrar());
+                }
+                window.addEventListener('resize', () => this.calibrar(), { passive: true });
+            }
+        }"
+        x-show="isVisible"
+        @mouseenter="paused = true"
+        @mouseleave="paused = false"
+    >
+                    <section
+                data-notice-sig="ecaa086c6877"
+                data-nivel="importante"
+                aria-label="Aviso — Importante"
+                x-show="activeSig === 'ecaa086c6877'"
+                                class="cermam-portal-ticker relative w-full h-[36px] overflow-hidden flex items-center text-[13.5px] font-semibold bg-[#f5b93a] text-[#2a1b00] "
+            >
+                                    <div class="relative z-10 h-full inline-flex items-center gap-1.5 px-3 sm:px-4 shrink-0 text-[11.5px] font-extrabold tracking-[0.08em] uppercase bg-[#1f2d36] text-[#f5b93a]">
+                        <span class="material-symbols-outlined text-[15px] " aria-hidden="true">warning</span>
+                        <span class="hidden sm:inline">Importante</span>
+                        <span class="pointer-events-none absolute top-0 -right-5 w-5 h-full" style="background: linear-gradient(90deg, #f5b93a, transparent);" aria-hidden="true"></span>
+                    </div>
+                
+                <div class="flex-1 min-w-0 overflow-hidden h-full flex items-center">
+                    <div class="cermam-portal-ticker-track" style="--ticker-duration: 39.85s;">
+                                                    <div class="cermam-portal-ticker-group" >
+                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap" >
+                                        <span class="inline-flex items-center gap-2">
+                                                                                            <strong class="font-bold">Prazo de inscrições aberto:</strong>
+                                                                                                                                        <span class="font-medium">As inscrições para o PSU-2026 (Exemplo) seguem abertas até o final do prazo no horário de Manaus.</span>
+                                                                                    </span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
+                                    </span>
+                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap"  aria-hidden="true" >
+                                        <span class="inline-flex items-center gap-2">
+                                                                                            <strong class="font-bold">Prazo de inscrições aberto:</strong>
+                                                                                                                                        <span class="font-medium">As inscrições para o PSU-2026 (Exemplo) seguem abertas até o final do prazo no horário de Manaus.</span>
+                                                                                    </span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
+                                    </span>
+                                                            </div>
+                                                    <div class="cermam-portal-ticker-group"  aria-hidden="true" >
+                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap"  aria-hidden="true" >
+                                        <span class="inline-flex items-center gap-2">
+                                                                                            <strong class="font-bold">Prazo de inscrições aberto:</strong>
+                                                                                                                                        <span class="font-medium">As inscrições para o PSU-2026 (Exemplo) seguem abertas até o final do prazo no horário de Manaus.</span>
+                                                                                    </span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
+                                    </span>
+                                                                    <span class="inline-flex items-center gap-7 pr-7 whitespace-nowrap"  aria-hidden="true" >
+                                        <span class="inline-flex items-center gap-2">
+                                                                                            <strong class="font-bold">Prazo de inscrições aberto:</strong>
+                                                                                                                                        <span class="font-medium">As inscrições para o PSU-2026 (Exemplo) seguem abertas até o final do prazo no horário de Manaus.</span>
+                                                                                    </span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#2a1b00]/50" aria-hidden="true"></span>
+                                    </span>
+                                                            </div>
+                                            </div>
+                </div>
+
+                            </section>
+            </div>
+    
+    
+    <header class="bg-white border-b border-[#e2e5ea] sticky top-0 z-30" x-data="{ open: false }">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4 lg:gap-5">
+            <a href="http://areman.exemplo.br" class="flex items-center gap-2.5 min-w-0 shrink-0" aria-label="Sistema de Gestão — início">
+                                    <img src="../../assets/sistema/logo-areman.png" alt="AREMAN" class="h-10 max-w-[165px] object-contain">
+                            </a>
+
+            <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 mx-auto min-w-0" aria-label="Navegação principal">
+                <a
+                    href="http://areman.exemplo.br"
+                                        class="relative whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[14px] xl:text-[14.5px] transition-colors text-[#3b434c] font-medium hover:bg-[#eef0f3] hover:text-[#0f1c24]"
+                >Início</a>
+
+                                    <a
+                        href="#demo/processos"
+                                                class="relative whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[14px] xl:text-[14.5px] transition-colors text-[#3b434c] font-medium hover:bg-[#eef0f3] hover:text-[#0f1c24]"
+                    >Processos seletivos</a>
+                    <a
+                        href="#demo/publicacoes"
+                         aria-current="page"                         class="relative whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[14px] xl:text-[14.5px] transition-colors text-[#0f1c24] font-semibold after:content-[&#039;&#039;] after:absolute after:left-2.5 after:right-2.5 xl:after:left-3 xl:after:right-3 after:-bottom-[15px] after:h-[2px] after:bg-[#2a9a76] after:rounded-full"
+                    >Publicações Oficiais</a>
+                    <a
+                        href="#demo/publicacoes?tipo=RESULTADO"
+                                                class="relative whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[14px] xl:text-[14.5px] transition-colors text-[#3b434c] font-medium hover:bg-[#eef0f3] hover:text-[#0f1c24]"
+                    >Resultados</a>
+                    <a
+                        href="#demo/comunicados"
+                                                class="relative whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[14px] xl:text-[14.5px] transition-colors text-[#3b434c] font-medium hover:bg-[#eef0f3] hover:text-[#0f1c24]"
+                    >Comunicados</a>
+                    <a
+                        href="#demo/ajuda"
+                                                class="relative whitespace-nowrap shrink-0 px-2.5 xl:px-3 py-2 rounded-lg text-[14px] xl:text-[14.5px] transition-colors text-[#3b434c] font-medium hover:bg-[#eef0f3] hover:text-[#0f1c24]"
+                    >Central de ajuda</a>
+                            </nav>
+
+            <div class="flex items-center gap-3 shrink-0">
+                <a
+                    href="#demo/login"
+                    class="hidden sm:inline-flex items-center justify-center gap-2 px-4 xl:px-5 py-2.5 rounded-[10px] bg-[#0c1f29] hover:bg-[#1a3a4c] text-white font-semibold text-[14px] xl:text-[14.5px] whitespace-nowrap transition-colors"
+                >
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+                    <span>Entrar</span>
+                </a>
+                <button
+                    type="button"
+                    @click="open = !open"
+                    class="lg:hidden p-2 rounded-lg border border-[#e2e5ea] text-[#0f1c24] hover:bg-[#f6f7f9] cursor-pointer"
+                    aria-label="Abrir menu"
+                    :aria-expanded="open"
+                >
+                    <span class="material-symbols-outlined" x-text="open ? 'close' : 'menu'">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <nav x-show="open" x-cloak class="lg:hidden border-t border-[#e2e5ea] bg-white px-6 py-4 space-y-2 text-[14.5px]" aria-label="Menu móvel">
+            <a href="http://areman.exemplo.br" class="block py-2 font-semibold text-[#0f1c24]">Início</a>
+                            <a href="#demo/processos" class="block py-2 text-[#3b434c]">Processos seletivos</a>
+                <a href="#demo/publicacoes" class="block py-2 text-[#3b434c]">Publicações Oficiais</a>
+                <a href="#demo/publicacoes?tipo=RESULTADO" class="block py-2 text-[#3b434c]">Resultados</a>
+                <a href="#demo/comunicados" class="block py-2 text-[#3b434c]">Comunicados</a>
+                <a href="#demo/ajuda" class="block py-2 text-[#3b434c]">Central de ajuda</a>
+                        <div class="pt-3 border-t border-[#eef0f3]">
+                <a href="#demo/login" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#0c1f29] text-white font-semibold text-sm">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+                    <span>Entrar no sistema</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="conteudo-principal" class="flex-1"><article class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <a class="inline-flex items-center gap-1.5 text-secondary hover:text-primary font-semibold text-xs" href="#demo/publicacoes">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+        <span>Voltar às Publicações Oficiais</span>
+    </a>
+
+    <header class="bg-white rounded-2xl border border-surface-container-high/80 p-6 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full font-bold bg-secondary-container/70 text-on-secondary-container">
+                Edital
+            </span>
+            <span class="font-mono font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
+                PUB-000005
+            </span>
+            <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-semibold">
+                Versão 1
+            </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-headline-lg font-bold text-institutional-dark break-words leading-tight">
+            Edital nº 01/2026 — Abertura do Processo Seletivo Unificado (Exemplo)
+        </h1>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-surface-container text-xs text-on-surface-variant">
+                                        <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-institutional-dark" aria-hidden="true">assignment</span>
+                    <span><strong>Processo:</strong> Processo Seletivo Unificado de Residência Médica 2026 (Exemplo)</span>
+                </div>
+                        <div class="flex items-center gap-2 sm:col-span-2">
+                <span class="material-symbols-outlined text-[16px] text-institutional-dark" aria-hidden="true">schedule</span>
+                <span>
+                    Disponível desde 04/12/2026 15:49 (Manaus)
+                                    </span>
+            </div>
+        </div>
+
+                    <div class="pt-3 border-t border-surface-container text-sm text-on-surface whitespace-pre-line leading-relaxed break-words">
+                Publicação oficial demonstrativa contendo o edital completo e o cronograma.
+            </div>
+        
+            </header>
+
+    <section class="bg-white rounded-2xl border border-surface-container-high/80 p-6 shadow-xs space-y-4">
+        <div class="flex items-center gap-2 border-b border-surface-container pb-3">
+            <span class="material-symbols-outlined text-[20px] text-rose-600" aria-hidden="true">picture_as_pdf</span>
+            <h2 class="text-lg font-bold text-institutional-dark">Documentos da versão 1</h2>
+        </div>
+
+        <ul class="divide-y divide-surface-container">
+                    </ul>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-surface-container-high/80 p-6 shadow-xs space-y-4">
+        <div class="border-b border-surface-container pb-3">
+            <h2 class="text-lg font-bold text-institutional-dark">Histórico público de versões</h2>
+            <p class="text-xs text-on-surface-variant mt-1">
+                Somente versões efetivamente liberadas ao público são exibidas. A versão vigente é v1.
+            </p>
+        </div>
+
+        <ul class="divide-y divide-surface-container">
+                            <li class="py-4 space-y-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="text-sm font-bold text-on-surface">
+                            v1 · Edital nº 01/2026 — Abertura do Processo Seletivo Unificado (Exemplo) · Vigente
+                        </h3>
+                    </div>
+                    <p class="text-xs text-on-surface-variant">
+                        Autorização de publicação: 04/12/2026 15:49 (Manaus)
+                    </p>
+                                            <ul class="flex flex-wrap gap-2 pt-1">
+                                                    </ul>
+                                    </li>
+                    </ul>
+    </section>
+</article>
+</main>
+
+    <footer class="bg-[#0c1f29] text-[#b9c8d1] pt-14 pb-7 mt-12">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-10 pb-10 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3.5">
+                                                    <img src="../../assets/sistema/logo-areman.png" alt="AREMAN" class="h-8 max-w-[160px] object-contain brightness-0 invert">
+                                            </div>
+                    <p class="text-[14px] leading-relaxed text-[#b9c8d1] max-w-[320px]">
+                        Sistema de Gestão — gestão de editais e processos seletivos.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-[12px] font-bold uppercase tracking-[0.08em] mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-[14px]">
+                        <li><a href="http://areman.exemplo.br" class="hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#demo/processos" class="hover:text-white transition-colors">Processos seletivos</a></li>
+                        <li><a href="#demo/publicacoes" class="hover:text-white transition-colors">Publicações Oficiais</a></li>
+                        <li><a href="#demo/publicacoes?tipo=RESULTADO" class="hover:text-white transition-colors">Resultados</a></li>
+                        <li><a href="#demo/comunicados" class="hover:text-white transition-colors">Comunicados</a></li>
+                                            </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-[12px] font-bold uppercase tracking-[0.08em] mb-4">Atendimento</h4>
+                    <ul class="space-y-2.5 text-[14px]">
+                        <li><a href="#demo/ajuda" class="hover:text-white transition-colors">Central de ajuda</a></li>
+                        <li><a href="#demo/candidato/suporte" class="hover:text-white transition-colors">Pedidos de ajuda</a></li>
+                        <li>
+                            <a href="#demo/autenticidade" class="inline-flex items-center gap-1.5 text-[#7fd8b3] hover:text-white font-medium transition-colors">
+                                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+                                <span>Verificar Autenticidade</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-[12px] font-bold uppercase tracking-[0.08em] mb-4">Área do candidato</h4>
+                    <ul class="space-y-2.5 text-[14px]">
+                        <li><a href="#demo/login" class="hover:text-white transition-colors">Meu painel</a></li>
+                                                    <li><a href="#demo/cadastro" class="hover:text-white transition-colors">Criar conta</a></li>
+                            <li><a href="#demo/esqueci-senha" class="hover:text-white transition-colors">Recuperar senha</a></li>
+                                            </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#9fb3be]">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1">
+                    <span>© 2026 Sistema de Gestão. Todos os direitos reservados.</span>
+                                            <span aria-hidden="true">·</span>
+                        <a href="#demo/paginas/politica-de-privacidade" class="underline underline-offset-2 hover:text-white">Política de privacidade</a>
+                                                                            </div>
+                <span x-data="{ modalInfoSistema: false }" class="inline-flex items-center print:hidden">
+    <button
+        type="button"
+        @click.stop="modalInfoSistema = true"
+        title="Desenvolvido por Illis Tech — Informações do sistema"
+        aria-label="Sobre o sistema — Desenvolvido por Illis Tech"
+        class="group inline-flex items-center justify-center rounded-md px-1.5 py-1 transition-all duration-150 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed/60 cursor-pointer print:hidden"
+    >
+        
+    </button>
+
+    <template x-teleport="body">
+        <div
+            x-show="modalInfoSistema"
+            x-cloak
+            @keydown.escape.window="modalInfoSistema = false"
+            @click.self="modalInfoSistema = false"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="illis-credits-modal-title-6b185f5e11f4a"
+            class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-institutional-dark/60 backdrop-blur-sm print:hidden"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+        >
+            <div
+                x-show="modalInfoSistema"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+                x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+                class="bg-surface-container-lowest text-on-surface rounded-2xl shadow-2xl border border-outline-variant/40 max-w-lg w-full max-h-[90vh] overflow-y-auto text-left font-sans"
+            >
+                
+                <div class="px-6 py-4 border-b border-outline-variant/30 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="bg-surface-container-low rounded-xl px-3 py-2 border border-outline-variant/30 shrink-0 flex items-center justify-center">
+                            
+                        </div>
+                        <div class="min-w-0">
+                            <h3 id="illis-credits-modal-title-6b185f5e11f4a" class="font-outfit text-lg font-bold text-institutional-dark leading-tight truncate">
+                                Sobre o Sistema
+                            </h3>
+                            <p class="text-xs font-medium text-on-surface-variant mt-0.5 truncate">
+                                Desenvolvido por Illis Tech
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        @click="modalInfoSistema = false"
+                        aria-label="Fechar modal"
+                        class="text-on-surface-variant hover:text-on-surface p-1.5 rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center"
+                    >
+                        <span class="material-symbols-outlined" style="font-size: 20px; width: 20px; height: 20px; min-width: 20px;">close</span>
+                    </button>
+                </div>
+
+                
+                <div class="p-6 space-y-5 text-sm">
+                    
+                    <div class="space-y-1.5">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
+                            Sobre o Projeto
+                        </h4>
+                        <p class="text-xs sm:text-[13px] leading-relaxed text-on-surface-variant">
+                            O <strong class="font-semibold text-institutional-dark">Sistema de Gestão</strong> (Sistema de Gestão)
+                            é uma plataforma digital dedicada à gestão integrada de processos seletivos de residência médica,
+                            contemplando portal público, inscrições, pagamentos, análise documental e curricular, prova teórica,
+                            recursos e publicações oficiais com foco em rastreabilidade, desempenho e conformidade com a LGPD.
+                        </p>
+                    </div>
+
+                    
+                    <a
+                        href="https://www.illistech.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group flex items-center justify-between gap-3 rounded-xl border border-outline-variant/40 bg-surface-container-low/60 hover:bg-surface-container-low hover:border-secondary-teal/40 px-4 py-3 transition-colors"
+                    >
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-lg bg-surface-container-lowest border border-outline-variant/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-secondary-teal" style="font-size: 18px; width: 18px; height: 18px; min-width: 18px;">language</span>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-institutional-dark group-hover:text-secondary-teal transition-colors">
+                                    Desenvolvido por Illis Tech
+                                </div>
+                                <div class="text-xs text-secondary-teal truncate">
+                                    https://www.illistech.com
+                                </div>
+                            </div>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-secondary-teal transition-colors shrink-0" style="font-size: 18px; width: 18px; height: 18px; min-width: 18px;">open_in_new</span>
+                    </a>
+
+                    
+                    <div>
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">
+                            Coordenacao Institucional
+                        </h4>
+                        <ul class="rounded-xl border border-outline-variant/30 divide-y divide-outline-variant/20 bg-surface-container-lowest overflow-hidden">
+                                                            <li class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <span class="w-7 h-7 rounded-lg bg-surface-container-low border border-outline-variant/30 text-[11px] font-bold text-institutional-dark flex items-center justify-center shrink-0">
+                                            WR
+                                        </span>
+                                        <span class="text-xs sm:text-[13px] font-semibold text-institutional-dark truncate">
+                                            Equipe Institucional
+                                        </span>
+                                    </div>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 bg-secondary-teal/10 text-secondary-teal border border-secondary-teal/20">
+                                        Product Owner
+                                    </span>
+                                </li>
+                                                            <li class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <span class="w-7 h-7 rounded-lg bg-surface-container-low border border-outline-variant/30 text-[11px] font-bold text-institutional-dark flex items-center justify-center shrink-0">
+                                            ML
+                                        </span>
+                                        <span class="text-xs sm:text-[13px] font-semibold text-institutional-dark truncate">
+                                            Equipe Institucional
+                                        </span>
+                                    </div>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 bg-surface-container-low text-on-surface-variant border border-outline-variant/30">
+                                        Desenvolvedor
+                                    </span>
+                                </li>
+                                                            <li class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <span class="w-7 h-7 rounded-lg bg-surface-container-low border border-outline-variant/30 text-[11px] font-bold text-institutional-dark flex items-center justify-center shrink-0">
+                                            VN
+                                        </span>
+                                        <span class="text-xs sm:text-[13px] font-semibold text-institutional-dark truncate">
+                                            Equipe Institucional
+                                        </span>
+                                    </div>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 bg-surface-container-low text-on-surface-variant border border-outline-variant/30">
+                                        Desenvolvedor
+                                    </span>
+                                </li>
+                                                    </ul>
+                    </div>
+
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-surface-container-low rounded-xl p-3.5 border border-outline-variant/30">
+                        <div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">
+                                Versão do Sistema
+                            </div>
+                            <div class="mt-1 flex items-center gap-2">
+                                <span class="font-outfit text-sm font-bold text-institutional-dark">
+                                    v2.0.0
+                                </span>
+                                <span class="text-[11px] font-medium text-on-surface-variant">
+                                    Build 2026.12.08.0015
+                                </span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">
+                                Última Atualização (Build)
+                            </div>
+                            <div class="mt-1 text-xs sm:text-[13px] font-semibold text-institutional-dark">
+                                08/12/2026 às 00:15
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="px-6 py-3.5 bg-surface-container-low/70 border-t border-outline-variant/30 flex items-center justify-between gap-3">
+                    <span class="text-[11px] font-medium text-on-surface-variant">
+                        &copy; 2026 Illis Tech
+                    </span>
+                    <button
+                        type="button"
+                        @click="modalInfoSistema = false"
+                        class="bg-institutional-dark hover:bg-primary text-on-primary text-xs font-semibold px-4 py-2 rounded-xl transition-colors cursor-pointer"
+                    >
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+</span>
+            </div>
+        </div>
+    </footer>
+    </body>
+</html>

@@ -38,12 +38,12 @@ hide:
     <p class="doc-tile__desc">Manuais completos para Avaliador de Banca (avaliação curricular, reserva exclusiva, pontuação e pareceres) e Avaliador de Recursos (tramitação, parecer técnico, decisão formal e convocações).</p>
   </a>
 
-  <a class="doc-tile doc-tile--muted" href="portal/">
+  <a class="doc-tile" href="portal/">
     <div class="doc-tile__head">
       <p class="doc-tile__title">Portal Público</p>
-      <span class="doc-tag doc-tag--prep">Em preparação</span>
+      <span class="doc-tag doc-tag--ok">Completo</span>
     </div>
-    <p class="doc-tile__desc">Consulta a editais publicados, cronogramas, publicações oficiais e validação de autenticidade.</p>
+    <p class="doc-tile__desc">Página inicial, consulta de processos seletivos, detalhes, cronogramas em Manaus, editais e retificações, publicações oficiais, resultados, comunicados, faixa de avisos, Central de ajuda e autenticidade SHA-256.</p>
   </a>
 </div>
 
@@ -61,5 +61,6 @@ hide:
 
 ## Novidades recentes
 
+- **Conclusão integral do Manual do Portal Público (`/portal/`):** todas as 4 áreas principais do Manual AREMAN agora estão **completas**! Cobertura integral da navegação real do portal (Início, Processos seletivos, Publicações Oficiais, Resultados, Comunicados e Faixa de Avisos, Central de ajuda, Autenticidade SHA-256 e Páginas institucionais) com **10 telas reais renderizadas pelo Laravel**, 3 PDFs demonstrativos oficiais, guia mobile, solução de problemas e glossário de status públicos. [Ver histórico completo](novidades/index.md).
 - **Conclusão integral do Manual Administrativo (`/administrador/`):** cobertura completa dos 8 grupos reais e 27 itens do Painel Administrativo, com **34 telas reais renderizadas pelo Laravel e sanitizadas**, fórmulas oficiais de apuração, matriz de eventos de comunicação, catálogo dos 33 presets de relatórios, base completa de **Procedimentos Administrativos** (14 temas + modelos copiáveis de resposta) e glossário completo de status. [Ver histórico completo](novidades/index.md).
 - **Conclusão integral da Área do Avaliador (Banca e Recursos):** documentação completa com 16 reproduções interativas sanitizadas das telas reais cobrindo **Avaliador de Banca** (painel, fila, reserva exclusiva, visualizador PDF protegido, pontuação curricular, comprovação complementar, notas e pareceres, perfil e segurança) e **Avaliador de Recursos** (2FA, fila de recursos, anexos, tramitação, notas internas, parecer técnico, decisão formal condicional, heteroidentificação, convocação presencial, efeitos e auditoria), além de comunicações, solução de problemas e glossário de status. [Ver histórico completo](novidades/index.md).

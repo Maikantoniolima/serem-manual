@@ -89,6 +89,16 @@ const admPagResp = await sandbox.window.__aremanDemoFetch('#demo/admin/pagamento
 const admPagJson = await admPagResp.json();
 assert.equal(admPagJson.status, 'PAGO', 'Conciliação demonstrativa deve responder localmente');
 
+const admMemResp = await sandbox.window.__aremanDemoFetch('#demo/admin/apuracoes/itens/1/memoria');
+const admMemJson = await admMemResp.json();
+assert.equal(admMemJson.item.nota_final, '8,86', 'Memória de cálculo demonstrativa deve retornar nota consistente 8,86');
+
+// Testa roteador local interligando telas administrativas e do portal público
+assert.equal(sandbox.window.__aremanResolveDemoRoute('#demo/admin/candidatos/1400'), '../administrador/admin-candidato-detalhe.html');
+assert.equal(sandbox.window.__aremanResolveDemoRoute('#demo/admin/inscricoes/1474'), '../administrador/admin-inscricao-detalhe.html');
+assert.equal(sandbox.window.__aremanResolveDemoRoute('#demo/admin/apuracoes?aba=notas'), '../administrador/admin-apuracoes-notas.html');
+assert.equal(sandbox.window.__aremanResolveDemoRoute('#demo/processos/1095'), '../portal/portal-processo-detalhe.html');
+
 // 2. Auditar todos os HTML compilados em site/ e validar resolução de iframes
 const htmlFiles = [];
 function walkHtml(dir) {
@@ -104,12 +114,15 @@ let iframeCount = 0;
 const telasCandidatoDir = path.join(SITE, 'telas', 'candidato');
 const telasAvaliadorDir = path.join(SITE, 'telas', 'avaliador');
 const telasAdminDir = path.join(SITE, 'telas', 'administrador');
+const telasPortalDir = path.join(SITE, 'telas', 'portal');
 const telasCandidatoFiles = fs.readdirSync(telasCandidatoDir).filter((f) => f.endsWith('.html'));
 const telasAvaliadorFiles = fs.readdirSync(telasAvaliadorDir).filter((f) => f.endsWith('.html'));
 const telasAdminFiles = fs.readdirSync(telasAdminDir).filter((f) => f.endsWith('.html'));
+const telasPortalFiles = fs.readdirSync(telasPortalDir).filter((f) => f.endsWith('.html'));
 assert.ok(telasCandidatoFiles.length >= 46, `Esperadas >= 46 telas do candidato reproduzidas (encontradas: ${telasCandidatoFiles.length})`);
 assert.ok(telasAvaliadorFiles.length >= 16, `Esperadas >= 16 telas do avaliador reproduzidas (encontradas: ${telasAvaliadorFiles.length})`);
-assert.ok(telasAdminFiles.length >= 34, `Esperadas >= 34 telas do administrador reproduzidas (encontradas: ${telasAdminFiles.length})`);
+assert.ok(telasAdminFiles.length >= 37, `Esperadas >= 37 telas do administrador reproduzidas (encontradas: ${telasAdminFiles.length})`);
+assert.ok(telasPortalFiles.length >= 10, `Esperadas >= 10 telas do portal público reproduzidas (encontradas: ${telasPortalFiles.length})`);
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
@@ -118,7 +131,7 @@ for (const file of htmlFiles) {
     assert.ok(!/(?:href|src)="\/(?:assets|telas)\//.test(html), `Path absoluto de raiz encontrado em ${file}`);
   }
 
-  const isTela = file.startsWith(telasCandidatoDir) || file.startsWith(telasAvaliadorDir) || file.startsWith(telasAdminDir);
+  const isTela = file.startsWith(telasCandidatoDir) || file.startsWith(telasAvaliadorDir) || file.startsWith(telasAdminDir) || file.startsWith(telasPortalDir);
   if (isTela) {
     assert.ok(html.includes('../../assets/sistema/app.css'), `Tela ${path.basename(file)} deve carregar app.css oficial`);
     assert.ok(html.includes('../../assets/telas/adaptador-tela.js'), `Tela ${path.basename(file)} deve carregar adaptador-tela.js`);
@@ -163,9 +176,10 @@ for (const termo of [
   'heteroidentificação', 'parecer técnico', 'decisão formal', 'efeitos da decisão', 'convocação presencial', 'revisão pós-finalização',
   'motor de compensação', 'inteligência gerencial', 'central de relatórios', 'publicações oficiais', 'backup externo', 'tipos de documentos',
   'retirada segura', 'modo de assistência', 'auditoria', 'lock_version', 'bcmath', 'desatualizada',
-  'procedimentos administrativos', 'atribuição administrativa de isenção', 'modelos sugeridos de resposta'
+  'procedimentos administrativos', 'atribuição administrativa de isenção', 'modelos sugeridos de resposta',
+  'faixa de avisos', 'central de ajuda', 'inscrições em breve', 'política de privacidade', 'navegação pelo celular'
 ]) {
   assert.ok(allText.includes(termo), `Termo '${termo}' deve estar indexado na pesquisa`);
 }
 
-console.log(`OK — Testes concluídos: ${telasCandidatoFiles.length} telas candidato + ${telasAvaliadorFiles.length} telas avaliador + ${telasAdminFiles.length} telas administrador sanitizadas, ${iframeCount} iframes resolvidos, ${searchData.docs.length} entradas no índice de busca.`);
+console.log(`OK — Testes concluídos: ${telasCandidatoFiles.length} telas candidato + ${telasAvaliadorFiles.length} telas avaliador + ${telasAdminFiles.length} telas administrador + ${telasPortalFiles.length} telas portal público sanitizadas, ${iframeCount} iframes resolvidos, ${searchData.docs.length} entradas no índice de busca.`);

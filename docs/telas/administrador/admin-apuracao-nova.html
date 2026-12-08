@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="web_dashboard" name="shell-type">
-    <title>Nova Apuração — Assistente de 4 Etapas - Sistema de Gestão</title>
+    <title>Editar Apuração — Assistente de 4 Etapas - Sistema de Gestão</title>
 
     <!-- Favicon Oficial Refletido -->
     <link rel="icon" type="image/x-icon" href="../../assets/sistema/favicon.png">
@@ -567,19 +567,15 @@
         >
             
             <div x-show="!sidebarCollapsed" x-cloak class="flex items-center gap-3 overflow-hidden flex-1 min-w-0 pr-1">
-                                    <div class="w-11 h-11 rounded-xl bg-institutional-dark flex items-center justify-center text-on-primary font-headline-md font-bold tracking-wider shadow-sm shrink-0">
-                        S
-                    </div>
-                    <div class="flex flex-col overflow-hidden whitespace-nowrap">
-                        <span class="font-headline-md text-title-lg tracking-tight text-institutional-dark font-bold leading-tight">Sistema de Gestão</span>
-                        <span class="font-label-sm text-label-sm text-on-surface-variant font-medium leading-none">Ambiente Administrativo</span>
+                                    <div class="h-9 sm:h-10 flex items-center shrink-0 w-full">
+                        <img src="../../assets/sistema/logo-areman.png" alt="AREMAN" class="h-8 sm:h-9 w-auto max-w-[165px] object-contain">
                     </div>
                             </div>
 
             
             <div x-show="sidebarCollapsed" x-cloak class="flex items-center justify-center">
                                     <div class="w-11 h-11 rounded-xl bg-surface-container-low flex items-center justify-center p-1.5 shadow-sm border border-surface-container-high shrink-0 overflow-hidden">
-                        
+                        <img src="../../assets/sistema/favicon.png" alt="AREMAN" class="w-8 h-8 object-contain">
                     </div>
                             </div>
 
@@ -1626,13 +1622,13 @@
 <div
     class="flex flex-col w-full space-y-6 pb-8"
     x-data="apuracaoWizard({
-        isEdicao: false,
+        isEdicao: true,
         etapaInicial: 1,
         focoInicial: '',
-        processoIdInicial: null,
-        editaisIniciais: [],
-        fontesIniciais: [],
-        regras: JSON.parse('{\u0022peso_teorico\u0022:\u002290.0000\u0022,\u0022peso_curricular\u0022:\u002210.0000\u0022,\u0022exigir_soma_pesos_100\u0022:true,\u0022origem_pesos\u0022:\u0022APURACAO\u0022,\u0022modo_normalizacao\u0022:\u0022NENHUMA\u0022,\u0022escala_destino\u0022:null,\u0022normalizacao_confirmada\u0022:false,\u0022momento_arredondamento\u0022:\u0022APENAS_FINAL\u0022,\u0022modo_arredondamento\u0022:\u0022HALF_UP\u0022,\u0022casas_decimais_calculo\u0022:2,\u0022precisao_classificacao\u0022:2,\u0022casas_decimais_exibicao\u0022:2,\u0022tratamento_excedentes_exibicao\u0022:\u0022HALF_UP\u0022,\u0022arredondamento_confirmado\u0022:false,\u0022politica_teto\u0022:\u0022NAO_DEFINIDO\u0022,\u0022teto_valor_fixo\u0022:null,\u0022politica_ausencia_curricular\u0022:\u0022BLOQUEAR_PENDENCIA\u0022,\u0022ausencia_curricular_confirmada\u0022:false,\u0022criterios_desempate\u0022:[],\u0022data_referencia_idade_desempate\u0022:null,\u0022desempate_confirmado\u0022:false,\u0022aplicar_bonificacoes\u0022:true,\u0022etapas_bonificacao\u0022:[\u0022PROVA_TEORICA\u0022,\u0022AVALIACAO_CURRICULAR\u0022],\u0022regras_provisorias\u0022:true}'),
+        processoIdInicial: 1099,
+        editaisIniciais: JSON.parse('[1145]'),
+        fontesIniciais: JSON.parse('{\u00221145\u0022:null}'),
+        regras: JSON.parse('{\u0022peso_teorico\u0022:\u002290.0000\u0022,\u0022peso_curricular\u0022:\u002210.0000\u0022,\u0022exigir_soma_pesos_100\u0022:true,\u0022origem_pesos\u0022:\u0022APURACAO\u0022,\u0022modo_normalizacao\u0022:\u0022PROPORCIONAL_10\u0022,\u0022escala_destino\u0022:\u002210.0000\u0022,\u0022normalizacao_confirmada\u0022:false,\u0022momento_arredondamento\u0022:\u0022APENAS_FINAL\u0022,\u0022modo_arredondamento\u0022:\u0022HALF_UP\u0022,\u0022casas_decimais_calculo\u0022:2,\u0022precisao_classificacao\u0022:2,\u0022casas_decimais_exibicao\u0022:2,\u0022tratamento_excedentes_exibicao\u0022:\u0022HALF_UP\u0022,\u0022arredondamento_confirmado\u0022:false,\u0022politica_teto\u0022:\u0022VALOR_FIXO\u0022,\u0022teto_valor_fixo\u0022:null,\u0022politica_ausencia_curricular\u0022:\u0022BLOQUEAR_PENDENCIA\u0022,\u0022ausencia_curricular_confirmada\u0022:false,\u0022criterios_desempate\u0022:[\u0022IDADE_60_MAIS\u0022,\u0022MAIOR_NOTA_TEORICA\u0022,\u0022MAIOR_NOTA_CURRICULAR\u0022,\u0022MAIOR_IDADE\u0022,\u0022SORTEIO_PUBLICO\u0022],\u0022data_referencia_idade_desempate\u0022:null,\u0022desempate_confirmado\u0022:false,\u0022aplicar_bonificacoes\u0022:true,\u0022etapas_bonificacao\u0022:[\u0022PROVA_TEORICA\u0022,\u0022AVALIACAO_CURRICULAR\u0022],\u0022regras_provisorias\u0022:true,\u0022casas_decimais_classificacao\u0022:2,\u0022valor_teto_fixo\u0022:10}'),
         rotulosRegras: JSON.parse('{\u0022modo_normalizacao\u0022:{\u0022NENHUMA\u0022:\u0022Sem normaliza\\u00e7\\u00e3o (mesma escala)\u0022,\u0022PROPORCIONAL_10\u0022:\u0022Proporcional para 0 a 10\u0022,\u0022PROPORCIONAL_100\u0022:\u0022Proporcional para 0 a 100\u0022},\u0022momento_arredondamento\u0022:{\u0022APENAS_FINAL\u0022:\u0022Apenas na nota final\u0022,\u0022POR_ETAPA\u0022:\u0022Por etapa\u0022,\u0022NENHUM\u0022:\u0022Sem arredondamento\u0022},\u0022modo_arredondamento\u0022:{\u0022HALF_UP\u0022:\u0022Arredondamento padr\\u00e3o\u0022,\u0022TRUNCATE\u0022:\u0022Truncamento (descarta excedentes)\u0022},\u0022politica_teto\u0022:{\u0022NAO_DEFINIDO\u0022:\u0022N\\u00e3o definido (pendente de edital)\u0022,\u0022SEM_LIMITE\u0022:\u0022Permite ultrapassar escala com b\\u00f4nus\u0022,\u0022LIMITAR_ESCALA\u0022:\u0022Limitar \\u00e0 escala m\\u00e1xima\u0022,\u0022VALOR_FIXO\u0022:\u0022Teto fixo informado\u0022},\u0022politica_ausencia_curricular\u0022:{\u0022BLOQUEAR_PENDENCIA\u0022:\u0022Bloquear como pend\\u00eancia (padr\\u00e3o seguro)\u0022,\u0022ZERO_POR_AUSENCIA_APOS_PRAZO\u0022:\u0022Nota zero por aus\\u00eancia ap\\u00f3s o prazo \\u2014 sem elimina\\u00e7\\u00e3o\u0022,\u0022ZERO_SE_CONCLUIDA\u0022:\u0022Usar nota consolidada quando conclu\\u00edda\u0022,\u0022ELIMINAR\u0022:\u0022Eliminar candidato sem envio curricular\u0022},\u0022criterios_desempate\u0022:{\u0022IDADE_60_MAIS\u0022:\u0022Idade igual ou superior a 60 anos (prefer\\u00eancia ao de maior idade)\u0022,\u0022MAIOR_NOTA_TEORICA\u0022:\u0022Maior nota na Prova Te\\u00f3rica (objetiva)\u0022,\u0022MAIOR_NOTA_AREA_CONHECIMENTO\u0022:\u0022Maior nota por \\u00e1rea de conhecimento (conforme ordem do edital)\u0022,\u0022MAIOR_NOTA_CURRICULAR\u0022:\u0022Maior nota na Avalia\\u00e7\\u00e3o Curricular\u0022,\u0022MAIOR_IDADE\u0022:\u0022Maior idade (data de nascimento mais antiga)\u0022,\u0022SORTEIO_PUBLICO\u0022:\u0022Sorteio p\\u00fablico (resolu\\u00e7\\u00e3o manual pela comiss\\u00e3o)\u0022},\u0022situacao_item\u0022:{\u0022CONSOLIDADA\u0022:\u0022Consolidada\u0022,\u0022PENDENTE\u0022:\u0022Pendente\u0022,\u0022ELIMINADA\u0022:\u0022Eliminada\u0022},\u0022situacao_bonificacao\u0022:{\u0022DEFERIDA\u0022:\u0022Deferida\u0022,\u0022PENDENTE\u0022:\u0022Pendente\u0022,\u0022INDEFERIDA\u0022:\u0022Indeferida\u0022,\u0022NAO_SOLICITADA\u0022:\u0022N\\u00e3o solicitada\u0022},\u0022status_versao\u0022:{\u0022CONCLUIDA\u0022:\u0022Conclu\\u00edda\u0022,\u0022FECHADA\u0022:\u0022Fechada\u0022,\u0022SUBSTITUIDA\u0022:\u0022Substitu\\u00edda\u0022,\u0022EM_PROCESSAMENTO\u0022:\u0022Em processamento\u0022,\u0022FALHA\u0022:\u0022Falha\u0022},\u0022tipo_evento_versao\u0022:{\u0022PROCESSAMENTO\u0022:\u0022Processamento\u0022,\u0022REPROCESSAMENTO\u0022:\u0022Reprocessamento\u0022,\u0022FECHAMENTO_PRELIMINAR\u0022:\u0022Fechamento preliminar\u0022,\u0022FECHAMENTO_DEFINITIVO\u0022:\u0022Fechamento definitivo\u0022,\u0022REABERTURA\u0022:\u0022Reabertura\u0022}}'),
         criteriosCatalogo: JSON.parse('{\u0022IDADE_60_MAIS\u0022:\u0022Idade igual ou superior a 60 anos (prefer\\u00eancia ao de maior idade)\u0022,\u0022MAIOR_NOTA_TEORICA\u0022:\u0022Maior nota na Prova Te\\u00f3rica (objetiva)\u0022,\u0022MAIOR_NOTA_AREA_CONHECIMENTO\u0022:\u0022Maior nota por \\u00e1rea de conhecimento (conforme ordem do edital)\u0022,\u0022MAIOR_NOTA_CURRICULAR\u0022:\u0022Maior nota na Avalia\\u00e7\\u00e3o Curricular\u0022,\u0022MAIOR_IDADE\u0022:\u0022Maior idade (data de nascimento mais antiga)\u0022,\u0022SORTEIO_PUBLICO\u0022:\u0022Sorteio p\\u00fablico (resolu\\u00e7\\u00e3o manual pela comiss\\u00e3o)\u0022}'),
         modelosCalculo: JSON.parse('[{\u0022codigo\u0022:\u0022RESIDENCIA_MEDICA_EDITAL_001_2027\u0022,\u0022nome\u0022:\u0022Resid\\u00eancia M\\u00e9dica \\u2014 Edital 001\\\/2027\u0022,\u0022referencia_academica\u0022:\u0022Edital n\\u00ba 001\\\/2027 \\u2014 PSURM\\\/CERMAM (Arts. 141, 141-A, 188 e Anexos X e XI)\u0022,\u0022descricao\u0022:\u0022Preenche pesos 90%\\\/10%, normaliza\\u00e7\\u00e3o proporcional para 0 a 10, c\\u00e1lculo sem arredondamento, apresenta\\u00e7\\u00e3o em 2 casas decimais, teto fixo de 10,00, nota zero por aus\\u00eancia curricular ap\\u00f3s o prazo (sem elimina\\u00e7\\u00e3o), configura\\u00e7\\u00e3o provis\\u00f3ria e os 6 crit\\u00e9rios de desempate do Anexo XI.\u0022,\u0022exige_etapa_curricular\u0022:true,\u0022peso_teorico_esperado\u0022:90,\u0022peso_curricular_esperado\u0022:10,\u0022regras\u0022:{\u0022peso_teorico\u0022:90,\u0022peso_curricular\u0022:10,\u0022modo_normalizacao\u0022:\u0022PROPORCIONAL_10\u0022,\u0022normalizacao_confirmada\u0022:false,\u0022momento_arredondamento\u0022:\u0022NENHUM\u0022,\u0022casas_decimais_exibicao\u0022:2,\u0022arredondamento_confirmado\u0022:false,\u0022politica_teto\u0022:\u0022VALOR_FIXO\u0022,\u0022teto_valor_fixo\u0022:\u002210.00\u0022,\u0022politica_ausencia_curricular\u0022:\u0022ZERO_POR_AUSENCIA_APOS_PRAZO\u0022,\u0022ausencia_curricular_confirmada\u0022:false,\u0022criterios_desempate\u0022:[\u0022IDADE_60_MAIS\u0022,\u0022MAIOR_NOTA_TEORICA\u0022,\u0022MAIOR_NOTA_AREA_CONHECIMENTO\u0022,\u0022MAIOR_NOTA_CURRICULAR\u0022,\u0022MAIOR_IDADE\u0022,\u0022SORTEIO_PUBLICO\u0022],\u0022desempate_confirmado\u0022:false,\u0022regras_provisorias\u0022:true},\u0022preserva_campos\u0022:[\u0022precisao_classificacao\u0022,\u0022tratamento_excedentes_exibicao\u0022,\u0022data_referencia_idade_desempate\u0022]}]'),
@@ -1640,7 +1636,7 @@
         urlDadosBase: '#demo\/admin\/apuracoes\/processos',
         urlValidar: '#demo\/admin\/apuracoes\/validar',
         urlSimular: '#demo\/admin\/apuracoes\/simular',
-        csrfToken: 'A1r9gXDDGf9E33vw6tC7pl9WIjyHArTKN8pp5wFv',
+        csrfToken: 'eW5tJFpZaLFKuS0ZsUqnkfOHvKVN4Fhz4rFUS9XL',
     })"
 >
     
@@ -1667,14 +1663,14 @@
                                             
                                     <span class="material-symbols-outlined text-[14px]">chevron_right</span>
                 
-                                    <span class="text-institutional-dark font-semibold">Nova Apuração</span>
+                                    <span class="text-institutional-dark font-semibold">Editar Apuração</span>
                                     </nav>
     
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
             <div class="flex items-center gap-3 flex-wrap">
                 <h1 class="font-headline-lg text-headline-lg font-bold text-institutional-dark tracking-tight">
-                    Assistente de Nova Apuração de Resultados
+                    Editar Apuração de Resultados
                 </h1>
                             </div>
                             <p class="font-body-md text-label-md text-on-surface-variant max-w-3xl">
@@ -1772,10 +1768,10 @@
     <form
         x-ref="formWizard"
         method="POST"
-        action="#demo/admin/apuracoes"
+        action="#demo/admin/apuracoes/437"
         class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-high p-6 lg:p-8 space-y-6"
     >
-                        <input type="hidden" name="processar_agora" :value="processarAgora ? '1' : '0'">
+                            <input type="hidden" name="_method" value="PUT">                <input type="hidden" name="processar_agora" :value="processarAgora ? '1' : '0'">
 
         
         
@@ -1800,7 +1796,7 @@
                         type="text"
                         name="nome"
                         x-model="nome"
-                        value=""
+                        value="Apuração Geral — Acesso Direto 2026 (Exemplo)"
                         required
                         placeholder="Ex.: Apuração Oficial — Residência Médica 2026"
                         class="px-4 py-2.5 rounded-lg bg-surface-container-low border border-surface-container-high focus:outline-none focus:ring-2 focus:ring-status-open text-on-surface text-xs"
@@ -1820,8 +1816,9 @@
                         class="px-4 py-2.5 rounded-lg bg-surface-container-low border border-surface-container-high focus:outline-none focus:ring-2 focus:ring-status-open text-on-surface text-xs disabled:opacity-60"
                     >
                         <option value="">Selecione o processo seletivo...</option>
-                                                    <option value="1083">Processo Seletivo Unificado de Residência Médica 2026 (Exemplo) (2026)</option>
+                                                    <option value="1099">Processo Seletivo Unificado de Residência Médica 2026 (Exemplo) (2026)</option>
                                             </select>
+                                            <input type="hidden" name="processo_id" value="1099">
                                     </div>
             </div>
 
@@ -1832,7 +1829,7 @@
                     rows="2"
                     placeholder="Observações administrativas internas sobre esta apuração..."
                     class="px-4 py-2.5 rounded-lg bg-surface-container-low border border-surface-container-high focus:outline-none focus:ring-2 focus:ring-status-open text-on-surface text-xs"
-                ></textarea>
+                >Consolidação demonstrativa com pesos 90%/10%, normalização 0 a 10 e teto 10,00.</textarea>
             </div>
 
             <div id="secao_editais_fontes" class="space-y-2.5">
@@ -6412,7 +6409,7 @@
             @click.self="modalInfoSistema = false"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="illis-credits-modal-title-6b18386e3b653"
+            aria-labelledby="illis-credits-modal-title-6b18711f631b5"
             class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-institutional-dark/60 backdrop-blur-sm print:hidden"
             x-transition:enter="transition ease-out duration-200"
             x-transition:enter-start="opacity-0"
@@ -6438,7 +6435,7 @@
                             
                         </div>
                         <div class="min-w-0">
-                            <h3 id="illis-credits-modal-title-6b18386e3b653" class="font-outfit text-lg font-bold text-institutional-dark leading-tight truncate">
+                            <h3 id="illis-credits-modal-title-6b18711f631b5" class="font-outfit text-lg font-bold text-institutional-dark leading-tight truncate">
                                 Sobre o Sistema
                             </h3>
                             <p class="text-xs font-medium text-on-surface-variant mt-0.5 truncate">
@@ -6506,7 +6503,7 @@
                                             WR
                                         </span>
                                         <span class="text-xs sm:text-[13px] font-semibold text-institutional-dark truncate">
-                                            Equipe Institucional
+                                            Coordenação Institucional
                                         </span>
                                     </div>
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 bg-secondary-teal/10 text-secondary-teal border border-secondary-teal/20">
@@ -6519,7 +6516,7 @@
                                             ML
                                         </span>
                                         <span class="text-xs sm:text-[13px] font-semibold text-institutional-dark truncate">
-                                            Equipe Institucional
+                                            Coordenação Institucional
                                         </span>
                                     </div>
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 bg-surface-container-low text-on-surface-variant border border-outline-variant/30">
@@ -6532,7 +6529,7 @@
                                             VN
                                         </span>
                                         <span class="text-xs sm:text-[13px] font-semibold text-institutional-dark truncate">
-                                            Equipe Institucional
+                                            Coordenação Institucional
                                         </span>
                                     </div>
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0 bg-surface-container-low text-on-surface-variant border border-outline-variant/30">
@@ -6722,7 +6719,7 @@ function apuracaoWizard(cfg) {
     return {
         etapa: 1,
         isEdicao: cfg.isEdicao,
-        nome: '',
+        nome: 'Apura\u00e7\u00e3o Geral \u2014 Acesso Direto 2026 (Exemplo)',
         processoId: cfg.processoIdInicial || '',
         editaisDisponiveis: [],
         editaisSelecionados: (cfg.editaisIniciais || []).map(String),
