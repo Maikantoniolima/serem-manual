@@ -1634,7 +1634,7 @@
         <form
                 id="form-nota-interna"
                 method="POST"
-                action="http://localhostrecursos-ficha-julgado.html/notas"
+                action="#recurso-nota"
                 @submit.prevent="enviarNotaInterna($el)"
                 class="px-5 py-4 space-y-3.5 overflow-y-auto"
             >
@@ -1735,7 +1735,7 @@
         <form
                 id="form-parecer-interno-modal"
                 method="POST"
-                action="http://localhostrecursos-ficha-julgado.html/parecer"
+                action="#recurso-parecer"
                 @submit.prevent="enviarRascunhoParecerModal($el)"
                 class="px-5 py-4 space-y-4 overflow-y-auto"
             >
@@ -1858,7 +1858,7 @@
         <form
                 id="form-reverter-decisao"
                 method="POST"
-                action="http://localhostrecursos-ficha-julgado.html/julgamento"
+                action="#recurso-julgar"
                 @submit.prevent="enviarReversaoDecisao($el)"
                 class="px-5 py-4 space-y-4 overflow-y-auto"
             >

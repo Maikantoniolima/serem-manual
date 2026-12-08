@@ -1136,7 +1136,7 @@
                                                                     <span class="w-2 h-2 rounded-full bg-status-open shrink-0 mt-1.5" title="Não lida"></span>
                                                             </a>
                                                     <a 
-                                href="http://localhostbanca-ficha-em-analise.html" 
+                                href="banca-ficha-em-analise.html" 
                                 class="flex items-start gap-3 p-3.5 hover:bg-slate-50/80 transition-colors bg-teal-50/20"
                             >
                                 <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 border-amber-200 flex items-center justify-center shrink-0 mt-0.5 border">
@@ -1302,7 +1302,7 @@
             </p>
         </div>
 
-        <form method="POST" action="http://localhostbanca-ficha-bloqueada.html/lock/release">
+        <form method="POST" action="banca-avaliacoes.html">
                         <button
                 type="submit"
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-surface-container-high bg-white text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors shadow-sm cursor-pointer"
@@ -1428,7 +1428,7 @@
 
                         const loadingTask = window.pdfjsLib.getDocument({
                             url: this.docViewerUrl,
-                            withCredentials: true
+                            withCredentials: false
                         });
 
                         window._cermamActivePdfDoc = await loadingTask.promise;
@@ -1929,8 +1929,8 @@
         marcaDaguaIdentidade: 'Dr. Carlos Eduardo Mendes \u00b7 INS-2026-DEMO02',
         concluida: false,
         solPrazo: '2026-12-09T17:00',
-        workerUrl: '',
-        pdfJsUrl: '',
+        workerUrl: '../../assets/js/vendor/pdf.worker.min.js',
+        pdfJsUrl: '../../assets/js/vendor/pdf.min.js',
         urlRetornoGestao: null,
         csrfToken: '',
         itensMap: JSON.parse('{\u002245\u0022:{\u0022criterio_id\u0022:45,\u0022codigo\u0022:\u00221.1\u0022,\u0022natureza\u0022:\u0022ELIMINATORIO\u0022,\u0022regra_bloqueio\u0022:\u0022ZERAR_DEMAIS_PONTOS\u0022,\u0022has_doc\u0022:true,\u0022status_validacao\u0022:\u0022PENDENTE\u0022,\u0022nota_atribuida\u0022:null,\u0022nota_atribuida_formatada\u0022:\u0022-\u0022,\u0022nota_efetiva\u0022:null,\u0022nota_efetiva_formatada\u0022:\u00220,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022\u0022,\u0022avaliado_em\u0022:null,\u0022avaliador_nome\u0022:null,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null},\u002246\u0022:{\u0022criterio_id\u0022:46,\u0022codigo\u0022:\u00222.1\u0022,\u0022natureza\u0022:\u0022PONTUAVEL\u0022,\u0022regra_bloqueio\u0022:\u0022NENHUM\u0022,\u0022has_doc\u0022:false,\u0022status_validacao\u0022:\u0022NAO_ENVIADO\u0022,\u0022nota_atribuida\u0022:null,\u0022nota_atribuida_formatada\u0022:\u0022-\u0022,\u0022nota_efetiva\u0022:null,\u0022nota_efetiva_formatada\u0022:\u00220,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022\u0022,\u0022avaliado_em\u0022:null,\u0022avaliador_nome\u0022:null,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null},\u002247\u0022:{\u0022criterio_id\u0022:47,\u0022codigo\u0022:\u00222.2\u0022,\u0022natureza\u0022:\u0022PONTUAVEL\u0022,\u0022regra_bloqueio\u0022:\u0022NENHUM\u0022,\u0022has_doc\u0022:false,\u0022status_validacao\u0022:\u0022NAO_ENVIADO\u0022,\u0022nota_atribuida\u0022:null,\u0022nota_atribuida_formatada\u0022:\u0022-\u0022,\u0022nota_efetiva\u0022:null,\u0022nota_efetiva_formatada\u0022:\u00220,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022\u0022,\u0022avaliado_em\u0022:null,\u0022avaliador_nome\u0022:null,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null},\u002248\u0022:{\u0022criterio_id\u0022:48,\u0022codigo\u0022:\u00222.3\u0022,\u0022natureza\u0022:\u0022PONTUAVEL\u0022,\u0022regra_bloqueio\u0022:\u0022NENHUM\u0022,\u0022has_doc\u0022:false,\u0022status_validacao\u0022:\u0022NAO_ENVIADO\u0022,\u0022nota_atribuida\u0022:null,\u0022nota_atribuida_formatada\u0022:\u0022-\u0022,\u0022nota_efetiva\u0022:null,\u0022nota_efetiva_formatada\u0022:\u00220,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022\u0022,\u0022avaliado_em\u0022:null,\u0022avaliador_nome\u0022:null,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null}}'),
@@ -2105,7 +2105,7 @@
                                                 <div class="flex items-center gap-2 shrink-0">
                                                     <button
                                                         type="button"
-                                                        @click="abrirVisualizador('http:\/\/localhost\/avaliador\/avaliacoes\/35\/anexos\/82', 'Item 1.1 \u2014 historico_escolar_demo02.pdf', 'Vers\u00e3o 1 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO02')"
+                                                        @click="abrirVisualizador('../../assets/documentos-demo/historico-escolar-graduacao-demo.pdf', 'Item 1.1 \u2014 historico_escolar_demo02.pdf', 'Vers\u00e3o 1 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO02')"
                                                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-institutional-dark hover:bg-slate-100 transition-colors cursor-pointer"
                                                     >
                                                         <span class="material-symbols-outlined text-[16px]">visibility</span>
@@ -2451,7 +2451,7 @@
                 
                 <form
                     method="POST"
-                    action="http://localhostbanca-ficha-bloqueada.html/lock/release"
+                    action="banca-avaliacoes.html"
                     @submit.prevent="liberarESair($el)"
                     class="pt-1 border-t border-slate-100"
                 >
@@ -2856,7 +2856,7 @@
                         </button>
                         <button
                             type="button"
-                            @click="executarFinalizacao('http://localhostbanca-ficha-bloqueada.html/finalizar')"
+                            @click="executarFinalizacao('demo://avaliador/finalizar')"
                             :disabled="finalizando"
                             class="px-4 py-2 rounded-xl bg-institutional-dark text-white text-xs font-bold hover:bg-primary transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-xs disabled:opacity-50"
                         >

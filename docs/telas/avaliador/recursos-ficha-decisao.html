@@ -1530,7 +1530,7 @@
                                 </button>
                                                     </div>
 
-                                                    <form data-ficha-partial-form method="POST" action="http://localhostrecursos-ficha-decisao.html/julgamento" class="space-y-3">
+                                                    <form data-ficha-partial-form method="POST" action="#recurso-julgar" class="space-y-3">
                                                                 <input type="hidden" name="lock_version" value="1">
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="radiogroup" aria-label="Decisão">
                                                                             <label class="flex items-center gap-2 p-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition-colors" :class="decisao === 'DEFERIDO' ? 'border-indigo-500 bg-indigo-50 text-indigo-900' : 'border-surface-container-high hover:bg-surface-container-low'">
@@ -1609,7 +1609,7 @@
                 
                 
                 
-                                    <form data-ficha-partial-form method="POST" action="http://localhostrecursos-ficha-decisao.html/status" class="space-y-3 pt-3 border-t border-surface-container-high/60">
+                                    <form data-ficha-partial-form method="POST" action="#recurso-status" class="space-y-3 pt-3 border-t border-surface-container-high/60">
                                                 <input type="hidden" name="lock_version" value="1">
                         <div>
                             <label for="st-status" class="block text-xs font-bold text-on-surface mb-1.5">Situação da tramitação</label>
@@ -1641,7 +1641,7 @@
                     </p>
 
                     <button type="button" x-show="!nova" @click="nova = true" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-surface-container-high bg-white hover:bg-surface-container text-on-surface text-xs font-semibold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed w-full"><span class="material-symbols-outlined text-[16px]">person_pin_circle</span>Solicitar comparecimento presencial</button>
-            <form data-ficha-partial-form x-show="nova" x-cloak method="POST" action="http://localhostrecursos-ficha-decisao.html/convocacoes" class="space-y-2 pt-2 border-t border-surface-container-high/60"
+            <form data-ficha-partial-form x-show="nova" x-cloak method="POST" action="#recurso-convocar" class="space-y-2 pt-2 border-t border-surface-container-high/60"
                   x-data="{ confirmado: false }">
                                 <input type="hidden" name="lock_version" value="1">
                 <div>
@@ -1736,7 +1736,7 @@
         <form
                 id="form-nota-interna"
                 method="POST"
-                action="http://localhostrecursos-ficha-decisao.html/notas"
+                action="#recurso-nota"
                 @submit.prevent="enviarNotaInterna($el)"
                 class="px-5 py-4 space-y-3.5 overflow-y-auto"
             >
@@ -1837,7 +1837,7 @@
         <form
                 id="form-parecer-interno-modal"
                 method="POST"
-                action="http://localhostrecursos-ficha-decisao.html/parecer"
+                action="#recurso-parecer"
                 @submit.prevent="enviarRascunhoParecerModal($el)"
                 class="px-5 py-4 space-y-4 overflow-y-auto"
             >
@@ -1960,7 +1960,7 @@
         <form
                 id="form-reverter-decisao"
                 method="POST"
-                action="http://localhostrecursos-ficha-decisao.html/julgamento"
+                action="#recurso-julgar"
                 @submit.prevent="enviarReversaoDecisao($el)"
                 class="px-5 py-4 space-y-4 overflow-y-auto"
             >

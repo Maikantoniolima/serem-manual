@@ -111,6 +111,18 @@ for (const file of htmlFiles) {
     assert.ok(html.includes('../../assets/telas/adaptador-tela.js'), `Tela ${path.basename(file)} deve carregar adaptador-tela.js`);
     assert.ok(html.includes('../../assets/js/vendor/alpine.min.js'), `Tela ${path.basename(file)} deve carregar Alpine local`);
     assert.ok(!/browser-logger-active|name="_token"|recaptcha/i.test(html), `Tela ${path.basename(file)} não pode conter tokens ou scripts privados`);
+    assert.ok(!/http:\\?\/\\?\/localhost/i.test(html), `Tela ${path.basename(file)} não pode conter URLs localhost residuais`);
+    assert.ok(!/abrirVisualizador\(\s*['"]#/i.test(html), `Tela ${path.basename(file)} não pode passar âncora '#' para abrirVisualizador`);
+
+    const pdfMatches = [...html.matchAll(/['"](\.\.\/\.\.\/assets\/documentos-demo\/[^'"]+\.pdf)['"]/g)];
+    for (const pm of pdfMatches) {
+      const pdfResolved = path.resolve(path.dirname(file), pm[1]);
+      assert.ok(fs.existsSync(pdfResolved), `PDF demonstrativo ausente referenciado em ${path.basename(file)}: ${pm[1]}`);
+    }
+    if (file.includes('banca-ficha-')) {
+      assert.ok(html.includes('../../assets/js/vendor/pdf.min.js'), `Ficha ${path.basename(file)} deve referenciar pdf.min.js local`);
+      assert.ok(html.includes('../../assets/js/vendor/pdf.worker.min.js'), `Ficha ${path.basename(file)} deve referenciar pdf.worker.min.js local`);
+    }
   } else {
     const matches = [...html.matchAll(/<iframe[^>]+src="([^"]+)"/g)];
     for (const m of matches) {

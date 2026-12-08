@@ -184,7 +184,24 @@
       return makeJsonResponse({ ok: true, renovado: true });
     }
 
+    if (!window.__aremanAvaliadorEstado) {
+      window.__aremanAvaliadorEstado = {
+        45: { status: 'VALIDO', nota: 0, max: 0, condicionante: true, versao: 1 },
+        46: { status: 'PENDENTE', nota: 0, max: 3, condicionante: false, versao: 1 },
+        47: { status: 'VALIDO', nota: 1.5, max: 2, condicionante: false, versao: 1 }
+      };
+    }
+
     if (strUrl.indexOf('demo://avaliador/item/') === 0 && strUrl.indexOf('/avaliar') !== -1) {
+      const telaAtual = document.documentElement.getAttribute('data-areman-tela') || '';
+      if (telaAtual === 'banca-ficha-concluida.html') {
+        return Promise.resolve({
+          ok: false,
+          status: 403,
+          json: function () { return Promise.resolve({ message: 'Esta avaliação já foi concluída e está bloqueada para edição pelo avaliador. Alterações exigem revisão pós-finalização pela coordenação.' }); }
+        });
+      }
+
       const m = strUrl.match(/\/item\/(\d+)\/avaliar/);
       const cid = m ? Number(m[1]) : 1;
       const body = arguments[1] && arguments[1].body;
@@ -201,12 +218,48 @@
         });
       }
 
+      const estadoMap = window.__aremanAvaliadorEstado;
+      const itemRef = estadoMap[cid];
+      if (itemRef && decisao === 'VALIDO' && notaEfetiva > itemRef.max) {
+        return Promise.resolve({
+          ok: false,
+          status: 422,
+          json: function () { return Promise.resolve({ message: 'A pontuação atribuída excede a nota máxima do critério (' + itemRef.max.toFixed(2).replace('.', ',') + ' pts).' }); }
+        });
+      }
+
+      let notaAnterior = null;
+      let versaoNova = 2;
+      if (itemRef) {
+        if (decisao === 'INVALIDO' && itemRef.status === 'VALIDO') {
+          notaAnterior = itemRef.nota;
+        }
+        itemRef.status = decisao;
+        itemRef.nota = notaEfetiva;
+        itemRef.versao = (itemRef.versao || 1) + 1;
+        versaoNova = itemRef.versao;
+      }
+
+      const bloqueadoPorCondicionante = Object.keys(estadoMap).some(function (k) {
+        return estadoMap[k].condicionante && estadoMap[k].status === 'INVALIDO';
+      });
+      const somaBruta = Object.keys(estadoMap).reduce(function (acc, k) {
+        return acc + (estadoMap[k].status === 'VALIDO' ? estadoMap[k].nota : 0);
+      }, 0);
+      const totalNovo = itemRef
+        ? (bloqueadoPorCondicionante ? 0 : Number(somaBruta.toFixed(2)))
+        : Number((1.50 + notaEfetiva).toFixed(2));
+      const itensAvaliadosCount = Object.keys(estadoMap).filter(function (k) {
+        return estadoMap[k].status === 'VALIDO' || estadoMap[k].status === 'INVALIDO';
+      }).length;
+
       const notaFmt = notaEfetiva.toFixed(2).replace('.', ',');
-      const totalNovo = Number((1.50 + notaEfetiva).toFixed(2));
       const totalFmt = totalNovo.toFixed(2).replace('.', ',');
       return makeJsonResponse({
         sucesso: true,
-        mensagem: decisao === 'INVALIDO' ? 'Item invalidado com justificativa registrada (demonstração).' : 'Decisão e pontuação salvas com sucesso (demonstração)!',
+        mensagem: decisao === 'INVALIDO'
+          ? (bloqueadoPorCondicionante ? 'Item condicionante indeferido: total provisório zerado conforme regra do edital (demonstração).' : 'Item invalidado com justificativa registrada (demonstração).')
+          : 'Decisão e pontuação salvas com sucesso (demonstração)!',
         item: {
           criterio_id: cid,
           status_validacao: decisao,
@@ -214,8 +267,8 @@
           nota_atribuida_formatada: notaFmt,
           nota_efetiva: notaEfetiva,
           nota_efetiva_formatada: notaFmt,
-          nota_anterior_invalidacao: decisao === 'INVALIDO' ? notaRaw : null,
-          versao_decisao: 2,
+          nota_anterior_invalidacao: decisao === 'INVALIDO' ? (notaAnterior !== null ? notaAnterior : notaRaw) : null,
+          versao_decisao: versaoNova,
           parecer: parecer,
           avaliado_em: 'Agora (Demo)',
           avaliador_por_nome: 'Dr. Carlos Eduardo Mendes'
@@ -227,7 +280,7 @@
           concluida: false
         },
         painel_controle: {
-          itens_avaliados: 3,
+          itens_avaliados: itensAvaliadosCount,
           itens_enviados: 3
         }
       });
@@ -265,6 +318,36 @@
     }
 
     if (strUrl.indexOf('demo://avaliador/finalizar') === 0) {
+      const telaAtual = document.documentElement.getAttribute('data-areman-tela') || '';
+      const estadoMap = window.__aremanAvaliadorEstado || {};
+      if (telaAtual === 'banca-ficha-em-analise.html') {
+        const pendentes = Object.keys(estadoMap).filter(function (k) {
+          return estadoMap[k].status !== 'VALIDO' && estadoMap[k].status !== 'INVALIDO';
+        });
+        if (pendentes.length > 0) {
+          return Promise.resolve({
+            ok: false,
+            status: 422,
+            json: function () { return Promise.resolve({ message: 'Não é possível finalizar: ainda existe(m) ' + pendentes.length + ' item(ns) com comprovante enviado pendente(s) de análise.' }); }
+          });
+        }
+        const bloqueado = Object.keys(estadoMap).some(function (k) {
+          return estadoMap[k].condicionante && estadoMap[k].status === 'INVALIDO';
+        });
+        const total = bloqueado ? 0 : Number(Object.keys(estadoMap).reduce(function (acc, k) {
+          return acc + (estadoMap[k].status === 'VALIDO' ? estadoMap[k].nota : 0);
+        }, 0).toFixed(2));
+        return makeJsonResponse({
+          sucesso: true,
+          mensagem: 'Avaliação curricular finalizada e consolidada com sucesso (demonstração)!',
+          avaliacao: {
+            nota_total: total,
+            nota_total_formatada: total.toFixed(2).replace('.', ','),
+            status_avaliacao: 'CONCLUIDA',
+            concluida: true
+          }
+        });
+      }
       return makeJsonResponse({
         sucesso: true,
         mensagem: 'Avaliação curricular finalizada e consolidada com sucesso (demonstração)!',
@@ -768,6 +851,11 @@
       showInlineNotice(labels[action], 'success');
       return;
     }
+    if (action === 'demo://curricular/reutilizar') {
+      showInlineNotice('Aproveitamento confirmado no ambiente demonstrativo! O documento do seu cadastro foi vinculado ao critério curricular (nenhum arquivo real é transmitido).', 'success');
+      return;
+    }
+
     if (action === 'banca-avaliacoes.html') {
       navigateTo('banca-avaliacoes.html', 'Reserva exclusiva liberada ao retornar para a fila (demonstração).', 'success');
       return;

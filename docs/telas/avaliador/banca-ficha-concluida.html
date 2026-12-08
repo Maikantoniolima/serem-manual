@@ -1136,7 +1136,7 @@
                                                                     <span class="w-2 h-2 rounded-full bg-status-open shrink-0 mt-1.5" title="Não lida"></span>
                                                             </a>
                                                     <a 
-                                href="http://localhostbanca-ficha-em-analise.html" 
+                                href="banca-ficha-em-analise.html" 
                                 class="flex items-start gap-3 p-3.5 hover:bg-slate-50/80 transition-colors bg-teal-50/20"
                             >
                                 <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 border-amber-200 flex items-center justify-center shrink-0 mt-0.5 border">
@@ -1302,7 +1302,7 @@
             </p>
         </div>
 
-        <form method="POST" action="http://localhostbanca-ficha-concluida.html/lock/release">
+        <form method="POST" action="banca-avaliacoes.html">
                         <button
                 type="submit"
                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-surface-container-high bg-white text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-semibold transition-colors shadow-sm cursor-pointer"
@@ -1428,7 +1428,7 @@
 
                         const loadingTask = window.pdfjsLib.getDocument({
                             url: this.docViewerUrl,
-                            withCredentials: true
+                            withCredentials: false
                         });
 
                         window._cermamActivePdfDoc = await loadingTask.promise;
@@ -1929,8 +1929,8 @@
         marcaDaguaIdentidade: 'Dr. Carlos Eduardo Mendes \u00b7 INS-2026-DEMO03',
         concluida: true,
         solPrazo: '2026-12-09T17:00',
-        workerUrl: '',
-        pdfJsUrl: '',
+        workerUrl: '../../assets/js/vendor/pdf.worker.min.js',
+        pdfJsUrl: '../../assets/js/vendor/pdf.min.js',
         urlRetornoGestao: null,
         csrfToken: '',
         itensMap: JSON.parse('{\u002245\u0022:{\u0022criterio_id\u0022:45,\u0022codigo\u0022:\u00221.1\u0022,\u0022natureza\u0022:\u0022ELIMINATORIO\u0022,\u0022regra_bloqueio\u0022:\u0022ZERAR_DEMAIS_PONTOS\u0022,\u0022has_doc\u0022:true,\u0022status_validacao\u0022:\u0022VALIDO\u0022,\u0022nota_atribuida\u0022:0,\u0022nota_atribuida_formatada\u0022:\u00220,00\u0022,\u0022nota_efetiva\u0022:0,\u0022nota_efetiva_formatada\u0022:\u00220,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022\u0022,\u0022avaliado_em\u0022:\u002205\\\/12\\\/2026 14:39\u0022,\u0022avaliador_nome\u0022:\u0022Dr. Carlos Eduardo Mendes\u0022,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null},\u002246\u0022:{\u0022criterio_id\u0022:46,\u0022codigo\u0022:\u00222.1\u0022,\u0022natureza\u0022:\u0022PONTUAVEL\u0022,\u0022regra_bloqueio\u0022:\u0022NENHUM\u0022,\u0022has_doc\u0022:true,\u0022status_validacao\u0022:\u0022VALIDO\u0022,\u0022nota_atribuida\u0022:2.5,\u0022nota_atribuida_formatada\u0022:\u00222,50\u0022,\u0022nota_efetiva\u0022:2.5,\u0022nota_efetiva_formatada\u0022:\u00222,50\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:2,\u0022parecer\u0022:\u0022Est\\u00e1gio de 160h em servi\\u00e7o credenciado devidamente comprovado.\u0022,\u0022avaliado_em\u0022:\u002205\\\/12\\\/2026 14:39\u0022,\u0022avaliador_nome\u0022:\u0022Dr. Carlos Eduardo Mendes\u0022,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null},\u002247\u0022:{\u0022criterio_id\u0022:47,\u0022codigo\u0022:\u00222.2\u0022,\u0022natureza\u0022:\u0022PONTUAVEL\u0022,\u0022regra_bloqueio\u0022:\u0022NENHUM\u0022,\u0022has_doc\u0022:true,\u0022status_validacao\u0022:\u0022VALIDO\u0022,\u0022nota_atribuida\u0022:2,\u0022nota_atribuida_formatada\u0022:\u00222,00\u0022,\u0022nota_efetiva\u0022:2,\u0022nota_efetiva_formatada\u0022:\u00222,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022Artigo publicado como autora principal em peri\\u00f3dico indexado.\u0022,\u0022avaliado_em\u0022:\u002205\\\/12\\\/2026 14:39\u0022,\u0022avaliador_nome\u0022:\u0022Dr. Carlos Eduardo Mendes\u0022,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null},\u002248\u0022:{\u0022criterio_id\u0022:48,\u0022codigo\u0022:\u00222.3\u0022,\u0022natureza\u0022:\u0022PONTUAVEL\u0022,\u0022regra_bloqueio\u0022:\u0022NENHUM\u0022,\u0022has_doc\u0022:false,\u0022status_validacao\u0022:\u0022NAO_ENVIADO\u0022,\u0022nota_atribuida\u0022:null,\u0022nota_atribuida_formatada\u0022:\u0022-\u0022,\u0022nota_efetiva\u0022:null,\u0022nota_efetiva_formatada\u0022:\u00220,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022\u0022,\u0022avaliado_em\u0022:null,\u0022avaliador_nome\u0022:null,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null}}'),
@@ -1941,7 +1941,7 @@
         totalItensEnviados: 3,
         totalItens: 4    })"
         x-init="
-        const hbUrl = 'http://localhostbanca-ficha-concluida.html/lock/heartbeat';
+        const hbUrl = 'demo://avaliador/heartbeat';
         const csrf = '';
         this._hbTimer = null;
     "
@@ -2107,7 +2107,7 @@
                                                 <div class="flex items-center gap-2 shrink-0">
                                                     <button
                                                         type="button"
-                                                        @click="abrirVisualizador('http:\/\/localhost\/avaliador\/avaliacoes\/36\/anexos\/83', 'Item 1.1 \u2014 historico_escolar_demo03.pdf', 'Vers\u00e3o 1 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO03')"
+                                                        @click="abrirVisualizador('../../assets/documentos-demo/historico-escolar-graduacao-demo.pdf', 'Item 1.1 \u2014 historico_escolar_demo03.pdf', 'Vers\u00e3o 1 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO03')"
                                                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-institutional-dark hover:bg-slate-100 transition-colors cursor-pointer"
                                                     >
                                                         <span class="material-symbols-outlined text-[16px]">visibility</span>
@@ -2147,7 +2147,7 @@
                                                 <button
                                                     type="button"
                                                     @click="abrirModalAlteracaoDecisao(
-                                                        'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/45\/avaliar',
+                                                        'demo://avaliador/item/45/avaliar',
                                                         45,
                                                         '1.1',
                                                         'Hist\u00f3rico Escolar Completo da Gradua\u00e7\u00e3o em Medicina (Requisito Obrigat\u00f3rio)',
@@ -2168,7 +2168,7 @@
                                                 <button
                                                     type="button"
                                                     @click="abrirModalAvaliacao(
-                                                        'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/45\/avaliar',
+                                                        'demo://avaliador/item/45/avaliar',
                                                         45,
                                                         '1.1',
                                                         'Hist\u00f3rico Escolar Completo da Gradua\u00e7\u00e3o em Medicina (Requisito Obrigat\u00f3rio)',
@@ -2198,7 +2198,7 @@
                                                 <button
                                                     type="button"
                                                     @click="abrirModalAvaliacao(
-                                                        'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/45\/avaliar',
+                                                        'demo://avaliador/item/45/avaliar',
                                                         45,
                                                         '1.1',
                                                         'Hist\u00f3rico Escolar Completo da Gradua\u00e7\u00e3o em Medicina (Requisito Obrigat\u00f3rio)',
@@ -2233,7 +2233,7 @@
                                                     <button
                                                         type="button"
                                                         @click="abrirModalSolicitacao(
-                                                            'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/45\/solicitar-comprovacao',
+                                                            'demo://avaliador/item/45/solicitar-comprovacao',
                                                             '1.1',
                                                             'Hist\u00f3rico Escolar Completo da Gradua\u00e7\u00e3o em Medicina (Requisito Obrigat\u00f3rio)',
                                                             'Enviar hist\u00f3rico oficial assinado pela IES com coeficiente de rendimento leg\u00edvel.'
@@ -2252,7 +2252,7 @@
                                             <div class="flex flex-wrap items-center gap-2">
                                                                                                     <button
                                                         type="button"
-                                                        @click="submeterDeferimentoEliminatorioRapido('http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/45\/avaliar', 45)"
+                                                        @click="submeterDeferimentoEliminatorioRapido('demo://avaliador/item/45/avaliar', 45)"
                                                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-secondary-container text-institutional-dark text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer shadow-xs"
                                                         title="Deferir Requisito Obrigatório (Não requer justificativa)"
                                                         :disabled="salvandoItemId !== null"
@@ -2265,7 +2265,7 @@
                                                 <button
                                                     type="button"
                                                     @click="abrirModalAvaliacao(
-                                                        'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/45\/avaliar',
+                                                        'demo://avaliador/item/45/avaliar',
                                                         45,
                                                         '1.1',
                                                         'Hist\u00f3rico Escolar Completo da Gradua\u00e7\u00e3o em Medicina (Requisito Obrigat\u00f3rio)',
@@ -2290,7 +2290,7 @@
                                                     <button
                                                         type="button"
                                                         @click="abrirModalSolicitacao(
-                                                            'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/45\/solicitar-comprovacao',
+                                                            'demo://avaliador/item/45/solicitar-comprovacao',
                                                             '1.1',
                                                             'Hist\u00f3rico Escolar Completo da Gradua\u00e7\u00e3o em Medicina (Requisito Obrigat\u00f3rio)',
                                                             'Enviar hist\u00f3rico oficial assinado pela IES com coeficiente de rendimento leg\u00edvel.'
@@ -2386,7 +2386,7 @@
                                                 <div class="flex items-center gap-2 shrink-0">
                                                     <button
                                                         type="button"
-                                                        @click="abrirVisualizador('http:\/\/localhost\/avaliador\/avaliacoes\/36\/anexos\/84', 'Item 2.1 \u2014 certificado_estagio_demo03.pdf', 'Vers\u00e3o 1 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO03')"
+                                                        @click="abrirVisualizador('../../assets/documentos-demo/certificado-estagio-clinica-160h-demo.pdf', 'Item 2.1 \u2014 certificado_estagio_demo03.pdf', 'Vers\u00e3o 1 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO03')"
                                                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-institutional-dark hover:bg-slate-100 transition-colors cursor-pointer"
                                                     >
                                                         <span class="material-symbols-outlined text-[16px]">visibility</span>
@@ -2426,7 +2426,7 @@
                                                 <button
                                                     type="button"
                                                     @click="abrirModalAlteracaoDecisao(
-                                                        'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/46\/avaliar',
+                                                        'demo://avaliador/item/46/avaliar',
                                                         46,
                                                         '2.1',
                                                         'Est\u00e1gio Extracurricular em Servi\u00e7o Credenciado (m\u00ednimo 120h)',
@@ -2446,7 +2446,7 @@
                                                                                                     <button
                                                         type="button"
                                                         @click="abrirModalAvaliacao(
-                                                            'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/46\/avaliar',
+                                                            'demo://avaliador/item/46/avaliar',
                                                             46,
                                                             '2.1',
                                                             'Est\u00e1gio Extracurricular em Servi\u00e7o Credenciado (m\u00ednimo 120h)',
@@ -2471,7 +2471,7 @@
                                                 <button
                                                     type="button"
                                                     @click="abrirModalAvaliacao(
-                                                        'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/46\/avaliar',
+                                                        'demo://avaliador/item/46/avaliar',
                                                         46,
                                                         '2.1',
                                                         'Est\u00e1gio Extracurricular em Servi\u00e7o Credenciado (m\u00ednimo 120h)',
@@ -2501,7 +2501,7 @@
                                                 <button
                                                     type="button"
                                                     @click="abrirModalAvaliacao(
-                                                        'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/46\/avaliar',
+                                                        'demo://avaliador/item/46/avaliar',
                                                         46,
                                                         '2.1',
                                                         'Est\u00e1gio Extracurricular em Servi\u00e7o Credenciado (m\u00ednimo 120h)',
@@ -2536,7 +2536,7 @@
                                                     <button
                                                         type="button"
                                                         @click="abrirModalSolicitacao(
-                                                            'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/46\/solicitar-comprovacao',
+                                                            'demo://avaliador/item/46/solicitar-comprovacao',
                                                             '2.1',
                                                             'Est\u00e1gio Extracurricular em Servi\u00e7o Credenciado (m\u00ednimo 120h)',
                                                             'Certificado institucional com carga hor\u00e1ria discriminada, per\u00edodo e assinatura do preceptor.'
@@ -2556,7 +2556,7 @@
                                                                                                     <button
                                                         type="button"
                                                         @click="abrirModalAvaliacao(
-                                                            'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/46\/avaliar',
+                                                            'demo://avaliador/item/46/avaliar',
                                                             46,
                                                             '2.1',
                                                             'Est\u00e1gio Extracurricular em Servi\u00e7o Credenciado (m\u00ednimo 120h)',
@@ -2580,7 +2580,7 @@
                                                 <button
                                                     type="button"
                                                     @click="abrirModalAvaliacao(
-                                                        'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/46\/avaliar',
+                                                        'demo://avaliador/item/46/avaliar',
                                                         46,
                                                         '2.1',
                                                         'Est\u00e1gio Extracurricular em Servi\u00e7o Credenciado (m\u00ednimo 120h)',
@@ -2605,7 +2605,7 @@
                                                     <button
                                                         type="button"
                                                         @click="abrirModalSolicitacao(
-                                                            'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/46\/solicitar-comprovacao',
+                                                            'demo://avaliador/item/46/solicitar-comprovacao',
                                                             '2.1',
                                                             'Est\u00e1gio Extracurricular em Servi\u00e7o Credenciado (m\u00ednimo 120h)',
                                                             'Certificado institucional com carga hor\u00e1ria discriminada, per\u00edodo e assinatura do preceptor.'
@@ -2701,7 +2701,7 @@
                                                 <div class="flex items-center gap-2 shrink-0">
                                                     <button
                                                         type="button"
-                                                        @click="abrirVisualizador('http:\/\/localhost\/avaliador\/avaliacoes\/36\/anexos\/85', 'Item 2.2 \u2014 artigo_indexado_demo03.pdf', 'Vers\u00e3o 1 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO03')"
+                                                        @click="abrirVisualizador('../../assets/documentos-demo/artigo-cientifico-periodico-indexado-demo.pdf', 'Item 2.2 \u2014 artigo_indexado_demo03.pdf', 'Vers\u00e3o 1 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO03')"
                                                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-institutional-dark hover:bg-slate-100 transition-colors cursor-pointer"
                                                     >
                                                         <span class="material-symbols-outlined text-[16px]">visibility</span>
@@ -2741,7 +2741,7 @@
                                                 <button
                                                     type="button"
                                                     @click="abrirModalAlteracaoDecisao(
-                                                        'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/47\/avaliar',
+                                                        'demo://avaliador/item/47/avaliar',
                                                         47,
                                                         '2.2',
                                                         'Artigo Cient\u00edfico Publicado em Peri\u00f3dico Indexado (Qualis\/PubMed)',
@@ -2761,7 +2761,7 @@
                                                                                                     <button
                                                         type="button"
                                                         @click="abrirModalAvaliacao(
-                                                            'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/47\/avaliar',
+                                                            'demo://avaliador/item/47/avaliar',
                                                             47,
                                                             '2.2',
                                                             'Artigo Cient\u00edfico Publicado em Peri\u00f3dico Indexado (Qualis\/PubMed)',
@@ -2786,7 +2786,7 @@
                                                 <button
                                                     type="button"
                                                     @click="abrirModalAvaliacao(
-                                                        'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/47\/avaliar',
+                                                        'demo://avaliador/item/47/avaliar',
                                                         47,
                                                         '2.2',
                                                         'Artigo Cient\u00edfico Publicado em Peri\u00f3dico Indexado (Qualis\/PubMed)',
@@ -2816,7 +2816,7 @@
                                                 <button
                                                     type="button"
                                                     @click="abrirModalAvaliacao(
-                                                        'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/47\/avaliar',
+                                                        'demo://avaliador/item/47/avaliar',
                                                         47,
                                                         '2.2',
                                                         'Artigo Cient\u00edfico Publicado em Peri\u00f3dico Indexado (Qualis\/PubMed)',
@@ -2851,7 +2851,7 @@
                                                     <button
                                                         type="button"
                                                         @click="abrirModalSolicitacao(
-                                                            'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/47\/solicitar-comprovacao',
+                                                            'demo://avaliador/item/47/solicitar-comprovacao',
                                                             '2.2',
                                                             'Artigo Cient\u00edfico Publicado em Peri\u00f3dico Indexado (Qualis\/PubMed)',
                                                             'C\u00f3pia da primeira p\u00e1gina do artigo publicado contendo DOI ou ISSN do peri\u00f3dico.'
@@ -2871,7 +2871,7 @@
                                                                                                     <button
                                                         type="button"
                                                         @click="abrirModalAvaliacao(
-                                                            'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/47\/avaliar',
+                                                            'demo://avaliador/item/47/avaliar',
                                                             47,
                                                             '2.2',
                                                             'Artigo Cient\u00edfico Publicado em Peri\u00f3dico Indexado (Qualis\/PubMed)',
@@ -2895,7 +2895,7 @@
                                                 <button
                                                     type="button"
                                                     @click="abrirModalAvaliacao(
-                                                        'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/47\/avaliar',
+                                                        'demo://avaliador/item/47/avaliar',
                                                         47,
                                                         '2.2',
                                                         'Artigo Cient\u00edfico Publicado em Peri\u00f3dico Indexado (Qualis\/PubMed)',
@@ -2920,7 +2920,7 @@
                                                     <button
                                                         type="button"
                                                         @click="abrirModalSolicitacao(
-                                                            'http:\/\/localhost\/avaliador\/avaliacoes\/36\/itens\/47\/solicitar-comprovacao',
+                                                            'demo://avaliador/item/47/solicitar-comprovacao',
                                                             '2.2',
                                                             'Artigo Cient\u00edfico Publicado em Peri\u00f3dico Indexado (Qualis\/PubMed)',
                                                             'C\u00f3pia da primeira p\u00e1gina do artigo publicado contendo DOI ou ISSN do peri\u00f3dico.'
@@ -3059,7 +3059,7 @@
                 
                 <form
                     method="POST"
-                    action="http://localhostbanca-ficha-concluida.html/lock/release"
+                    action="banca-avaliacoes.html"
                     @submit.prevent="liberarESair($el)"
                     class="pt-1 border-t border-slate-100"
                 >
@@ -3498,7 +3498,7 @@
                         </button>
                         <button
                             type="button"
-                            @click="executarFinalizacao('http://localhostbanca-ficha-concluida.html/finalizar')"
+                            @click="executarFinalizacao('demo://avaliador/finalizar')"
                             :disabled="finalizando"
                             class="px-4 py-2 rounded-xl bg-institutional-dark text-white text-xs font-bold hover:bg-primary transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-xs disabled:opacity-50"
                         >

@@ -1436,7 +1436,7 @@ Solicita-se revisão técnica do enunciado e das alternativas apresentadas.</dd>
                     <div class="mt-4 pt-3 border-t border-surface-container-high/50 space-y-1.5">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant block">Arquivos anexados (1)</span>
                                                     <div class="flex flex-wrap gap-2">
-                                                                    <a href="http://localhostrecursos-ficha-parecer.html/anexos/8c4f9381-5b83-44a0-bba0-b793299e0b33"
+                                                                    <a href="../../assets/documentos-demo/certificado-apresentacao-trabalho-cientifico-demo.pdf"
                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-surface-container-high bg-white hover:bg-surface-container text-institutional-dark text-xs font-semibold shadow-xs transition-all"
                                        title="Baixar referencia_bibliografica_questao_14.pdf">
                                         <span class="material-symbols-outlined text-[16px]">attach_file</span>
@@ -1505,7 +1505,7 @@ Solicita-se revisão técnica do enunciado e das alternativas apresentadas.</dd>
                                     </div>
 
                 
-                                    <form id="form-parecer-tecnico" data-ficha-partial-form method="POST" action="http://localhostrecursos-ficha-parecer.html/parecer" class="space-y-3 pt-4 border-t border-surface-container-high/60">
+                                    <form id="form-parecer-tecnico" data-ficha-partial-form method="POST" action="#recurso-parecer" class="space-y-3 pt-4 border-t border-surface-container-high/60">
                                                 <div>
                             <label for="parecer-texto" class="block text-xs font-bold text-on-surface mb-1.5">Parecer técnico fundamentado <span class="text-rose-600">*</span></label>
                                                             <p class="text-[11px] text-sky-800 mb-1.5">Você tem um rascunho salvo em 06/12/2026 às 14:39. Só você o vê.</p>
@@ -1585,7 +1585,7 @@ Solicita-se revisão técnica do enunciado e das alternativas apresentadas.</dd>
                 
                 
                 
-                                    <form data-ficha-partial-form method="POST" action="http://localhostrecursos-ficha-parecer.html/status" class="space-y-3 pt-3 border-t border-surface-container-high/60">
+                                    <form data-ficha-partial-form method="POST" action="#recurso-status" class="space-y-3 pt-3 border-t border-surface-container-high/60">
                                                 <input type="hidden" name="lock_version" value="1">
                         <div>
                             <label for="st-status" class="block text-xs font-bold text-on-surface mb-1.5">Situação da tramitação</label>
@@ -1617,7 +1617,7 @@ Solicita-se revisão técnica do enunciado e das alternativas apresentadas.</dd>
                     </p>
 
                     <button type="button" x-show="!nova" @click="nova = true" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-surface-container-high bg-white hover:bg-surface-container text-on-surface text-xs font-semibold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed w-full"><span class="material-symbols-outlined text-[16px]">person_pin_circle</span>Solicitar comparecimento presencial</button>
-            <form data-ficha-partial-form x-show="nova" x-cloak method="POST" action="http://localhostrecursos-ficha-parecer.html/convocacoes" class="space-y-2 pt-2 border-t border-surface-container-high/60"
+            <form data-ficha-partial-form x-show="nova" x-cloak method="POST" action="#recurso-convocar" class="space-y-2 pt-2 border-t border-surface-container-high/60"
                   x-data="{ confirmado: false }">
                                 <input type="hidden" name="lock_version" value="1">
                 <div>
@@ -1712,7 +1712,7 @@ Solicita-se revisão técnica do enunciado e das alternativas apresentadas.</dd>
         <form
                 id="form-nota-interna"
                 method="POST"
-                action="http://localhostrecursos-ficha-parecer.html/notas"
+                action="#recurso-nota"
                 @submit.prevent="enviarNotaInterna($el)"
                 class="px-5 py-4 space-y-3.5 overflow-y-auto"
             >

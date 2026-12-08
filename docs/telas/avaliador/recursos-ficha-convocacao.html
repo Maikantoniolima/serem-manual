@@ -1605,7 +1605,7 @@
             </div>
 
             
-            <form data-ficha-partial-form x-show="comparecimento" x-cloak method="POST" action="http://localhostrecursos-ficha-convocacao.html/convocacoes/4/comparecimento" class="space-y-2 pt-2 border-t border-surface-container-high/60" x-data="{ compareceu: '1' }">
+            <form data-ficha-partial-form x-show="comparecimento" x-cloak method="POST" action="#recurso-convocacao-comparecimento" class="space-y-2 pt-2 border-t border-surface-container-high/60" x-data="{ compareceu: '1' }">
                                 <input type="hidden" name="lock_version" value="1">
                 <p class="text-xs font-bold text-on-surface">Comparecimento</p>
                 <div class="grid grid-cols-2 gap-2">
@@ -1623,7 +1623,7 @@
             </form>
 
             
-            <form data-ficha-partial-form x-show="cancelar" x-cloak method="POST" action="http://localhostrecursos-ficha-convocacao.html/convocacoes/4/cancelar" class="space-y-2 pt-2 border-t border-surface-container-high/60">
+            <form data-ficha-partial-form x-show="cancelar" x-cloak method="POST" action="#recurso-convocacao-cancelar" class="space-y-2 pt-2 border-t border-surface-container-high/60">
                                 <input type="hidden" name="lock_version" value="1">
                 <textarea name="motivo_cancelamento" rows="2" required minlength="10" maxlength="2000" class="w-full p-3 text-xs rounded-xl border border-surface-container-high bg-surface-container-lowest focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark leading-relaxed" placeholder="Motivo do cancelamento (interno)"></textarea>
                 <p class="text-[10px] text-on-surface-variant">O candidato é avisado de que não precisa comparecer. O recurso volta para Em análise.</p>
@@ -1631,7 +1631,7 @@
             </form>
 
             
-            <form data-ficha-partial-form x-show="reagendar" x-cloak method="POST" action="http://localhostrecursos-ficha-convocacao.html/convocacoes/4/reagendar" class="space-y-2 pt-2 border-t border-surface-container-high/60">
+            <form data-ficha-partial-form x-show="reagendar" x-cloak method="POST" action="#recurso-convocacao-reagendar" class="space-y-2 pt-2 border-t border-surface-container-high/60">
                                 <input type="hidden" name="lock_version" value="1">
                 <div>
     <label for="reag-data" class="block text-xs font-bold text-on-surface mb-1">Nova data e hora <span class="text-rose-600">*</span></label>
@@ -1723,7 +1723,7 @@
         <form
                 id="form-nota-interna"
                 method="POST"
-                action="http://localhostrecursos-ficha-convocacao.html/notas"
+                action="#recurso-nota"
                 @submit.prevent="enviarNotaInterna($el)"
                 class="px-5 py-4 space-y-3.5 overflow-y-auto"
             >
@@ -1824,7 +1824,7 @@
         <form
                 id="form-parecer-interno-modal"
                 method="POST"
-                action="http://localhostrecursos-ficha-convocacao.html/parecer"
+                action="#recurso-parecer"
                 @submit.prevent="enviarRascunhoParecerModal($el)"
                 class="px-5 py-4 space-y-4 overflow-y-auto"
             >
@@ -1947,7 +1947,7 @@
         <form
                 id="form-reverter-decisao"
                 method="POST"
-                action="http://localhostrecursos-ficha-convocacao.html/julgamento"
+                action="#recurso-julgar"
                 @submit.prevent="enviarReversaoDecisao($el)"
                 class="px-5 py-4 space-y-4 overflow-y-auto"
             >
