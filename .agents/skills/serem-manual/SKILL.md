@@ -16,7 +16,7 @@ description: Skill permanente de manutenção sincronizada do Manual AREMAN (rep
 - **Sistema principal (privado — somente leitura):** `C:\xampp-new\htdocs\project\pessoal\serem\novo`
 - **Manual AREMAN (público — destino das edições):** `C:\xampp-new\htdocs\project\pessoal\serem\serem-manual`
 - **Domínio institucional:** `https://manual.cermam.com.br/`
-- **Matrizes técnicas de controle (fora de `docs/`):** `gestao/matriz-cobertura-candidato.md`, `gestao/matriz-cobertura-avaliador.md` e `gestao/matriz-conhecimento-suporte.md`
+- **Matrizes técnicas de controle (fora de `docs/`):** `gestao/matriz-cobertura-candidato.md`, `gestao/matriz-cobertura-avaliador.md`, `gestao/matriz-menu-administrador.md`, `gestao/matriz-cobertura-administrador.md`, `gestao/matriz-procedimentos-administrativos.md` e `gestao/matriz-conhecimento-suporte.md`
 
 ## Procedimento obrigatório por alteração ou nova tela
 
@@ -28,7 +28,8 @@ description: Skill permanente de manutenção sincronizada do Manual AREMAN (rep
    - Substituir apenas interações de rede/formulário por respostas locais via `docs/assets/telas/adaptador-tela.js` e Alpine local.
    - Não inserir controles artificiais dentro da tela reproduzida.
 4. **Integrar ao conteúdo, menu real, autoatendimento e glossário:**
-   - Preservar o alinhamento do menu lateral à estrutura real do sistema (tanto na Área do Candidato quanto na Área do Avaliador — separando **Avaliador de Banca** e **Avaliador de Recursos**) sem quebrar URLs existentes.
+   - Preservar o alinhamento do menu lateral à estrutura real do sistema (Área do Candidato, Área do Avaliador — separando **Avaliador de Banca** e **Avaliador de Recursos** — e **Painel Administrativo** seguindo os 8 grupos reais e 27 itens de `admin-sidebar.blade.php`) sem quebrar URLs existentes.
+   - No **Painel Administrativo**, manter em nível operacional seguro (sem credenciais, segredos, buckets, endpoints privados, caminhos de disco ou comandos cron literais) os tópicos de Integrações, Backup Externo (R2/B2), Automações, Auditoria e Saúde do Sistema.
    - Incorporar via `<div class="areman-tela">` com `<iframe>` (apenas legenda demonstrativa + **Reiniciar** e **Expandir** fora da interface), cobrindo estados normais e excepcionais sem seletores artificiais de cenário.
    - Revisar **Central de Pendências** (Candidato), **Reserva Exclusiva / Critérios / Decisão Condicional / Intervenções Administrativas** (Avaliadores), **E-mails e notificações / Comunicações**, **Solução de Problemas** (5 blocos padronizados), **Entenda os status do sistema** e serviços públicos vinculados sempre que houver mudanças de interface, permissões, validações, critérios operacionais, status, alertas ou comunicações.
    - Atualizar as matrizes de cobertura em `gestao/`.

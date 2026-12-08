@@ -1,0 +1,92 @@
+# Entenda os status do sistema
+
+Este glossário reúne os principais status exibidos ao longo do Painel Administrativo, agrupados por domínio funcional, com o significado prático e o impacto operacional de cada estado.
+
+---
+
+## 1. Processos Seletivos
+
+| Status | Significado | Impacto operacional |
+|---|---|---|
+| `RASCUNHO` | Processo em configuração interna. | Invisível no Portal Público; edição livre de estrutura. |
+| `PUBLICADO` | Processo divulgado oficialmente. | Visível no Portal Público; inscrições seguem as janelas configuradas. |
+| `EM_ANDAMENTO` | Processo com etapas ativas em curso. | Recebe inscrições, análises, provas, avaliações e recursos. |
+| `ENCERRADO` | Processo concluído. | Bloqueia novas inscrições e alterações de rotina; mantido para consulta e relatórios. |
+| `CANCELADO` | Processo suspenso/cancelado formalmente. | Impede operação normal, preservando histórico e auditoria. |
+
+---
+
+## 2. Inscrições
+
+| Status | Significado | Impacto operacional |
+|---|---|---|
+| `RASCUNHO` / `INICIADA` | Inscrição não finalizada pelo candidato. | Não entra em filas de homologação ou prova teórica. |
+| `ENVIADA` / `AGUARDANDO_PAGAMENTO` | Inscrição submetida aguardando quitação ou análise de isenção. | Aguarda confirmação financeira ou decisão de isenção. |
+| `EM_ANALISE` | Em conferência documental/administrativa. | Aguarda validação dos documentos e checklist de homologação. |
+| `PENDENTE_DOCUMENTACAO` | Existe documento recusado ou com reenvio solicitado. | Bloqueia homologação até regularização dentro do prazo. |
+| `HOMOLOGADA` | Inscrição validada e deferida. | Candidato apto a prosseguir nas etapas do certame. |
+| `INDEFERIDA` | Inscrição negada mediante motivo registrado. | Não participa das etapas seguintes, salvo reversão por recurso. |
+| `CANCELADA` | Inscrição cancelada. | Excluída das filas operacionais ativas. |
+
+---
+
+## 3. Pagamentos e Isenções
+
+| Status | Significado | Impacto operacional |
+|---|---|---|
+| `PAGO` | Cobrança confirmada pelo PagBank. | Contabilizada em **Valor Arrecadado**; dispara e-mail `PAGAMENTO_CONFIRMADO` (`ALTA`). |
+| `PENDENTE` / `WAITING` | Aguardando pagamento ou compensação bancária. | Pode ser consultada via **Conciliar** ou **Motor de Compensação**. |
+| `EM_ANALISE` / `IN_ANALYSIS` | Transação em validação pelo emissor/gateway (comum em cartão). | Aguarda retorno definitivo do PagBank. |
+| `EXPIRADO` / `EXPIRED` | Prazo de pagamento do boleto ou QR Code vencido. | Não gera crédito; verificar compensação tardia se o candidato pagou no último dia. |
+| `CANCELADO` / `CANCELED` | Cobrança cancelada no gateway. | Sem liquidação válida. |
+| `RECUSADO` / `DECLINED` | Transação recusada pelo emissor/cartão. | Candidato pode gerar nova tentativa enquanto a janela estiver aberta. |
+| `ESTORNADO` / `REFUNDED` | Valor devolvido ao pagador via PagBank. | Excluído da arrecadação líquida nos relatórios financeiros. |
+| `ESTORNO_SOLICITADO` / `REFUND_PENDING` | Pedido de estorno em andamento. | Requer conferência financeira antes de homologar. |
+| `CHARGEBACK_EM_DISPUTA` | Contestação bancária em análise. | Sinaliza atenção financeira obrigatória. |
+| `ISENTO` / `DISPENSADO` | Taxa dispensada por isenção deferida ou edital gratuito. | Libera elegibilidade à homologação e prova teórica sem pagamento. |
+
+---
+
+## 4. Documentos
+
+| Status | Significado | Impacto operacional |
+|---|---|---|
+| `PENDENTE` | Enviado pelo candidato e aguardando análise administrativa. | Aparece na fila de análise documental. |
+| `APROVADO` | Conferido e aceito pela equipe. | Atende ao requisito no checklist de homologação. |
+| `RECUSADO` | Rejeitado por inconsistência, ilegibilidade ou desconformidade. | Bloqueia o requisito; exige justificativa registrada. |
+| `REENVIO_SOLICITADO` | Equipe solicitou substituição do arquivo. | Abre envio de nova versão para o candidato (mantendo histórico de versões). |
+
+---
+
+## 5. Prova Teórica e Avaliação Curricular
+
+| Status | Módulo | Significado |
+|---|---|---|
+| `PENDENTE` | Prova Teórica | Nota/situação ainda não consolidada. |
+| `APROVADO` | Prova Teórica | Classificado na prova teórica; habilitado para Avaliação Curricular após publicação. |
+| `REPROVADO` | Prova Teórica | Não atingiu critério de aprovação na etapa teórica. |
+| `PENDENTE` / `NAO_ATRIBUIDA` | Avaliação Curricular | Aguardando distribuição para um avaliador de banca. |
+| `EM_ANDAMENTO` / `EM_ANALISE` | Avaliação Curricular | Em análise ativa por um avaliador (bloqueada contra edição simultânea). |
+| `CONCLUIDA` | Avaliação Curricular | Avaliação finalizada com pontuação e parecer consolidados. |
+
+---
+
+## 6. Recursos e Apuração de Resultados
+
+| Status | Módulo | Significado |
+|---|---|---|
+| `PROTOCOLADO` / `EM_ANALISE` | Recursos | Recurso interposto pelo candidato aguardando parecer/julgamento. |
+| `DEFERIDO` / `DEFERIDO_PARCIALMENTE` / `INDEFERIDO` | Recursos | Decisão de mérito registrada (só fica visível ao candidato após **Publicar**). |
+| `PROCESSADA` / `PRELIMINAR` / `FINAL` | Apuração de Resultados | Classificação calculada, fechada preliminarmente ou fechada em caráter definitivo. |
+| `DESATUALIZADA` | Apuração de Resultados | Hash SHA-256 dos dados de entrada mudou após o cálculo; exige novo processamento antes de publicar. |
+
+---
+
+## 7. Portal, Publicações Oficiais, E-mails, Suporte e Backup
+
+| Status | Módulo | Significado |
+|---|---|---|
+| `RASCUNHO` / `EM_REVISAO` / `APROVADO` / `PUBLICADO` / `PAUSADO` / `RETIRADO` | Portal e Publicações | Etapas do fluxo editorial e de divulgação oficial. |
+| `PENDENTE` / `ENVIANDO` / `ACEITO` / `SIMULADO` / `CANCELADO` / `FALHA` / `INCERTO` | Fila de E-mails | Estado de processamento no provedor (`INCERTO` nunca é reenviado automaticamente). |
+| `ABERTO` / `EM_TRIAGEM` / `EM_ATENDIMENTO` / `AGUARDANDO_CANDIDATO` / `RESOLVIDO` / `ENCERRADO` / `REABERTO` | Suporte (Chamados) | Ciclo de vida do protocolo de atendimento (`SUP-000001`). |
+| `NAO_CONFIGURADO` / `CONFIGURADO` / `TESTADO` / `ATIVO` / `PAUSADO` / `ERRO_CONEXAO` | Backup Externo (R2/B2) | Situação operacional da sincronização externa de arquivos e documentos. |

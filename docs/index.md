@@ -22,12 +22,12 @@ hide:
     <p class="doc-tile__desc">Conta, verificação de e-mail, perfil, documentos, inscrição, pagamentos, pendências, prova teórica, avaliação curricular, recursos, mensagens, suporte e segurança.</p>
   </a>
 
-  <a class="doc-tile doc-tile--muted" href="administrador/">
+  <a class="doc-tile" href="administrador/">
     <div class="doc-tile__head">
       <p class="doc-tile__title">Painel Administrativo</p>
-      <span class="doc-tag doc-tag--prep">Em preparação</span>
+      <span class="doc-tag doc-tag--ok">Completo</span>
     </div>
-    <p class="doc-tile__desc">Gestão de processos seletivos, editais, ofertas, cotas, análise documental, financeiro e publicações.</p>
+    <p class="doc-tile__desc">Manual completo seguindo rigorosamente o menu real do sistema: processos seletivos, inscrições, candidatos, etapas de seleção, pagamentos PagBank, inteligência gerencial, relatórios, portal, comunicação, auditoria e configurações.</p>
   </a>
 
   <a class="doc-tile" href="avaliador/">
@@ -61,4 +61,5 @@ hide:
 
 ## Novidades recentes
 
+- **Conclusão integral do Manual Administrativo (`/administrador/`):** cobertura completa dos 8 grupos reais e 27 itens do Painel Administrativo, com **34 telas reais renderizadas pelo Laravel e sanitizadas**, fórmulas oficiais de apuração, matriz de eventos de comunicação, catálogo dos 33 presets de relatórios, base completa de **Procedimentos Administrativos** (14 temas + modelos copiáveis de resposta) e glossário completo de status. [Ver histórico completo](novidades/index.md).
 - **Conclusão integral da Área do Avaliador (Banca e Recursos):** documentação completa com 16 reproduções interativas sanitizadas das telas reais cobrindo **Avaliador de Banca** (painel, fila, reserva exclusiva, visualizador PDF protegido, pontuação curricular, comprovação complementar, notas e pareceres, perfil e segurança) e **Avaliador de Recursos** (2FA, fila de recursos, anexos, tramitação, notas internas, parecer técnico, decisão formal condicional, heteroidentificação, convocação presencial, efeitos e auditoria), além de comunicações, solução de problemas e glossário de status. [Ver histórico completo](novidades/index.md).

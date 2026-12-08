@@ -79,6 +79,16 @@ const avFinResp = await sandbox.window.__aremanDemoFetch('demo://avaliador/final
 const avFinJson = await avFinResp.json();
 assert.equal(avFinJson.avaliacao.status_avaliacao, 'CONCLUIDA', 'Finalização demonstrativa deve consolidar ficha');
 
+// Testa operações locais do Painel Administrativo (sem rede)
+const admProcResp = await sandbox.window.__aremanDemoFetch('#demo/admin/processos');
+const admProcJson = await admProcResp.json();
+assert.equal(admProcJson.sucesso, true, 'Wizard administrativo deve responder localmente sem rede');
+assert.equal(admProcJson.processo_id, 901, 'Wizard administrativo deve retornar ID demonstrativo');
+
+const admPagResp = await sandbox.window.__aremanDemoFetch('#demo/admin/pagamentos');
+const admPagJson = await admPagResp.json();
+assert.equal(admPagJson.status, 'PAGO', 'Conciliação demonstrativa deve responder localmente');
+
 // 2. Auditar todos os HTML compilados em site/ e validar resolução de iframes
 const htmlFiles = [];
 function walkHtml(dir) {
@@ -93,10 +103,13 @@ walkHtml(SITE);
 let iframeCount = 0;
 const telasCandidatoDir = path.join(SITE, 'telas', 'candidato');
 const telasAvaliadorDir = path.join(SITE, 'telas', 'avaliador');
+const telasAdminDir = path.join(SITE, 'telas', 'administrador');
 const telasCandidatoFiles = fs.readdirSync(telasCandidatoDir).filter((f) => f.endsWith('.html'));
 const telasAvaliadorFiles = fs.readdirSync(telasAvaliadorDir).filter((f) => f.endsWith('.html'));
+const telasAdminFiles = fs.readdirSync(telasAdminDir).filter((f) => f.endsWith('.html'));
 assert.ok(telasCandidatoFiles.length >= 46, `Esperadas >= 46 telas do candidato reproduzidas (encontradas: ${telasCandidatoFiles.length})`);
 assert.ok(telasAvaliadorFiles.length >= 16, `Esperadas >= 16 telas do avaliador reproduzidas (encontradas: ${telasAvaliadorFiles.length})`);
+assert.ok(telasAdminFiles.length >= 34, `Esperadas >= 34 telas do administrador reproduzidas (encontradas: ${telasAdminFiles.length})`);
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
@@ -105,7 +118,7 @@ for (const file of htmlFiles) {
     assert.ok(!/(?:href|src)="\/(?:assets|telas)\//.test(html), `Path absoluto de raiz encontrado em ${file}`);
   }
 
-  const isTela = file.startsWith(telasCandidatoDir) || file.startsWith(telasAvaliadorDir);
+  const isTela = file.startsWith(telasCandidatoDir) || file.startsWith(telasAvaliadorDir) || file.startsWith(telasAdminDir);
   if (isTela) {
     assert.ok(html.includes('../../assets/sistema/app.css'), `Tela ${path.basename(file)} deve carregar app.css oficial`);
     assert.ok(html.includes('../../assets/telas/adaptador-tela.js'), `Tela ${path.basename(file)} deve carregar adaptador-tela.js`);
@@ -147,9 +160,12 @@ for (const termo of [
   'primeiro acesso', 'vinculação administrativa', 'declaração complementar', 'retificada', 'reavaliação',
   'autenticidade', 'visão consolidada', 'prazo de solicitação de isenção encerrado', 'e-mails e notificações', 'substituir',
   'avaliador de banca', 'avaliador de recursos', 'analista de recursos', 'reserva exclusiva', 'modo somente consulta',
-  'heteroidentificação', 'parecer técnico', 'decisão formal', 'efeitos da decisão', 'convocação presencial', 'revisão pós-finalização'
+  'heteroidentificação', 'parecer técnico', 'decisão formal', 'efeitos da decisão', 'convocação presencial', 'revisão pós-finalização',
+  'motor de compensação', 'inteligência gerencial', 'central de relatórios', 'publicações oficiais', 'backup externo', 'tipos de documentos',
+  'retirada segura', 'modo de assistência', 'auditoria', 'lock_version', 'bcmath', 'desatualizada',
+  'procedimentos administrativos', 'atribuição administrativa de isenção', 'modelos sugeridos de resposta'
 ]) {
   assert.ok(allText.includes(termo), `Termo '${termo}' deve estar indexado na pesquisa`);
 }
 
-console.log(`OK — Testes concluídos: ${telasCandidatoFiles.length} telas candidato + ${telasAvaliadorFiles.length} telas avaliador sanitizadas, ${iframeCount} iframes resolvidos, ${searchData.docs.length} entradas no índice de busca.`);
+console.log(`OK — Testes concluídos: ${telasCandidatoFiles.length} telas candidato + ${telasAvaliadorFiles.length} telas avaliador + ${telasAdminFiles.length} telas administrador sanitizadas, ${iframeCount} iframes resolvidos, ${searchData.docs.length} entradas no índice de busca.`);

@@ -360,10 +360,55 @@
       });
     }
 
+    if (strUrl.indexOf('#demo/admin/processos') === 0 || strUrl.indexOf('/admin/processos') !== -1) {
+      return makeJsonResponse({
+        ok: true,
+        sucesso: true,
+        success: true,
+        id: 901,
+        processo_id: 901,
+        edital_id: 902,
+        oferta_id: 903,
+        valido: true,
+        pode_publicar: true,
+        pendencias: [],
+        erros: [],
+        mensagem: 'Etapa salva no ambiente demonstrativo (nenhum dado real foi enviado).',
+        message: 'Etapa salva no ambiente demonstrativo (nenhum dado real foi enviado).',
+        processo: {
+          id: 901,
+          nome: 'Processo Seletivo Demonstrativo 2027',
+          codigo: 'PS-2027-001',
+          ano: 2027,
+          status: 'RASCUNHO'
+        },
+        stats: {
+          total_editais: 1,
+          total_programas: 1,
+          total_instituicoes: 1,
+          total_ofertas: 1,
+          total_vagas: 10
+        }
+      });
+    }
+
+    if (strUrl.indexOf('#demo/admin/pagamentos') === 0 || strUrl.indexOf('/admin/pagamentos') !== -1) {
+      return makeJsonResponse({
+        ok: true,
+        sucesso: true,
+        success: true,
+        status: 'PAGO',
+        conciliado: true,
+        mensagem: 'Conciliação demonstrativa concluída: cobrança confirmada como PAGO (sem chamada externa).',
+        message: 'Conciliação demonstrativa concluída: cobrança confirmada como PAGO (sem chamada externa).'
+      });
+    }
+
     const payload = {
       ok: true,
       sucesso: true,
       success: true,
+      mensagem: 'Ação demonstrativa registrada localmente.',
       message: 'Ação demonstrativa registrada localmente.',
       versoes: [
         { versao: 1, nome_original: 'documento_exemplo_v1.pdf', tamanho_formatado: '214 KB', enviado_em: 'Hoje (Demonstração)', status: 'ENVIADO', versao_atual: true, download_url: '#' }

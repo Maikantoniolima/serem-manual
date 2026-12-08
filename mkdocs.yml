@@ -119,6 +119,67 @@ nav:
           - Entenda os status do sistema: candidato/status-do-sistema.md
   - Administrador:
       - administrador/index.md
+      - Primeiros Passos:
+          - Acesso e perfis administrativos: administrador/primeiros-passos/acesso-e-perfis.md
+          - Navegação e segurança operacional: administrador/primeiros-passos/navegacao-e-seguranca.md
+      - Visão Geral:
+          - Painel Geral: administrador/visao-geral/painel-geral.md
+      - Processos Seletivos:
+          - Gestão de Processos: administrador/processos-seletivos/gestao-de-processos.md
+          - Editais: administrador/processos-seletivos/editais.md
+          - Programas / Residências: administrador/processos-seletivos/programas-residencias.md
+          - Instituições: administrador/processos-seletivos/instituicoes.md
+          - Ofertas e Vagas: administrador/processos-seletivos/ofertas-e-vagas.md
+          - Cotas: administrador/processos-seletivos/cotas.md
+          - Bonificações: administrador/processos-seletivos/bonificacoes.md
+          - Inscrições: administrador/processos-seletivos/inscricoes.md
+      - Gestão de Candidatos:
+          - Candidatos: administrador/gestao-de-candidatos/candidatos.md
+      - Etapas de Seleção:
+          - Prova Teórica: administrador/etapas-de-selecao/prova-teorica.md
+          - Avaliação Curricular: administrador/etapas-de-selecao/avaliacao-curricular.md
+          - Recursos: administrador/etapas-de-selecao/recursos.md
+          - Apuração de Resultados: administrador/etapas-de-selecao/apuracao-de-resultados.md
+      - Gestão Financeira:
+          - Pagamentos: administrador/gestao-financeira/pagamentos.md
+      - Relatórios:
+          - Inteligência Gerencial: administrador/relatorios/inteligencia-gerencial.md
+          - Central de Relatórios: administrador/relatorios/central-de-relatorios.md
+          - Categorias de Relatórios (33 presets): administrador/relatorios/categorias-de-relatorios.md
+          - Resultados e Classificação: administrador/relatorios/resultados-por-item.md
+      - Portal e Comunicação:
+          - Gestão do Portal: administrador/portal-e-comunicacao/gestao-do-portal.md
+          - Publicações Oficiais: administrador/portal-e-comunicacao/publicacoes-oficiais.md
+          - E-mails e Campanhas: administrador/portal-e-comunicacao/emails-e-campanhas.md
+          - Suporte (Chamados): administrador/portal-e-comunicacao/suporte-chamados.md
+      - Administração:
+          - Auditoria: administrador/administracao/auditoria.md
+          - Configurações: administrador/administracao/configuracoes.md
+          - Tipos de Documentos: administrador/administracao/tipos-de-documentos.md
+      - Ajuda:
+          - Solução de Problemas:
+              - administrador/solucao-de-problemas/index.md
+              - Procedimentos Administrativos:
+                  - administrador/solucao-de-problemas/procedimentos/index.md
+                  - Cadastro e acesso: administrador/solucao-de-problemas/procedimentos/cadastro-e-acesso.md
+                  - Inscrições: administrador/solucao-de-problemas/procedimentos/inscricoes.md
+                  - Documentos: administrador/solucao-de-problemas/procedimentos/documentos.md
+                  - Isenções e bonificações: administrador/solucao-de-problemas/procedimentos/isencoes-e-bonificacoes.md
+                  - Pagamentos: administrador/solucao-de-problemas/procedimentos/pagamentos.md
+                  - Homologação: administrador/solucao-de-problemas/procedimentos/homologacao.md
+                  - Avaliação curricular: administrador/solucao-de-problemas/procedimentos/avaliacao-curricular.md
+                  - Avaliadores: administrador/solucao-de-problemas/procedimentos/avaliadores.md
+                  - Recursos: administrador/solucao-de-problemas/procedimentos/recursos.md
+                  - Apuração de resultados: administrador/solucao-de-problemas/procedimentos/apuracao-de-resultados.md
+                  - Comunicação: administrador/solucao-de-problemas/procedimentos/comunicacao.md
+                  - Relatórios: administrador/solucao-de-problemas/procedimentos/relatorios.md
+                  - Suporte, Configurações e Segurança: administrador/solucao-de-problemas/procedimentos/suporte-e-configuracoes.md
+              - Processos, Inscrições e Candidatos: administrador/solucao-de-problemas/processos-e-candidatos.md
+              - Financeiro e Isenções: administrador/solucao-de-problemas/financeiro-e-isencoes.md
+              - Avaliações, Recursos e Resultados: administrador/solucao-de-problemas/avaliacoes-recursos-e-resultados.md
+              - Comunicação, Relatórios e Portal: administrador/solucao-de-problemas/comunicacao-relatorios-e-portal.md
+              - Configurações, Backup e Permissões: administrador/solucao-de-problemas/configuracoes-backup-e-permissoes.md
+          - Entenda os status do sistema: administrador/status/entenda-os-status.md
   - Avaliador:
       - avaliador/index.md
       - Primeiros Passos:

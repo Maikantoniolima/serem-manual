@@ -1,0 +1,45 @@
+# Procedimentos — Apuração de Resultados
+
+## 1. Apuração marcada como `DESATUALIZADA` ou nota divergente da origem
+
+### Situação
+Após retificar uma nota da Prova Teórica, revisar uma Avaliação Curricular, deferir uma Bonificação ou julgar um Recurso, a classificação exibida na apuração não reflete a alteração — e o sistema exibe o alerta **`DESATUALIZADA`**.
+
+### Causa técnica real
+O módulo [Apuração de Resultados](../../etapas-de-selecao/apuracao-de-resultados.md) gera uma assinatura criptográfica **SHA-256** sobre todas as entradas (notas teóricas, notas curriculares, bonificações deferidas, status das inscrições e parâmetros do edital). Qualquer alteração posterior invalida o hash e marca a apuração como `DESATUALIZADA` para impedir publicação de lista inconsistente.
+
+> **Proibição absoluta:** **nunca tente alterar notas ou classificações diretamente no banco de dados (SQL)**. Toda correção precisa ser feita no módulo de origem (Prova Teórica, Avaliação Curricular ou Inscrições) seguida de recálculo oficial na Apuração.
+
+### Exemplo numérico fictício (fórmula real BCMath — pesos 90/10 + PRMGFC 10%)
+- **Nota Teórica:** `78,500` (peso `90%` → `70,650`)
+- **Nota Curricular:** `8,50` em escala `0..10` (normalizada × 10 = `85,000`; peso `10%` → `8,500`)
+- **Subtotal ponderado:** `70,650 + 8,500 = 79,150`
+- **Bonificação PRMGFC (`+10%` deferida):** `79,150 × 1,10 = 87,065` (limitada ao teto do edital, se configurado)
+
+Se a bonificação não aparece na Nota Final, verifique na ficha da inscrição se ela está efetivamente **`Deferida`** (apenas vinculada ou pendente de documento **não** soma na nota).
+
+### Como resolver
+1. Identifique a origem da divergência (nota teórica, nota curricular, status da bonificação ou cota na inscrição).
+2. Corrija o registro no módulo de origem com justificativa auditada.
+3. Acesse **Etapas de Seleção → Apuração de Resultados**.
+4. Se a apuração estiver aberta/preliminar, clique em **Recalcular / Processar**.
+5. Se a apuração já estiver **fechada** (`PRELIMINAR` ou `FINAL`), execute primeiro a ação formal de **Reabertura** com justificativa obrigatória, depois reprocesse e feche novamente antes de publicar o novo PDF em [Publicações Oficiais](../../portal-e-comunicacao/publicacoes-oficiais.md).
+
+### Demonstração interativa
+
+<div class="areman-tela">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-apuracoes.html" data-src="../../../../telas/administrador/admin-apuracoes.html" title="Módulo Apuração de Resultados" style="height: 820px;"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
+## 2. Outras dúvidas comuns de classificação
+- **Candidato não aparece na classificação:** verifique se a inscrição está homologada/regular, se o candidato foi `APROVADO` na Prova Teórica e qual a política de ausência curricular configurada no assistente de apuração.
+- **Critérios de desempate e vagas por cota:** o motor aplica automaticamente os **6 critérios oficiais de desempate** na ordem do edital e a distribuição entre ampla concorrência e vagas reservadas. Inspecione a memória de cálculo individual do item na tela da apuração antes de responder a contestações.
