@@ -67,10 +67,15 @@ Centraliza o gerenciamento das integrações externas oficiais do AREMAN diretam
 
 ## Aba 4 — E-mails e Notificações
 
-Configura o comportamento global de mensageria:
+Configura o comportamento global de mensageria e a central unificada de gatilhos e templates do sistema:
 
-- Nome e endereço do remetente institucional padrão e parâmetros operacionais da fila de envio.
-- **6 chaves (toggles) de ativação/desativação** de grupos de eventos transacionais.
+- Nome e endereço do remetente institucional padrão, assinatura e parâmetros operacionais da fila de envio.
+- **Organização em 9 categorias recolhíveis** com contador de eventos ativos por categoria: *Cadastro e Segurança*, *Inscrições e Homologação*, *Documentos*, *Pagamentos e Isenções*, *Bonificações*, *Prova Teórica e Resultados*, *Avaliação Curricular*, *Recursos* e *Suporte e Administração*.
+- **Busca e filtros rápidos:** pesquisa instantânea por nome ou código do evento e filtros (*Todos*, *Ativos*, *Inativos*, *Segurança e Autenticação* e *Sem gatilho*).
+- **Indicadores claros de estado efetivo:** cada cartão exibe o estado real de disparo (*Ativo*, *Inativo*, *Condicional*, *Essencial de segurança*, *Inativo em Segurança*, *Fluxo dedicado*, *Modelo suspenso/indisponível* ou *Sem gatilho implementado*).
+- **Controles independentes e preservação operacional:** *Recusa de Documento* (`DOCUMENTO_PENDENTE`) e *Reenvio de Documento Solicitado* (`REENVIO_SOLICITADO`) possuem chaves independentes; os eventos de reescolha (`REESCOLHA_LIBERADA` e `REESCOLHA_CONFIRMADA`) também são gerenciados pela central.
+- **Notificações internas e fila:** desativar o envio automático de e-mail de um evento impede novos enfileiramentos automáticos, mas **preserva as notificações internas no sino, as pendências documentais e o reenvio manual autorizado**, sem cancelar retroativamente mensagens que já estejam na fila.
+- **Comunicações essenciais de segurança:** verificação de e-mail no cadastro, recuperação de senha e código 2FA administrativo utilizam **Reserva Prioritária** e são controlados pela aba **Segurança e LGPD**, não podendo ser desativados como disparos operacionais comuns.
 - Mapeamento entre eventos do sistema e os templates gerenciados em [E-mails e Campanhas](../portal-e-comunicacao/emails-e-campanhas.md).
 
 ---

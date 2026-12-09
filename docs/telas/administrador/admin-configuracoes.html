@@ -2271,7 +2271,385 @@
             </div>
 
     <div id="tab-container-emails">
+        <!-- ========================================================================= -->
+        <!-- ABA 04: E-MAILS E NOTIFICAÇÕES (CENTRAL UNIFICADA EM 9 CATEGORIAS)        -->
+        <!-- ========================================================================= -->
+        <div
+            x-show="activeTab === 'emails'"
+            x-cloak
+            class="space-y-4"
+            x-transition
+            x-data="{
+                buscaEvento: '',
+                filtroEstado: 'todos',
+                toastSalvo: false,
+                modalPreviaEmail: false,
+                previaEvento: '',
+                previaTitulo: '',
+                previaAssunto: '',
+                previaCorpo: '',
+                previaAtivo: true,
+                previaVersao: 1,
+                categoriasAbertas: {
+                    cadastro_seguranca: true,
+                    inscricoes_homologacao: true,
+                    documentos: true,
+                    pagamentos_isencoes: true,
+                    bonificacoes: false,
+                    prova_resultados: true,
+                    avaliacao_curricular: false,
+                    recursos: false,
+                    suporte_administracao: false
+                },
+                categorias: [
+                    {
+                        key: 'cadastro_seguranca',
+                        titulo: 'Cadastro e Segurança',
+                        descricao: 'Boas-vindas e comunicações essenciais de autenticação com Reserva Prioritária.',
+                        icone: 'shield_lock',
+                        itens: [
+                            { evento: 'CADASTRO_REALIZADO', titulo: 'Boas-vindas / Cadastro Realizado', descricao: 'Enviado após o candidato concluir o cadastro inicial no portal.', icone: 'person_add', destinatario: 'Candidato', prioridade: 'NORMAL', tipo: 'operacional', ativo: true, permiteToggle: true, versao: 1, assunto: 'Bem-vindo(a) ao Portal AREMAN, {{nome}}', corpo: 'Olá, Dra. Mariana Costa (CPF ***.456.***-00).\n\nSeu cadastro no portal AREMAN foi concluído com sucesso.\nAcesse sua área: https://areman.exemplo.br/candidato' },
+                            { evento: 'CADASTRO_VERIFICACAO_EMAIL', titulo: 'Verificação de E-mail no Cadastro', descricao: 'Código de 6 dígitos para confirmação de cadastro (controlado na aba Segurança e LGPD).', icone: 'mark_email_read', destinatario: 'Candidato', prioridade: 'CRITICA', tipo: 'essencial_seguranca', ativo: true, permiteToggle: false, controladoPor: 'Segurança e LGPD', versao: 1, assunto: 'Código de verificação do cadastro — AREMAN', corpo: 'Olá, Dra. Mariana Costa.\n\nUse o código 482910 para confirmar seu e-mail no cadastro.' },
+                            { evento: 'RECUPERACAO_SENHA_CANDIDATO', titulo: 'Recuperação de Senha', descricao: 'Link temporário (30 min) para redefinição segura de senha. Essencial de acesso.', icone: 'lock_reset', destinatario: 'Candidato / Usuário', prioridade: 'CRITICA', tipo: 'essencial_seguranca', ativo: true, permiteToggle: false, controladoPor: 'Essencial (Reserva Prioritária)', versao: 1, assunto: 'Redefinição de senha — AREMAN', corpo: 'Olá, Dra. Mariana Costa (CPF ***.456.***-00).\n\nClique no link temporário abaixo para redefinir sua senha (válido por 30 minutos).' },
+                            { evento: 'ADMIN_2FA', titulo: 'Código 2FA Administrativo', descricao: 'Verificação em duas etapas para login administrativo (fluxo dedicado em Segurança e LGPD).', icone: 'verified_user', destinatario: 'Admin / Analista', prioridade: 'CRITICA', tipo: 'essencial_seguranca', ativo: true, permiteToggle: false, controladoPor: 'Segurança e LGPD (Fluxo dedicado)', versao: 1, assunto: 'Código de verificação 2FA — Painel AREMAN', corpo: 'Código 2FA administrativo: 917304 (válido por 10 minutos).' }
+                        ]
+                    },
+                    {
+                        key: 'inscricoes_homologacao',
+                        titulo: 'Inscrições e Homologação',
+                        descricao: 'Abertura, finalização, homologação e alteração de escolhas (reescolha).',
+                        icone: 'assignment_ind',
+                        itens: [
+                            { evento: 'INSCRICAO_INICIADA', titulo: 'Inscrição Iniciada', descricao: 'Aviso inicial quando uma inscrição é criada (modelo suspenso preserva comportamento).', icone: 'edit_note', destinatario: 'Candidato', prioridade: 'ALTA', tipo: 'modelo_indisponivel', ativo: false, permiteToggle: true, versao: 2, assunto: 'Inscrição iniciada — Protocolo INS-2027-DEMO01', corpo: 'Olá, Dra. Mariana Costa. Sua inscrição INS-2027-DEMO01 foi iniciada.' },
+                            { evento: 'INSCRICAO_FINALIZADA', titulo: 'Inscrição Finalizada', descricao: 'Comprovante de envio da inscrição concluída pelo candidato.', icone: 'task_alt', destinatario: 'Candidato', prioridade: 'ALTA', tipo: 'modelo_indisponivel', ativo: false, permiteToggle: true, versao: 2, assunto: 'Comprovante de inscrição — INS-2027-DEMO01', corpo: 'Sua inscrição INS-2027-DEMO01 (CPF ***.456.***-00) foi finalizada.' },
+                            { evento: 'HOMOLOGACAO_APROVADA', titulo: 'Homologação Aprovada', descricao: 'Disparado quando a inscrição é homologada (notificação no sino sempre preservada).', icone: 'verified', destinatario: 'Candidato', prioridade: 'ALTA', tipo: 'operacional', ativo: true, permiteToggle: true, versao: 1, assunto: 'Inscrição homologada — INS-2027-DEMO01', corpo: 'Parabéns, Dra. Mariana Costa! Sua inscrição INS-2027-DEMO01 foi homologada.' },
+                            { evento: 'REESCOLHA_LIBERADA', titulo: 'Alteração de Escolhas Liberada', descricao: 'Enviado quando a coordenação autoriza reescolha de vaga/programa (nasce inativo até ativação consciente).', icone: 'swap_horiz', destinatario: 'Candidato', prioridade: 'ALTA', tipo: 'operacional', ativo: false, permiteToggle: true, versao: 1, assunto: 'Alteração de escolhas liberada — Inscrição INS-2027-DEMO01', corpo: 'Olá, Dra. Mariana Costa.\n\nA coordenação autorizou a alteração de escolhas na inscrição INS-2027-DEMO01 (PSURM 2027).\nPrazo disponível: 20/12/2026.' },
+                            { evento: 'REESCOLHA_CONFIRMADA', titulo: 'Alteração de Escolhas Confirmada', descricao: 'Comprovante automático enviado quando o candidato confirma sua nova escolha.', icone: 'published_with_changes', destinatario: 'Candidato', prioridade: 'ALTA', tipo: 'operacional', ativo: false, permiteToggle: true, versao: 1, assunto: 'Alteração de escolhas confirmada — Inscrição INS-2027-DEMO01', corpo: 'Olá, Dra. Mariana Costa.\n\nConfirmamos sua nova escolha na inscrição INS-2027-DEMO01.\nPrograma: Clínica Médica — Hospital Universitário Exemplo.' }
+                        ]
+                    },
+                    {
+                        key: 'documentos',
+                        titulo: 'Documentos',
+                        descricao: 'Controle independente entre Recusa de Documento e Reenvio Solicitado.',
+                        icone: 'folder_open',
+                        itens: [
+                            { evento: 'DOCUMENTO_RECEBIDO', titulo: 'Documento Recebido', descricao: 'Protocolo de recebimento de documento anexado pelo candidato.', icone: 'description', destinatario: 'Candidato', prioridade: 'NORMAL', tipo: 'modelo_indisponivel', ativo: false, permiteToggle: true, versao: 2, assunto: 'Documento recebido — INS-2027-DEMO01', corpo: 'Recebemos o arquivo Diploma de Medicina na inscrição INS-2027-DEMO01.' },
+                            { evento: 'REENVIO_SOLICITADO', titulo: 'Reenvio de Documento Solicitado', descricao: 'Chave independente de Recusa. Ações de reenvio manual continuam disponíveis mesmo se desativado.', icone: 'upload_file', destinatario: 'Candidato', prioridade: 'ALTA', tipo: 'operacional', ativo: true, permiteToggle: true, versao: 1, assunto: 'Reenvio de documento solicitado — INS-2027-DEMO01', corpo: 'Olá, Dra. Mariana Costa (CPF ***.456.***-00).\n\nDocumento: Diploma de Graduação.\nInstrução: Favor reenviar frente e verso legíveis.' },
+                            { evento: 'DOCUMENTO_PENDENTE', titulo: 'Recusa de Documento', descricao: 'Chave independente de Reenvio. Desativar o e-mail preserva a pendência e a notificação interna no sino.', icone: 'cancel', destinatario: 'Candidato', prioridade: 'ALTA', tipo: 'operacional', ativo: true, permiteToggle: true, versao: 1, assunto: 'Documento recusado — INS-2027-DEMO01', corpo: 'Olá, Dra. Mariana Costa.\n\nSeu documento apresentou pendência na conferência. Consulte a área do candidato.' }
+                        ]
+                    },
+                    {
+                        key: 'pagamentos_isencoes',
+                        titulo: 'Pagamentos e Isenções',
+                        descricao: 'Confirmação de liquidação da taxa via webhook ou conciliação.',
+                        icone: 'payments',
+                        itens: [
+                            { evento: 'PAGAMENTO_CONFIRMADO', titulo: 'Pagamento Confirmado', descricao: 'Confirmação enviada após liquidação da taxa (notificação no sino sempre preservada).', icone: 'paid', destinatario: 'Candidato', prioridade: 'ALTA', tipo: 'operacional', ativo: true, permiteToggle: true, versao: 1, assunto: 'Pagamento confirmado — Inscrição INS-2027-DEMO01', corpo: 'Olá, Dra. Mariana Costa (CPF ***.456.***-00).\n\nO pagamento da taxa de inscrição (R$ 450,00) foi confirmado.' }
+                        ]
+                    },
+                    {
+                        key: 'bonificacoes',
+                        titulo: 'Bonificações',
+                        descricao: 'Concessão administrativa, deferimento, indeferimento e reenvio de comprovante.',
+                        icone: 'workspace_premium',
+                        itens: [
+                            { evento: 'BONIFICACAO_CONCEDIDA_ADMIN', titulo: 'Bonificação — Vinculação Administrativa', descricao: 'Disparo condicional quando o operador marca o envio de e-mail na concessão.', icone: 'workspace_premium', destinatario: 'Candidato', prioridade: 'NORMAL', tipo: 'condicional', ativo: true, permiteToggle: true, versao: 1, assunto: 'Bonificação vinculada — INS-2027-DEMO01', corpo: 'Uma bonificação foi vinculada à sua inscrição INS-2027-DEMO01.' },
+                            { evento: 'BONIFICACAO_DEFERIDA', titulo: 'Bonificação Deferida', descricao: 'Enviado quando o pedido de bonificação é deferido.', icone: 'check_circle', destinatario: 'Candidato', prioridade: 'NORMAL', tipo: 'operacional', ativo: true, permiteToggle: true, versao: 1, assunto: 'Bonificação deferida — INS-2027-DEMO01', corpo: 'Seu pedido de bonificação PROVAB/PRMGFC foi deferido.' }
+                        ]
+                    },
+                    {
+                        key: 'prova_resultados',
+                        titulo: 'Prova Teórica e Resultados',
+                        descricao: 'Modelos reservados para evolução futura (claramente marcados quando sem gatilho).',
+                        icone: 'leaderboard',
+                        itens: [
+                            { evento: 'RESULTADO_PUBLICADO', titulo: 'Resultado Publicado', descricao: 'Modelo reservado para comunicação futura de resultados oficiais (não dispara automaticamente).', icone: 'leaderboard', destinatario: 'Candidato', prioridade: 'NORMAL', tipo: 'sem_gatilho', ativo: false, permiteToggle: false, versao: 2, assunto: 'Resultado publicado — PSURM 2027', corpo: 'Modelo preservado aguardando implementação de gatilho em lote.' },
+                            { evento: 'PRAZO_ENCERRADO', titulo: 'Prazo Encerrado', descricao: 'Modelo reservado para aviso automático de encerramento de prazo (sem cron implementado).', icone: 'event_busy', destinatario: 'Candidato', prioridade: 'NORMAL', tipo: 'sem_gatilho', ativo: false, permiteToggle: false, versao: 2, assunto: 'Encerramento de prazo — PSURM 2027', corpo: 'Modelo preservado aguardando implementação de agendamento.' }
+                        ]
+                    },
+                    {
+                        key: 'avaliacao_curricular',
+                        titulo: 'Avaliação Curricular',
+                        descricao: 'Comprovação curricular ao candidato e carga distribuída à banca avaliadora.',
+                        icone: 'fact_check',
+                        itens: [
+                            { evento: 'AVALIACAO_CURRICULAR_COMPROVACAO_SOLICITADA', titulo: 'Comprovação Curricular Solicitada', descricao: 'Solicitação de documento comprobatório pela banca avaliadora.', icone: 'assignment_late', destinatario: 'Candidato', prioridade: 'ALTA', tipo: 'operacional', ativo: true, permiteToggle: true, versao: 1, assunto: 'Comprovação curricular solicitada — INS-2027-DEMO01', corpo: 'A banca avaliadora solicitou comprovação adicional de item curricular.' },
+                            { evento: 'AVALIADOR_CARGA_DISTRIBUIDA', titulo: 'Carga Distribuída ao Avaliador', descricao: 'Fluxo dedicado do Motor de Distribuição Curricular (fora da central de templates).', icone: 'groups', destinatario: 'Avaliador', prioridade: 'NORMAL', tipo: 'fluxo_dedicado', ativo: true, permiteToggle: false, controladoPor: 'Motor de Distribuição Curricular', versao: 1, assunto: 'Nova carga de fichas atribuída — PSURM 2027', corpo: 'Foram atribuídas 12 fichas curriculares para sua avaliação no painel.' }
+                        ]
+                    },
+                    {
+                        key: 'recursos',
+                        titulo: 'Recursos',
+                        descricao: 'Protocolo, convocações e decisão oficialmente publicada.',
+                        icone: 'gavel',
+                        itens: [
+                            { evento: 'RECURSO_PROTOCOLADO', titulo: 'Recurso Protocolado', descricao: 'Comprovante automático ao interpor recurso administrativo.', icone: 'gavel', destinatario: 'Candidato', prioridade: 'NORMAL', tipo: 'operacional', ativo: true, permiteToggle: true, versao: 1, assunto: 'Recurso protocolado — REC-2027-001', corpo: 'Seu recurso REC-2027-001 foi protocolado com sucesso.' },
+                            { evento: 'RECURSO_DECISAO_PUBLICADA', titulo: 'Recurso — Decisão Publicada', descricao: 'Disparado exclusivamente após publicação oficial da decisão do recurso.', icone: 'verified', destinatario: 'Candidato', prioridade: 'NORMAL', tipo: 'operacional', ativo: true, permiteToggle: true, versao: 1, assunto: 'Decisão de recurso publicada — REC-2027-001', corpo: 'A decisão oficial do recurso REC-2027-001 está disponível na sua área do candidato.' }
+                        ]
+                    },
+                    {
+                        key: 'suporte_administracao',
+                        titulo: 'Suporte e Administração',
+                        descricao: 'Respostas públicas em chamados (notas internas jamais são enviadas por e-mail).',
+                        icone: 'support_agent',
+                        itens: [
+                            { evento: 'SUPORTE_RESPONDIDO', titulo: 'Resposta do Suporte', descricao: 'Notificação ao candidato quando a equipe publica uma resposta pública no chamado.', icone: 'support_agent', destinatario: 'Candidato', prioridade: 'ALTA', tipo: 'operacional', ativo: true, permiteToggle: true, versao: 1, assunto: 'Atualização do chamado SUP-2027-014', corpo: 'A equipe de atendimento respondeu ao seu chamado SUP-2027-014.' }
+                        ]
+                    }
+                ],
+                estadoEfetivo(item) {
+                    if (item.tipo === 'sem_gatilho') return 'sem_gatilho';
+                    if (item.tipo === 'essencial_seguranca') return 'essencial_seguranca';
+                    if (item.tipo === 'fluxo_dedicado') return 'fluxo_dedicado';
+                    if (!item.ativo) return item.tipo === 'modelo_indisponivel' ? 'modelo_indisponivel' : 'inativo';
+                    return item.tipo === 'condicional' ? 'condicional' : 'ativo';
+                },
+                labelEstado(item) {
+                    const st = this.estadoEfetivo(item);
+                    const map = {
+                        ativo: 'Ativo',
+                        condicional: 'Condicional (ativo)',
+                        inativo: 'Inativo',
+                        modelo_indisponivel: 'Modelo suspenso',
+                        essencial_seguranca: 'Essencial de segurança',
+                        fluxo_dedicado: 'Fluxo dedicado',
+                        sem_gatilho: 'Sem gatilho implementado'
+                    };
+                    return map[st] || 'Inativo';
+                },
+                badgeClass(item) {
+                    const st = this.estadoEfetivo(item);
+                    if (st === 'ativo' || st === 'condicional') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+                    if (st === 'essencial_seguranca') return 'bg-indigo-50 text-indigo-800 border-indigo-200';
+                    if (st === 'fluxo_dedicado') return 'bg-sky-50 text-sky-800 border-sky-200';
+                    if (st === 'sem_gatilho' || st === 'modelo_indisponivel') return 'bg-amber-50 text-amber-800 border-amber-200';
+                    return 'bg-surface-container-high text-on-surface-variant border-surface-container-high';
+                },
+                itemCorresponde(item) {
+                    const q = (this.buscaEvento || '').trim().toLowerCase();
+                    if (q && !(item.titulo.toLowerCase().includes(q) || item.evento.toLowerCase().includes(q))) {
+                        return false;
+                    }
+                    const st = this.estadoEfetivo(item);
+                    if (this.filtroEstado === 'ativos') return st === 'ativo' || st === 'condicional' || st === 'essencial_seguranca' || st === 'fluxo_dedicado';
+                    if (this.filtroEstado === 'inativos') return st === 'inativo' || st === 'modelo_indisponivel';
+                    if (this.filtroEstado === 'seguranca') return st === 'essencial_seguranca';
+                    if (this.filtroEstado === 'sem_gatilho') return st === 'sem_gatilho';
+                    return true;
+                },
+                contarAtivos(cat) {
+                    return cat.itens.filter((i) => {
+                        const st = this.estadoEfetivo(i);
+                        return st === 'ativo' || st === 'condicional' || st === 'essencial_seguranca' || st === 'fluxo_dedicado';
+                    }).length;
+                },
+                abrirPrevia(item) {
+                    this.previaEvento = item.evento;
+                    this.previaTitulo = item.titulo;
+                    this.previaAssunto = item.assunto;
+                    this.previaCorpo = item.corpo;
+                    this.previaAtivo = item.ativo;
+                    this.previaVersao = item.versao;
+                    this.modalPreviaEmail = true;
+                },
+                salvarDemo() {
+                    this.toastSalvo = true;
+                    setTimeout(() => { this.toastSalvo = false; }, 3500);
+                }
+            }"
+        >
+            <div x-show="toastSalvo" x-cloak x-transition class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-emerald-700">check_circle</span>
+                    <span>Alterações salvas localmente no ambiente demonstrativo (nenhum e-mail real foi disparado).</span>
+                </div>
+                <button type="button" @click="toastSalvo = false" class="text-emerald-700 hover:underline cursor-pointer">Fechar</button>
             </div>
+
+            <form id="form-emails" @submit.prevent="salvarDemo()" class="space-y-4">
+                <!-- Identidade do Remetente -->
+                <section class="bg-surface-container-lowest rounded-2xl shadow-xs border border-surface-container-high/80 overflow-hidden">
+                    <div class="px-5 py-3.5 border-b border-surface-container-high/60 flex items-center justify-between gap-2 bg-surface-container-low/40">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px] text-institutional-dark">mail</span>
+                            <h2 class="font-headline-sm text-sm font-bold text-institutional-dark">Identidade do Remetente e Parâmetros da Fila</h2>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-surface-container-high text-on-surface-variant">Ambiente Demonstrativo</span>
+                    </div>
+                    <div class="p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-institutional-dark mb-1">Nome do Remetente</label>
+                            <input type="text" value="AREMAM — Coordenação" class="w-full px-3 py-2 text-xs rounded-xl border border-surface-container-high bg-white text-on-surface" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-institutional-dark mb-1">E-mail do Remetente</label>
+                            <input type="email" value="nao-responder@areman.exemplo.br" class="w-full px-3 py-2 text-xs rounded-xl border border-surface-container-high bg-white text-on-surface" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-institutional-dark mb-1">Responder para (Reply-To)</label>
+                            <input type="email" value="atendimento@areman.exemplo.br" class="w-full px-3 py-2 text-xs rounded-xl border border-surface-container-high bg-white text-on-surface" />
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Central Unificada de Gatilhos em 9 Categorias -->
+                <section class="bg-surface-container-lowest rounded-2xl shadow-xs border border-surface-container-high/80 overflow-hidden">
+                    <div class="px-5 py-4 border-b border-surface-container-high/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-container-low/40">
+                        <div class="flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-[20px] text-institutional-dark mt-0.5">notifications_active</span>
+                            <div>
+                                <h2 class="font-headline-sm text-sm font-bold text-institutional-dark">Gatilhos e Modelos de Notificações do Sistema</h2>
+                                <p class="text-[11px] text-on-surface-variant mt-0.5">
+                                    Organizados em <strong>9 categorias</strong>. Desativar o e-mail automático impede novos enfileiramentos, mas <strong>preserva notificações internas no sino, pendências documentais e reenvio manual</strong>, sem cancelar mensagens já na fila.
+                                </p>
+                            </div>
+                        </div>
+                        <button type="submit" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs rounded-lg bg-institutional-dark text-white font-semibold hover:bg-primary transition-all cursor-pointer shrink-0">
+                            <span class="material-symbols-outlined text-[16px]">save</span>
+                            <span>Salvar Gatilhos</span>
+                        </button>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <!-- Aviso informativo E-mail x Sino + Independência Recusa x Reenvio -->
+                        <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200/80 text-[11px] text-teal-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-start gap-2">
+                                <span class="material-symbols-outlined text-[16px] text-teal-800 shrink-0 mt-0.5">info</span>
+                                <span>
+                                    <strong>Separação E-mail × Sino:</strong> o controle abaixo atua somente sobre o envio automático de e-mail. <strong>Recusa de Documento</strong> (<code class="font-mono">DOCUMENTO_PENDENTE</code>) e <strong>Reenvio Solicitado</strong> (<code class="font-mono">REENVIO_SOLICITADO</code>) possuem chaves independentes; CPF em templates é mascarado automaticamente (<code class="font-mono">***.XXX.***-XX</code>).
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Barra de Busca e 5 Filtros -->
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div class="relative flex-1 max-w-md">
+                                <span class="material-symbols-outlined text-[17px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+                                <input
+                                    type="text"
+                                    x-model="buscaEvento"
+                                    placeholder="Buscar por nome ou código do evento..."
+                                    class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-surface-container-high bg-white text-on-surface focus:outline-none focus:ring-2 focus:ring-institutional-dark/30"
+                                />
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" @click="filtroEstado = 'todos'" :class="filtroEstado === 'todos' ? 'bg-institutional-dark text-white' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high'" class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer">Todos</button>
+                                <button type="button" @click="filtroEstado = 'ativos'" :class="filtroEstado === 'ativos' ? 'bg-emerald-700 text-white' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high'" class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer">Ativos</button>
+                                <button type="button" @click="filtroEstado = 'inativos'" :class="filtroEstado === 'inativos' ? 'bg-slate-700 text-white' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high'" class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer">Inativos</button>
+                                <button type="button" @click="filtroEstado = 'seguranca'" :class="filtroEstado === 'seguranca' ? 'bg-indigo-700 text-white' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high'" class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer">Segurança e Autenticação</button>
+                                <button type="button" @click="filtroEstado = 'sem_gatilho'" :class="filtroEstado === 'sem_gatilho' ? 'bg-amber-700 text-white' : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high'" class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer">Sem gatilho</button>
+                            </div>
+                        </div>
+
+                        <!-- 9 Categorias Recolhíveis -->
+                        <div class="space-y-3">
+                            <template x-for="cat in categorias" :key="cat.key">
+                                <div class="rounded-xl border border-surface-container-high/80 bg-surface-container-lowest overflow-hidden">
+                                    <button
+                                        type="button"
+                                        :data-categoria-toggle="cat.key"
+                                        :aria-expanded="categoriasAbertas[cat.key] ? 'true' : 'false'"
+                                        @click="categoriasAbertas[cat.key] = !categoriasAbertas[cat.key]"
+                                        class="w-full px-4 py-3 flex items-center justify-between gap-3 bg-surface-container-low/50 hover:bg-surface-container-low transition-colors text-left cursor-pointer"
+                                    >
+                                        <div class="flex items-center gap-2.5 min-w-0">
+                                            <span class="material-symbols-outlined text-[18px] text-institutional-dark shrink-0" x-text="cat.icone"></span>
+                                            <div class="min-w-0">
+                                                <span class="font-bold text-xs text-institutional-dark block truncate" x-text="cat.titulo"></span>
+                                                <span class="text-[11px] text-on-surface-variant block truncate" x-text="cat.descricao"></span>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white border border-surface-container-high text-on-surface" x-text="contarAtivos(cat) + '/' + cat.itens.length + ' ativos'"></span>
+                                            <span class="material-symbols-outlined text-[18px] text-on-surface-variant transition-transform duration-200" :class="categoriasAbertas[cat.key] ? 'rotate-180' : ''">expand_more</span>
+                                        </div>
+                                    </button>
+
+                                    <div x-show="categoriasAbertas[cat.key] || buscaEvento.trim().length > 0 || filtroEstado !== 'todos'" class="p-3.5 border-t border-surface-container-high/60">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                                            <template x-for="item in cat.itens" :key="item.evento">
+                                                <div
+                                                    :data-evento-card="item.evento"
+                                                    x-show="itemCorresponde(item)"
+                                                    class="p-3.5 rounded-xl bg-surface-container-low/70 border border-surface-container-high/80 flex flex-col justify-between gap-2.5 shadow-xs"
+                                                >
+                                                    <div class="space-y-1.5">
+                                                        <div class="flex items-start justify-between gap-2">
+                                                            <div class="flex items-start gap-2 min-w-0">
+                                                                <div class="w-7 h-7 rounded-lg bg-surface-container-high/80 flex items-center justify-center text-institutional-dark shrink-0 mt-0.5">
+                                                                    <span class="material-symbols-outlined text-[16px]" x-text="item.icone"></span>
+                                                                </div>
+                                                                <div class="min-w-0">
+                                                                    <h3 class="font-bold text-xs text-on-surface leading-snug" x-text="item.titulo"></h3>
+                                                                    <code class="text-[10px] font-mono text-on-surface-variant block truncate" x-text="item.evento"></code>
+                                                                </div>
+                                                            </div>
+                                                            <button
+                                                                type="button"
+                                                                @click="abrirPrevia(item)"
+                                                                title="Visualizar prévia renderizada"
+                                                                class="p-1.5 rounded-lg border border-surface-container-high bg-white hover:bg-surface-container-low text-institutional-dark shrink-0 cursor-pointer"
+                                                            >
+                                                                <span class="material-symbols-outlined text-[15px]">visibility</span>
+                                                            </button>
+                                                        </div>
+
+                                                        <p class="text-[11px] text-on-surface-variant leading-relaxed" x-text="item.descricao"></p>
+                                                    </div>
+
+                                                    <div class="pt-2 border-t border-surface-container-high/60 flex items-center justify-between gap-2 flex-wrap">
+                                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border" :class="badgeClass(item)" x-text="labelEstado(item)"></span>
+
+                                                        <template x-if="item.permiteToggle">
+                                                            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-on-surface cursor-pointer select-none">
+                                                                <input type="checkbox" :data-toggle-evento="item.evento" x-model="item.ativo" class="w-4 h-4 rounded text-institutional-dark focus:ring-institutional-dark cursor-pointer" />
+                                                                <span x-text="item.ativo ? 'Ativo' : 'Desativado'"></span>
+                                                            </label>
+                                                        </template>
+
+                                                        <template x-if="!item.permiteToggle">
+                                                            <span class="text-[10px] font-semibold text-on-surface-variant" x-text="item.controladoPor || 'Sem disparo automático'"></span>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </section>
+            </form>
+
+            <!-- Modal de Prévia Renderizada (Isolado) -->
+            <div x-show="modalPreviaEmail" x-cloak @keydown.escape.window="modalPreviaEmail = false" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+                <div @click.outside="modalPreviaEmail = false" class="bg-white rounded-2xl shadow-xl border border-surface-container-high max-w-lg w-full overflow-hidden">
+                    <div class="px-5 py-3.5 border-b border-surface-container-high flex items-center justify-between gap-3 bg-surface-container-low/50">
+                        <div>
+                            <span class="text-[10px] font-bold font-mono uppercase text-secondary block" x-text="previaEvento"></span>
+                            <h3 class="text-sm font-bold text-institutional-dark">Prévia do E-mail Institucional</h3>
+                        </div>
+                        <button type="button" @click="modalPreviaEmail = false" class="p-1 rounded-lg hover:bg-surface-container-high cursor-pointer">
+                            <span class="material-symbols-outlined text-[18px]">close</span>
+                        </button>
+                    </div>
+                    <div class="p-5 space-y-3 text-xs">
+                        <div class="p-3 rounded-xl bg-surface-container-low border border-surface-container-high/70 space-y-1">
+                            <div><span class="font-semibold text-on-surface-variant">De:</span> AREMAN &lt;nao-responder@areman.exemplo.br&gt;</div>
+                            <div><span class="font-semibold text-on-surface-variant">Para:</span> Dra. Mariana Costa &lt;candidata.demo@areman.exemplo.br&gt;</div>
+                            <div class="pt-1 border-t border-surface-container-high/50"><span class="font-semibold text-on-surface-variant">Assunto:</span> <span class="font-bold text-institutional-dark" x-text="previaAssunto"></span></div>
+                        </div>
+                        <div class="p-4 rounded-xl border border-surface-container-high bg-white whitespace-pre-line leading-relaxed text-on-surface" x-text="previaCorpo"></div>
+                        <div class="flex items-center justify-between text-[11px] text-on-surface-variant pt-1">
+                            <span>CPF protegido automaticamente (<code class="font-mono">***.XXX.***-XX</code>) • Versão <span x-text="'v' + previaVersao"></span></span>
+                            <button type="button" @click="modalPreviaEmail = false" class="px-3 py-1.5 rounded-lg bg-institutional-dark text-white font-semibold cursor-pointer">Fechar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div id="tab-container-parametros">
             </div>

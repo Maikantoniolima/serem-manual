@@ -1600,8 +1600,8 @@ function configuracoesIdentidadeState() {
     function configuracoesSistemaState() {
         return Object.assign(
             {
-                activeTab: (window.__cermamConfigInit?.activeTab || 'gerais'),
-                loadedTabs: { [(window.__cermamConfigInit?.activeTab || 'gerais')]: true },
+                activeTab: (new URLSearchParams(window.location.search).get('tab') || window.__cermamConfigInit?.activeTab || 'gerais'),
+                loadedTabs: { [(window.__cermamConfigInit?.activeTab || 'gerais')]: true, emails: true },
                 loadingTab: null,
                 canScrollLeft: false,
                 canScrollRight: false,
@@ -1609,11 +1609,17 @@ function configuracoesIdentidadeState() {
                 salvarAbaAtiva() {
                     const form = document.getElementById('form-' + this.activeTab);
                     if (form) {
-                        form.submit();
+                        if (typeof form.requestSubmit === 'function') {
+                            form.requestSubmit();
+                        } else {
+                            form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+                        }
                     }
                 },
                 trocarAba(tab) {
-                    if (this.loadedTabs[tab]) {
+                    const preloaded = document.getElementById('tab-container-' + tab);
+                    if (this.loadedTabs[tab] || (preloaded && preloaded.children.length > 0)) {
+                        this.loadedTabs[tab] = true;
                         this.activeTab = tab;
                         const url = new URL(window.location);
                         url.searchParams.set('tab', tab);

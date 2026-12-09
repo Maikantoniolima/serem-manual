@@ -46,6 +46,8 @@ No menu lateral esquerdo, expanda **Portal e Comunicação → E-mails e Campanh
 ## 2. Templates e Variáveis
 
 - Cada template possui assunto, corpo HTML/texto e **lista fechada (whitelist) de variáveis** permitidas para aquele contexto (ex.: nome do candidato, protocolo, nome do processo seletivo, link de acesso).
+- **Proteção LGPD de CPF:** a variável `{{cpf}}` (e seus aliases) é automaticamente mascarada no formato `***.XXX.***-XX` ao renderizar assuntos, corpos e prévias de e-mail, preservando o dado completo apenas no cadastro protegido.
+- **Separação de permissões:** operadores com perfil somente de consulta podem visualizar e abrir prévias dos templates, enquanto a criação, edição, ativação e disparo exigem permissão de gerenciamento de comunicação (`ADMIN` ou perfil autorizado).
 - Alterações em templates geram automaticamente uma entrada no **histórico de versões**, permitindo consultar versões anteriores.
 
 ## 3. Fila de E-mails, Prioridades e Failover
@@ -81,7 +83,7 @@ A aba de fila organiza os envios em **3 sub-abas**:
 
 ## 4. Matriz de eventos de comunicação: o que gera e-mail automático × o que não gera
 
-O sistema possui **24 eventos transacionais** mapeados no catálogo de templates (além de comunicados específicos de reescolha, distribuição de carga para avaliadores e códigos 2FA). A tabela abaixo mostra exatamente **o que gera disparo automático de e-mail** e quem o aciona:
+O sistema possui **26 eventos transacionais** mapeados no catálogo de templates (além dos fluxos dedicados de código 2FA administrativo e distribuição de carga para avaliadores). Modelos ainda sem gatilho automático implementado (como `PRAZO_ENCERRADO` e `RESULTADO_PUBLICADO`) são identificados na Central de E-mails e Notificações com o selo **Sem gatilho implementado**. A tabela abaixo mostra exatamente **o que gera disparo automático de e-mail** e quem o aciona:
 
 | Evento / Fluxo | Gatilho no sistema | Prioridade | Quem dispara |
 |---|---|---|---|
@@ -92,7 +94,7 @@ O sistema possui **24 eventos transacionais** mapeados no catálogo de templates
 | **`PAGAMENTO_CONFIRMADO`** | Liquidação da cobrança para `PAGO` (webhook ou conciliação) | `ALTA` | Automático |
 | **Pendência documental / Reenvio solicitado (`DOCUMENTO_PENDENTE` / `REENVIO_SOLICITADO`)** | Solicitação de reenvio de documento pelo admin ou isenção administrativa com solicitação documental | `ALTA` | Admin |
 | **Bonificação (`BONIFICACAO_CONCEDIDA_ADMIN` / `DEFERIDA` / `INDEFERIDA` / `REENVIO_SOLICITADO`)** | Atribuição administrativa (quando marcada opção de envio) ou análise da solicitação de bonificação | `ALTA` | Admin |
-| **Retirada de oferta / Reescolha de vaga (`REESCOLHA_LIBERADA`)** | Liberação individual de alteração de escolhas ou liberação em lote (opcional no lote) | `ALTA` | Admin |
+| **Retirada de oferta / Reescolha de vaga (`REESCOLHA_LIBERADA` / `REESCOLHA_CONFIRMADA`)** | Liberação individual/lote de alteração de escolhas e confirmação da nova escolha pelo candidato (quando ativados na central) | `ALTA` | Admin / Automático |
 | **Solicitação de comprovação curricular** | Solicitação documental na Avaliação Curricular (`AVALIACAO_CURRICULAR_COMPROVACAO_SOLICITADA`) | `ALTA` | Admin / Banca |
 | **Carga atribuída ao avaliador (`AvaliadorCargaDistribuidaMail`)** | Execução do Motor de Distribuição na Avaliação Curricular | `NORMAL` | Admin |
 | **Protocolo, decisão publicada e convocação de recurso (`RECURSO_*`)** | Envio pelo candidato, publicação individual/lote de decisão ou convocação | `NORMAL` / `ALTA` | Automático / Admin |

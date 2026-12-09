@@ -474,6 +474,77 @@ try {
   assert.notEqual(mkdocsCheck.schemeInicial, mkdocsCheck.schemeDepois, 'Alternância de tema claro/escuro deve mudar data-md-color-scheme');
   record('BRW-09', 'Manual MkDocs', 'Tema claro/escuro e iframes da Apuração', 'APROVADO', `Tema alternou (${mkdocsCheck.schemeInicial} -> ${mkdocsCheck.schemeDepois}), ${mkdocsCheck.iframes} iframes ativos`);
 
+  // 9b. Configurações -> Aba E-mails e Notificações (9 categorias, busca, filtros, toggles independentes, prévia com CPF mascarado)
+  await gotoPage(client, `${baseUrl}/telas/administrador/admin-configuracoes.html?tab=emails`, { width: 1440, height: 900 });
+  const emailsCheck = await evalJs(client, `
+    const txt = document.body.innerText;
+    const categorias = [
+      'Cadastro e Segurança',
+      'Inscrições e Homologação',
+      'Documentos',
+      'Pagamentos e Isenções',
+      'Bonificações',
+      'Prova Teórica e Resultados',
+      'Avaliação Curricular',
+      'Recursos',
+      'Suporte e Administração'
+    ];
+    const catsFound = categorias.filter((c) => txt.includes(c)).length;
+
+    const search = document.querySelector('#tab-container-emails input[placeholder*="Buscar por nome"]');
+    search.value = 'REESCOLHA_LIBERADA';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 150));
+    const afterSearch = Array.from(document.querySelectorAll('#tab-container-emails [data-evento-card]')).filter((el) => el.offsetParent !== null).length;
+
+    search.value = '';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 150));
+
+    const clickBtn = async (prefix) => {
+      const b = Array.from(document.querySelectorAll('#tab-container-emails button')).find((el) => el.innerText.trim().startsWith(prefix));
+      if (b) b.click();
+      await new Promise((r) => setTimeout(r, 150));
+      return Array.from(document.querySelectorAll('#tab-container-emails [data-evento-card]')).filter((el) => el.offsetParent !== null).length;
+    };
+    const countSeg = await clickBtn('Segurança');
+    const countSemGatilho = await clickBtn('Sem gatilho');
+    await clickBtn('Todos');
+
+    // Alternar REENVIO_SOLICITADO sem alterar DOCUMENTO_PENDENTE (independência)
+    const cbReenvio = document.querySelector('input[data-toggle-evento="REENVIO_SOLICITADO"]');
+    const cbRecusa = document.querySelector('input[data-toggle-evento="DOCUMENTO_PENDENTE"]');
+    const recusaAntes = cbRecusa.checked;
+    cbReenvio.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const independente = cbRecusa.checked === recusaAntes && cbReenvio.checked === false;
+
+    // Abrir prévia de REENVIO_SOLICITADO e validar CPF mascarado
+    const cardReenvio = document.querySelector('[data-evento-card="REENVIO_SOLICITADO"]');
+    cardReenvio.querySelector('button[title*="prévia"]').click();
+    await new Promise((r) => setTimeout(r, 150));
+    const modalText = document.body.innerText;
+    const modalOk = modalText.includes('Prévia do E-mail Institucional') && modalText.includes('***.456.***-00');
+
+    return {
+      catsFound,
+      afterSearch,
+      countSeg,
+      countSemGatilho,
+      independente,
+      modalOk,
+      hasEmailSinoAviso: txt.includes('Separação E-mail × Sino')
+    };
+  `);
+  assert.equal(emailsCheck.catsFound, 9, 'Aba E-mails deve exibir todas as 9 categorias');
+  assert.equal(emailsCheck.afterSearch, 1, 'Busca por REESCOLHA_LIBERADA deve filtrar 1 cartão');
+  assert.equal(emailsCheck.countSeg, 3, 'Filtro Segurança deve exibir 3 eventos essenciais');
+  assert.equal(emailsCheck.countSemGatilho, 2, 'Filtro Sem gatilho deve exibir 2 modelos reservados');
+  assert.equal(emailsCheck.independente, true, 'REENVIO_SOLICITADO e DOCUMENTO_PENDENTE devem alternar de forma independente');
+  assert.equal(emailsCheck.modalOk, true, 'Modal de prévia deve abrir com CPF mascarado (***.456.***-00)');
+  assert.equal(emailsCheck.hasEmailSinoAviso, true, 'Central deve explicar separação E-mail x Sino');
+  record('BRW-11', 'Configurações — Central de E-mails', '9 categorias, busca, filtros, independência recusa×reenvio e prévia', 'APROVADO', `9 categorias, busca=1, seg=${emailsCheck.countSeg}, semGatilho=${emailsCheck.countSemGatilho}, recusa×reenvio independente, prévia CPF mascarado OK`);
+
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);
   assert.equal(pageExceptions.length, 0, `Exceções JS detectadas: ${pageExceptions.join(' | ')}`);
