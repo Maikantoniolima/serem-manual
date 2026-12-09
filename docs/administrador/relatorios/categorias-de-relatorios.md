@@ -71,6 +71,8 @@ Menu: **Relatórios → Avaliações e Notas** (**5 presets**).
 | **Avaliações Concluídas** (`avaliacoes-concluidas`) | Avaliações curriculares finalizadas com nota total e data de conclusão. |
 | **Produtividade dos Avaliadores** (`produtividade-avaliadores`) | Volume de avaliações atribuídas, em andamento e concluídas por avaliador. |
 
+> **Limite de critérios curriculares dinâmicos:** na etapa curricular da categoria **Avaliações e Notas**, são exibidas até **15 colunas de critérios por edital** e até **45 colunas de critérios no total** quando múltiplos editais são selecionados simultaneamente, para preservar a legibilidade da tabela e o desempenho das exportações. Caso o recorte ultrapasse esse teto, o sistema exibe um **aviso explícito de truncamento** na tela, no PDF e na planilha Excel (`.xlsx`), além de sinalizá-lo no cabeçalho da exportação CSV. Para visualizar e exportar **100% dos critérios** sem recorte, filtre menos editais por vez ou utilize o módulo [Resultados e Classificação por Item](resultados-por-item.md).
+
 ---
 
 ## 5. Resultados e Classificação
