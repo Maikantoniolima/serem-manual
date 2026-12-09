@@ -2108,15 +2108,68 @@
         isencaoDesbloqueada: false,
 
         modalConcederBonificacao: false,
-        bonificacoesConcessao: [],
+        bonificacoesConcessao: [
+            {
+                processo_bonificacao_id: 501,
+                bonificacao_id: 1,
+                codigo: 'PRMGFC',
+                nome: 'Programa de Residência Médica em Medicina de Família e Comunidade (PRMGFC)',
+                percentual: 10,
+                percentual_formatado: '10,00%',
+                forma_aplicacao: 'NOTA_FINAL',
+                forma_aplicacao_label: 'Somente na Nota Final',
+                exige_documento: true,
+                ja_solicitada: false,
+                ja_deferida: false,
+                status_atual: null,
+                documentos: [
+                    {
+                        tipo_documento_id: 901,
+                        nome: 'Certificado ou Declaração de Conclusão do PRMGFC',
+                        obrigatorio: true,
+                        ja_enviado: false,
+                        status_documento: 'FALTANTE'
+                    }
+                ]
+            },
+            {
+                processo_bonificacao_id: 502,
+                bonificacao_id: 2,
+                codigo: 'PROVAB',
+                nome: 'Programa de Valorização do Profissional da Atenção Básica (PROVAB)',
+                percentual: 10,
+                percentual_formatado: '10,00%',
+                forma_aplicacao: 'NOTA_FINAL',
+                forma_aplicacao_label: 'Somente na Nota Final',
+                exige_documento: true,
+                ja_solicitada: false,
+                ja_deferida: false,
+                status_atual: null,
+                documentos: [
+                    {
+                        tipo_documento_id: 902,
+                        nome: 'Certificado de Conclusão do PROVAB (MS)',
+                        obrigatorio: true,
+                        ja_enviado: false,
+                        status_documento: 'FALTANTE'
+                    }
+                ]
+            }
+        ],
         prazoEncerradoBonif: false,
-        bonifProcessoSelecionada: '',
+        bonifProcessoSelecionada: '501',
         bonifModoLiberacao: 'APOS_COMPROVACAO',
         bonifJustificativa: '',
         bonifReferencia: '',
         bonifDocsSelecionados: [],
         bonifEnviarEmail: false,
+        bonificacoesAtribuidasDemo: [],
+        bonifFeedbackDemo: '',
+        bonifErroDemo: '',
 
+        podeConcederBonificacaoDemo() {
+            return this.bonificacoesConcessao.some((b) => !b.ja_deferida);
+        },
         obterBonifAtual() {
             return this.bonificacoesConcessao.find((b) => String(b.processo_bonificacao_id) === String(this.bonifProcessoSelecionada)) || null;
         },
@@ -2133,16 +2186,97 @@
         abrirModalConcederBonificacao() {
             const primeiraDisponivel = this.bonificacoesConcessao.find((b) => !b.ja_deferida);
             if (primeiraDisponivel) {
-                this.bonifProcessoSelecionada = primeiraDisponivel.processo_bonificacao_id;
+                this.bonifProcessoSelecionada = String(primeiraDisponivel.processo_bonificacao_id);
             } else if (this.bonificacoesConcessao.length > 0 && !this.bonifProcessoSelecionada) {
-                this.bonifProcessoSelecionada = this.bonificacoesConcessao[0].processo_bonificacao_id;
+                this.bonifProcessoSelecionada = String(this.bonificacoesConcessao[0].processo_bonificacao_id);
             }
             this.bonifModoLiberacao = 'APOS_COMPROVACAO';
             this.bonifJustificativa = '';
             this.bonifReferencia = '';
             this.bonifEnviarEmail = false;
+            this.bonifErroDemo = '';
             this.sincronizarDocsBonif();
             this.modalConcederBonificacao = true;
+        },
+        confirmarBonificacaoDemo() {
+            const atual = this.obterBonifAtual();
+            if (!atual || atual.ja_deferida) {
+                this.bonifErroDemo = 'Selecione uma bonificação disponível para atribuição.';
+                return;
+            }
+            const just = String(this.bonifJustificativa || '').trim();
+            if (just.length < 5) {
+                this.bonifErroDemo = 'Informe a justificativa administrativa com pelo menos 5 caracteres.';
+                return;
+            }
+            const imediata = this.bonifModoLiberacao === 'IMEDIATA';
+            const docsSolicitados = (atual.documentos || []).filter((d) => {
+                if (imediata) {
+                    return this.bonifDocsSelecionados.includes(String(d.tipo_documento_id));
+                }
+                return d.obrigatorio || this.bonifDocsSelecionados.includes(String(d.tipo_documento_id));
+            }).map((d) => ({
+                tipo_documento_id: d.tipo_documento_id,
+                nome: d.nome,
+                status: 'AGUARDANDO_ENVIO'
+            }));
+
+            const novoRegistro = {
+                id: Date.now(),
+                processo_bonificacao_id: atual.processo_bonificacao_id,
+                codigo_snapshot: atual.codigo,
+                nome_snapshot: atual.nome,
+                percentual_formatado: atual.percentual_formatado,
+                status: imediata ? 'DEFERIDA' : 'AGUARDANDO_DOCUMENTACAO',
+                status_label: imediata ? 'Deferida' : 'Aguardando Documentação',
+                justificativa_concessao: just,
+                referencia_autorizacao: String(this.bonifReferencia || '').trim(),
+                enviar_email: !!this.bonifEnviarEmail,
+                concedido_em: 'Agora (Demo)',
+                documentos: docsSolicitados,
+                justificativa_decisao: '',
+                bonifDesbloqueada: !imediata
+            };
+
+            const idxExistente = this.bonificacoesAtribuidasDemo.findIndex((x) => String(x.processo_bonificacao_id) === String(atual.processo_bonificacao_id));
+            if (idxExistente >= 0) {
+                this.bonificacoesAtribuidasDemo.splice(idxExistente, 1, novoRegistro);
+            } else {
+                this.bonificacoesAtribuidasDemo.push(novoRegistro);
+            }
+
+            atual.ja_solicitada = true;
+            atual.ja_deferida = imediata;
+            atual.status_atual = novoRegistro.status;
+
+            this.bonifErroDemo = '';
+            this.modalConcederBonificacao = false;
+            this.bonifFeedbackDemo = imediata
+                ? 'Bonificação ' + atual.codigo + ' (+' + atual.percentual_formatado + ') atribuída e deferida imediatamente no ambiente demonstrativo (snapshot original preservado).'
+                : 'Bonificação ' + atual.codigo + ' (+' + atual.percentual_formatado + ') atribuída no modo Aguardar comprovação (demonstração). Pendência de comprovante registrada para o candidato.';
+        },
+        decidirBonificacaoDemo(bonif, decisao) {
+            const just = String(bonif.justificativa_decisao || '').trim();
+            if ((decisao === 'INDEFERIDA' || decisao === 'REENVIO_SOLICITADO') && just.length < 5) {
+                this.bonifErroDemo = 'Informe uma justificativa administrativa (mínimo de 5 caracteres) para indeferir ou solicitar reenvio.';
+                return;
+            }
+            const rotulos = {
+                DEFERIDA: 'Deferida',
+                REENVIO_SOLICITADO: 'Reenvio Solicitado',
+                INDEFERIDA: 'Indeferida'
+            };
+            bonif.status = decisao;
+            bonif.status_label = rotulos[decisao] || decisao;
+            bonif.bonifDesbloqueada = (decisao !== 'DEFERIDA' && decisao !== 'INDEFERIDA');
+
+            const opt = this.bonificacoesConcessao.find((b) => String(b.processo_bonificacao_id) === String(bonif.processo_bonificacao_id));
+            if (opt) {
+                opt.ja_deferida = (decisao === 'DEFERIDA');
+                opt.status_atual = decisao;
+            }
+            this.bonifErroDemo = '';
+            this.bonifFeedbackDemo = 'Decisão administrativa (' + bonif.status_label + ') registrada para a bonificação ' + bonif.codigo_snapshot + ' no ambiente demonstrativo.';
         }
     }"
 >
@@ -2234,32 +2368,390 @@
                     </div>
                 </div>
 
+                <div class="shrink-0 self-start sm:self-center" x-show="podeConcederBonificacaoDemo()">
+                    <button
+                        type="button"
+                        @click="abrirModalConcederBonificacao()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-secondary hover:bg-secondary/90 text-white font-bold text-xs whitespace-nowrap transition-colors cursor-pointer shadow-xs"
+                    >
+                        <span class="material-symbols-outlined text-[16px]">military_tech</span>
+                        <span>Atribuir Bonificação</span>
+                    </button>
+                </div>
+            </div>
+
+            <div
+                x-show="bonifFeedbackDemo"
+                x-cloak
+                class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start justify-between gap-2.5"
+            >
+                <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-emerald-700 shrink-0 mt-0.5">check_circle</span>
+                    <span x-text="bonifFeedbackDemo"></span>
+                </div>
+                <button type="button" @click="bonifFeedbackDemo = ''" class="text-emerald-700 hover:text-emerald-900 cursor-pointer shrink-0" aria-label="Fechar aviso">
+                    <span class="material-symbols-outlined text-[16px]">close</span>
+                </button>
+            </div>
+
+            <div
+                x-show="!podeConcederBonificacaoDemo()"
+                x-cloak
+                class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 flex items-start gap-2.5"
+            >
+                <span class="material-symbols-outlined text-[18px] text-amber-700 shrink-0 mt-0.5">info</span>
+                <div>
+                    <strong class="block font-bold">Atribuição administrativa indisponível no momento</strong>
+                    <span class="text-amber-900">Todas as bonificações habilitadas para este processo seletivo já foram deferidas nesta inscrição.</span>
+                </div>
+            </div>
+
+            <div
+                x-show="bonificacoesAtribuidasDemo.length === 0"
+                class="p-4 rounded-xl border border-dashed border-surface-container-high bg-surface-container-low/50 text-xs text-on-surface-variant flex flex-wrap items-center justify-between gap-3"
+            >
+                <span>
+                    O candidato não solicitou bonificação durante a inscrição.
+                    Utilize o botão <strong>Atribuir Bonificação</strong> caso haja respaldo administrativo da comissão.
+                </span>
+            </div>
+
+            <div x-show="bonificacoesAtribuidasDemo.length > 0" x-cloak class="space-y-3">
+                <template x-for="bonifSol in bonificacoesAtribuidasDemo" :key="bonifSol.id">
+                    <div class="rounded-xl border border-surface-container-high bg-white p-4 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded font-mono text-[11px] font-bold bg-surface-container-high text-institutional-dark" x-text="bonifSol.codigo_snapshot"></span>
+                                <span class="text-xs font-bold text-institutional-dark" x-text="bonifSol.nome_snapshot"></span>
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200" x-text="'+' + bonifSol.percentual_formatado"></span>
+                                <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">Atribuição Administrativa</span>
+                            </div>
+                            <span
+                                class="px-2.5 py-1 rounded-full text-[11px] font-bold border self-start sm:self-center"
+                                :class="{
+                                    'bg-emerald-100 text-emerald-800 border-emerald-300': bonifSol.status === 'DEFERIDA',
+                                    'bg-rose-100 text-rose-800 border-rose-300': bonifSol.status === 'INDEFERIDA',
+                                    'bg-amber-100 text-amber-900 border-amber-300': bonifSol.status === 'REENVIO_SOLICITADO' || bonifSol.status === 'AGUARDANDO_DOCUMENTACAO',
+                                    'bg-sky-100 text-sky-900 border-sky-300': bonifSol.status !== 'DEFERIDA' && bonifSol.status !== 'INDEFERIDA' && bonifSol.status !== 'REENVIO_SOLICITADO' && bonifSol.status !== 'AGUARDANDO_DOCUMENTACAO'
+                                }"
+                                x-text="bonifSol.status_label"
+                            ></span>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200/80 text-[11.5px] text-indigo-950 space-y-1">
+                            <div>
+                                <strong>Atribuído por:</strong> Coordenação Administrativa (Demo) em <span x-text="bonifSol.concedido_em"></span>
+                            </div>
+                            <div>
+                                <strong>Justificativa da atribuição:</strong> <span x-text="bonifSol.justificativa_concessao"></span>
+                            </div>
+                            <div x-show="bonifSol.referencia_autorizacao">
+                                <strong>Autorização da comissão:</strong> <span x-text="bonifSol.referencia_autorizacao"></span>
+                            </div>
+                            <div x-show="bonifSol.status === 'AGUARDANDO_DOCUMENTACAO'">
+                                <strong>Declaração complementar:</strong> <span class="text-amber-800 font-semibold">Aguardando aceite complementar do candidato</span>
+                            </div>
+                        </div>
+
+                        <div x-show="bonifSol.documentos && bonifSol.documentos.length > 0" class="space-y-1.5">
+                            <template x-for="bonifDoc in bonifSol.documentos" :key="bonifDoc.tipo_documento_id">
+                                <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-surface-container-low border border-surface-container-high/70 text-xs">
+                                    <div class="min-w-0 flex items-center gap-2">
+                                        <span class="font-semibold text-institutional-dark truncate" x-text="bonifDoc.nome + ':'"></span>
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">AGUARDANDO ENVIO</span>
+                                    </div>
+                                    <span class="text-[11px] font-semibold text-amber-800 shrink-0">Aguardando envio do candidato</span>
+                                </div>
+                            </template>
+                        </div>
+
+                        <div class="pt-2 border-t border-surface-container-high/60 space-y-2.5">
+                            <div x-show="bonifSol.status === 'DEFERIDA' || bonifSol.status === 'INDEFERIDA'" class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] text-on-surface-variant">
+                                    Decisão definitiva registrada no ambiente demonstrativo.
+                                </span>
+                                <button
+                                    type="button"
+                                    x-show="!bonifSol.bonifDesbloqueada"
+                                    @click="bonifSol.bonifDesbloqueada = true"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 border border-gray-300 text-gray-700 font-semibold text-xs cursor-pointer"
+                                >
+                                    <span class="material-symbols-outlined text-[15px]">lock</span>
+                                    <span>Desbloquear para Reverter Decisão</span>
+                                </button>
                             </div>
 
-                            <div class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-start gap-2.5">
-                        <span class="material-symbols-outlined text-[18px] text-amber-700 shrink-0 mt-0.5">info</span>
-                        <div>
-                            <strong class="block font-bold">Atribuição administrativa indisponível no momento</strong>
-                            <span class="text-amber-900">Nenhuma bonificação ativa está vinculada a este processo seletivo na Etapa 7 — Documentos Exigidos.</span>
+                            <div x-show="bonifSol.bonifDesbloqueada" class="space-y-2.5">
+                                <input
+                                    type="text"
+                                    x-model="bonifSol.justificativa_decisao"
+                                    placeholder="Justificativa / parecer administrativo (obrigatória para indeferir, solicitar reenvio ou reverter)..."
+                                    class="w-full px-3 py-2 text-xs rounded-xl border border-surface-container-high bg-surface-container-lowest"
+                                >
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button
+                                        type="button"
+                                        @click="decidirBonificacaoDemo(bonifSol, 'DEFERIDA')"
+                                        class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 cursor-pointer"
+                                        x-text="(bonifSol.status === 'DEFERIDA' || bonifSol.status === 'INDEFERIDA') ? 'Reverter para Deferida' : 'Deferir Bonificação'"
+                                    ></button>
+                                    <button
+                                        type="button"
+                                        @click="decidirBonificacaoDemo(bonifSol, 'REENVIO_SOLICITADO')"
+                                        class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 cursor-pointer"
+                                    >
+                                        Solicitar Reenvio
+                                    </button>
+                                    <button
+                                        type="button"
+                                        @click="decidirBonificacaoDemo(bonifSol, 'INDEFERIDA')"
+                                        class="px-3 py-1.5 rounded-lg bg-rose-700 text-white text-xs font-bold hover:bg-rose-800 cursor-pointer"
+                                    >
+                                        Indeferir
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                                            <a
-                            href="#demo/admin/processos/1083/editar?etapa=7"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-bold text-xs shrink-0 self-start sm:self-center transition-colors"
-                        >
-                            <span class="material-symbols-outlined text-[15px]">settings</span>
-                            <span>Vincular na Etapa 7</span>
-                        </a>
-                                    </div>
-            
-                            <div class="p-4 rounded-xl border border-dashed border-surface-container-high bg-surface-container-low/50 text-xs text-on-surface-variant flex flex-wrap items-center justify-between gap-3">
-                    <span>
-                        O candidato não solicitou bonificação durante a inscrição.
-                                            </span>
-                </div>
-                    </div>
+                </template>
+            </div>
         </div>
+        </div>
+
+    <div
+        x-show="modalConcederBonificacao"
+        x-cloak
+        @keydown.escape.window="modalConcederBonificacao = false"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-institutional-dark/60 backdrop-blur-[2px]"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-modal-conceder-bonificacao"
+    >
+        <div
+            @click.outside="modalConcederBonificacao = false"
+            class="w-full max-w-2xl bg-white rounded-2xl border border-surface-container-high shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        >
+            <div class="px-6 py-4 border-b border-surface-container-high/80 flex items-center justify-between gap-3 bg-surface-container-lowest">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[20px]">military_tech</span>
+                    </div>
+                    <div>
+                        <h3 id="titulo-modal-conceder-bonificacao" class="text-sm font-bold text-institutional-dark">Atribuir Bonificação (Concessão Administrativa)</h3>
+                        <p class="text-[11.5px] text-on-surface-variant">Protocolo INS-2026-DEMO01 · Atribuição sem alterar o snapshot original da inscrição</p>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    @click="modalConcederBonificacao = false"
+                    class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:bg-surface-container-low cursor-pointer"
+                    aria-label="Fechar"
+                >
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                </button>
+            </div>
+
+            <form method="POST" action="#demo/admin/inscricoes/1474/bonificacoes/conceder" @submit.prevent="confirmarBonificacaoDemo()" class="flex flex-col flex-1 min-h-0">
+                <div class="p-6 space-y-5 overflow-y-auto">
+                    <div x-show="bonifErroDemo" x-cloak class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium" x-text="bonifErroDemo"></div>
+
+                    <div class="space-y-1.5">
+                        <label for="bonif-admin-tipo" class="block text-xs font-bold text-institutional-dark">
+                            Tipo de Bonificação Vinculado ao Processo <span class="text-rose-600">*</span>
+                        </label>
+                        <select
+                            id="bonif-admin-tipo"
+                            name="processo_bonificacao_id"
+                            x-model="bonifProcessoSelecionada"
+                            @change="sincronizarDocsBonif()"
+                            required
+                            class="w-full h-10 px-3 rounded-xl bg-surface-container-low/80 border border-surface-container-high text-xs font-medium text-on-surface focus:outline-none focus:bg-white focus:border-secondary"
+                        >
+                            <option
+                                value="501"
+                                :disabled="bonificacoesConcessao[0].ja_deferida"
+                                x-text="bonificacoesConcessao[0].codigo + ' — ' + bonificacoesConcessao[0].nome + ' (+' + bonificacoesConcessao[0].percentual_formatado + ')' + (bonificacoesConcessao[0].ja_deferida ? ' — Já deferida' : '')"
+                            >PRMGFC — Programa de Residência Médica em Medicina de Família e Comunidade (PRMGFC) (+10,00%)</option>
+                            <option
+                                value="502"
+                                :disabled="bonificacoesConcessao[1].ja_deferida"
+                                x-text="bonificacoesConcessao[1].codigo + ' — ' + bonificacoesConcessao[1].nome + ' (+' + bonificacoesConcessao[1].percentual_formatado + ')' + (bonificacoesConcessao[1].ja_deferida ? ' — Já deferida' : '')"
+                            >PROVAB — Programa de Valorização do Profissional da Atenção Básica (PROVAB) (+10,00%)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" x-show="obterBonifAtual()">
+                        <div class="p-3 rounded-xl bg-surface-container-low/70 border border-surface-container-high">
+                            <span class="text-[10.5px] font-bold uppercase text-on-surface-variant block">Percentual Configurado (Não editável)</span>
+                            <span class="text-sm font-bold text-emerald-700 mt-0.5 block" x-text="'+' + (obterBonifAtual()?.percentual_formatado || '0,00%')"></span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-surface-container-low/70 border border-surface-container-high">
+                            <span class="text-[10.5px] font-bold uppercase text-on-surface-variant block">Forma de Aplicação</span>
+                            <span class="text-xs font-bold text-institutional-dark mt-0.5 block" x-text="obterBonifAtual()?.forma_aplicacao_label || 'Conforme edital'"></span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <span class="block text-xs font-bold text-institutional-dark">
+                            Regra de Liberação da Pontuação <span class="text-rose-600">*</span>
+                        </span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label
+                                class="flex items-start gap-2.5 p-3 rounded-xl border transition-all cursor-pointer"
+                                :class="bonifModoLiberacao === 'APOS_COMPROVACAO'
+                                    ? 'border-institutional-dark bg-surface-container-low ring-1 ring-institutional-dark/20'
+                                    : 'border-surface-container-high bg-white hover:bg-surface-container-lowest'"
+                            >
+                                <input
+                                    type="radio"
+                                    name="modo_liberacao"
+                                    value="APOS_COMPROVACAO"
+                                    x-model="bonifModoLiberacao"
+                                    @change="sincronizarDocsBonif()"
+                                    class="mt-0.5 text-institutional-dark focus:ring-institutional-dark/30"
+                                >
+                                <div class="min-w-0">
+                                    <span class="text-xs font-bold text-institutional-dark flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[15px]">pending_actions</span>
+                                        <span>Aguardar comprovação</span>
+                                    </span>
+                                    <span class="text-[11px] text-on-surface-variant block mt-0.5 leading-snug">
+                                        Solicita o documento ao candidato; a pontuação só vale após conferência e deferimento.
+                                    </span>
+                                </div>
+                            </label>
+
+                            <label
+                                class="flex items-start gap-2.5 p-3 rounded-xl border transition-all cursor-pointer"
+                                :class="bonifModoLiberacao === 'IMEDIATA'
+                                    ? 'border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-600/20'
+                                    : 'border-surface-container-high bg-white hover:bg-surface-container-lowest'"
+                            >
+                                <input
+                                    type="radio"
+                                    name="modo_liberacao"
+                                    value="IMEDIATA"
+                                    x-model="bonifModoLiberacao"
+                                    @change="sincronizarDocsBonif()"
+                                    class="mt-0.5 text-emerald-600 focus:ring-emerald-600/30"
+                                >
+                                <div class="min-w-0">
+                                    <span class="text-xs font-bold text-emerald-900 flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[15px] text-emerald-700">bolt</span>
+                                        <span>Liberar pontuação agora</span>
+                                    </span>
+                                    <span class="text-[11px] text-on-surface-variant block mt-0.5 leading-snug">
+                                        Defere imediatamente a bonificação e aplica o percentual na nota desde já.
+                                    </span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div x-show="obterBonifAtual()?.documentos?.length > 0" class="p-4 rounded-xl bg-surface-container-low/70 border border-surface-container-high space-y-3">
+                        <div>
+                            <span class="font-bold text-institutional-dark text-xs block">Documentos Comprobatórios Previstos</span>
+                            <span
+                                x-show="bonifModoLiberacao === 'APOS_COMPROVACAO'"
+                                class="text-[11px] text-on-surface-variant"
+                            >Comprovantes obrigatórios pendentes serão exigidos ao candidato automaticamente mesmo que desmarcados, e a pontuação só será aplicada após deferimento definitivo.</span>
+                            <span
+                                x-show="bonifModoLiberacao === 'IMEDIATA'"
+                                x-cloak
+                                class="text-[11px] text-emerald-800 font-medium"
+                            >A pontuação será liberada imediatamente. Marque abaixo apenas se desejar solicitar ao candidato o envio posterior do comprovante para registro na inscrição.</span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <template x-for="doc in (obterBonifAtual()?.documentos || [])" :key="doc.tipo_documento_id">
+                                <label class="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-white border border-surface-container-high/90" :class="doc.ja_enviado ? 'opacity-75' : 'cursor-pointer hover:border-secondary/60'">
+                                    <div class="flex items-start gap-2.5 min-w-0">
+                                        <input
+                                            type="checkbox"
+                                            name="documentos_solicitados[]"
+                                            :value="String(doc.tipo_documento_id)"
+                                            x-model="bonifDocsSelecionados"
+                                            :disabled="doc.ja_enviado"
+                                            class="mt-0.5 rounded border-slate-300 text-secondary focus:ring-secondary/30 w-4 h-4 shrink-0"
+                                        >
+                                        <div class="min-w-0">
+                                            <span class="font-semibold text-xs text-institutional-dark block" x-text="doc.nome"></span>
+                                            <span class="text-[10.5px] text-on-surface-variant block" x-text="doc.obrigatorio ? 'Comprovação obrigatória pelo edital' : 'Comprovação complementar'"></span>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0"
+                                        :class="doc.ja_enviado ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'"
+                                        x-text="doc.ja_enviado ? 'Já enviado' : 'Faltante'"
+                                    ></span>
+                                </label>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="bonif-admin-referencia" class="block text-xs font-bold text-institutional-dark">
+                            Referência à Autorização da Comissão
+                            <span class="text-on-surface-variant font-normal">(Ata, despacho ou protocolo, se aplicável)</span>
+                        </label>
+                        <input
+                            id="bonif-admin-referencia"
+                            type="text"
+                            name="referencia_autorizacao"
+                            x-model="bonifReferencia"
+                            maxlength="255"
+                            placeholder="Ex.: Ata da Comissão CERMAM nº 14/2026 ou Despacho Administrativo..."
+                            class="w-full h-10 px-3 rounded-xl bg-surface-container-low/80 border border-surface-container-high text-xs text-on-surface focus:outline-none focus:bg-white focus:border-secondary"
+                        >
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="bonif-admin-justificativa" class="block text-xs font-bold text-institutional-dark">
+                            Justificativa Administrativa <span class="text-rose-600">*</span>
+                        </label>
+                        <textarea
+                            id="bonif-admin-justificativa"
+                            name="justificativa"
+                            x-model="bonifJustificativa"
+                            required
+                            minlength="5"
+                            rows="3"
+                            placeholder="Descreva o fundamento administrativo para atribuição desta bonificação à inscrição..."
+                            class="w-full p-3 rounded-xl bg-surface-container-low/80 border border-surface-container-high text-xs text-on-surface focus:outline-none focus:bg-white focus:border-secondary resize-y"
+                        ></textarea>
+                    </div>
+
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container-low/60 border border-surface-container-high cursor-pointer">
+                        <input
+                            type="checkbox"
+                            name="enviar_email"
+                            value="1"
+                            x-model="bonifEnviarEmail"
+                            class="rounded border-slate-300 text-secondary focus:ring-secondary/30 w-4 h-4"
+                        >
+                        <span class="text-xs font-semibold text-institutional-dark">Enviar notificação por e-mail ao candidato pelo mecanismo de templates/fila do sistema</span>
+                    </label>
+                </div>
+
+                <div class="px-6 py-3.5 border-t border-surface-container-high/80 bg-surface-container-lowest flex items-center justify-end gap-2.5">
+                    <button
+                        type="button"
+                        @click="modalConcederBonificacao = false"
+                        class="px-4 py-2 rounded-xl border border-surface-container-high bg-white hover:bg-surface-container-low text-gray-700 font-semibold text-xs cursor-pointer"
+                    >
+                        Cancelar
+                    </button>
+                    <button
+                        type="submit"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary hover:bg-secondary/90 text-white font-bold text-xs cursor-pointer shadow-xs"
+                    >
+                        <span class="material-symbols-outlined text-[16px]" x-text="bonifModoLiberacao === 'IMEDIATA' ? 'bolt' : 'military_tech'">military_tech</span>
+                        <span x-text="bonifModoLiberacao === 'IMEDIATA' ? 'Atribuir e Liberar Nota' : 'Confirmar Atribuição'">Confirmar Atribuição</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     
     
