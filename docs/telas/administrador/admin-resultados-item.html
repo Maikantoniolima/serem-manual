@@ -1623,6 +1623,7 @@
     x-data="{
         modalColunasAberto: false,
         modeloAtivo: '',
+        filtroAvaliado: 'all',
         colunasSelecionadas: JSON.parse('[\u0022processo\u0022,\u0022edital\u0022,\u0022programa\u0022,\u0022avaliador\u0022,\u0022avaliado\u0022,\u0022data\u0022]'),
         todasColunas: JSON.parse('[\u0022processo\u0022,\u0022edital\u0022,\u0022programa\u0022,\u0022instituicoes\u0022,\u0022avaliador\u0022,\u0022avaliado\u0022,\u0022data\u0022]'),
         selecionarTodasColunas() {
@@ -1631,32 +1632,33 @@
         limparColunasOpcionais() {
             this.colunasSelecionadas = [];
         },
+        linhaVisivel(statusAvaliado) {
+            if (!this.filtroAvaliado || this.filtroAvaliado === 'all') return true;
+            return this.filtroAvaliado === statusAvaliado;
+        },
+        get totalVisiveis() {
+            if (this.filtroAvaliado === 'sim') return 2;
+            if (this.filtroAvaliado === 'nao') return 1;
+            return 3;
+        },
         submeterFiltros() {
             this.$nextTick(() => {
-                const form = document.getElementById('classificacao-form-filtros');
-                if (form) {
-                    if (typeof form.requestSubmit === 'function') {
-                        form.requestSubmit();
-                    } else {
-                        form.submit();
+                const selAvaliado = document.getElementById('class-avaliado');
+                if (selAvaliado) {
+                    const v = String(selAvaliado.value || '').trim();
+                    if (v === 'sim' || v === 'nao') {
+                        this.filtroAvaliado = v;
                     }
                 }
             });
         },
         aplicarColunas() {
             this.modalColunasAberto = false;
-            this.submeterFiltros();
         },
         aplicarModelo(slug, avaliado, colunas) {
             this.modeloAtivo = slug;
             this.colunasSelecionadas = [...colunas];
-            const selAvaliado = document.getElementById('class-avaliado');
-            if (selAvaliado) {
-                const valorSync = avaliado === 'all' ? '' : avaliado;
-                selAvaliado.value = valorSync;
-                selAvaliado.closest('[data-multi-select]')?.dispatchEvent(new CustomEvent('cermam:multiselect-sync', { detail: { value: valorSync } }));
-            }
-            this.submeterFiltros();
+            this.filtroAvaliado = (avaliado === 'yes' || avaliado === 'sim') ? 'sim' : ((avaliado === 'no' || avaliado === 'nao') ? 'nao' : 'all');
         }
     }"
 >
@@ -1730,7 +1732,7 @@
                 <strong>0,00 (nota atribuída zero ou documento invalidado)</strong>.
             </p>
         </div>
-        <span data-partial-sync-slot="classificacao-total" class="font-bold text-amber-950 shrink-0">0 inscrição(ões) no filtro</span>
+        <span data-partial-sync-slot="classificacao-total" class="font-bold text-amber-950 shrink-0" x-text="totalVisiveis + ' inscrição(ões) no filtro'">3 inscrição(ões) no filtro</span>
     </div>
 
     
@@ -2540,16 +2542,17 @@
             <div class="flex flex-wrap items-center gap-2 pl-3 border-l border-surface-container-high/70">
                 <span class="text-[11px] font-semibold text-on-surface-variant hidden sm:inline">Exportar:</span>
                 <a
-                    href="#demo/admin/resultados-classificacao/exportar-curricular?formato=xlsx"
-                    data-partial-sync-query="true"
+                    href="../../assets/documentos-demo/resultados-por-item-2026-demo.xlsx"
+                    download="resultados-por-item-2026-demo.xlsx"
                     class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-sky-800 bg-sky-50 border border-sky-200 hover:bg-sky-100 transition-colors"
                 >
                     <span class="material-symbols-outlined text-[15px]">table_view</span>
                     Excel (.xlsx)
                 </a>
                 <a
-                    href="#demo/admin/resultados-classificacao/exportar-curricular?formato=pdf"
-                    data-partial-sync-query="true"
+                    href="../../assets/documentos-demo/resultados-por-item-2026-demo.pdf"
+                    target="_blank"
+                    rel="noopener"
                     class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-800 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition-colors"
                 >
                     <span class="material-symbols-outlined text-[15px]">picture_as_pdf</span>
@@ -2591,7 +2594,7 @@
                     <span class="material-symbols-outlined text-[18px] text-institutional-dark shrink-0">bar_chart</span>
                 </div>
                 <div class="mt-2">
-                    <span class="text-xl font-bold text-institutional-dark font-headline-md tracking-tight block leading-none">0</span>
+                    <span class="text-xl font-bold text-institutional-dark font-headline-md tracking-tight block leading-none">3</span>
                     <span class="text-[10px] text-gray-500 block mt-1 truncate">Base habilitada na prova teórica</span>
                 </div>
             </div>
@@ -2602,7 +2605,7 @@
                     <span class="material-symbols-outlined text-[18px] text-emerald-700 shrink-0">check_circle</span>
                 </div>
                 <div class="mt-2">
-                    <span class="text-xl font-bold text-emerald-700 font-headline-md tracking-tight block leading-none">0</span>
+                    <span class="text-xl font-bold text-emerald-700 font-headline-md tracking-tight block leading-none">2</span>
                     <span class="text-[10px] text-gray-500 block mt-1 truncate">Análise curricular concluída</span>
                 </div>
             </div>
@@ -2613,7 +2616,7 @@
                     <span class="material-symbols-outlined text-[18px] text-rose-700 shrink-0">pending_actions</span>
                 </div>
                 <div class="mt-2">
-                    <span class="text-xl font-bold text-rose-700 font-headline-md tracking-tight block leading-none">0</span>
+                    <span class="text-xl font-bold text-rose-700 font-headline-md tracking-tight block leading-none">1</span>
                     <span class="text-[10px] text-gray-500 block mt-1 truncate">Aguardando conclusão curricular</span>
                 </div>
             </div>
@@ -2624,7 +2627,7 @@
                     <span class="material-symbols-outlined text-[18px] text-sky-700 shrink-0">fact_check</span>
                 </div>
                 <div class="mt-2">
-                    <span class="text-xl font-bold text-sky-700 font-headline-md tracking-tight block leading-none">0</span>
+                    <span class="text-xl font-bold text-sky-700 font-headline-md tracking-tight block leading-none">4</span>
                     <span class="text-[10px] text-gray-500 block mt-1 truncate">1 edital(is) no filtro</span>
                 </div>
             </div>
@@ -2642,7 +2645,7 @@
                 <h2 class="text-sm sm:text-base font-bold text-on-surface leading-tight">Edital nº 01/2026 — Acesso Direto (Exemplo)</h2>
 
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-surface-container-low text-institutional-dark border border-surface-container-high">
-                0 item(ns)
+                4 item(ns)
             </span>
         
             </div>
@@ -2650,7 +2653,7 @@
     
     <div class="flex items-center gap-3 flex-wrap justify-between sm:justify-end">
         <span class="text-xs text-on-surface-variant font-medium">
-                            Exibindo <strong class="text-on-surface">0</strong> de <strong class="text-on-surface">0</strong> registros
+                            Exibindo <strong class="text-on-surface" x-text="totalVisiveis">3</strong> de <strong class="text-on-surface">3</strong> registros
                     </span>
 
                     <div class="flex items-center gap-2">
@@ -2679,42 +2682,113 @@
                         <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
                             Candidato / Inscrição
                         </th>
-                                            <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                        <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
                             CPF
                         </th>
-                                            <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                        <th scope="col" x-show="colunasSelecionadas.includes('processo')" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
                             Processo
                         </th>
-                                            <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                        <th scope="col" x-show="colunasSelecionadas.includes('edital')" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
                             Edital
                         </th>
-                                            <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                        <th scope="col" x-show="colunasSelecionadas.includes('programa')" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
                             Programa
                         </th>
-                                            <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                        <th scope="col" x-show="colunasSelecionadas.includes('instituicoes')" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                            Instituições
+                        </th>
+                        <th scope="col" x-show="colunasSelecionadas.includes('avaliador')" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
                             Avaliador
                         </th>
-                                            <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                        <th scope="col" x-show="colunasSelecionadas.includes('avaliado')" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
                             Avaliado
                         </th>
-                                            <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                        <th scope="col" x-show="colunasSelecionadas.includes('data')" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
                             Última avaliação
                         </th>
-                                            <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                        <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                            1.1 Hist. Escolar
+                        </th>
+                        <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                            2.1 Artigos
+                        </th>
+                        <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                            2.2 Monitoria
+                        </th>
+                        <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
+                            2.3 Estágio
+                        </th>
+                        <th scope="col" class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-on-surface-variant whitespace-nowrap">
                             Total
                         </th>
                     </tr>
                 </thead>
                         <tbody class="divide-y divide-surface-container-high/60 font-body-md text-label-md">
-                <tr>
-                        <td colspan="9" class="px-6 py-12 text-center">
-                            <div class="flex flex-col items-center justify-center max-w-md mx-auto">
-                                <span class="material-symbols-outlined text-[36px] text-gray-300">search_off</span>
-                                <p class="mt-2 text-sm font-semibold text-gray-700">Nenhum registro encontrado para os filtros aplicados</p>
-                                <p class="mt-1 text-xs text-gray-500">Ajuste os filtros selecionados ou limpe os critérios para visualizar as inscrições habilitadas deste edital.</p>
-                            </div>
-                        </td>
-                    </tr>
+                <tr data-classificacao-row="sim" x-show="linhaVisivel('sim')" class="hover:bg-surface-container-low/60 transition-colors">
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">
+                        <div class="font-bold text-institutional-dark">Ana Clara Demo</div>
+                        <div class="text-[11px] text-gray-500 font-mono">INS-2026-DEMO01</div>
+                    </td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono text-gray-700">***.456.789-**</td>
+                    <td x-show="colunasSelecionadas.includes('processo')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">PSU-DEMO-2026</td>
+                    <td x-show="colunasSelecionadas.includes('edital')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">Edital 01/2026</td>
+                    <td x-show="colunasSelecionadas.includes('programa')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">Clínica Médica</td>
+                    <td x-show="colunasSelecionadas.includes('instituicoes')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">Hospital Univ. Exemplo</td>
+                    <td x-show="colunasSelecionadas.includes('avaliador')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">Dr. Roberto Avaliador</td>
+                    <td x-show="colunasSelecionadas.includes('avaliado')" class="px-4 py-3 text-xs align-middle whitespace-nowrap">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Sim</span>
+                    </td>
+                    <td x-show="colunasSelecionadas.includes('data')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-700">15/11/2026 14:20</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-semibold text-gray-900">3,00</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-semibold text-gray-900">2,50</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-semibold text-gray-900">1,50</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-semibold text-gray-900">1,20</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-bold text-institutional-dark">8,20</td>
+                </tr>
+
+                <tr data-classificacao-row="sim" x-show="linhaVisivel('sim')" class="hover:bg-surface-container-low/60 transition-colors">
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">
+                        <div class="font-bold text-institutional-dark">Bruno Mendes Exemplo</div>
+                        <div class="text-[11px] text-gray-500 font-mono">INS-2026-DEMO02</div>
+                    </td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono text-gray-700">***.111.111-**</td>
+                    <td x-show="colunasSelecionadas.includes('processo')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">PSU-DEMO-2026</td>
+                    <td x-show="colunasSelecionadas.includes('edital')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">Edital 01/2026</td>
+                    <td x-show="colunasSelecionadas.includes('programa')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">Cirurgia Geral</td>
+                    <td x-show="colunasSelecionadas.includes('instituicoes')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">Fundação Hosp. Exemplo</td>
+                    <td x-show="colunasSelecionadas.includes('avaliador')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">Dra. Helena Banca</td>
+                    <td x-show="colunasSelecionadas.includes('avaliado')" class="px-4 py-3 text-xs align-middle whitespace-nowrap">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Sim</span>
+                    </td>
+                    <td x-show="colunasSelecionadas.includes('data')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-700">15/11/2026 16:05</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-semibold text-gray-900">2,50</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-semibold text-gray-900" title="Avaliado com pontuação zero">0,00</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-semibold text-gray-900">1,00</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-semibold text-gray-400" title="Item não submetido pelo candidato">—</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-bold text-institutional-dark">3,50</td>
+                </tr>
+
+                <tr data-classificacao-row="nao" x-show="linhaVisivel('nao')" class="hover:bg-surface-container-low/60 transition-colors bg-amber-50/30">
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">
+                        <div class="font-bold text-institutional-dark">Carla Souza Fictícia</div>
+                        <div class="text-[11px] text-gray-500 font-mono">INS-2026-DEMO03</div>
+                    </td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono text-gray-700">***.000.000-**</td>
+                    <td x-show="colunasSelecionadas.includes('processo')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">PSU-DEMO-2026</td>
+                    <td x-show="colunasSelecionadas.includes('edital')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">Edital 01/2026</td>
+                    <td x-show="colunasSelecionadas.includes('programa')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">Pediatria</td>
+                    <td x-show="colunasSelecionadas.includes('instituicoes')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">Hospital Infantil Exemplo</td>
+                    <td x-show="colunasSelecionadas.includes('avaliador')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-gray-800">Dr. Roberto Avaliador</td>
+                    <td x-show="colunasSelecionadas.includes('avaliado')" class="px-4 py-3 text-xs align-middle whitespace-nowrap">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Não</span>
+                    </td>
+                    <td x-show="colunasSelecionadas.includes('data')" class="px-4 py-3 text-xs align-middle whitespace-nowrap text-amber-700 font-medium">Pendente</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-semibold text-amber-700">Pendente</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-semibold text-amber-700">Pendente</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-semibold text-amber-700">Pendente</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-semibold text-amber-700">Pendente</td>
+                    <td class="px-4 py-3 text-xs align-middle whitespace-nowrap font-mono font-bold text-amber-700">Pendente</td>
+                </tr>
             </tbody>
         </table>
     </div>

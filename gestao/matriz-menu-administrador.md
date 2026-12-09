@@ -21,7 +21,9 @@ Fonte única de verdade auditada: `C:\xampp-new\htdocs\project\pessoal\serem\nov
 
 ---
 
-## 2. Correspondência Completa dos 8 Grupos e 27 Itens do Menu Lateral
+## 2. Correspondência Completa dos 8 Grupos, 31 Links Diretos e 27 Módulos do Menu Lateral
+
+> **Nota quantitativa:** os 8 grupos contêm **31 links diretos** na barra lateral (sendo 9 em *Relatórios*: *Inteligência Gerencial*, *Central de Relatórios*, 6 categorias temáticas da Central agrupadas conceitualmente como 1 módulo de categorias, e *Resultados e Classificação por Item*, totalizando 27 itens/módulos funcionais equivalentes).
 
 | Grupo Original | Módulo Original | Submenu Original | Ordem | Permissão / Condição Real | Página do Manual | Cobertura |
 |---|---|---|---|---|---|---|

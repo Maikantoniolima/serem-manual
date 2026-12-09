@@ -1676,7 +1676,8 @@
         <div class="mt-2">
             <span
                 class="text-xl font-bold font-headline-md tracking-tight block leading-none text-institutional-dark"
-                            >0</span>
+                data-pub-kpi="RASCUNHO"
+            >0</span>
                             <span
                     class="text-[10px] text-gray-500 block mt-1 truncate"
                                          title="Em elaboração antes da revisão"                 >Em elaboração antes da revisão</span>
@@ -1696,7 +1697,8 @@
         <div class="mt-2">
             <span
                 class="text-xl font-bold font-headline-md tracking-tight block leading-none text-amber-700"
-                            >0</span>
+                data-pub-kpi="EM_REVISAO"
+            >1</span>
                             <span
                     class="text-[10px] text-gray-500 block mt-1 truncate"
                                          title="Aguardando conferência e publicação"                 >Aguardando conferência e publicação</span>
@@ -1716,7 +1718,8 @@
         <div class="mt-2">
             <span
                 class="text-xl font-bold font-headline-md tracking-tight block leading-none text-emerald-700"
-                            >0</span>
+                data-pub-kpi="PUBLICADO"
+            >2</span>
                             <span
                     class="text-[10px] text-gray-500 block mt-1 truncate"
                                          title="Inclui autorizações agendadas e restritas"                 >Inclui autorizações agendadas e restritas</span>
@@ -1736,7 +1739,8 @@
         <div class="mt-2">
             <span
                 class="text-xl font-bold font-headline-md tracking-tight block leading-none text-rose-700"
-                            >0</span>
+                data-pub-kpi="RETIRADO"
+            >1</span>
                             <span
                     class="text-[10px] text-gray-500 block mt-1 truncate"
                                          title="Publicações retiradas do portal"                 >Publicações retiradas do portal</span>
@@ -2552,7 +2556,7 @@
     
     <div class="flex items-center gap-3 flex-wrap justify-between sm:justify-end">
         <span class="text-xs text-on-surface-variant font-medium">
-                            Exibindo <strong class="text-on-surface">0</strong> de <strong class="text-on-surface">0</strong> publicações
+                            Exibindo <strong id="pub-count-visiveis" class="text-on-surface">4</strong> de <strong id="pub-count-total" class="text-on-surface">4</strong> publicações
                     </span>
 
                     <div class="flex items-center gap-2">
@@ -2601,17 +2605,192 @@
                         <th class="py-3.5 px-5 text-right">Ação</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-surface-container-high/60">
-                                            <tr>
-                            <td colspan="5" class="py-12 px-6 text-center">
-                                <div class="flex flex-col items-center gap-2 text-on-surface-variant">
-                                    <span class="material-symbols-outlined text-[32px] opacity-40">campaign</span>
-                                    <p class="font-bold text-on-surface text-sm">Nenhuma publicação encontrada.</p>
-                                    <p class="text-xs">Cadastre um ato ou ajuste os filtros para continuar.</p>
+                <tbody id="pub-tbody" class="divide-y divide-surface-container-high/60">
+                    <tr data-pub-row data-pub-codigo="PUB-2026-004" data-pub-status="PUBLICADO" data-pub-tipo="RESULTADO" class="hover:bg-surface-container-low/50 transition-colors">
+                        <td class="py-3.5 px-5 align-top">
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-mono text-[11px] font-bold text-institutional-dark">PUB-2026-004</span>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">Resultado</span>
+                                    <span data-pub-badge class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Publicado</span>
                                 </div>
-                            </td>
-                        </tr>
-                                    </tbody>
+                                <a href="#demo/admin/publicacoes-oficiais/4" class="text-xs font-bold text-on-surface hover:text-institutional-dark transition-colors">
+                                    Resultado Preliminar da Apuração Final — Edital 01/2026 (Acesso Direto)
+                                </a>
+                                <span class="text-[11px] text-on-surface-variant">Lista classificatória oficial gerada após fechamento preliminar da Apuração de Resultados.</span>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top">
+                            <div class="font-semibold text-on-surface">PSU-DEMO-2026</div>
+                            <div class="text-[11px] text-on-surface-variant">Residência Médica 2026 (Exemplo)</div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-surface-container text-institutional-dark">v2</span>
+                                <a href="../../assets/documentos-demo/resultado-preliminar-2026-demo.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700 hover:underline">
+                                    <span class="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+                                    2 PDFs (Abrir)
+                                </a>
+                            </div>
+                            <div class="text-[11px] text-on-surface-variant mt-1">Atualizado em 18/11/2026 10:05</div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top" data-pub-portal>
+                            <div class="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                                <span class="material-symbols-outlined text-[15px]">public</span>
+                                <span>Visível no portal</span>
+                            </div>
+                            <div class="text-[11px] text-on-surface-variant mt-0.5">Desde 18/11/2026 10:00</div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top text-right whitespace-nowrap">
+                            <div class="inline-flex items-center justify-end gap-1.5">
+                                <a href="../../assets/documentos-demo/resultado-preliminar-2026-demo.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-container-high bg-surface-container-lowest hover:bg-surface-container-low text-institutional-dark font-semibold text-[11px] transition-colors">
+                                    <span class="material-symbols-outlined text-[14px]">visibility</span>
+                                    PDF
+                                </a>
+                                <button type="button" data-pub-btn-desativar @click="abrirDesativar({ codigo: 'PUB-2026-004', titulo: 'Resultado Preliminar da Apuração Final — Edital 01/2026', actionUrl: '#demo/admin/publicacoes-oficiais/4/retirar', lockVersion: 2 })" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-[11px] transition-colors cursor-pointer">
+                                    <span class="material-symbols-outlined text-[14px]">unpublished</span>
+                                    Desativar
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-pub-row data-pub-codigo="PUB-2026-003" data-pub-status="EM_REVISAO" data-pub-tipo="RETIFICACAO" class="hover:bg-surface-container-low/50 transition-colors">
+                        <td class="py-3.5 px-5 align-top">
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-mono text-[11px] font-bold text-institutional-dark">PUB-2026-003</span>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Retificação</span>
+                                    <span data-pub-badge class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Em revisão</span>
+                                </div>
+                                <a href="#demo/admin/publicacoes-oficiais/3" class="text-xs font-bold text-on-surface hover:text-institutional-dark transition-colors">
+                                    Retificação nº 01 — Cronograma de Recursos da Avaliação Curricular
+                                </a>
+                                <span class="text-[11px] text-on-surface-variant">Aguardando conferência da coordenação antes da liberação no Portal Público.</span>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top">
+                            <div class="font-semibold text-on-surface">PSU-DEMO-2026</div>
+                            <div class="text-[11px] text-on-surface-variant">Residência Médica 2026 (Exemplo)</div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-surface-container text-institutional-dark">v1</span>
+                                <a href="../../assets/documentos-demo/retificacao-01-edital-2026-demo.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700 hover:underline">
+                                    <span class="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+                                    1 PDF (Privado)
+                                </a>
+                            </div>
+                            <div class="text-[11px] text-on-surface-variant mt-1">Enviado em 17/11/2026 16:40</div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top" data-pub-portal>
+                            <div class="inline-flex items-center gap-1 text-amber-700 font-semibold">
+                                <span class="material-symbols-outlined text-[15px]">lock</span>
+                                <span>Privado (em revisão)</span>
+                            </div>
+                            <div class="text-[11px] text-on-surface-variant mt-0.5">Não visível ao público</div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top text-right whitespace-nowrap">
+                            <div class="inline-flex items-center justify-end gap-1.5">
+                                <a href="#demo/admin/publicacoes-oficiais/3" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-institutional-dark hover:bg-primary text-white font-semibold text-[11px] transition-colors">
+                                    <span class="material-symbols-outlined text-[14px]">settings</span>
+                                    Gerenciar
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-pub-row data-pub-codigo="PUB-2026-002" data-pub-status="PUBLICADO" data-pub-tipo="EDITAL" class="hover:bg-surface-container-low/50 transition-colors">
+                        <td class="py-3.5 px-5 align-top">
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-mono text-[11px] font-bold text-institutional-dark">PUB-2026-002</span>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200">Edital</span>
+                                    <span data-pub-badge class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Publicado</span>
+                                </div>
+                                <a href="#demo/admin/publicacoes-oficiais/2" class="text-xs font-bold text-on-surface hover:text-institutional-dark transition-colors">
+                                    Edital de Abertura nº 01/2026 — Acesso Direto (Exemplo)
+                                </a>
+                                <span class="text-[11px] text-on-surface-variant">Instrumento convocatório completo com barema curricular e cronograma oficial.</span>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top">
+                            <div class="font-semibold text-on-surface">PSU-DEMO-2026</div>
+                            <div class="text-[11px] text-on-surface-variant">Residência Médica 2026 (Exemplo)</div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-surface-container text-institutional-dark">v1</span>
+                                <a href="../../assets/documentos-demo/edital-01-2026-demo.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-700 hover:underline">
+                                    <span class="material-symbols-outlined text-[14px]">picture_as_pdf</span>
+                                    1 PDF (Abrir)
+                                </a>
+                            </div>
+                            <div class="text-[11px] text-on-surface-variant mt-1">Publicado em 10/08/2026 08:00</div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top" data-pub-portal>
+                            <div class="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                                <span class="material-symbols-outlined text-[15px]">public</span>
+                                <span>Visível no portal</span>
+                            </div>
+                            <div class="text-[11px] text-on-surface-variant mt-0.5">Desde 10/08/2026 08:00</div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top text-right whitespace-nowrap">
+                            <div class="inline-flex items-center justify-end gap-1.5">
+                                <a href="../../assets/documentos-demo/edital-01-2026-demo.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-container-high bg-surface-container-lowest hover:bg-surface-container-low text-institutional-dark font-semibold text-[11px] transition-colors">
+                                    <span class="material-symbols-outlined text-[14px]">visibility</span>
+                                    PDF
+                                </a>
+                                <button type="button" data-pub-btn-desativar @click="abrirDesativar({ codigo: 'PUB-2026-002', titulo: 'Edital de Abertura nº 01/2026 — Acesso Direto', actionUrl: '#demo/admin/publicacoes-oficiais/2/retirar', lockVersion: 1 })" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-[11px] transition-colors cursor-pointer">
+                                    <span class="material-symbols-outlined text-[14px]">unpublished</span>
+                                    Desativar
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr data-pub-row data-pub-codigo="PUB-2026-001" data-pub-status="RETIRADO" data-pub-tipo="COMUNICADO" class="hover:bg-surface-container-low/50 transition-colors bg-rose-50/20">
+                        <td class="py-3.5 px-5 align-top">
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-mono text-[11px] font-bold text-institutional-dark">PUB-2026-001</span>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">Comunicado</span>
+                                    <span data-pub-badge class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-200">Desativada</span>
+                                </div>
+                                <a href="#demo/admin/publicacoes-oficiais/1" class="text-xs font-bold text-on-surface hover:text-institutional-dark transition-colors">
+                                    Comunicado Preliminar de Locais de Prova (Substituído)
+                                </a>
+                                <span class="text-[11px] text-rose-700">Motivo da retirada: substituído pela lista definitiva de ensalamento.</span>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top">
+                            <div class="font-semibold text-on-surface">PSU-DEMO-2026</div>
+                            <div class="text-[11px] text-on-surface-variant">Residência Médica 2026 (Exemplo)</div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-surface-container text-institutional-dark">v1</span>
+                                <span class="text-[11px] text-on-surface-variant">1 PDF arquivado</span>
+                            </div>
+                            <div class="text-[11px] text-on-surface-variant mt-1">Retirada em 14/10/2026 11:20</div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top" data-pub-portal>
+                            <div class="inline-flex items-center gap-1 text-rose-700 font-semibold">
+                                <span class="material-symbols-outlined text-[15px]">unpublished</span>
+                                <span>Fora do portal</span>
+                            </div>
+                            <div class="text-[11px] text-on-surface-variant mt-0.5">Histórico preservado</div>
+                        </td>
+                        <td class="py-3.5 px-5 align-top text-right whitespace-nowrap">
+                            <div class="inline-flex items-center justify-end gap-1.5">
+                                <a href="#demo/admin/publicacoes-oficiais/1" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-surface-container-high bg-surface-container-lowest hover:bg-surface-container-low text-institutional-dark font-semibold text-[11px] transition-colors">
+                                    <span class="material-symbols-outlined text-[14px]">history</span>
+                                    Auditoria
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
             </table>
         </div>
 
@@ -2649,7 +2828,25 @@
                 Todas as versões e downloads desta publicação sairão imediatamente do portal público. O histórico administrativo permanece preservado na auditoria.
             </p>
 
-            <form method="POST" :action="modalDesativar ? modalDesativar.actionUrl : ''" class="space-y-4">
+            <form id="pub-desativar-form" method="POST" :action="modalDesativar ? modalDesativar.actionUrl : ''" @submit.prevent="
+                if (!motivoDesativar || motivoDesativar.trim().length < 5) { return; }
+                const row = document.querySelector('[data-pub-codigo=\x22' + modalDesativar.codigo + '\x22]');
+                if (row && row.getAttribute('data-pub-status') !== 'RETIRADO') {
+                    row.setAttribute('data-pub-status', 'RETIRADO');
+                    row.classList.add('bg-rose-50/20');
+                    const badge = row.querySelector('[data-pub-badge]');
+                    if (badge) { badge.textContent = 'Desativada'; badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-200'; }
+                    const portalCell = row.querySelector('[data-pub-portal]');
+                    if (portalCell) { portalCell.innerHTML = '<div class=\x22inline-flex items-center gap-1 text-rose-700 font-semibold\x22><span class=\x22material-symbols-outlined text-[15px]\x22>unpublished</span><span>Fora do portal</span></div><div class=\x22text-[11px] text-on-surface-variant mt-0.5\x22>Desativada agora (demo)</div>'; }
+                    const btn = row.querySelector('[data-pub-btn-desativar]');
+                    if (btn) btn.remove();
+                    const kPub = document.querySelector('[data-pub-kpi=\x22PUBLICADO\x22]');
+                    const kRet = document.querySelector('[data-pub-kpi=\x22RETIRADO\x22]');
+                    if (kPub) kPub.textContent = String(Math.max(0, Number(kPub.textContent) - 1));
+                    if (kRet) kRet.textContent = String(Number(kRet.textContent) + 1);
+                }
+                fecharDesativar();
+            " class="space-y-4">
                                 <input type="hidden" name="acao" value="retirar">
                 <input type="hidden" name="lock_version" :value="modalDesativar ? modalDesativar.lockVersion : 1">
 
@@ -3033,5 +3230,30 @@
     <template data-shell-skeleton="admin-portal-banner-form"><div class="flex flex-col w-full space-y-4 animate-pulse motion-reduce:animate-none" role="status" aria-live="polite" aria-label="Carregando Banner do Portal..."><span class="sr-only">Carregando Banner...</span><div class="h-7 w-56 rounded-lg bg-surface-container-high/80"></div><div class="h-56 rounded-2xl bg-white border border-surface-container-high/80" aria-hidden="true"></div></div></template>
 
     
+    <script>
+      (function () {
+        var form = document.querySelector('form[data-partial-form]');
+        var inputQ = document.getElementById('q');
+        var rows = Array.prototype.slice.call(document.querySelectorAll('[data-pub-row]'));
+        var visEl = document.getElementById('pub-count-visiveis');
+        if (!form || !rows.length) return;
+        function filtrarPubs() {
+          var q = (inputQ && inputQ.value ? inputQ.value : '').trim().toLowerCase();
+          var vis = 0;
+          rows.forEach(function (r) {
+            var ok = !q || (r.textContent || '').toLowerCase().indexOf(q) !== -1;
+            r.classList.toggle('hidden', !ok);
+            if (ok) vis++;
+          });
+          if (visEl) visEl.textContent = String(vis);
+        }
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          filtrarPubs();
+        }, true);
+        if (inputQ) inputQ.addEventListener('input', filtrarPubs);
+      })();
+    </script>
     </body>
 </html>

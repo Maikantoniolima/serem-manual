@@ -56,21 +56,26 @@ O acesso às abas e ações da Inteligência Gerencial é filtrado no servidor c
 | 9 | **Eficiência Operacional** | Tempo médio de análise documental, produtividade das bancas de avaliação curricular, volume de recursos e atendimento de suporte *(requer `analytics.view_operational`)*. |
 | 10 | **Comparativo Histórico** | Comparação lado a lado entre processos seletivos de diferentes ciclos/anos *(requer `analytics.compare_processes`)*. |
 
-## Atualização dos dados (Snapshots e Cooldown)
+## Atualização dos dados (Snapshots, Cooldown e Reconciliação)
 
 Para manter o painel rápido sem sobrecarregar o banco de dados operacional durante picos de inscrição:
 
-- Os indicadores são consolidados em **snapshots analíticos** em cache.
+- Os indicadores são consolidados em **snapshots analíticos** em cache, além da limpeza sob demanda de snapshots temporários expirados (sem apagar o histórico diário consolidado).
 - Uma rotina agendada atualiza os snapshots automaticamente a cada **15 minutos**.
 - Usuários com permissão `analytics.refresh` podem acionar a atualização manual, sujeita a um **cooldown padrão de 60 segundos** entre atualizações consecutivas.
+- Quando houver defasagem momentânea entre o snapshot cacheado e os contadores transacionais recentes, o painel exibe **alerta de reconciliação** — clique em **Atualizar indicadores** para sincronizar imediatamente.
+
+### Proteção automática de privacidade (LGPD)
+
+Para evitar a reidentificação indireta de candidatos em especialidades ou subgrupos muito pequenos, o módulo aplica uma regra configurável de **tamanho mínimo de grupo** (`3` a `20` registros, padrão `5`): recortes abaixo desse limiar são suprimidos ou consolidados automaticamente nas tabelas demográficas e de desempenho.
 
 ## Exportação de painéis
 
-Com permissão `analytics.export`, você pode exportar o recorte atual em:
+Com permissão `analytics.export`, você pode exportar a aba individual ativa ou o recorte **Consolidado** em:
 
-- **PDF:** gerado em orientação paisagem com tabelas consolidadas e gráficos vetoriais (SVG) prontos para prestação de contas e reuniões de diretoria.
-- **XLSX:** planilha formatada para análise gerencial.
-- **CSV:** dados tabulares padronizados em UTF-8.
+- **PDF:** gerado em orientação paisagem com KPIs, tabelas consolidadas e gráficos vetoriais (SVG). No escopo **Consolidado**, o PDF inclui **todas as abas permitidas ao perfil** (até as 10 abas).
+- **XLSX (multiabas):** planilha formatada para análise gerencial com abas de KPIs e tabelas. No escopo **Consolidado**, consolida as **5 abas principais** permitidas ao perfil (*Visão Geral*, *Programas e Demanda*, *Instituições*, *Financeiro* e *Cotas e Isenções*); para exportar as demais abas (*Perfil dos Candidatos*, *Conversão*, *Desempenho Acadêmico*, *Eficiência Operacional* ou *Comparativo Histórico*) em XLSX, selecione a aba específica antes de exportar.
+- **CSV:** dados tabulares padronizados em UTF-8 seguindo o mesmo escopo por aba (individual ou as **5 abas principais** no *Consolidado*).
 
 ## Veja também
 

@@ -58,6 +58,20 @@ Ao clicar em **`+ Novo Processo`** (ou editar um processo existente), o sistema 
 | **8** | `8. Cronograma e Fases` | Bloco fixo de **Período Oficial de Inscrições** e gestão dinâmica das fases do certame (incluindo períodos recursais): criar, editar, **duplicar fase** como rascunho, reordenar, alterar status, consultar histórico, exportar JSON e importar JSON (`adicionar` ou `substituir`). |
 | **9** | `9. Revisar e Publicar` | Checklist estrutural automático de **10 itens**, resumo das bonificações ativas e botões **Salvar como Rascunho e Sair** e **Publicar Processo Oficial**. |
 
+## Cronograma e Fases (Etapa 8): Duplicar Fase, Exportar JSON e Importar JSON
+
+Dentro da **Etapa 8 (`8. Cronograma e Fases`)** do assistente, o sistema disponibiliza três recursos de produtividade para reutilizar estruturas de calendário entre certames:
+
+1. **Duplicar fase:** cria uma cópia imediata de uma fase específica do cronograma como **`Rascunho`** (preservando tipo, descrição, formato de período e configurações de recurso, sem alterar a fase original), permitindo ajustar rapidamente datas e abrangência de editais.
+2. **Exportar cronograma em JSON:** baixa um arquivo estruturado no formato oficial `cermam-cronograma-fases` (versão `1`, fuso `America/Manaus`) contendo todas as fases do processo, seus períodos contínuos ou datas específicas, dependências por ordem e configurações de fases recursais.
+   - Arquivo demonstrativo compatível com a implementação atual: [Baixar cronograma demonstrativo (`.json`)](../../assets/documentos-demo/cronograma-processo-2026-demo.json)
+3. **Importar cronograma em JSON:** carrega um arquivo `.json` compatível (entre **1 e 100 fases**) em transação atômica, oferecendo dois modos:
+   - **`adicionar`:** mantém as fases já cadastradas no processo e acrescenta as fases importadas ao final da ordenação.
+   - **`substituir`:** remove as fases atuais do cronograma e grava integralmente as fases do arquivo importado *(bloqueado automaticamente se alguma fase existente já possuir recursos protocolados ou vínculos operacionais que impeçam a exclusão)*.
+
+!!! warning "Importar cronograma NÃO equivale a duplicar o processo seletivo"
+    A exportação/importação em JSON transfere **exclusivamente as fases do cronograma** (Etapa 8). Editais, Programas, Cotas, Ofertas/Vagas, Regras Financeiras, Documentos Exigidos e Bonificações precisam ser configurados individualmente no novo processo seletivo.
+
 ## Regras de publicação e checklist de validação
 
 Antes de liberar a publicação oficial, o sistema executa automaticamente um checklist de 10 verificações:

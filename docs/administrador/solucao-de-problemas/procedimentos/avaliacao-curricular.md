@@ -30,6 +30,7 @@
 |---|---|---|
 | **Avaliação travada em *Modo Somente Consulta* (reserva presa)** | Na aba **Distribuição e Fila**, acionar **Forçar Desbloqueio** com justificativa. | Libera o lock/lease exclusivo imediatamente para que o avaliador atribuído (ou novo avaliador) retome a análise. |
 | **Avaliador finalizou ficha por engano ou precisa corrigir pontuação** | Acionar **Revisão Pós-Finalização** com justificativa obrigatória (o avaliador não consegue editar ficha `CONCLUIDA` sozinho). | Registra histórico imutável de revisão e reabre a pontuação controlada. |
+| **Avaliador informa que os botões `Validar e Pontuar` / `Invalidar` estão bloqueados** | Orientar o avaliador a clicar em **Visualizar** em cada comprovante ativo (inclusive novas versões após comprovação complementar) até exibir o selo **Visualizado**. Caso seja intervenção excepcional da gestão, o administrador pode atuar diretamente na ficha. | Libera o lançamento de nota somente após registro individual de visualização do arquivo atual; a administração não dispensa a regra para o avaliador. |
 | **Avaliação não atribuída ou precisa trocar de avaliador** | Utilizar o **Motor de Distribuição** ou reatribuição individual na fila. | Atualiza imediatamente a fila em **Minhas Avaliações** do novo avaliador. |
 
 ### Demonstração interativa

@@ -4,7 +4,7 @@
 
 O módulo **Pagamentos** (`/admin/pagamentos`) centraliza o acompanhamento das cobranças de taxa de inscrição integradas ao gateway **PagBank**, permitindo consultar a linha do tempo de cada transação, identificar anomalias financeiras, conciliar cobranças individuais e executar o **Motor de Compensação** em lote.
 
-> **Importante — Integridade financeira:** o sistema **não possui baixa manual** ("marcar como pago manualmente"), **não possui ação administrativa de estorno/reembolso** e **não permite sobrescrever status financeiro manualmente**. Toda alteração de status ocorre exclusivamente por retorno oficial do PagBank (webhook automático ou conciliação via API).
+> **Importante — Integridade financeira e irreversibilidade do estorno:** o sistema **não possui baixa manual** ("marcar como pago manualmente"), **não possui ação administrativa de estorno/reembolso** e **não permite sobrescrever status financeiro manualmente**. Toda alteração de status ocorre exclusivamente por retorno oficial do PagBank (webhook automático ou conciliação via API). Quando um pagamento é marcado como **`ESTORNADO`** (por reembolso integral ou parcial processado no PagBank), **nunca regride** para `PAGO`. Da mesma forma, inscrições já com status **`PAGO`** ficam bloqueadas para [Isenção Administrativa](../processos-seletivos/inscricoes.md#fluxo-isencao-administrativa).
 
 ## Como acessar
 

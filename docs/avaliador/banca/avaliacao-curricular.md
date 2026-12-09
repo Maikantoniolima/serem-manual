@@ -48,10 +48,14 @@ Para evitar que duas pessoas alterem a mesma ficha ao mesmo tempo (por exemplo, 
   </div>
 </div>
 
-## 3. Visualização protegida dos comprovantes
+## 3. Visualização protegida dos comprovantes e obrigatoriedade para pontuar {#3-visualizacao-protegida-dos-comprovantes}
 
 Em cada critério que recebeu arquivo do candidato, clique em **Visualizar** para abrir o **visualizador interno protegido**:
 
+- **Visualização obrigatória antes de pontuar:** somente o avaliador que visualizar **todos os documentos comprobatórios ativos** de um critério consegue avaliar, validar/invalidar ou atribuir pontuação àquele item.
+  - Enquanto um arquivo não tiver sido aberto por você, ele exibe o selo âmbar **Visualização obrigatória** e os botões de decisão do critério permanecem bloqueados, acompanhados do aviso com cadeado *"Visualize o(s) documento(s) comprobatório(s) acima para liberar a avaliação e pontuação deste item."*.
+  - Assim que você abre o arquivo pelo botão **Visualizar**, o selo muda para **Visualizado** (verde) e, quando todos os arquivos do critério estiverem visualizados, os botões de avaliação e pontuação são liberados.
+  - **Controle individual no servidor:** a verificação é vinculada ao **seu usuário** nos registros de auditoria de visualização. Mesmo que outro avaliador ou um administrador já tenha consultado o arquivo anteriormente, você precisa abri-lo na sua própria sessão antes de registrar a nota ou o parecer.
 - **Marca d'água dinâmica:** cada página é renderizada com marca d'água diagonal contendo a sigla institucional (`CONSULTA INTERNA`), o **seu nome de usuário** e o **protocolo da inscrição**.
 - **Restrições de segurança:** o clique com botão direito fica desabilitado e não há botão de download ou impressão dentro do visualizador. Todo acesso a anexos é gravado na auditoria.
 - **Controles de leitura:** utilize os botões **Maximizar / Restaurar**, **Tela Cheia**, zoom (**`–`**, seletor de `50%` a `200%`, **`+`** e **Ajustar**) e **Fechar**.
@@ -69,6 +73,7 @@ Na coluna esquerda (**Critérios do Edital e Comprovantes Enviados**), cada item
 
 ### Regras de pontuação e validação
 
+- **Visualização obrigatória prévia:** não é possível validar, invalidar ou atribuir pontuação a um critério antes de visualizar todos os documentos comprobatórios ativos anexados a ele (*"É obrigatório visualizar o(s) documento(s) comprobatório(s) deste item antes de avaliar ou pontuar."*).
 - **Casas decimais:** todas as notas curriculares aceitam até **2 casas decimais** (passo `0,01`, formato brasileiro `0,00`, arredondamento padrão em 2 casas).
 - **Limites:** a nota deve estar entre **`0,00`** e a **pontuação máxima do critério** definida no edital. Valores negativos ou acima do teto são rejeitados pelo servidor.
 - **Critério sem documento (`Não enviado`):** não é possível lançar nota para um critério sem comprovante anexado (`"Não há documento comprobatório enviado para este item curricular."`). Você pode, se previsto nas diretrizes do certame, clicar em **Solicitar Comprovação para este Item**.

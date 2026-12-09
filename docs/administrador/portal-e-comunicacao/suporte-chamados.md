@@ -68,9 +68,9 @@ No menu lateral esquerdo, expanda **Portal e Comunicação → Suporte (Chamados
    - O status muda automaticamente para **`AGUARDANDO_CANDIDATO`**.
    - O sistema enfileira o e-mail transacional **`SUPORTE_RESPONDIDO`** (`ALTA`) avisando o candidato.
 5. **Anexos no atendimento:** você e o candidato podem enviar anexos nos formatos **`pdf`, `jpg`, `jpeg`, `png`, `webp`** de até **2 MB** por arquivo.
-6. **Usar o Modo de Assistência a partir do chamado:**
-   - Quando for necessário orientar o candidato olhando exatamente o que ele vê na Área do Candidato, acione o **Modo de Assistência** (sessão assistida controlada por justificativa e registrada em auditoria).
-   - Consulte os cuidados e limites em [Candidatos — Modo de Assistência](../gestao-de-candidatos/candidatos.md).
+6. **Usar o Modo de Assistência a partir do chamado (diferença entre os dois contextos):**
+   - Ao acionar **Iniciar Assistência** dentro do chamado (`suporte.assist`), o sistema registra uma **sessão assistida vinculada àquele protocolo** (`suporte.assistencia_iniciar`, `suporte.assistencia_visualizada`, `suporte.assistencia_encerrar` na Auditoria), mantendo o atendente **na própria interface administrativa do chamado** — o sistema não alterna para a visualização da Área do Candidato nem faz login na conta dele.
+   - Para **editar dados cadastrais** sob rastreio de atendimento ou disparar **Recuperar Senha**, abra a ficha do candidato pelo link lateral e ative o **Modo de Assistência** na Ficha do Candidato (permissão `candidatos.assist`), que ativa o banner âmbar global e grava `em_modo_assistencia = true` nas alterações cadastrais. Consulte os dois contextos e limites em [Candidatos — Modo de Assistência](../gestao-de-candidatos/candidatos.md#modo-de-assistencia-ao-candidato).
 7. **Encerramento e Reabertura:**
    - Concluído o atendimento, altere o status para **`RESOLVIDO`** ou **`ENCERRADO`**.
    - **Regra de reabertura:** se um chamado `RESOLVIDO` ou `ENCERRADO` precisar voltar à fila, a transição exige passar pelo status **`REABERTO`** para preservar a rastreabilidade.

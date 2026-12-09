@@ -25,20 +25,36 @@ No menu lateral esquerdo, expanda **Relatórios → Resultados e Classificação
 
 ## Como utilizar
 
-1. Selecione o **Processo Seletivo** e o **Edital** desejados (a seleção do edital é fundamental porque cada edital possui sua própria estrutura de critérios curriculares).
-2. Opcionalmente, filtre por **Programa / Residência**, **Instituição**, **Cota** ou **Situação**.
-3. Escolha quais **colunas opcionais** deseja incluir na tabela (ex.: protocolo, instituição, modalidade de cota, status da avaliação curricular, observações).
-4. A tabela é montada dinamicamente com uma coluna para cada critério curricular configurado no edital (`ITEM-01`, `ITEM-02`, ...), facilitando a conferência item a item.
+1. Selecione o **Processo Seletivo** e, se desejar, filtre por **Edital**, **Programa / Residência**, **Avaliador** ou **Situação (`Avaliadas` / `Pendentes`)**.
+2. Utilize os **4 modelos rápidos (presets)** no topo da barra de filtros para alternar a visão em um clique:
+   - **`Avaliadas`:** exibe apenas inscrições com avaliação curricular concluída.
+   - **`Pendentes`:** exibe inscrições ainda aguardando conclusão pela banca.
+   - **`Por programa`:** destaca as colunas de identificação e programa/instituições.
+   - **`Completo`:** habilita todas as colunas opcionais disponíveis na tabela.
+3. Clique em **`Colunas (...)`** para abrir o modal **Personalizar Colunas** e marcar/desmarcar colunas opcionais (`Processo`, `Edital`, `Programa`, `Instituições`, `Avaliador`, `Avaliado`, `Última avaliação`). As colunas de critérios curriculares (`1.1`, `2.1`, `2.2`, ...) e o `Total` são gerados automaticamente conforme o barema de cada edital.
+4. A listagem agrupa os resultados **por edital**, com paginação independente (`15`, `25`, `50` ou `100` registros por página).
+
+### Leitura semântica das células
+
+| Valor na célula | Significado real no sistema |
+|---|---|
+| **`3,00`** (valor numérico) | Critério submetido pelo candidato e pontuado pela banca. |
+| **`0,00`** | Critério avaliado pela banca com pontuação efetiva igual a **zero** (ex.: documento não atendeu ao edital). |
+| **`—`** (travessão) | Critério **não submetido** pelo candidato na ficha curricular. |
+| **`Pendente`** | Avaliação curricular ainda **não concluída** para aquela inscrição. |
 
 ## Privacidade (CPF)
 
-- Assim como na Central de Relatórios, o **CPF** é exibido **mascarado** por padrão.
+- Assim como na Central de Relatórios, o **CPF** é exibido **mascarado** por padrão (`***.456.789-**`).
 - Somente perfis com permissão sensível de visualização de CPF completo podem alternar para a exibição integral.
 
 ## Exportação
 
+- **Excel (`.xlsx` multiabas):** recomendado para editais com muitos critérios ou múltiplos programas, gerando abas organizadas por edital prontas para conferência em planilha.
+  - Arquivo demonstrativo: [Baixar planilha demonstrativa (`.xlsx`)](../../assets/documentos-demo/resultados-por-item-2026-demo.xlsx)
 - **PDF (paisagem):** indicado para conferência impressa ou anexação em atas de banca quando a quantidade de critérios cabe em formato horizontal.
-- **XLSX (multiabas):** recomendado para editais com muitos critérios ou múltiplos programas, gerando abas organizadas prontas para conferência em planilha.
+  - Arquivo demonstrativo: [Abrir relatório demonstrativo (`.pdf`)](../../assets/documentos-demo/resultados-por-item-2026-demo.pdf)
+- **Teto operacional de exportação:** a exportação detalhada por critério suporta até **2.500 inscrições por edital**; em certames maiores, aplique filtros por **Programa**, **Instituição** ou **Situação** antes de exportar (diferente da [Central de Relatórios](central-de-relatorios.md), cujo teto geral é de `500` linhas para PDF e `15.000` para CSV/XLSX).
 
 ## Quando usar cada módulo de resultado?
 

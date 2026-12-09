@@ -335,7 +335,8 @@
     </div>
 
     <!-- Busca de Perguntas Frequentes -->
-    <form class="flex flex-wrap gap-3 items-end mb-7" method="GET">
+    <div id="portal-ajuda-faq-root">
+    <form id="portal-ajuda-filtro-form" class="flex flex-wrap gap-3 items-end mb-7" method="GET" action="#demo/ajuda">
         <div class="flex-1 min-w-[220px]">
             <label class="block text-sm font-semibold text-on-surface mb-1.5" for="q">Pergunta ou resposta</label>
             <input
@@ -343,11 +344,26 @@
                 id="q"
                 name="q"
                 maxlength="150"
+                placeholder="Ex.: boleto, isenção, PDF, recurso, senha..."
                 value=""
             >
         </div>
 
-        
+        <div class="w-full sm:w-56">
+            <label class="block text-sm font-semibold text-on-surface mb-1.5" for="categoria">Categoria</label>
+            <select
+                id="categoria"
+                name="categoria"
+                class="w-full rounded-xl border border-outline-variant bg-white px-3.5 py-2.5 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-institutional-dark/20 focus:border-institutional-dark transition-all"
+            >
+                <option value="">Todas as categorias</option>
+                <option value="Inscrição e Cadastro">Inscrição e Cadastro</option>
+                <option value="Pagamentos e Isenção">Pagamentos e Isenção</option>
+                <option value="Documentos e Avaliação">Documentos e Avaliação</option>
+                <option value="Recursos e Resultados">Recursos e Resultados</option>
+            </select>
+        </div>
+
         <div class="flex items-center gap-3">
             <button
                 class="bg-institutional-dark hover:bg-primary text-on-primary font-semibold text-sm rounded-xl px-5 py-2.5 shadow-2xs transition-colors cursor-pointer"
@@ -355,17 +371,177 @@
             >
                 Buscar
             </button>
-                    </div>
+            <button
+                id="portal-ajuda-limpar"
+                type="button"
+                class="hidden rounded-xl border border-outline-variant bg-white px-4 py-2.5 text-sm font-semibold text-on-surface-variant hover:text-on-surface hover:bg-slate-50 transition-colors cursor-pointer"
+            >
+                Limpar
+            </button>
+        </div>
     </form>
 
     <!-- Lista de Perguntas Frequentes -->
-    <div class="space-y-3">
-                    <div class="rounded-2xl border border-outline-variant/70 bg-white px-6 py-8 text-center">
-                <p class="text-sm text-on-surface-variant">Nenhuma pergunta encontrada.</p>
+    <div id="portal-ajuda-lista" class="space-y-3">
+        <details data-faq-item data-categoria="Inscrição e Cadastro" class="group rounded-2xl border border-outline-variant/75 bg-white shadow-2xs transition-all open:border-institutional-dark/40 open:shadow-sm" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4">
+                <div class="min-w-0">
+                    <span class="inline-flex items-center rounded-full bg-slate-100 text-institutional-dark text-[11px] font-bold px-2.5 py-0.5 mb-1.5">Inscrição e Cadastro</span>
+                    <h3 class="text-sm sm:text-base font-bold text-on-surface group-open:text-institutional-dark">Como faço para acompanhar o andamento da minha inscrição?</h3>
+                </div>
+                <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-institutional-dark flex items-center justify-center text-base font-bold transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div class="px-5 pb-5 pt-1 text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/40">
+                <p>Acesse a <a href="#demo/login" class="font-semibold text-institutional-dark underline">Área do Candidato</a> com seu CPF e senha e clique em <strong>Minhas Inscrições</strong>. Lá você visualiza o protocolo (ex.: <code>INS-2026-DEMO01</code>), a situação financeira, a conferência documental e o status de homologação.</p>
             </div>
-            </div>
+        </details>
 
-    <div class="mt-6"></div>
+        <details data-faq-item data-categoria="Inscrição e Cadastro" class="group rounded-2xl border border-outline-variant/75 bg-white shadow-2xs transition-all open:border-institutional-dark/40 open:shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4">
+                <div class="min-w-0">
+                    <span class="inline-flex items-center rounded-full bg-slate-100 text-institutional-dark text-[11px] font-bold px-2.5 py-0.5 mb-1.5">Inscrição e Cadastro</span>
+                    <h3 class="text-sm sm:text-base font-bold text-on-surface group-open:text-institutional-dark">Posso alterar meu programa, instituição ou cota após finalizar a inscrição?</h3>
+                </div>
+                <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-institutional-dark flex items-center justify-center text-base font-bold transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div class="px-5 pb-5 pt-1 text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/40">
+                <p>Após a finalização, as escolhas ficam bloqueadas para preservar a integridade do certame. Caso haja erro justificável ou retirada de oferta, abra um chamado em <a href="#demo/candidato/suporte" class="font-semibold text-institutional-dark underline">Falar com o suporte</a>. Se aprovado pela coordenação, a administração liberará uma janela temporária para que <strong>você mesmo</strong> realize a nova escolha na Área do Candidato.</p>
+            </div>
+        </details>
+
+        <details data-faq-item data-categoria="Pagamentos e Isenção" class="group rounded-2xl border border-outline-variant/75 bg-white shadow-2xs transition-all open:border-institutional-dark/40 open:shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4">
+                <div class="min-w-0">
+                    <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 mb-1.5">Pagamentos e Isenção</span>
+                    <h3 class="text-sm sm:text-base font-bold text-on-surface group-open:text-institutional-dark">Paguei o boleto ou PIX, mas o status ainda aparece como Pendente. O que fazer?</h3>
+                </div>
+                <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-institutional-dark flex items-center justify-center text-base font-bold transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div class="px-5 pb-5 pt-1 text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/40">
+                <p>Pagamentos via <strong>PIX</strong> costumam ser confirmados em poucos minutos. Para <strong>boleto bancário</strong>, aguarde o prazo de compensação da rede bancária (1 a 3 dias úteis). Se o prazo já tiver passado, abra um chamado no suporte anexando o comprovante de pagamento.</p>
+            </div>
+        </details>
+
+        <details data-faq-item data-categoria="Pagamentos e Isenção" class="group rounded-2xl border border-outline-variant/75 bg-white shadow-2xs transition-all open:border-institutional-dark/40 open:shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4">
+                <div class="min-w-0">
+                    <span class="inline-flex items-center rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 mb-1.5">Pagamentos e Isenção</span>
+                    <h3 class="text-sm sm:text-base font-bold text-on-surface group-open:text-institutional-dark">Como funciona o pedido de isenção da taxa de inscrição?</h3>
+                </div>
+                <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-institutional-dark flex items-center justify-center text-base font-bold transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div class="px-5 pb-5 pt-1 text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/40">
+                <p>A solicitação deve ser feita dentro do prazo do cronograma do edital, selecionando a hipótese prevista (ex.: CadÚnico/NIS ou Doador de Medula) e enviando os comprovantes exigidos em PDF. Enquanto a análise estiver em aberto, não efetue o pagamento da taxa.</p>
+            </div>
+        </details>
+
+        <details data-faq-item data-categoria="Documentos e Avaliação" class="group rounded-2xl border border-outline-variant/75 bg-white shadow-2xs transition-all open:border-institutional-dark/40 open:shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4">
+                <div class="min-w-0">
+                    <span class="inline-flex items-center rounded-full bg-sky-50 text-sky-800 text-[11px] font-bold px-2.5 py-0.5 mb-1.5">Documentos e Avaliação</span>
+                    <h3 class="text-sm sm:text-base font-bold text-on-surface group-open:text-institutional-dark">Recebi uma solicitação de reenvio de documento. Onde envio a nova versão?</h3>
+                </div>
+                <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-institutional-dark flex items-center justify-center text-base font-bold transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div class="px-5 pb-5 pt-1 text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/40">
+                <p>Acesse a <strong>Central de Pendências</strong> na Área do Candidato ou abra os detalhes da sua inscrição. Clique no item sinalizado com <em>Reenvio Solicitado</em>, leia o motivo informado pela equipe administrativa e envie o arquivo legível em formato PDF ou imagem aceita pelo edital.</p>
+            </div>
+        </details>
+
+        <details data-faq-item data-categoria="Documentos e Avaliação" class="group rounded-2xl border border-outline-variant/75 bg-white shadow-2xs transition-all open:border-institutional-dark/40 open:shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4">
+                <div class="min-w-0">
+                    <span class="inline-flex items-center rounded-full bg-sky-50 text-sky-800 text-[11px] font-bold px-2.5 py-0.5 mb-1.5">Documentos e Avaliação</span>
+                    <h3 class="text-sm sm:text-base font-bold text-on-surface group-open:text-institutional-dark">Quais arquivos posso enviar na etapa de Avaliação Curricular?</h3>
+                </div>
+                <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-institutional-dark flex items-center justify-center text-base font-bold transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div class="px-5 pb-5 pt-1 text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/40">
+                <p>Os comprovantes devem estar em <strong>PDF legível</strong>, respeitando o limite de tamanho definido no edital e vinculados exatamente ao critério correspondente do barema. Após revisar todos os itens, clique em <strong>Finalizar envio curricular</strong> dentro do prazo oficial.</p>
+            </div>
+        </details>
+
+        <details data-faq-item data-categoria="Recursos e Resultados" class="group rounded-2xl border border-outline-variant/75 bg-white shadow-2xs transition-all open:border-institutional-dark/40 open:shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4">
+                <div class="min-w-0">
+                    <span class="inline-flex items-center rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 mb-1.5">Recursos e Resultados</span>
+                    <h3 class="text-sm sm:text-base font-bold text-on-surface group-open:text-institutional-dark">Onde consulto editais, retificações e listas oficiais de resultados?</h3>
+                </div>
+                <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-institutional-dark flex items-center justify-center text-base font-bold transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div class="px-5 pb-5 pt-1 text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/40">
+                <p>Todas as publicações oficiais ficam disponíveis em <a href="#demo/publicacoes" class="font-semibold text-institutional-dark underline">Publicações Oficiais</a> no Portal Público e também dentro da página de cada processo seletivo, sempre com histórico de versões em PDF preservado.</p>
+            </div>
+        </details>
+
+        <details data-faq-item data-categoria="Recursos e Resultados" class="group rounded-2xl border border-outline-variant/75 bg-white shadow-2xs transition-all open:border-institutional-dark/40 open:shadow-sm">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4">
+                <div class="min-w-0">
+                    <span class="inline-flex items-center rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 mb-1.5">Recursos e Resultados</span>
+                    <h3 class="text-sm sm:text-base font-bold text-on-surface group-open:text-institutional-dark">Como protocolar um recurso administrativo contra uma etapa?</h3>
+                </div>
+                <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-100 text-institutional-dark flex items-center justify-center text-base font-bold transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div class="px-5 pb-5 pt-1 text-sm text-on-surface-variant leading-relaxed border-t border-outline-variant/40">
+                <p>Durante a janela recursal prevista no cronograma, acesse a Área do Candidato em <strong>Recursos</strong>, selecione a etapa contestada, redija a fundamentação e anexe documentos comprobatórios quando permitido. O parecer e a decisão ficam disponíveis na mesma tela após a publicação oficial.</p>
+            </div>
+        </details>
+
+        <div id="portal-ajuda-vazio" class="hidden rounded-2xl border border-outline-variant/70 bg-white px-6 py-8 text-center">
+            <p class="text-sm text-on-surface-variant">Nenhuma pergunta encontrada para os filtros aplicados.</p>
+        </div>
+    </div>
+
+    <div class="mt-6 flex items-center justify-between text-xs text-on-surface-variant">
+        <span id="portal-ajuda-contador">Exibindo 8 de 8 perguntas frequentes</span>
+        <span>Atendimento institucional: <a href="#demo/candidato/suporte" class="font-semibold text-institutional-dark underline">Abrir chamado de suporte</a></span>
+    </div>
+    </div>
+    <script>
+      (function () {
+        var form = document.getElementById('portal-ajuda-filtro-form');
+        var inputQ = document.getElementById('q');
+        var selCat = document.getElementById('categoria');
+        var btnLimpar = document.getElementById('portal-ajuda-limpar');
+        var vazio = document.getElementById('portal-ajuda-vazio');
+        var contador = document.getElementById('portal-ajuda-contador');
+        var items = Array.prototype.slice.call(document.querySelectorAll('[data-faq-item]'));
+        if (!form || !items.length) return;
+
+        function filtrar() {
+          var termo = (inputQ.value || '').trim().toLowerCase();
+          var cat = (selCat.value || '').trim();
+          var visiveis = 0;
+          items.forEach(function (el) {
+            var itemCat = el.getAttribute('data-categoria') || '';
+            var texto = (el.textContent || '').toLowerCase();
+            var matchCat = !cat || itemCat === cat;
+            var matchTermo = !termo || texto.indexOf(termo) !== -1;
+            var ok = matchCat && matchTermo;
+            el.classList.toggle('hidden', !ok);
+            if (ok) visiveis++;
+          });
+          if (vazio) vazio.classList.toggle('hidden', visiveis > 0);
+          if (btnLimpar) btnLimpar.classList.toggle('hidden', !(termo || cat));
+          if (contador) contador.textContent = 'Exibindo ' + visiveis + ' de ' + items.length + ' perguntas frequentes';
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          filtrar();
+        }, true);
+        if (selCat) selCat.addEventListener('change', filtrar);
+        if (inputQ) inputQ.addEventListener('input', filtrar);
+        if (btnLimpar) {
+          btnLimpar.addEventListener('click', function () {
+            inputQ.value = '';
+            selCat.value = '';
+            filtrar();
+          });
+        }
+      })();
+    </script>
 </section>
 </main>
 

@@ -79,29 +79,37 @@ A aba de fila organiza os envios em **3 sub-abas**:
 > - Status **`ACEITO`** significa que o provedor de e-mail aceitou a mensagem para entrega — **não garante** que ela chegou à caixa de entrada (pode ser filtrada por spam ou bloqueada pelo servidor do destinatário).
 > - Indicadores de **abertura** dependem do carregamento de imagens no cliente de e-mail e **não garantem leitura humana efetiva** (nem a ausência de abertura prova que o e-mail não foi lido).
 
-## 4. Matriz de eventos de comunicação (Transacionais)
+## 4. Matriz de eventos de comunicação: o que gera e-mail automático × o que não gera
 
-O sistema suporta **24 eventos transacionais** mapeados a templates. A tabela abaixo resume os principais eventos operacionais, seus gatilhos e prioridades na fila:
+O sistema possui **24 eventos transacionais** mapeados no catálogo de templates (além de comunicados específicos de reescolha, distribuição de carga para avaliadores e códigos 2FA). A tabela abaixo mostra exatamente **o que gera disparo automático de e-mail** e quem o aciona:
 
 | Evento / Fluxo | Gatilho no sistema | Prioridade | Quem dispara |
 |---|---|---|---|
 | **Código de verificação de e-mail (6 dígitos)** | Cadastro inicial de candidato (quando ativo em Segurança) | `CRITICA` (Reserva Prioritária) | Automático |
-| **Código 2FA administrativo** | Login de administrador com 2FA ativo | `CRITICA` (Reserva Prioritária) | Automático |
-| **Link de recuperação de senha** | Solicitação do usuário ou botão na ficha do candidato | `CRITICA` (Reserva Prioritária) | Automático / Admin |
-| **Confirmação de inscrição enviada** | Finalização da inscrição pelo candidato | `ALTA` | Automático |
+| **Código 2FA administrativo** | Login de administrador/avaliador com 2FA ativo | `CRITICA` (Reserva Prioritária) | Automático |
+| **Link de recuperação de senha** | Solicitação do usuário ou botão **Recuperar Senha** na ficha do candidato | `CRITICA` (Reserva Prioritária) | Automático / Admin |
+| **Confirmação de inscrição (`INSCRICAO_INICIADA` / `FINALIZADA`)** | Abertura ou finalização da inscrição pelo candidato | `ALTA` | Automático |
 | **`PAGAMENTO_CONFIRMADO`** | Liquidação da cobrança para `PAGO` (webhook ou conciliação) | `ALTA` | Automático |
-| **Isenção deferida / indeferida** | Decisão administrativa na ficha da inscrição | `ALTA` | Admin |
-| **Pendência documental / Reenvio solicitado** | Recusa ou solicitação de reenvio de documento pelo admin | `ALTA` | Admin |
-| **Homologação / Indeferimento da inscrição** | Decisão de homologação na ficha da inscrição | `ALTA` | Admin |
-| **Retirada de oferta / Reescolha de vaga** | Retirada segura de oferta ou liberação excepcional de reescolha | `ALTA` | Admin |
-| **Solicitação de comprovação curricular** | Solicitação documental na Avaliação Curricular | `ALTA` | Admin / Banca |
-| **Protocolo de recurso recebido** | Envio de recurso pelo candidato | `NORMAL` | Automático |
-| **Resultado de recurso publicado** | Publicação individual ou em lote do julgamento de recurso | `ALTA` | Admin |
-| **Convocação de heteroidentificação / banca** | Registro de convocação no módulo de Recursos | `ALTA` | Admin |
+| **Pendência documental / Reenvio solicitado (`DOCUMENTO_PENDENTE` / `REENVIO_SOLICITADO`)** | Solicitação de reenvio de documento pelo admin ou isenção administrativa com solicitação documental | `ALTA` | Admin |
+| **Bonificação (`BONIFICACAO_CONCEDIDA_ADMIN` / `DEFERIDA` / `INDEFERIDA` / `REENVIO_SOLICITADO`)** | Atribuição administrativa (quando marcada opção de envio) ou análise da solicitação de bonificação | `ALTA` | Admin |
+| **Retirada de oferta / Reescolha de vaga (`REESCOLHA_LIBERADA`)** | Liberação individual de alteração de escolhas ou liberação em lote (opcional no lote) | `ALTA` | Admin |
+| **Solicitação de comprovação curricular** | Solicitação documental na Avaliação Curricular (`AVALIACAO_CURRICULAR_COMPROVACAO_SOLICITADA`) | `ALTA` | Admin / Banca |
+| **Carga atribuída ao avaliador (`AvaliadorCargaDistribuidaMail`)** | Execução do Motor de Distribuição na Avaliação Curricular | `NORMAL` | Admin |
+| **Protocolo, decisão publicada e convocação de recurso (`RECURSO_*`)** | Envio pelo candidato, publicação individual/lote de decisão ou convocação | `NORMAL` / `ALTA` | Automático / Admin |
 | **`SUPORTE_RESPONDIDO`** | Resposta pública enviada ao candidato em um chamado | `ALTA` | Admin |
 | **Campanhas `OPERACIONAL` / `INFORMATIVA`** | Disparo programado ou manual em E-mails e Campanhas | `NORMAL` / `BAIXA` | Admin |
 
-> **Módulos que NÃO disparam e-mail automático:** o lançamento de notas na [Prova Teórica](../etapas-de-selecao/prova-teorica.md) e o cálculo interno da [Apuração de Resultados](../etapas-de-selecao/apuracao-de-resultados.md) não enviam e-mails automáticos; quando desejar avisar os candidatos sobre uma publicação de resultado, utilize uma campanha `OPERACIONAL` ou `INFORMATIVA`.
+### Operações administrativas que NÃO geram e-mail automático hoje
+
+Para evitar expectativas incorretas no atendimento, **estas operações atualizam apenas o Painel / Área do Candidato / Portal Público e NÃO disparam e-mail automático** na versão atual do sistema:
+
+- **Homologação, Indeferimento, Pendência de homologação ou Reavaliação de inscrição** (`Homologar`, `Indeferir`, `Registrar Pendência` e `Reavaliar` na Aba 5 de Inscrições).
+- **Decisão de solicitação de isenção pelo candidato** (`Deferir Isenção` / `Indeferir Isenção`) e **Isenção administrativa sem solicitação de comprovantes** (`Isentar Inscrição` quando nenhum documento é solicitado).
+- **Aprovação simples de documento** (`APROVADO`) e **Recusa definitiva sem pedido de reenvio** (`RECUSADO`).
+- **Importação ou publicação de notas/cartões da Prova Teórica**, **Fechamento da Apuração de Resultados** e **Publicação de atos em Publicações Oficiais**.
+- **Alteração de status da conta** (`Bloquear` / `Inativar` / `Reativar` na ficha do candidato).
+
+Quando a coordenação desejar avisar os candidatos sobre qualquer um desses marcos (como abertura de resultados ou prazo de homologação), utilize uma **Campanha (`OPERACIONAL` ou `INFORMATIVA`)** neste módulo ou publique aviso em [Gestão do Portal](gestao-do-portal.md).
 
 ## Veja também
 

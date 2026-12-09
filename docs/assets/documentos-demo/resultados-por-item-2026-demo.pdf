@@ -1,0 +1,35 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+5 0 obj << /Length 1219 >> stream
+BT
+/F1 10 Tf
+36 555 Td
+16 TL
+(AREMAN - RESULTADOS E CLASSIFICACAO POR ITEM \(ARQUIVO DEMONSTRATIVO\)) Tj
+T* (Processo: PSU-DEMO-2026 | Edital 01/2026 - Acesso Direto \(Exemplo\) | Dados Ficticios) Tj
+T* (----------------------------------------------------------------------------------------------------) Tj
+T* (Candidato \(Protocolo\)                  | CPF            | Programa       | 1.1  | 2.1  | 2.2  | 2.3  | Total) Tj
+T* (----------------------------------------------------------------------------------------------------) Tj
+T* (Ana Clara Demo \(INS-2026-DEMO01\)       | ***.456.789-** | Clinica Medica | 3,00 | 2,50 | 1,50 | 1,20 | 8,20) Tj
+T* (Bruno Mendes Exemplo \(INS-2026-DEMO02\) | ***.111.111-** | Cirurgia Geral | 2,50 | 0,00 | 1,00 |  -   | 3,50) Tj
+T* (Carla Souza Ficticia \(INS-2026-DEMO03\) | ***.000.000-** | Pediatria      | Pend | Pend | Pend | Pend | Pend) Tj
+T* (----------------------------------------------------------------------------------------------------) Tj
+T* (Legenda: \( - \) nao submetido | \(0,00\) avaliado com nota zero | \(Pend\) avaliacao em andamento.) Tj
+T* (Resumo: 3 habilitadas | 2 avaliadas | 1 pendente | 4 itens curriculares | Teto de exportacao: 2.500.) Tj
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1580
+%%EOF

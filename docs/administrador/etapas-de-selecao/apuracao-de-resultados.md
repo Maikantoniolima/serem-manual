@@ -68,27 +68,37 @@ Ao clicar em **Nova Apuração** (ou **Editar** em uma apuração aberta), o sis
 3. Marque os **Editais** que entrarão no cálculo e, para cada edital com etapa curricular, vincule a **Fonte da Avaliação Curricular** correspondente.
 
 ### Etapa 2 — Regras de Cálculo e Simulador em Tempo Real
-Esta etapa define exatamente como a nota final será calculada. Você pode configurar campo a campo ou usar o botão **Aplicar modelo de cálculo** (*Residência Médica — Edital 001/2027*), que preenche automaticamente pesos 90%/10%, escala 0 a 10, teto 10,00, ausência curricular após o prazo e os 6 critérios de desempate (sempre revisáveis antes de salvar):
+Esta etapa define exatamente como a nota final será calculada. Você pode configurar campo a campo ou usar o botão **Aplicar modelo de cálculo** (*Residência Médica — Edital 001/2027*), que preenche automaticamente pesos 90%/10%, escala 0 a 10, cálculo sem arredondamento com exibição em 2 casas, teto fixo 10,00, ausência curricular após o prazo, configuração marcada como provisória e os 6 critérios de desempate (sempre preservando *Precisão de classificação*, *Tratamento de excedentes na exibição* e *Data de referência de 60+ anos* sem definição arbitrária):
 
 | Configuração na tela | Opções disponíveis e efeito prático |
 |---|---|
-| **Pesos das etapas** | Percentual da Prova Teórica (ex.: `90%`) e da Avaliação Curricular (ex.: `10%`). |
-| **Normalização de escalas** | **Sem normalização (mesma escala)** · **Proporcional para 0 a 10** · **Proporcional para 0 a 100**. Converte escalas diferentes (ex.: teórica de 0 a 100 e curricular de 0 a 10) para uma base comum antes de aplicar os pesos. |
-| **Momento do arredondamento** | **Apenas na nota final** · **Por etapa** · **Sem arredondamento** (mantém precisão interna total de 8 casas decimais). |
-| **Modo de arredondamento** | **Arredondamento padrão** (arredonda metade para cima) · **Truncamento (descarta excedentes)**. |
-| **Casas decimais** | Precisão usada na classificação (`0` a `6` casas, padrão `2`) e casas exibidas nas tabelas e exportações (`0` a `4` casas, padrão `2`). |
-| **Política de teto (bonificações)** | **Limitar à escala máxima** (trava no máximo da escala) · **Teto fixo informado** (ex.: `10,00`) · **Permite ultrapassar escala com bônus** · **Não definido (pendente de edital)** *(esta última impede o fechamento definitivo)*. |
-| **Política de ausência curricular** | **Bloquear como pendência (padrão seguro)** · **Nota zero por ausência após o prazo — sem eliminação** (somente após fim da janela curricular, sem documentos enviados e sem solicitação aberta) · **Usar nota consolidada quando concluída** · **Eliminar candidato sem envio curricular**. |
-| **Critérios de desempate** | Reordenáveis em prioridade: (1) Idade igual ou superior a 60 anos, (2) Maior nota na Prova Teórica, (3) Maior nota por área de conhecimento, (4) Maior nota na Avaliação Curricular, (5) Maior idade, (6) Sorteio público (manual). |
-| **Simulador de cálculo** | Permite digitar uma nota teórica, uma nota curricular e um percentual de bonificação para testar o resultado na hora antes de salvar a apuração. |
+| **Pesos das etapas** | Percentual da Prova Teórica (ex.: `90%`) e da Avaliação Curricular (ex.: `10%`). Com a exigência padrão ativa, a soma deve totalizar exatamente **100%** para avançar da Etapa 2 e processar. |
+| **Normalização de escalas** | **Sem normalização (mesma escala)** · **Proporcional para 0 a 10** · **Proporcional para 0 a 100**. Converte escalas diferentes (ex.: teórica de 0 a 100 e curricular de 0 a 10) para uma base comum antes de aplicar os pesos. Escalas divergentes com `Sem normalização` bloqueiam o processamento. |
+| **Momento do arredondamento** | **Apenas na nota final** · **Por etapa** (arredonda a parcela ponderada e a bonificação de cada fase) · **Sem arredondamento** (mantém precisão interna total de 8 casas decimais durante o cálculo e trunca a nota de classificação em 4 casas). |
+| **Modo de arredondamento** | **Arredondamento padrão** (metade para cima: `≥ 5` sobe) · **Truncamento (descarta excedentes)**. |
+| **Os 3 parâmetros de casas decimais e exibição** | **(1) Casas decimais intermediárias** (`0` a `4`, padrão `2` — só produz efeito quando o momento é *Por etapa*); **(2) Precisão da nota de classificação** (`0` a `6`, padrão `2` — define quantas casas ordenam o ranking e identificam empates); **(3) Casas decimais de exibição** (`0` a `4`, padrão `2`) combinada com **Tratamento das casas excedentes na exibição** (*Arredondamento padrão* ou *Truncamento*, padrão truncamento quando *Sem arredondamento*), que formata exclusivamente a exibição e exportações sem alterar a nota de classificação. |
+| **Bonificações e travas entre fases** | Somente bonificações **Deferidas** entram no cálculo. Quando múltiplas bonificações concorrem na mesma inscrição, aplica-se a de maior percentual entre as não acumuláveis somada às acumuláveis. Para bonificações **não acumuláveis**, há **trava entre fases**: se já incidiu sobre etapa anterior, não volta a incidir sobre `Nota final`. O parâmetro individual **limitar à nota máxima da etapa** trava o total da fase ao peso máximo daquela etapa. |
+| **Política de teto da nota final** | **Limitar à escala máxima** · **Teto fixo informado** (ex.: `10,00`) · **Permite ultrapassar escala com bônus** · **Não definido (pendente de edital)** *(impede o fechamento definitivo)*. Atua sobre a soma final após bonificações e registra o corte aplicado na memória de cálculo. |
+| **Política de ausência curricular** | **Bloquear como pendência (padrão seguro)** · **Nota zero por ausência após o prazo — sem eliminação** (somente após o fim da janela curricular, sem documentos curriculares enviados e sem solicitação aberta) · **Usar nota consolidada quando concluída** · **Eliminar candidato sem envio curricular**. Envio parcial ou janela aberta **nunca** caracterizam ausência. |
+| **Critérios de desempate** | Reordenáveis em prioridade: (1) **Idade igual ou superior a 60 anos**, (2) **Maior nota na Prova Teórica**, (3) **Maior nota por área de conhecimento**, (4) **Maior nota na Avaliação Curricular**, (5) **Maior idade**, (6) **Sorteio público (resolução manual pela comissão)**. Veja regras e limitações atuais na [Seção 5](#5-aba-classificacao-e-desempates). |
+| **Confirmações normativas** | As caixas *Arredondamento confirmado pelo edital*, *Critérios de desempate confirmados* e *Manter como configuração provisória* não impedem simular, processar nem o fechamento **Preliminar**, mas são obrigatórias para liberar o **Fechamento Definitivo**. |
+| **Simulador de cálculo** | Permite digitar uma nota teórica, uma nota curricular, um percentual e a forma de bonificação (`Por etapa` ou `Nota final`) para testar na hora o cálculo exato antes de salvar a apuração. |
 
-### Etapa 3 — Diagnóstico de Pré-Validação
-Antes de concluir, o sistema analisa automaticamente todas as inscrições elegíveis e classifica os achados em dois grupos:
-- **Inconsistências impeditivas:** bloqueiam o fechamento (ex.: candidato sem nota teórica lançada, avaliação curricular não concluída na política padrão, regra obrigatória ainda marcada como não definida).
-- **Alertas informativos / períodos recursais:** sinalizam prazos recursais ainda abertos ou regras provisórias (permitem fechamento **Preliminar**, mas bloqueiam o fechamento **Definitivo**).
+### Etapa 3 — Diagnóstico de Pré-Validação (7 grupos em tempo real)
+Antes de concluir, o sistema consulta as bases reais de origem e apresenta **6 cartões-resumo** (*Elegíveis*, *Prova Teórica*, *Currículo*, *Bonificações*, *Recursos / Efeitos*, *Regras Pendentes*), a classificação em **5 categorias** (*Validado*, *Aguardando conclusão*, *Requer avaliação*, *Inconsistente*, *Informativo*) e **7 grupos expansíveis**:
+
+1. **Processo e Elegibilidade** (inscrições homologadas aptas nos editais selecionados);
+2. **Prova Teórica** (notas publicadas, aprovados, reprovados e pendências);
+3. **Avaliação Curricular** (fichas concluídas, solicitações em andamento e política de ausência);
+4. **Compatibilidade das Notas e Escalas** (pesos totalizando 100% e normalização compatível);
+5. **Bonificações** (deferidas, pendentes e indeferidas);
+6. **Recursos** (recursos em tramitação, efeitos pendentes de aplicação e períodos recursais abertos com atalhos diretos);
+7. **Regras Acadêmicas** (arredondamento, teto, desempates e confirmações exigidas pelo edital).
+
+Ao final, o bloco **Resumo da Aptidão Operacional** separa claramente o que bloqueia apenas o fechamento oficial (como recursos abertos ou regras provisórias) do que libera ou bloqueia o **processamento provisório**, o **fechamento preliminar** e o **fechamento definitivo**.
 
 ### Etapa 4 — Revisão e Salvar
-Apresenta o resumo completo das fontes, regras e alertas com botões para retornar a qualquer etapa anterior e escolher a ação final: **Salvar Rascunho**, **Salvar Apuração** ou **Salvar e Processar Apuração**.
+Apresenta o resumo completo das fontes, regras e alertas com botões para retornar a qualquer etapa anterior e escolher a ação final: **Salvar Rascunho**, **Salvar Apuração** ou **Salvar e Processar Apuração** (quando a opção *Processar imediatamente após salvar* está marcada).
 
 ---
 
@@ -137,9 +147,16 @@ Considere o mesmo cenário demonstrativo usado nas telas desta página (**Pesos:
 
 ---
 
-## 4. Aba Notas Consolidadas e Memória de Cálculo
+## 4. Aba Notas Consolidadas, Personalização de Colunas e Memória de Cálculo {#4-aba-notas-consolidadas-e-memoria-de-calculo}
 
-A aba **Notas Consolidadas** exibe a grade completa por inscrição com busca, filtros, ordenação por coluna, situação da bonificação, indicação de teto aplicado e o botão **Memória de Cálculo** em cada linha.
+A aba **Notas Consolidadas** carrega no seletor superior até as **100 apurações mais recentes** visíveis ao perfil e exibe a grade completa por inscrição com busca, filtros, ordenação por coluna, resumo recolhível das regras congeladas da versão e o botão **Memória de Cálculo** em cada linha.
+
+### Personalizar colunas e presets visuais
+
+Pelo botão **Personalizar Colunas**, você escolhe exatamente quais informações entram na tabela e nas exportações (PDF, CSV e XLSX):
+
+- **2 modelos pré-definidos (presets):** **Resumido** (`8` colunas essenciais em *Notas Consolidadas*; `11` colunas em *Classificação*) e **Composição detalhada** (`21` colunas em *Notas Consolidadas*; `23` colunas em *Classificação*, detalhando notas normalizadas, pesos, parcelas ponderadas, bonificações por fase, subtotal, teto e nota final).
+- **Até 29 colunas configuráveis** em 4 grupos (*Identificação*, *Prova Teórica*, *Avaliação Curricular* e *Resultado Consolidado*). Para operadores sem permissão de dados sensíveis (`candidatos.view`), o seletor exibe **27 colunas**, ocultando automaticamente *Sexo* e *Data de nascimento* em conformidade com a LGPD.
 
 <div class="areman-tela">
   <div class="areman-tela__frame-wrap">
@@ -166,7 +183,20 @@ Ao clicar em **Memória de Cálculo** na linha de um candidato, o modal apresent
 
 ## 5. Aba Classificação e Desempates
 
-A aba **Classificação** organiza os candidatos consolidados por **Edital** e **Programa**, exibindo posição, nota final, critério de desempate aplicado (quando houve empate), destaque para empates pendentes e separação entre **Consolidada**, **Pendente** e **Eliminada**.
+A aba **Classificação** organiza exclusivamente os candidatos **Consolidados** (aptos e com nota final calculada), agrupados por **Edital** e **Programa** (1ª opção), exibindo posição, nota final, critério de desempate aplicado (quando houve empate), destaque para **empates pendentes** e filtros rápidos entre **Consolidada**, **Pendente** e **Eliminada**.
+
+### Regras reais de ordenação, desempate e limitações atuais
+
+1. **Classificação olímpica:** empates em pontuação que não são resolvidos recebem a mesma posição e a colocação seguinte salta o número de empatados (ex.: `1º`, `1º`, `3º`). O sistema **jamais** usa protocolo ou ID interno para desempatar.
+2. **Critérios com resolução automática (4 critérios):**
+   - **Idade igual ou superior a 60 anos (`IDADE_60_MAIS`):** aplica preferência do Estatuto da Pessoa Idosa usando exclusivamente a **Data oficial de referência** informada na Etapa 2. Se a data oficial não estiver preenchida, o critério permanece sinalizado como regra pendente e o empate não é resolvido automaticamente.
+   - **Maior nota na Prova Teórica:** compara o total da Prova Teórica.
+   - **Maior nota na Avaliação Curricular:** compara o total da Avaliação Curricular.
+   - **Maior idade:** compara a data de nascimento completa (candidato mais velho vence).
+3. **Critérios sem resolução automática no sistema atual (`Empate Pendente`):**
+   - **Maior nota por área de conhecimento:** o módulo de Prova Teórica armazena atualmente uma nota objetiva única por inscrição (sem desdobramento por grande área). Quando selecionado, mantém aviso de pendência normativa e bloqueia o **Fechamento Definitivo**.
+   - **Sorteio público:** não existe sorteio automático nem formulário interno para registrar ordem de sorteio no módulo; empates que chegam a esse nível são sinalizados como **Empate Pendente** para deliberação e ata formal da comissão, impedindo o fechamento definitivo enquanto persistirem.
+4. **Sem distribuição automática de vagas ou cotas:** a Apuração ordena os candidatos por Edital e Programa exibindo a modalidade de concorrência (*Ampla Concorrência* ou cota vinculada à inscrição), mas **não realiza alocação automática de vagas, reserva percentual ou remanejamento entre ampla concorrência e cotas**. Essa conferência de vagas e a eventual convocação são conduzidas administrativamente sobre a lista classificada exportada.
 
 <div class="areman-tela">
   <div class="areman-tela__frame-wrap">
@@ -207,9 +237,10 @@ A aba **Histórico** (visível para perfis autorizados) preserva de forma imutá
 
 ## 7. Processamento, Conferência, Fechamento e Reabertura
 
-### 1. Processamento em segundo plano e recuperação
-- Lotes grandes (acima de 500 inscrições) executam automaticamente em segundo plano no servidor com painel de progresso em tempo real (inscrições processadas, tempo decorrido e restante estimado). Sair da página não interrompe o cálculo.
-- Se um processamento ficar retido em **Em processamento**, utilize **Recuperar processamento pendente** (o sistema verifica se há processamento ativo real antes de destravar e grava o evento na Auditoria).
+### 1. Processamento síncrono ou em segundo plano, hash SHA-256 e recuperação {#1-processamento-em-segundo-plano-e-recuperacao}
+- **Execução síncrona ou em segundo plano:** o processamento (ou reprocessamento) em lotes de 200 inscrições executa imediatamente ou em segundo plano conforme o driver de fila configurado no ambiente (em fila assíncrona, aparece o painel em tempo real com barras de progresso, inscrições processadas e tempo restante estimado, e sair da tela não interrompe o cálculo).
+- **Monitoramento de integridade por hash SHA-256 (6 componentes):** ao iniciar e concluir cada processamento, validar ou conferir, o sistema verifica uma assinatura SHA-256 combinando **6 frentes**: (1) Inscrições, datas de nascimento e instituições; (2) Resultados e escala da Prova Teórica; (3) Fichas, critérios, documentos, solicitações e janela da Avaliação Curricular; (4) Bonificações das inscrições; (5) Recursos e efeitos aplicados; e (6) Regras da apuração. Qualquer modificação em uma dessas frentes muda o status da apuração para **Desatualizada**, informando exatamente qual módulo foi alterado e invalidando a conferência anterior.
+- **Recuperação de processamento retido:** se um processamento ficar travado em **Em processamento** (por queda do worker antes da conclusão), abra o **Diagnóstico da Apuração** (ou a Etapa 3) e utilize **Recuperar processamento pendente** — o botão só atua se não houver bloqueio ativo nem tarefa em execução real, liberando a apuração com registro em Auditoria para que possa ser reprocessada com segurança.
 
 ### 2. Conferência administrativa (obrigatória antes de fechar)
 1. Revise as abas **Notas Consolidadas** e **Classificação** e valide amostras na **Memória de Cálculo**.
@@ -221,10 +252,12 @@ A aba **Histórico** (visível para perfis autorizados) preserva de forma imutá
 | Critério | Fechamento Preliminar | Fechamento Definitivo |
 |---|---|---|
 | **Conferência registrada na versão atual** | Obrigatória | Obrigatória |
-| **Apuração não Desatualizada** | Obrigatória | Obrigatória |
+| **Apuração não Desatualizada (SHA-256 íntegro)** | Obrigatória | Obrigatória |
 | **Zero inconsistências impeditivas nos itens** | Obrigatória | Obrigatória |
-| **Períodos recursais abertos / regras provisórias** | Permitido | **Bloqueado** |
-| **Empates pendentes sem resolução** | Permitido | **Bloqueado** |
+| **Confirmações de regras acadêmicas na Etapa 2** | Não bloqueia (aceita provisórias) | **Obrigatória (0 regras pendentes)** |
+| **Períodos recursais impactantes abertos** | Permitido | **Bloqueado** |
+| **Empates pendentes sem resolução automática** | Permitido | **Bloqueado** |
+| **Publicação automática no Portal Público** | **Não publica** | **Não publica** |
 | **Resultado** | Gera Versão Oficial `Fechada (Preliminar)` | Gera Versão Oficial `Fechada (Definitiva)` |
 
 ### 4. Reabertura controlada
@@ -237,8 +270,9 @@ A aba **Histórico** (visível para perfis autorizados) preserva de forma imutá
 ## 8. Exportação e Publicação Oficial no Portal Público
 
 ### Exportação de resultados (CSV, XLSX e PDF)
-- **CSV e XLSX:** até **15.000 registros** (XLSX suporta múltiplas abas até 60 abas por agrupamento).
-- **PDF:** até **500 registros**, com seleção de colunas, ordenação e agrupamentos.
+- **CSV e XLSX:** até **15.000 registros** (XLSX suporta múltiplas abas até **60 abas** por agrupamento — *Programa*, *Edital*, *Modalidade de cota* ou *Situação do resultado*).
+- **PDF:** até **500 registros**, com as colunas e agrupamentos escolhidos.
+- As exportações utilizam exclusivamente os dados congelados da versão selecionada (inclusive versões oficiais históricas), respeitando *Casas decimais de exibição* e neutralização contra injeção de fórmulas em planilhas.
 - **Arquivos demonstrativos do cenário desta página (sem validade oficial):**
   - [Baixar Exportação em PDF (Demonstração)](../../assets/documentos-demo/exportacao-apuracao-2026-demo.pdf)
   - [Baixar Exportação em CSV (Demonstração)](../../assets/documentos-demo/exportacao-apuracao-2026-demo.csv)
@@ -253,6 +287,19 @@ O fechamento da apuração **não publica automaticamente** o documento no Porta
 4. Acesse **Portal e Comunicação → [Publicações Oficiais](../portal-e-comunicacao/publicacoes-oficiais.md)**.
 5. Clique em **Nova Publicação**, vincule o **Processo Seletivo**, selecione o tipo **Resultado**, anexe o PDF exportado e conclua o fluxo de revisão, aprovação e **Publicar**.
 6. Confirme a exibição na página [Resultados do Portal Público](../../portal/resultados-e-classificacoes.md).
+
+---
+
+## 9. Problemas resolvidos neste módulo (Diagnóstico e Verificação)
+
+| Problema identificado | Causa no sistema | Como diagnosticar e resolver | Verificação final |
+|---|---|---|---|
+| **Processo ou edital não aparece na Etapa 1** | Processo fora de escopo (`processos.own_only`), sem edital vinculado ou sem permissão `apuracoes.create` | Confirme em **Processos Seletivos → Gestão de Processos** os editais cadastrados e seu vínculo de gestão. | Processo e editais listados na Etapa 1. |
+| **Escalas divergentes bloqueando o processamento** | Prova Teórica em escala `0..100` e Currículo em `0..10` com *Normalização = Sem normalização* | Abra **Editar → Etapa 2** e selecione **Proporcional para 0 a 10** (ou **0 a 100**). | Card *Compatibilidade das Notas e Escalas* fica `Validado`. |
+| **Apuração marcada como `DESATUALIZADA`** | Alteração posterior em inscrição, Prova Teórica, Avaliação Curricular, bonificação, recurso ou regra | Clique em **Diagnóstico** para ver qual módulo mudou; clique em **Processar** (ou **Reabrir** se já fechada, reprocessar e fechar novamente). | Badge `DESATUALIZADA` desaparece e nova versão é gerada. |
+| **Processamento preso em `Em processamento`** | Worker interrompido ou encerramento inesperado de conexão em segundo plano | Abra o **Diagnóstico da Apuração** e clique em **Recuperar processamento pendente**; em seguida acione **Processar** novamente. | Status volta para editável/processável sem perder histórico. |
+| **Fechamento Definitivo bloqueado apesar de notas completas** | Regra ainda marcada como provisória, teto não definido, `IDADE_60_MAIS` sem data, período recursal aberto, `Área de conhecimento` ativa ou `Empate Pendente` | Verifique os grupos *Recursos* e *Regras Acadêmicas* no Diagnóstico e o banner na aba **Classificação**. | Se for pendência de regra, confirme na Etapa 2; se for empate por sorteio, feche em **Preliminar** e registre ata da comissão. |
+| **Candidato aprovado não entra na classificação** | Inscrição não homologada, falta de nota teórica publicada, pendência na política de ausência curricular ou critério eliminatório `DESCLASSIFICAR` | Abra a **Memória de Cálculo** na aba **Notas Consolidadas** e siga os links diretos para o módulo de origem. | Item passa de `Pendente` para `Consolidada` após reprocessar. |
 
 ## Veja também
 

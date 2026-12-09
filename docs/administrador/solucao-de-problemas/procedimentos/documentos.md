@@ -31,8 +31,9 @@ Perfil `ADMIN` ou operador com permissão de análise documental.
 3. Após o candidato enviar a nova versão, ela aparecerá como versão atual (`v2`, `v3`...) com status `PENDENTE` para nova conferência.
 
 ### Impacto no candidato e Comunicações geradas
-- Em `REENVIO_SOLICITADO`, gera pendência na [Central de Pendências](../../../candidato/inscricao/homologacao-e-pendencias.md) e enfileira e-mail transacional (`ALTA`).
-- Enquanto houver documento obrigatório `PENDENTE`, `REENVIO_SOLICITADO` ou `RECUSADO`, o checklist bloqueia a homologação da inscrição.
+- Em `REENVIO_SOLICITADO`, gera pendência na [Central de Pendências](../../../candidato/inscricao/homologacao-e-pendencias.md) e enfileira e-mail transacional (`ALTA`). No acompanhamento do envio (`SendPulse`), `1 check` indica aceitação/entrega ao servidor e `2 checks` indica evento técnico de abertura — que não garante leitura humana nem deve ser usado isoladamente para indeferimento sem conferir o status na ficha.
+- Já a ação **`RECUSADO`** (recusa definitiva sem pedir reenvio) **não envia e-mail automático**, atualizando apenas o status na ficha do candidato.
+- Enquanto houver documento obrigatório `PENDENTE`, `REENVIO_SOLICITADO` ou `RECUSADO` (exceto documentos do escopo `ISENCAO` e `BONIFICACAO`), o checklist bloqueia a homologação da inscrição.
 
 ### Modelo sugerido de resposta ao chamado
 

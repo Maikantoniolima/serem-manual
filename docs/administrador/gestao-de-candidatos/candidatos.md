@@ -49,27 +49,74 @@ Ao abrir o perfil de um candidato (`/admin/candidatos/{id}`), o sistema organiza
 - Exige **justificativa obrigatória** (mínimo 5 caracteres) e registra evento de nível `WARNING` na auditoria (`ADMIN_CANDIDATO_IDENTIFICACAO_CORRIGIDA`).
 - **Atenção:** a correção atualiza o cadastro vigente da conta, sem alterar snapshots congelados de inscrições já finalizadas.
 
-### Recuperar Senha (`candidatos.recover_password`)
+### Recuperar Senha (`candidatos.recover_password`) {#recuperar-senha}
 
-- Botão **Recuperar Senha** no cabeçalho do perfil (protegido por limite de disparos).
-- Envia ao e-mail cadastrado do candidato um link temporário de redefinição de senha com validade de **30 minutos** em prioridade crítica.
-- Nunca solicite nem defina senhas manualmente para o candidato.
+Quando o candidato não consegue acessar a conta por esquecimento de senha:
 
-### Bloquear / Inativar / Reativar Conta (`candidatos.manage_status`)
+1. No cabeçalho da ficha do candidato, clique em **Recuperar Senha** para abrir o modal **Enviar Link Seguro de Recuperação de Senha**.
+2. Confira o e-mail destinatário cadastrado e, se desejar, informe uma **Observação / Justificativa (Opcional)** (ex.: número do chamado de suporte).
+3. Clique em **Disparar Link de Recuperação**.
+4. O sistema envia diretamente para o e-mail cadastrado um **link criptografado de uso único válido por 30 minutos**, processado em prioridade crítica, e grava o evento na auditoria (`ADMIN_ENVIO_RECUPERACAO_SENHA`).
 
-- Permite alternar o status da conta entre **`ATIVO`**, **`BLOQUEADO`** e **`INATIVO`**.
-- **Ação crítica:** ao alterar para `BLOQUEADO` ou `INATIVO`, o sistema **encerra imediatamente todas as sessões ativas** do candidato e impede novos logins (não dispara e-mail automático).
+!!! note "Segurança da recuperação de senha"
+    - O sistema **nunca exibe senha temporária nem token em texto aberto** na tela do administrador, e nunca se deve solicitar ou definir senha manualmente para o candidato.
+    - Se o candidato perdeu acesso definitivo à caixa postal antiga, execute primeiro **Corrigir CPF / E-mail** na Aba 2 (**Dados Pessoais**) e só depois clique em **Recuperar Senha**.
+
+### Bloquear / Inativar / Reativar Conta (`candidatos.manage_status`) {#bloquear-inativar-conta}
+
+O botão **Bloquear / Inativar** (que muda para **Reativar Conta** quando a conta está restrita) atua sobre o **acesso da conta do candidato** no sistema:
+
+1. No cabeçalho da ficha do candidato, clique em **Bloquear / Inativar** (ou **Reativar Conta**).
+2. No modal **Alterar Situação da Conta do Candidato**, selecione a nova situação:
+   - **`BLOQUEADO` (Bloquear Conta Administrativamente):** restringe o acesso por motivo administrativo ou de segurança;
+   - **`INATIVO` (Inativar Cadastro):** desativa a conta do candidato (por exemplo, cadastro duplicado sem inscrições válidas ou solicitação formal);
+   - **`ATIVO` (Reativar Conta):** restaura o acesso e recalcula automaticamente a completude cadastral (`CADASTRO_COMPLETO` ou `CADASTRO_INICIADO`).
+3. Preencha a **Justificativa Obrigatória** (mínimo de 5 caracteres) e clique em **Confirmar Alteração**.
+4. **Efeitos imediatos e preservação histórica:**
+   - Ao alterar para `BLOQUEADO` ou `INATIVO`, o sistema **encerra imediatamente todas as sessões ativas** do candidato e impede novos logins (não dispara e-mail automático);
+   - **Nenhuma inscrição, documento ou pagamento é apagado:** todo o histórico permanece preservado integralmente no banco e na auditoria (`ADMIN_CANDIDATO_CONTA_BLOQUEADA`, `ADMIN_CANDIDATO_CONTA_INATIVADA` ou `ADMIN_CANDIDATO_CONTA_REATIVADA`).
+
+### Diferença entre Bloquear/Inativar a Conta e Excluir uma Inscrição (Aba 6 — Inscrições) {#excluir-inscricao-ficha-candidato}
+
+Na ficha do candidato, **bloquear ou inativar** aplica-se à **conta do candidato** (não existe botão de "bloquear/inativar inscrição" isoladamente). Para atuar sobre uma **inscrição específica** dentro da ficha do candidato, utilize a **Aba 6 — Inscrições**:
+
+- **Abrir detalhes da inscrição:** permite analisar documentos, registrar pendência, indeferir ou homologar em [Inscrições](../processos-seletivos/inscricoes.md).
+- **Excluir Inscrição do Candidato** *(requer permissão `inscricoes.delete`)*:
+  1. Clique no ícone de exclusão na linha da inscrição desejada e informe a **Justificativa da Exclusão** (obrigatória).
+  2. **Regras de proteção aplicadas pelo sistema:**
+     - **Documentos enviados são preservados:** os arquivos pessoais/reutilizáveis enviados pelo candidato **não são excluídos** e permanecem no cadastro permanente do candidato;
+     - **Escolhas e pagamento vinculados:** as opções de vaga daquela inscrição e o pagamento vinculado são removidos/desativados com registro completo em auditoria (`INSCRICAO_EXCLUIDA`);
+     - **Trava de recursos protocolados:** se a inscrição já possuir **recursos administrativos protocolados** vinculados a um período recursal, o sistema **bloqueia a exclusão** para preservar a integridade dos protocolos.
 
 ## 4. Modo de Assistência ao Candidato {#modo-de-assistencia-ao-candidato}
 
-Requer permissão `candidatos.assist`.
+Requer permissão `candidatos.assist` (ou `suporte.assist` no contexto de chamados).
 
-O **Modo de Assistência** permite que o operador atenda formalmente um candidato sem nunca acessar a senha dele nem trocar o usuário autenticado no painel:
+O **Modo de Assistência** permite que o operador preste suporte formal e auditado a um candidato **permanecendo na sua própria sessão administrativa** — sem nunca fazer "login falso" na conta do candidato nem acessar ou alterar a senha dele.
 
-1. No cabeçalho do perfil do candidato (ou a partir de um chamado em [Suporte](../portal-e-comunicacao/suporte-chamados.md)), clique em **Modo Assistência** e informe o motivo do atendimento.
-2. O sistema ativa o banner âmbar global **Modo de Assistência Ativo** no topo de todas as telas administrativas, identificando o candidato, o operador responsável e exibindo os atalhos **Dados Pessoais**, **Inscrições** e **Encerrar Assistência**.
-3. Enquanto o modo estiver ativo, todas as edições em dados pessoais, endereço, formação e correções de CPF/e-mail ficam vinculadas na **Auditoria do Sistema** com a marcação de atendimento assistido (`ADMIN_ASSISTENCIA_CANDIDATO_INICIADA` / `ENCERRADA`).
-4. Ao concluir o atendimento, clique em **Encerrar Assistência** no banner superior ou no perfil do candidato.
+### Os dois contextos atuais do Modo de Assistência
+
+Hoje o sistema possui **dois contextos independentes de assistência auditada**:
+
+1. **Modo de Assistência na Ficha do Candidato (`candidatos.assist`):** iniciado no cabeçalho desta ficha, ativa o **banner global âmbar** no topo de todas as telas administrativas (com duração de até 30 minutos e atalhos para *Dados Pessoais*, *Inscrições* e *Encerrar Assistência*) e marca todas as edições cadastrais permitidas com a sinalização `em_modo_assistencia = true` na Auditoria.
+2. **Assistência vinculada ao Chamado de Suporte (`suporte.assist`):** iniciado dentro de [Suporte (Chamados)](../portal-e-comunicacao/suporte-chamados.md), registra sessão e trilha de auditoria (`suporte.assistencia_iniciar`, `suporte.assistencia_visualizada`, `suporte.assistencia_encerrar`) específicas daquele protocolo, mantendo o operador na tela administrativa do chamado. Os dois contextos são independentes — iniciar assistência no chamado não ativa o banner global nem libera edição cadastral sem abrir a ficha do candidato.
+
+### Como iniciar e encerrar na Ficha do Candidato
+
+1. No cabeçalho da ficha do candidato, clique em **Modo Assistência**.
+2. Informe a **Justificativa do Atendimento Administrativo** (obrigatória, mínimo de 5 caracteres) e clique em **Confirmar e Iniciar Assistência**.
+3. O sistema ativa o banner âmbar global **Modo de Assistência Ativo** no topo do Painel Administrativo, identificando o candidato, o operador responsável e exibindo os atalhos **Dados Pessoais**, **Inscrições** e **Encerrar Assistência**.
+4. Ao concluir o atendimento, clique em **Encerrar Assistência** (no banner superior ou no cabeçalho da ficha), informe o **Resumo / Justificativa de Encerramento** (obrigatório, mínimo de 5 caracteres) e confirme.
+
+### O que o administrador PODE e o que NÃO PODE fazer no Modo Assistência
+
+| O que PODE fazer | O que NÃO PODE fazer |
+|---|---|
+| **Corrigir Dados Pessoais** (Aba 2) e, quando possuir permissão específica (`candidatos.update_cpf`), **corrigir CPF e E-mail** com vínculo ao atendimento. | **Não entra na conta do candidato**, não abre a visualização real da Área do Candidato nem assume a sessão dele (o operador permanece autenticado com seu próprio usuário administrativo). |
+| **Atualizar Endereço e Formação Acadêmica** (Abas 3 e 4) em nome do suporte, preservando snapshots de inscrições já finalizadas. | **Não visualiza, não solicita e não altera diretamente a senha** do candidato (para redefinição de acesso, deve usar **Recuperar Senha**). |
+| **Conferir Documentos, Inscrições, Pagamentos, Histórico e Suporte** (Abas 5 a 8) mantendo a barra fixa de acompanhamento no topo do painel. | **Não cria nova inscrição** nem percorre/finaliza etapas do assistente de inscrição no lugar do candidato. |
+| **Registrar rastreabilidade jurídica (LGPD):** todas as edições cadastrais realizadas durante a sessão na ficha recebem automaticamente a marcação `em_modo_assistencia = true` na Auditoria (Aba 7), além dos eventos `ADMIN_ASSISTENCIA_CANDIDATO_INICIADA` e `ADMIN_ASSISTENCIA_CANDIDATO_ENCERRADA`. | **Não envia documentos, não assina declarações e não protocola recursos** em nome do candidato, nem **troca diretamente curso/programa, instituições ou cota** (para troca de escolhas, utilize [Liberar Alteração de Escolhas](../processos-seletivos/inscricoes.md#fluxo-reescolha-excepcional)). |
+| Utilizar apenas as ações já autorizadas pelo seu próprio perfil administrativo. | **Não concede permissões extras:** se o operador não tiver permissão para corrigir CPF, bloquear conta ou excluir inscrição, o Modo Assistência não libera essas ações. |
 
 ## Interface demonstrativa — Ficha do Candidato (8 Abas)
 

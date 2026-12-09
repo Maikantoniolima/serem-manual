@@ -93,6 +93,136 @@ const admMemResp = await sandbox.window.__aremanDemoFetch('#demo/admin/apuracoes
 const admMemJson = await admMemResp.json();
 assert.equal(admMemJson.item.nota_final, '8,86', 'Memória de cálculo demonstrativa deve retornar nota consistente 8,86');
 
+const admDadosResp = await sandbox.window.__aremanDemoFetch('#demo/admin/apuracoes/processos/1099/dados');
+const admDadosJson = await admDadosResp.json();
+assert.equal(admDadosJson.ok, true, 'Carregamento de dados do processo para apuração deve responder localmente');
+assert.ok(Array.isArray(admDadosJson.editais) && admDadosJson.editais.length >= 1, 'Dados do processo devem listar editais');
+
+const admSimResp = await sandbox.window.__aremanDemoFetch('#demo/admin/apuracoes/simular', {
+  method: 'POST',
+  body: JSON.stringify({
+    nota_teorica: 88,
+    escala_teorica: 100,
+    nota_curricular: 9.5,
+    escala_curricular: 10,
+    bonificacao_percentual: 10,
+    bonificacao_forma: 'POR_FASE',
+    regras: {
+      peso_teorico: 90,
+      peso_curricular: 10,
+      modo_normalizacao: 'PROPORCIONAL_10',
+      momento_arredondamento: 'APENAS_FINAL',
+      modo_arredondamento: 'HALF_UP',
+      casas_decimais_exibicao: 2,
+      politica_teto: 'VALOR_FIXO',
+      teto_valor_fixo: 10
+    }
+  })
+});
+const admSimJson = await admSimResp.json();
+assert.equal(admSimJson.ok, true, 'Simulador demonstrativo deve responder localmente');
+assert.equal(admSimJson.simulacao.nota_apresentacao, '9,76', 'Simulador deve calcular e formatar em pt-BR (8,87 * 1,10 = 9,757 -> 9,76)');
+
+// Bateria de paridade matemática validada contra App\Services\Apuracao\ApuracaoCalculadoraService (BCMath PHP)
+const cenariosParidadePhp = [
+  {
+    nome: '01_sem_bonus_90_10_prop10',
+    payload: { nota_teorica: 90, escala_teorica: 100, nota_curricular: 7.75, escala_curricular: 10, regras: { peso_teorico: 90, peso_curricular: 10, modo_normalizacao: 'PROPORCIONAL_10', momento_arredondamento: 'APENAS_FINAL', modo_arredondamento: 'HALF_UP', precisao_classificacao: 2, politica_teto: 'SEM_LIMITE', aplicar_bonificacoes: false } },
+    esperado: { nota_final: '8.8800', total_bonificacao: '0.000000' }
+  },
+  {
+    nome: '02_bonus_10_por_fase_sem_limite',
+    payload: { nota_teorica: 90, escala_teorica: 100, nota_curricular: 7.75, escala_curricular: 10, bonificacao_percentual: 10, bonificacao_forma: 'POR_FASE', regras: { peso_teorico: 90, peso_curricular: 10, modo_normalizacao: 'PROPORCIONAL_10', momento_arredondamento: 'APENAS_FINAL', modo_arredondamento: 'HALF_UP', precisao_classificacao: 2, politica_teto: 'SEM_LIMITE', aplicar_bonificacoes: true } },
+    esperado: { nota_final: '9.7600', total_bonificacao: '0.887500' }
+  },
+  {
+    nome: '03_bonus_10_nota_final_sem_limite',
+    payload: { nota_teorica: 90, escala_teorica: 100, nota_curricular: 7.75, escala_curricular: 10, bonificacao_percentual: 10, bonificacao_forma: 'NOTA_FINAL', regras: { peso_teorico: 90, peso_curricular: 10, modo_normalizacao: 'PROPORCIONAL_10', momento_arredondamento: 'APENAS_FINAL', modo_arredondamento: 'HALF_UP', precisao_classificacao: 2, politica_teto: 'SEM_LIMITE', aplicar_bonificacoes: true } },
+    esperado: { nota_final: '9.7600', total_bonificacao: '0.887500' }
+  },
+  {
+    nome: '04_bonus_10_teto_limitar_escala',
+    payload: { nota_teorica: 96, escala_teorica: 100, nota_curricular: 9.5, escala_curricular: 10, bonificacao_percentual: 10, bonificacao_forma: 'NOTA_FINAL', regras: { peso_teorico: 90, peso_curricular: 10, modo_normalizacao: 'PROPORCIONAL_10', momento_arredondamento: 'APENAS_FINAL', modo_arredondamento: 'HALF_UP', precisao_classificacao: 2, politica_teto: 'LIMITAR_ESCALA', aplicar_bonificacoes: true } },
+    esperado: { nota_final: '10.0000', total_bonificacao: '0.959000' }
+  },
+  {
+    nome: '05_bonus_10_teto_valor_fixo_9_50',
+    payload: { nota_teorica: 96, escala_teorica: 100, nota_curricular: 9.5, escala_curricular: 10, bonificacao_percentual: 10, bonificacao_forma: 'NOTA_FINAL', regras: { peso_teorico: 90, peso_curricular: 10, modo_normalizacao: 'PROPORCIONAL_10', momento_arredondamento: 'APENAS_FINAL', modo_arredondamento: 'HALF_UP', precisao_classificacao: 2, politica_teto: 'VALOR_FIXO', teto_valor_fixo: 9.5, aplicar_bonificacoes: true } },
+    esperado: { nota_final: '9.5000', total_bonificacao: '0.959000' }
+  },
+  {
+    nome: '06_bonus_acumulavel_10_mais_5',
+    payload: { nota_teorica: 80, escala_teorica: 100, nota_curricular: 8.0, escala_curricular: 10, bonificacoes: [{ percentual: 10, forma: 'NOTA_FINAL', acumulavel: true }, { percentual: 5, forma: 'NOTA_FINAL', acumulavel: true }], regras: { peso_teorico: 90, peso_curricular: 10, modo_normalizacao: 'PROPORCIONAL_10', momento_arredondamento: 'APENAS_FINAL', modo_arredondamento: 'HALF_UP', precisao_classificacao: 2, politica_teto: 'SEM_LIMITE', aplicar_bonificacoes: true } },
+    esperado: { nota_final: '9.2000', total_bonificacao: '1.200000' }
+  },
+  {
+    nome: '07_bonus_nao_acumulavel_10_e_5',
+    payload: { nota_teorica: 80, escala_teorica: 100, nota_curricular: 8.0, escala_curricular: 10, bonificacoes: [{ percentual: 10, forma: 'NOTA_FINAL', acumulavel: false }, { percentual: 5, forma: 'NOTA_FINAL', acumulavel: false }], regras: { peso_teorico: 90, peso_curricular: 10, modo_normalizacao: 'PROPORCIONAL_10', momento_arredondamento: 'APENAS_FINAL', modo_arredondamento: 'HALF_UP', precisao_classificacao: 2, politica_teto: 'SEM_LIMITE', aplicar_bonificacoes: true } },
+    esperado: { nota_final: '8.8000', total_bonificacao: '0.800000' }
+  },
+  {
+    nome: '08_norm_nenhuma_pesos_70_30',
+    payload: { nota_teorica: 80, escala_teorica: 100, nota_curricular: 60, escala_curricular: 100, regras: { peso_teorico: 70, peso_curricular: 30, modo_normalizacao: 'NENHUMA', momento_arredondamento: 'APENAS_FINAL', modo_arredondamento: 'HALF_UP', precisao_classificacao: 2, politica_teto: 'SEM_LIMITE', aplicar_bonificacoes: false } },
+    esperado: { nota_final: '74.0000', total_bonificacao: '0.000000' }
+  },
+  {
+    nome: '09_norm_prop100_pesos_80_20',
+    payload: { nota_teorica: 85, escala_teorica: 100, nota_curricular: 7.5, escala_curricular: 10, regras: { peso_teorico: 80, peso_curricular: 20, modo_normalizacao: 'PROPORCIONAL_100', momento_arredondamento: 'APENAS_FINAL', modo_arredondamento: 'HALF_UP', precisao_classificacao: 2, politica_teto: 'SEM_LIMITE', aplicar_bonificacoes: false } },
+    esperado: { nota_final: '83.0000', total_bonificacao: '0.000000' }
+  },
+  {
+    nome: '10_arredondamento_truncate',
+    payload: { nota_teorica: 83, escala_teorica: 100, nota_curricular: 7.77, escala_curricular: 10, regras: { peso_teorico: 90, peso_curricular: 10, modo_normalizacao: 'PROPORCIONAL_10', momento_arredondamento: 'APENAS_FINAL', modo_arredondamento: 'TRUNCATE', precisao_classificacao: 2, politica_teto: 'SEM_LIMITE', aplicar_bonificacoes: false } },
+    esperado: { nota_final: '8.2400', total_bonificacao: '0.000000' }
+  },
+  {
+    nome: '11_arredondamento_half_up',
+    payload: { nota_teorica: 83, escala_teorica: 100, nota_curricular: 7.77, escala_curricular: 10, regras: { peso_teorico: 90, peso_curricular: 10, modo_normalizacao: 'PROPORCIONAL_10', momento_arredondamento: 'APENAS_FINAL', modo_arredondamento: 'HALF_UP', precisao_classificacao: 2, politica_teto: 'SEM_LIMITE', aplicar_bonificacoes: false } },
+    esperado: { nota_final: '8.2500', total_bonificacao: '0.000000' }
+  },
+  {
+    nome: '12_momento_por_etapa_half_up',
+    payload: { nota_teorica: 83.33, escala_teorica: 100, nota_curricular: 7.77, escala_curricular: 10, bonificacao_percentual: 10, bonificacao_forma: 'POR_FASE', regras: { peso_teorico: 90, peso_curricular: 10, modo_normalizacao: 'PROPORCIONAL_10', momento_arredondamento: 'POR_ETAPA', modo_arredondamento: 'HALF_UP', casas_decimais_calculo: 2, precisao_classificacao: 2, politica_teto: 'SEM_LIMITE', aplicar_bonificacoes: true } },
+    esperado: { nota_final: '9.1100', total_bonificacao: '0.830000' }
+  },
+  {
+    nome: '13_ausencia_curricular_null',
+    payload: { nota_teorica: 85, escala_teorica: 100, nota_curricular: null, escala_curricular: 10, regras: { peso_teorico: 90, peso_curricular: 10, modo_normalizacao: 'PROPORCIONAL_10', momento_arredondamento: 'APENAS_FINAL', modo_arredondamento: 'HALF_UP', precisao_classificacao: 2, politica_teto: 'SEM_LIMITE', aplicar_bonificacoes: false } },
+    esperado: { nota_final: null, total_bonificacao: '0.000000' }
+  }
+];
+
+for (const cen of cenariosParidadePhp) {
+  const r = await sandbox.window.__aremanDemoFetch('#demo/admin/apuracoes/simular', {
+    method: 'POST',
+    body: JSON.stringify(cen.payload)
+  });
+  const j = await r.json();
+  assert.equal(j.ok, true, `Cenário ${cen.nome}: simulador deve responder ok=true`);
+  assert.equal(j.simulacao.nota_final, cen.esperado.nota_final, `Cenário ${cen.nome}: nota_final deve coincidir com PHP BCMath`);
+  assert.equal(j.simulacao.total_bonificacao, cen.esperado.total_bonificacao, `Cenário ${cen.nome}: total_bonificacao deve coincidir com PHP BCMath`);
+}
+
+const admValResp = await sandbox.window.__aremanDemoFetch('#demo/admin/apuracoes/validar', {
+  method: 'POST',
+  body: JSON.stringify({
+    regras: {
+      peso_teorico: 90,
+      peso_curricular: 10,
+      politica_teto: 'VALOR_FIXO',
+      arredondamento_confirmado: true,
+      desempate_confirmado: true,
+      criterios_desempate: ['MAIOR_NOTA_TEORICA'],
+      regras_provisorias: false
+    }
+  })
+});
+const admValJson = await admValResp.json();
+assert.equal(admValJson.ok, true, 'Validação diagnóstica demonstrativa deve responder localmente');
+assert.equal(admValJson.diagnostico.grupos.length, 7, 'Diagnóstico da apuração deve retornar os 7 grupos oficiais');
+assert.equal(admValJson.diagnostico.pode_processar_provisorio, true, 'Diagnóstico deve liberar processamento provisório com pesos = 100%');
+assert.equal(admValJson.diagnostico.pode_fechar_definitivo, true, 'Diagnóstico deve liberar fechamento definitivo quando regras estão confirmadas');
+
 // Testa roteador local interligando telas administrativas e do portal público
 assert.equal(sandbox.window.__aremanResolveDemoRoute('#demo/admin/candidatos/1400'), '../administrador/admin-candidato-detalhe.html');
 assert.equal(sandbox.window.__aremanResolveDemoRoute('#demo/admin/inscricoes/1474'), '../administrador/admin-inscricao-detalhe.html');

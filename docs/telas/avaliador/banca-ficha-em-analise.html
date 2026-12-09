@@ -1355,6 +1355,8 @@
                 docViewerUrl: '',
                 docViewerTitulo: '',
                 docViewerSubtitulo: '',
+                docViewerCritId: null,
+                docViewerDocId: null,
                 docViewerLoading: false,
                 docViewerErro: null,
                 docViewerTotalPaginas: 0,
@@ -1386,10 +1388,37 @@
                 solPrazo: config.solPrazo || '',
                 solActionUrl: '',
                 solJustificativa: '',
-                async abrirVisualizador(url, titulo, subtitulo) {
+                documentoVisualizado(critId, docId) {
+                    const item = this.itensMap[critId];
+                    if (!item || !Array.isArray(item.docs_visualizados_ids)) return false;
+                    return item.docs_visualizados_ids.includes(Number(docId));
+                },
+                itemPodeAvaliar(critId) {
+                    const item = this.itensMap[critId];
+                    if (!item || !item.exige_visualizacao) return true;
+                    const docIds = Array.isArray(item.doc_ids) ? item.doc_ids : [];
+                    if (docIds.length === 0) return false;
+                    const vistos = Array.isArray(item.docs_visualizados_ids) ? item.docs_visualizados_ids : [];
+                    return docIds.every((id) => vistos.includes(Number(id)));
+                },
+                marcarDocumentoVisualizado(critId, docId) {
+                    if (!critId || !docId) return;
+                    const item = this.itensMap[critId];
+                    if (!item) return;
+                    if (!Array.isArray(item.docs_visualizados_ids)) {
+                        item.docs_visualizados_ids = [];
+                    }
+                    const idNum = Number(docId);
+                    if (!item.docs_visualizados_ids.includes(idNum)) {
+                        item.docs_visualizados_ids.push(idNum);
+                    }
+                },
+                async abrirVisualizador(url, titulo, subtitulo, critId = null, docId = null) {
                     this.docViewerUrl = (url || '').split('#')[0];
                     this.docViewerTitulo = titulo;
                     this.docViewerSubtitulo = subtitulo;
+                    this.docViewerCritId = critId ? Number(critId) : null;
+                    this.docViewerDocId = docId ? Number(docId) : null;
                     this.docViewerLoading = true;
                     this.docViewerErro = null;
                     this.docViewerTotalPaginas = 0;
@@ -1429,6 +1458,7 @@
 
                         window._cermamActivePdfDoc = await loadingTask.promise;
                         this.docViewerTotalPaginas = window._cermamActivePdfDoc.numPages;
+                        this.marcarDocumentoVisualizado(this.docViewerCritId, this.docViewerDocId);
 
                         // Auto-ajustar a escala inicial para caber na largura do leitor sem transbordar horizontalmente
                         try {
@@ -1929,7 +1959,7 @@
         pdfJsUrl: '../../assets/js/vendor/pdf.min.js',
         urlRetornoGestao: null,
         csrfToken: '',
-        itensMap: JSON.parse('{\u002245\u0022:{\u0022criterio_id\u0022:45,\u0022codigo\u0022:\u00221.1\u0022,\u0022natureza\u0022:\u0022ELIMINATORIO\u0022,\u0022regra_bloqueio\u0022:\u0022ZERAR_DEMAIS_PONTOS\u0022,\u0022has_doc\u0022:true,\u0022status_validacao\u0022:\u0022VALIDO\u0022,\u0022nota_atribuida\u0022:0,\u0022nota_atribuida_formatada\u0022:\u00220,00\u0022,\u0022nota_efetiva\u0022:0,\u0022nota_efetiva_formatada\u0022:\u00220,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022Hist\\u00f3rico oficial completo e assinado conforme exig\\u00eancia do edital.\u0022,\u0022avaliado_em\u0022:\u002206\\\/12\\\/2026 12:39\u0022,\u0022avaliador_nome\u0022:\u0022Dr. Carlos Eduardo Mendes\u0022,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null},\u002246\u0022:{\u0022criterio_id\u0022:46,\u0022codigo\u0022:\u00222.1\u0022,\u0022natureza\u0022:\u0022PONTUAVEL\u0022,\u0022regra_bloqueio\u0022:\u0022NENHUM\u0022,\u0022has_doc\u0022:true,\u0022status_validacao\u0022:\u0022PENDENTE\u0022,\u0022nota_atribuida\u0022:null,\u0022nota_atribuida_formatada\u0022:\u0022-\u0022,\u0022nota_efetiva\u0022:0,\u0022nota_efetiva_formatada\u0022:\u00220,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022\u0022,\u0022avaliado_em\u0022:null,\u0022avaliador_nome\u0022:null,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:true,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null},\u002247\u0022:{\u0022criterio_id\u0022:47,\u0022codigo\u0022:\u00222.2\u0022,\u0022natureza\u0022:\u0022PONTUAVEL\u0022,\u0022regra_bloqueio\u0022:\u0022NENHUM\u0022,\u0022has_doc\u0022:true,\u0022status_validacao\u0022:\u0022VALIDO\u0022,\u0022nota_atribuida\u0022:1.5,\u0022nota_atribuida_formatada\u0022:\u00221,50\u0022,\u0022nota_efetiva\u0022:1.5,\u0022nota_efetiva_formatada\u0022:\u00221,50\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022Artigo publicado como coautora em peri\\u00f3dico indexado (comprovante DOI conferido).\u0022,\u0022avaliado_em\u0022:\u002206\\\/12\\\/2026 13:39\u0022,\u0022avaliador_nome\u0022:\u0022Dr. Carlos Eduardo Mendes\u0022,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null},\u002248\u0022:{\u0022criterio_id\u0022:48,\u0022codigo\u0022:\u00222.3\u0022,\u0022natureza\u0022:\u0022PONTUAVEL\u0022,\u0022regra_bloqueio\u0022:\u0022NENHUM\u0022,\u0022has_doc\u0022:false,\u0022status_validacao\u0022:\u0022NAO_ENVIADO\u0022,\u0022nota_atribuida\u0022:null,\u0022nota_atribuida_formatada\u0022:\u0022-\u0022,\u0022nota_efetiva\u0022:null,\u0022nota_efetiva_formatada\u0022:\u00220,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022\u0022,\u0022avaliado_em\u0022:null,\u0022avaliador_nome\u0022:null,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null}}'),
+        itensMap: JSON.parse('{\u002245\u0022:{\u0022criterio_id\u0022:45,\u0022codigo\u0022:\u00221.1\u0022,\u0022natureza\u0022:\u0022ELIMINATORIO\u0022,\u0022regra_bloqueio\u0022:\u0022ZERAR_DEMAIS_PONTOS\u0022,\u0022has_doc\u0022:true,\u0022exige_visualizacao\u0022:true,\u0022doc_ids\u0022:[4501],\u0022docs_visualizados_ids\u0022:[4501],\u0022status_validacao\u0022:\u0022VALIDO\u0022,\u0022nota_atribuida\u0022:0,\u0022nota_atribuida_formatada\u0022:\u00220,00\u0022,\u0022nota_efetiva\u0022:0,\u0022nota_efetiva_formatada\u0022:\u00220,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022Hist\\u00f3rico oficial completo e assinado conforme exig\\u00eancia do edital.\u0022,\u0022avaliado_em\u0022:\u002206\\\/12\\\/2026 12:39\u0022,\u0022avaliador_nome\u0022:\u0022Dr. Carlos Eduardo Mendes\u0022,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null},\u002246\u0022:{\u0022criterio_id\u0022:46,\u0022codigo\u0022:\u00222.1\u0022,\u0022natureza\u0022:\u0022PONTUAVEL\u0022,\u0022regra_bloqueio\u0022:\u0022NENHUM\u0022,\u0022has_doc\u0022:true,\u0022exige_visualizacao\u0022:true,\u0022doc_ids\u0022:[4602],\u0022docs_visualizados_ids\u0022:[],\u0022status_validacao\u0022:\u0022PENDENTE\u0022,\u0022nota_atribuida\u0022:null,\u0022nota_atribuida_formatada\u0022:\u0022-\u0022,\u0022nota_efetiva\u0022:0,\u0022nota_efetiva_formatada\u0022:\u00220,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022\u0022,\u0022avaliado_em\u0022:null,\u0022avaliador_nome\u0022:null,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:true,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null},\u002247\u0022:{\u0022criterio_id\u0022:47,\u0022codigo\u0022:\u00222.2\u0022,\u0022natureza\u0022:\u0022PONTUAVEL\u0022,\u0022regra_bloqueio\u0022:\u0022NENHUM\u0022,\u0022has_doc\u0022:true,\u0022exige_visualizacao\u0022:true,\u0022doc_ids\u0022:[4701],\u0022docs_visualizados_ids\u0022:[4701],\u0022status_validacao\u0022:\u0022VALIDO\u0022,\u0022nota_atribuida\u0022:1.5,\u0022nota_atribuida_formatada\u0022:\u00221,50\u0022,\u0022nota_efetiva\u0022:1.5,\u0022nota_efetiva_formatada\u0022:\u00221,50\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022Artigo publicado como coautora em peri\\u00f3dico indexado (comprovante DOI conferido).\u0022,\u0022avaliado_em\u0022:\u002206\\\/12\\\/2026 13:39\u0022,\u0022avaliador_nome\u0022:\u0022Dr. Carlos Eduardo Mendes\u0022,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null},\u002248\u0022:{\u0022criterio_id\u0022:48,\u0022codigo\u0022:\u00222.3\u0022,\u0022natureza\u0022:\u0022PONTUAVEL\u0022,\u0022regra_bloqueio\u0022:\u0022NENHUM\u0022,\u0022has_doc\u0022:false,\u0022exige_visualizacao\u0022:false,\u0022doc_ids\u0022:[],\u0022docs_visualizados_ids\u0022:[],\u0022status_validacao\u0022:\u0022NAO_ENVIADO\u0022,\u0022nota_atribuida\u0022:null,\u0022nota_atribuida_formatada\u0022:\u0022-\u0022,\u0022nota_efetiva\u0022:null,\u0022nota_efetiva_formatada\u0022:\u00220,00\u0022,\u0022nota_anterior_invalidacao\u0022:null,\u0022versao_decisao\u0022:1,\u0022parecer\u0022:\u0022\u0022,\u0022avaliado_em\u0022:null,\u0022avaliador_nome\u0022:null,\u0022has_solicitacao_ativa\u0022:false,\u0022has_resposta_enviada\u0022:false,\u0022solicitacao_prazo\u0022:null,\u0022solicitacao_justificativa\u0022:null}}'),
         notaTotal: 1.5,
         notaTotalFormatada: '1,50',
         statusAvaliacao: 'EM_ANALISE',
@@ -2087,6 +2117,18 @@
                                                     <div class="text-xs font-bold text-slate-900 truncate flex items-center gap-1.5 flex-wrap">
                                                         <span class="material-symbols-outlined text-[16px] text-institutional-dark">description</span>
                                                         <span>historico_escolar_graduacao_exemplo.pdf</span>
+                                                        <template x-if="itensMap[45]?.exige_visualizacao && documentoVisualizado(45, 4501)">
+                                                            <span class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                                                <span class="material-symbols-outlined text-[11px]">visibility</span>
+                                                                <span>Visualizado</span>
+                                                            </span>
+                                                        </template>
+                                                        <template x-if="itensMap[45]?.exige_visualizacao && !documentoVisualizado(45, 4501)">
+                                                            <span class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                                                                <span class="material-symbols-outlined text-[11px]">visibility_off</span>
+                                                                <span>Visualização obrigatória</span>
+                                                            </span>
+                                                        </template>
                                                                                                                                                                                                                             </div>
                                                     <div class="text-[11px] text-slate-500 mt-0.5">
                                                         Versão 1 · Enviado em 04/12/2026 14:39 · Consulta interna protegida
@@ -2096,7 +2138,7 @@
                                                 <div class="flex items-center gap-2 shrink-0">
                                                     <button
                                                         type="button"
-                                                        @click="abrirVisualizador('../../assets/documentos-demo/historico-escolar-graduacao-demo.pdf', 'Item 1.1 \u2014 historico_escolar_graduacao_exemplo.pdf', 'Vers\u00e3o 1 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO01')"
+                                                        @click="abrirVisualizador('../../assets/documentos-demo/historico-escolar-graduacao-demo.pdf', 'Item 1.1 \u2014 historico_escolar_graduacao_exemplo.pdf', 'Vers\u00e3o 1 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO01', 45, 4501)"
                                                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-institutional-dark hover:bg-slate-100 transition-colors cursor-pointer"
                                                     >
                                                         <span class="material-symbols-outlined text-[16px]">visibility</span>
@@ -2371,6 +2413,18 @@
                                                                 <span class="material-symbols-outlined text-[12px]">new_releases</span>
                                                                 <span>Novo comprovante enviado</span>
                                                             </span>
+                                                            <template x-if="itensMap[46]?.exige_visualizacao && documentoVisualizado(46, 4602)">
+                                                                <span class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                                                    <span class="material-symbols-outlined text-[11px]">visibility</span>
+                                                                    <span>Visualizado</span>
+                                                                </span>
+                                                            </template>
+                                                            <template x-if="itensMap[46]?.exige_visualizacao && !documentoVisualizado(46, 4602)">
+                                                                <span class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                                                                    <span class="material-symbols-outlined text-[11px]">visibility_off</span>
+                                                                    <span>Visualização obrigatória</span>
+                                                                </span>
+                                                            </template>
                                                                                                                                                                                                                             </div>
                                                     <div class="text-[11px] text-slate-500 mt-0.5">
                                                         Versão 2 · Enviado em 06/12/2026 10:39 · Consulta interna protegida
@@ -2380,7 +2434,7 @@
                                                 <div class="flex items-center gap-2 shrink-0">
                                                     <button
                                                         type="button"
-                                                        @click="abrirVisualizador('../../assets/documentos-demo/certificado-estagio-clinica-160h-demo.pdf', 'Item 2.1 \u2014 certificado_estagio_clinica_160h.pdf', 'Vers\u00e3o 2 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO01')"
+                                                        @click="abrirVisualizador('../../assets/documentos-demo/certificado-estagio-clinica-160h-demo.pdf', 'Item 2.1 \u2014 certificado_estagio_clinica_160h.pdf', 'Vers\u00e3o 2 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO01', 46, 4602)"
                                                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-institutional-dark hover:bg-slate-100 transition-colors cursor-pointer"
                                                     >
                                                         <span class="material-symbols-outlined text-[16px]">visibility</span>
@@ -2413,12 +2467,20 @@
                                 </template>
 
                                 
-                                                                                                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <div class="space-y-2 pt-1">
+                                    <template x-if="!itemPodeAvaliar(46)">
+                                        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-medium text-amber-900">
+                                            <span class="material-symbols-outlined text-[15px] text-amber-700 shrink-0">lock</span>
+                                            <span>Visualize o(s) documento(s) comprobatório(s) acima para liberar a avaliação e pontuação deste item.</span>
+                                        </div>
+                                    </template>
+                                    <div class="flex flex-wrap items-center gap-2">
                                         
                                         <template x-if="itensMap[46]?.status_validacao === 'VALIDO'">
                                             <div class="flex flex-wrap items-center gap-2">
                                                 <button
                                                     type="button"
+                                                    :disabled="!itemPodeAvaliar(46)"
                                                     @click="abrirModalAlteracaoDecisao(
                                                         'demo://avaliador/item/46/avaliar',
                                                         46,
@@ -2430,7 +2492,7 @@
                                                         'NENHUM',
                                                         'Certificado institucional com carga hor\u00e1ria discriminada, per\u00edodo e assinatura do preceptor.'
                                                     )"
-                                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 shadow-xs transition-colors cursor-pointer"
+                                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 shadow-xs transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                                                     title="Requisito Deferido. Clique para alterar decisão mediante justificativa obrigatória."
                                                 >
                                                     <span class="material-symbols-outlined text-[15px]">check_circle</span>
@@ -2439,6 +2501,7 @@
 
                                                                                                     <button
                                                         type="button"
+                                                        :disabled="!itemPodeAvaliar(46)"
                                                         @click="abrirModalAvaliacao(
                                                             'demo://avaliador/item/46/avaliar',
                                                             46,
@@ -2455,7 +2518,7 @@
                                                             false,
                                                             'Certificado institucional com carga hor\u00e1ria discriminada, per\u00edodo e assinatura do preceptor.'
                                                         )"
-                                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-300 bg-white text-emerald-800 text-xs font-semibold hover:bg-emerald-50 transition-colors cursor-pointer"
+                                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-300 bg-white text-emerald-800 text-xs font-semibold hover:bg-emerald-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                                                         title="Editar pontuação ou parecer deste item"
                                                     >
                                                         <span class="material-symbols-outlined text-[15px]">edit</span>
@@ -2464,6 +2527,7 @@
                                                 
                                                 <button
                                                     type="button"
+                                                    :disabled="!itemPodeAvaliar(46)"
                                                     @click="abrirModalAvaliacao(
                                                         'demo://avaliador/item/46/avaliar',
                                                         46,
@@ -2480,7 +2544,7 @@
                                                         false,
                                                         'Certificado institucional com carga hor\u00e1ria discriminada, per\u00edodo e assinatura do preceptor.'
                                                     )"
-                                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-xs font-semibold hover:border-rose-300 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+                                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-xs font-semibold hover:border-rose-300 hover:text-rose-700 hover:bg-rose-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                                                     title="Bloqueado: Requisito deferido. Clique para informar o motivo obrigatório e alterar para Indeferido."
                                                 >
                                                     <span class="material-symbols-outlined text-[15px]">lock</span>
@@ -2494,6 +2558,7 @@
                                             <div class="flex flex-wrap items-center gap-2">
                                                 <button
                                                     type="button"
+                                                    :disabled="!itemPodeAvaliar(46)"
                                                     @click="abrirModalAvaliacao(
                                                         'demo://avaliador/item/46/avaliar',
                                                         46,
@@ -2510,7 +2575,7 @@
                                                         true,
                                                         'Certificado institucional com carga hor\u00e1ria discriminada, per\u00edodo e assinatura do preceptor.'
                                                     )"
-                                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors cursor-pointer"
+                                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                                                     title="Item anteriormente indeferido. Clique para informar o motivo obrigatório e reverter para Deferido."
                                                 >
                                                     <span class="material-symbols-outlined text-[15px]">published_with_changes</span>
@@ -2549,6 +2614,7 @@
                                             <div class="flex flex-wrap items-center gap-2">
                                                                                                     <button
                                                         type="button"
+                                                        :disabled="!itemPodeAvaliar(46)"
                                                         @click="abrirModalAvaliacao(
                                                             'demo://avaliador/item/46/avaliar',
                                                             46,
@@ -2565,7 +2631,7 @@
                                                             false,
                                                             'Certificado institucional com carga hor\u00e1ria discriminada, per\u00edodo e assinatura do preceptor.'
                                                         )"
-                                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-secondary-container text-institutional-dark text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer shadow-xs"
+                                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-secondary-container text-institutional-dark text-xs font-bold hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-xs"
                                                     >
                                                         <span class="material-symbols-outlined text-[15px]">check_circle</span>
                                                         <span>Validar e Pontuar</span>
@@ -2573,6 +2639,7 @@
                                                 
                                                 <button
                                                     type="button"
+                                                    :disabled="!itemPodeAvaliar(46)"
                                                     @click="abrirModalAvaliacao(
                                                         'demo://avaliador/item/46/avaliar',
                                                         46,
@@ -2589,7 +2656,7 @@
                                                         false,
                                                         'Certificado institucional com carga hor\u00e1ria discriminada, per\u00edodo e assinatura do preceptor.'
                                                     )"
-                                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-800 text-xs font-semibold hover:bg-rose-100 transition-colors cursor-pointer"
+                                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-800 text-xs font-semibold hover:bg-rose-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                                                 >
                                                     <span class="material-symbols-outlined text-[15px]">block</span>
                                                     <span>Invalidar</span>
@@ -2613,6 +2680,7 @@
                                             </div>
                                         </template>
                                     </div>
+                                </div>
                                                             </div>
                                                                                 <div class="p-5 space-y-3 hover:bg-slate-50/50">
                                 <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
@@ -2686,6 +2754,18 @@
                                                     <div class="text-xs font-bold text-slate-900 truncate flex items-center gap-1.5 flex-wrap">
                                                         <span class="material-symbols-outlined text-[16px] text-institutional-dark">description</span>
                                                         <span>artigo_publicado_periodico_indexado.pdf</span>
+                                                        <template x-if="itensMap[47]?.exige_visualizacao && documentoVisualizado(47, 4701)">
+                                                            <span class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                                                <span class="material-symbols-outlined text-[11px]">visibility</span>
+                                                                <span>Visualizado</span>
+                                                            </span>
+                                                        </template>
+                                                        <template x-if="itensMap[47]?.exige_visualizacao && !documentoVisualizado(47, 4701)">
+                                                            <span class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                                                                <span class="material-symbols-outlined text-[11px]">visibility_off</span>
+                                                                <span>Visualização obrigatória</span>
+                                                            </span>
+                                                        </template>
                                                                                                                                                                                                                             </div>
                                                     <div class="text-[11px] text-slate-500 mt-0.5">
                                                         Versão 1 · Enviado em 04/12/2026 14:39 · Consulta interna protegida
@@ -2695,7 +2775,7 @@
                                                 <div class="flex items-center gap-2 shrink-0">
                                                     <button
                                                         type="button"
-                                                        @click="abrirVisualizador('../../assets/documentos-demo/artigo-cientifico-periodico-indexado-demo.pdf', 'Item 2.2 \u2014 artigo_publicado_periodico_indexado.pdf', 'Vers\u00e3o 1 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO01')"
+                                                        @click="abrirVisualizador('../../assets/documentos-demo/artigo-cientifico-periodico-indexado-demo.pdf', 'Item 2.2 \u2014 artigo_publicado_periodico_indexado.pdf', 'Vers\u00e3o 1 \u00b7 Inscri\u00e7\u00e3o INS-2026-DEMO01', 47, 4701)"
                                                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-institutional-dark hover:bg-slate-100 transition-colors cursor-pointer"
                                                     >
                                                         <span class="material-symbols-outlined text-[16px]">visibility</span>

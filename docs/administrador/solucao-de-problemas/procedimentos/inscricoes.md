@@ -3,7 +3,10 @@
 ## 1. Alteração de programa, instituição, ordem de preferência ou cota após finalização
 
 ### Situação
-O candidato finalizou a inscrição e solicita alterar o programa/residência, a instituição escolhida, a ordem de preferência ou a modalidade de cota. Após finalizada, a inscrição não pode ser editada diretamente pelo candidato.
+O candidato finalizou a inscrição e solicita alterar o programa/residência, a instituição escolhida, a ordem de preferência ou a modalidade de cota. Após finalizada, a inscrição não pode ser editada diretamente pelo candidato — e **o administrador também não pode escolher diretamente o novo curso, programa, instituições ou cota no lugar do candidato**.
+
+!!! note "Por que o administrador libera um período em vez de fazer a troca diretamente?"
+    A escolha de especialidade/programa, ordem de instituições e cota é uma **declaração formal e pessoal de vontade do candidato**, vinculada a termo de ciência, requisitos do edital e comprovantes específicos. Por segurança jurídica, isonomia e rastreabilidade em auditoria, o sistema não permite que o operador troque essas escolhas diretamente: o procedimento oficial é **liberar um período específico (janela de reescolha)** para que o próprio candidato execute a troca no portal.
 
 ### Possíveis causas
 - Escolha equivocada durante o preenchimento das Etapas 2 ou 3.
@@ -21,10 +24,10 @@ O candidato finalizou a inscrição e solicita alterar o programa/residência, a
 Perfil `ADMIN` ou operador com permissão de gestão de inscrições e liberação de **Reescolha Excepcional**.
 
 ### Como resolver
-1. Localize a inscrição em **Processos Seletivos → Inscrições** e abra a ficha detalhada.
-2. Acione a opção de **Liberação de Reescolha Excepcional** (ou alteração autorizada disponível na ficha).
-3. Defina o **prazo limite** para que o candidato conclua a alteração e informe a **justificativa obrigatória** (referenciando o protocolo de suporte).
-4. Salve a autorização.
+1. Localize a inscrição em **Processos Seletivos → Inscrições** e abra a ficha detalhada na **Aba 1 — Resumo**.
+2. Clique em **Liberar Alteração de Escolhas** (ou **Liberar Reescolha de Vaga**, quando houver oferta retirada).
+3. Marque os **Campos Permitidos para Alteração** (**Especialidade**, **Instituições** e/ou **Cota**), defina o **Início da Janela** e o **Prazo Limite (Expiração)**, preencha o **Motivo da Liberação** (obrigatório, exibido ao candidato) e, se aplicável, a **Referência Administrativa**.
+4. Clique em **Confirmar e Liberar** (o pagamento ou isenção já registrado permanece integralmente preservado).
 
 ### Demonstração interativa
 

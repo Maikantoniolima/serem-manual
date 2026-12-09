@@ -6,15 +6,17 @@ O layout do **Painel Administrativo** organiza o trabalho em três áreas fixas:
 
 1. **Botão recolher/expandir (`☰`):** alterna o menu lateral entre o modo expandido e o modo compacto (somente ícones), salvando a preferência no navegador.
 2. **Botão primário `+ Novo Processo`:** <span class="doc-tag doc-tag--cond">Condicional</span> exibido para usuários com permissão de criação de processos; abre diretamente o assistente de configuração de um novo processo seletivo.
-3. **Os 8 grupos reais de navegação:**
+3. **Os 8 grupos reais de navegação (31 links diretos / 27 módulos funcionais):**
    - **Visão Geral** → *Painel Geral*
    - **Processos Seletivos** *(expansível)* → *Gestão de Processos*, *Editais*, *Programas / Residências*, *Instituições*, *Ofertas e Vagas*, *Cotas*, *Bonificações*, *Inscrições*
    - **Gestão de Candidatos** → *Candidatos*
    - **Etapas de Seleção** *(expansível)* → *Prova Teórica*, *Avaliação Curricular*, *Recursos*, *Apuração de Resultados*
    - **Gestão Financeira** → *Pagamentos*
-   - **Relatórios** *(expansível)* → *Inteligência Gerencial* <span class="doc-tag doc-tag--cond">Condicional</span>, *Central de Relatórios*, *Inscrições e Candidatos*, *Financeiro e Isenções*, *Documentos*, *Avaliações e Notas*, *Resultados e Classificação*, *Resultados e Classificação por Item*, *Operacionais*
+   - **Relatórios** *(expansível, 9 links)* → *Inteligência Gerencial* <span class="doc-tag doc-tag--cond">Condicional</span>, *Central de Relatórios*, *Inscrições e Candidatos*, *Financeiro e Isenções*, *Documentos*, *Avaliações e Notas*, *Resultados e Classificação*, *Resultados e Classificação por Item*, *Operacionais*
    - **Portal e Comunicação** *(expansível)* → *Gestão do Portal*, *Publicações Oficiais*, *E-mails e Campanhas*, *Suporte (Chamados)*
    - **Administração** *(expansível)* → *Auditoria*, *Configurações*, *Tipos de Documentos*
+
+> **Modo restrito (`ANALISTA_RECURSOS`):** quando o usuário possui exclusivamente perfil de Analista de Recursos, a barra lateral oculta os 8 grupos e exibe apenas **Recursos → Recursos Recebidos**.
 4. **Rodapé da barra lateral:**
    - **Suporte:** atalho direto para a fila de chamados (quando autorizado).
    - **Ir para site:** abre o Portal Público em nova aba.

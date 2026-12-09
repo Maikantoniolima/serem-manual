@@ -21,10 +21,15 @@
 1. Acesse **Administração → Configurações → Aba Armazenamento e Arquivos**.
 2. Verifique o status do **Backup Externo** (Cloudflare R2 ou Backblaze B2):
    - Se **`ERRO_CONEXAO`:** revise os parâmetros salvos (sem expor credenciais fora do painel) e clique em **Testar Conexão**.
+   - Se precisar interromper ou retomar a rotina: utilize **Pausar**, **Retomar** ou **Desativar provedor** conforme o caso, mantendo a **Política de carga** compatível com o tráfego do dia.
    - Se houver documentos pendentes ou com falha de envio: clique em **Reenfileirar Falhas** ou **Executar Backup Manual**.
    - Para conferir integridade dos arquivos protegidos: utilize **Verificar Integridade**.
 3. **Recuperação de um documento específico:** utilize a **Restauração Isolada** informando **justificativa obrigatória** (mínimo de 5 caracteres). A operação fica integralmente registrada em **Auditoria**.
-4. **Lembrete crítico:** o Backup Externo do painel protege **arquivos e documentos enviados**; o backup do **banco de dados (MySQL)** é gerenciado separadamente pela equipe de infraestrutura do servidor.
+4. **Lembrete crítico:** o Backup Externo do painel protege **exclusivamente documentos e arquivos enviados**; o **backup do banco de dados MySQL** é realizado automaticamente pela rotina de infraestrutura **durante o processo de deploy/atualização** e rotinas do servidor.
+
+### Processo publicado ou cronograma alterado ainda exibe dados anteriores
+1. Acesse **Administração → Configurações → Aba Saúde do Sistema → Cache e Desempenho**.
+2. Acione **Atualizar cache de cronograma** (quando houver troca de datas/fases) ou **Reconstruir cache do processo** / **Aquecer publicados** e confira o Portal Público em seguida.
 
 ---
 

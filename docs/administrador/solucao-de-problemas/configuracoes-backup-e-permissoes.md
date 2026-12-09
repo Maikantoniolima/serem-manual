@@ -18,9 +18,13 @@
 ### Backup Externo (Cloudflare R2 / Backblaze B2) está com status `ERRO_CONEXAO`
 
 1. Acesse [Configurações → Armazenamento e Arquivos](../administracao/configuracoes.md).
-2. Revise os parâmetros configurados do provedor externo e clique em **Testar Conexão**.
+2. Revise os parâmetros configurados do provedor externo e clique em **Testar Conexão** (se precisar interromper temporariamente enquanto valida o provedor, use **Pausar** e depois **Retomar**).
 3. Assim que o status retornar para `TESTADO` / `ATIVO`, utilize **Reenfileirar Falhas** para reenviar os documentos que ficaram pendentes durante a indisponibilidade.
-4. Lembre-se de que o Backup Externo protege **arquivos e documentos**; o backup do banco de dados MySQL é gerido separadamente na infraestrutura do servidor.
+4. Lembre-se de que o Backup Externo protege **exclusivamente documentos e arquivos**; o **backup do banco de dados MySQL** ocorre automaticamente **durante o deploy/atualização** e rotinas do servidor.
+
+### Alteração em processo publicado ou cronograma não refletiu no cache
+
+- Acesse [Configurações → Saúde do Sistema](../administracao/configuracoes.md) → **Cache e Desempenho** e execute **Atualizar cache de cronograma**, **Reconstruir cache do processo** ou **Limpar entradas expiradas** conforme a alteração realizada.
 
 ### Não consigo excluir um Tipo de Documento
 

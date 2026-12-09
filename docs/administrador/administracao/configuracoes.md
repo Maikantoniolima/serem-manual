@@ -4,7 +4,7 @@
 
 O módulo **Configurações** (`/admin/configuracoes`) centraliza os parâmetros institucionais, o controle de usuários e permissões, as integrações externas, os padrões de inscrição e comunicação, as políticas de segurança/LGPD, as automações, o armazenamento com backup externo e o acompanhamento de saúde do sistema.
 
-Ele é organizado em **9 abas fixas**. Alterações em configurações sensíveis exigem perfil autorizado (em especial `ADMIN`) e ficam registradas na [Auditoria](auditoria.md).
+Ele é organizado em **9 abas fixas**. Alterações em configurações sensíveis exigem perfil autorizado (em especial `ADMIN`) e ficam registradas na [Auditoria](auditoria.md). Cada grupo configurável conta também com a ação **Restaurar padrões**, que repõe imediatamente os valores padrão daquela seção sem alterar as demais abas.
 
 ## Como acessar
 
@@ -41,7 +41,7 @@ Define a identidade institucional exibida no Portal Público, na Área do Candid
 Gerencia todas as contas internas do painel administrativo e da banca avaliadora:
 
 - **Perfis disponíveis:** `ADMIN`, `OPERADOR`, `ANALISTA_RECURSOS` e `AVALIADOR`.
-- **Operações:** criação de contas, edição de dados e perfil, ajuste fino na **matriz de permissões (RBAC)**, ativação/inativação e **revogação imediata de sessões ativas** (útil em caso de desligamento ou suspeita de acesso indevido).
+- **Operações:** criação de contas, edição de dados e perfil, ajuste fino na **matriz de permissões (RBAC)**, ativação/inativação e **gestão de sessões ativas** (listagem dos dispositivos/sessões conectadas e revogação remota de sessão específica ou encerramento em lote — útil em caso de desligamento ou suspeita de acesso indevido).
 - **Travas de proteção contra auto-bloqueio:**
   - O sistema **impede** que um administrador desative ou exclua a **própria conta**.
   - O sistema **impede** desativar ou remover o **último administrador (`ADMIN`) ativo** do sistema.
@@ -59,7 +59,8 @@ Centraliza o gerenciamento das integrações externas oficiais do AREMAN diretam
 | **SMTP Padrão** | Provedor secundário (failover) ou alternativo para envio de e-mails. |
 | **Google reCAPTCHA v3** | Proteção invisível contra bots em formulários públicos e de acesso. |
 
-- Cada integração possui **botão de teste de conexão** para validar a comunicação após salvar os parâmetros.
+- Cada integração possui **botão de teste de conexão** (e, no caso dos provedores de e-mail, **e-mail de teste** para validar entregas antes de liberar em produção).
+- **Remoção individual e limites do SendPulse:** é possível **remover credenciais/tokens salvos por tipo** (por exemplo, credencial de API, SMTP ou ambas no SendPulse) sem apagar outras integrações, bem como acionar **Sincronizar limites** para atualizar as cotas de envio registradas no provedor.
 - **Boas práticas de segurança:** nunca compartilhe chaves, tokens ou segredos de integração fora do painel administrativo; após trocar credenciais em produção, execute o teste de conexão imediatamente.
 
 ---
@@ -119,13 +120,15 @@ Monitora o armazenamento local de documentos enviados e gerencia o **Backup Exte
 
 ### Ações operacionais disponíveis
 
-- **Testar Conexão:** valida o acesso ao provedor configurado antes de ativar.
+- **Salvar parâmetros e Testar Conexão:** cadastra o provedor externo (R2 ou B2) e valida a conectividade antes de ativar.
+- **Ativar, Pausar, Retomar e Desativar provedor:** controla o ciclo operacional do provedor externo sem apagar o histórico de arquivos já sincronizados.
+- **Política de carga:** ajusta os parâmetros de enfileiramento e cadência da sincronização para evitar impacto em horários de pico.
 - **Executar Backup Manual:** dispara um ciclo imediato de sincronização de documentos pendentes.
 - **Verificar Integridade:** confere se os arquivos enviados continuam íntegros no destino externo.
 - **Reenfileirar Falhas:** coloca novamente na fila os arquivos que falharam em tentativas anteriores.
-- **Restauração Isolada:** permite restaurar um documento específico a partir do backup externo mediante **justificativa obrigatória** (mínimo de 5 caracteres), com registro completo em auditoria.
+- **Restauração Isolada:** permite listar e restaurar/baixar um documento específico a partir do backup externo mediante **justificativa obrigatória** (mínimo de 5 caracteres), com registro completo em auditoria.
 
-> **Atenção — Escopo do Backup Externo:** esta funcionalidade realiza o backup dos **arquivos e documentos** do sistema (comprovantes, PDFs, anexos). O **backup do banco de dados (MySQL)** é uma rotina separada sob responsabilidade da administração do servidor/hospedagem — ambos são complementares e indispensáveis.
+> **Atenção — Escopo do Backup Externo vs. Backup do Banco MySQL:** o Backup Externo gerenciado nesta aba protege **exclusivamente os documentos e arquivos** do sistema (comprovantes, PDFs e anexos). O **backup do banco de dados MySQL** é realizado automaticamente pela rotina de infraestrutura **durante o processo de deploy/atualização** e nas rotinas programadas do servidor — ambos são complementares e indispensáveis.
 
 ---
 
@@ -134,7 +137,10 @@ Monitora o armazenamento local de documentos enviados e gerencia o **Backup Exte
 Oferece uma visão operacional para diagnóstico rápido do ambiente:
 
 - Versões da plataforma, status de conectividade com o banco de dados, latência básica, situação da fila de envios e **relógio oficial do servidor (fuso Manaus)**.
-- **Monitor de Recursos** e **Cache e Desempenho:** consultas sob demanda para a equipe administrativa verificar saúde operacional e acionar rotinas seguras de atualização de cache quando necessário.
+- **Monitor de Recursos** e **Cache e Desempenho:** consultas e controles sob demanda para verificar a saúde operacional e gerenciar o pré-cache de processos seletivos publicados, incluindo:
+  - **Validar pré-cache de processo**, **Aquecer processo** e **Reconstruir cache do processo** (úteis após edições relevantes em processo publicado ou em lotes grandes);
+  - **Atualizar cache de cronograma** (recomendado após alteração de datas/fases no cronograma);
+  - **Aquecer todos os processos publicados**, **Limpar entradas expiradas** e **Alternar pré-cache automático**.
 
 ## Veja também
 

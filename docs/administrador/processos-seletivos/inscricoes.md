@@ -51,19 +51,30 @@ A listagem traz 6 indicadores compactos no topo, filtros por processo, edital, s
 
 ---
 
-## 3. Análise documental (Aba 3 — Documentos)
+## 3. Análise documental e solicitação de reenvio (Aba 3 — Documentos) {#fluxo-reenvio-documentacao}
 
 Requer permissão `inscricoes.analyze_documents`.
 
 - **Visualizar / Baixar:** abre o arquivo em visualização segura ou realiza download auditado.
 - **Analisar documento enviado (`Análise e Parecer Documental`):**
-  - **Aprovar (`APROVAR`):** valida o documento (se já estiver `APROVADO`, exige desbloqueio/reversão justificada para alterar).
-  - **Recusar (`RECUSAR`):** marca o documento como recusado mediante motivo obrigatório.
-  - **Solicitar Reenvio (`SOLICITAR_REENVIO`):** abre reenvio pontual ao candidato na [Central de Pendências](../../candidato/inscricao/homologacao-e-pendencias.md) e na Aba Documentos dos Detalhes da Inscrição, preservando a versão anterior no histórico.
-- **Analisar exigência ainda não enviada:** permite clicar em `SOLICITAR_REENVIO` (cria pendência para o candidato enviar o arquivo) ou `APROVAR` sem arquivo mediante **justificativa obrigatória**.
-- **Rastreio e reenvio de e-mail documental:** a tela consulta o status de entrega/abertura (`1 check` enviado / `2 checks` aberto no provedor) e oferece botão para reenviar manualmente o e-mail de recusa ou solicitação de reenvio quando necessário.
+  - **Aprovar (`APROVAR`):** valida o documento (se já estiver `APROVADO`, exige reversão justificada para alterar).
+  - **Solicitar Reenvio (`SOLICITAR_REENVIO`):** indicado quando o arquivo enviado **não está bom** (ilegível, cortado, sem verso, vencido, incompleto ou divergente do exigido) e ainda cabe regularização pelo candidato.
+  - **Recusar (`RECUSAR`):** marca o documento como recusado sem abrir botão direto de substituição (indicado quando o documento não atende ao edital e não cabe mais reenvio simples).
+- **Analisar exigência ainda não enviada:** quando o candidato deixou uma exigência sem arquivo, o administrador pode clicar em **Solicitar Reenvio** (cria pendência formal para o candidato anexar o documento) ou **Aprovar** sem arquivo mediante **justificativa obrigatória**.
 
-> **Diferença entre substituir documento e solicitar nova versão:** o administrador não substitui o arquivo pessoal do candidato nesta aba — ao clicar em **Solicitar Reenvio**, o candidato envia a nova versão, mantendo a versão anterior arquivada para auditoria.
+### Fluxo completo para solicitar o reenvio de documentação inadequada
+
+1. Na **Aba 3 — Documentos** (ou na janela de **Triagem Rápida**), clique em **Visualizar** para conferir a versão atual ativa do arquivo enviado pelo candidato.
+2. Caso o documento esteja ilegível, incompleto ou incorreto, clique em **Solicitar Reenvio** (se o documento já havia sido aprovado antes, o sistema registra a operação como **Reversão de Aprovação** na auditoria).
+3. Preencha o campo **Motivo / Instrução** (obrigatório) explicando de forma objetiva o que o candidato deve corrigir (ex.: *"Documento cortado; reenviar frente e verso legíveis em único PDF"*). Opcionalmente, registre uma **Observação interna** visível apenas para a equipe.
+4. Ao confirmar:
+   - O documento muda para **`REENVIO_SOLICITADO`**;
+   - Para documentos gerais, da inscrição, de cota ou do programa, o sistema recalcula a situação documental consolidada e altera inscrições em `FINALIZADA` ou `EM_ANALISE` para **`COM_PENDENCIA`** (para documentos do escopo `BONIFICACAO`, atualiza o status da solicitação de bonificação para `REENVIO_SOLICITADO` sem travar a homologação geral da inscrição);
+   - O candidato recebe alerta na [Central de Pendências](../../candidato/inscricao/homologacao-e-pendencias.md), na aba **Documentos** dos Detalhes da Inscrição e um e-mail transacional automático (quando o gatilho estiver ativo).
+5. **Rastreio e reenvio de e-mail documental:** quando o envio utiliza o provedor SendPulse, a tela consulta o status técnico da transmissão (`1 check` enviado / entregue ao servidor; `2 checks` evento de abertura registrado pelo provedor) e oferece botão para **Reenviar e-mail** manualmente quando necessário. Lembre-se de que `2 checks` indica apenas o registro técnico de carregamento pelo provedor/cliente de e-mail e **não comprova leitura humana efetiva** (nem a ausência de abertura comprova que o candidato não abriu com imagens bloqueadas).
+6. **Nova conferência após envio do candidato:** assim que o candidato anexa o arquivo corrigido, o sistema cria uma nova versão (`v2`, `v3`...) preservando as versões anteriores no histórico e coloca o documento novamente em conferência para aprovação pela equipe.
+
+> **Diferença entre substituir documento e solicitar nova versão:** o administrador não substitui o arquivo pessoal do candidato nesta aba — ao clicar em **Solicitar Reenvio**, o próprio candidato envia a nova versão, mantendo a versão anterior arquivada para auditoria. Já a ação **Recusar (`RECUSAR`)** sem solicitação de reenvio não dispara e-mail automático ao candidato.
 
 ---
 
@@ -89,58 +100,84 @@ Antes de permitir clicar em **Homologar**, o servidor valida transacionalmente t
 
 ### Decisões disponíveis e reversão
 
-- **Homologar:** define `status = HOMOLOGADA` e `status_documental = APROVADO` (auditoria `INSCRICAO_HOMOLOGADA`).
-- **Indeferir:** exige justificativa obrigatória; bloqueada para rascunhos; define `status = INDEFERIDA` (auditoria `INSCRICAO_INDEFERIDA` ou `HOMOLOGACAO_REVERTIDA`).
-- **Registrar Pendência:** exige justificativa; define `status = COM_PENDENCIA`.
+- **Homologar:** define `status = HOMOLOGADA` e `status_documental = APROVADO` (auditoria `INSCRICAO_HOMOLOGADA`). Atualiza imediatamente o painel do candidato (não dispara e-mail automático).
+- **Indeferir:** exige justificativa obrigatória; bloqueada para rascunhos; define `status = INDEFERIDA` (auditoria `INSCRICAO_INDEFERIDA` ou `HOMOLOGACAO_REVERTIDA`). Não dispara e-mail automático.
+- **Registrar Pendência:** exige justificativa; define `status = COM_PENDENCIA` (não dispara e-mail automático nesta aba — para avisar por e-mail sobre documento pendente, use **Solicitar Reenvio** na Aba 3 ou campanha em *E-mails e Campanhas*).
 - **Reavaliar (`inscricoes.review`):** exige justificativa; retorna uma inscrição `Homologada` ou `Indeferida` para **`Em análise`** (registra evento na linha do tempo do candidato; não dispara e-mail automático).
 
 ---
 
-## 5. Fluxo — Isenção administrativa (Aba 4 — Pagamento) {#fluxo-isencao-administrativa}
+## 5. Fluxo — Atribuir Isenção / Isenção administrativa (Aba 4 — Pagamento) {#fluxo-isencao-administrativa}
 
-Existem dois fluxos distintos na Aba 4:
+Requer permissão `inscricoes.analyze_documents`. Existem dois fluxos distintos na Aba 4 (**Pagamento**):
 
 ### A. Decidir solicitação feita pelo candidato (`Deferir Isenção` / `Indeferir Isenção`)
 
-- **Deferir Isenção:** marca a inscrição como `Isento`, aprova os documentos de isenção, **cancela automaticamente cobranças locais `PENDENTE`** e registra auditoria `ISENCAO_DEFERIDA`.
-- **Indeferir Isenção:** exige justificativa (mín. 5 caracteres), altera a situação financeira para `Pendente`, **gera automaticamente uma cobrança `PENDENTE`** (se a taxa do processo for maior que zero) para o candidato pagar dentro do prazo e registra auditoria `ISENCAO_INDEFERIDA`.
+- **Deferir Isenção:** marca a inscrição como `Isento`, aprova os documentos de isenção, **cancela automaticamente cobranças locais `PENDENTE`** e registra auditoria `ISENCAO_DEFERIDA` (atualiza a Área do Candidato; não dispara e-mail automático).
+- **Indeferir Isenção:** exige justificativa (mín. 5 caracteres), altera a situação financeira para `Pendente`, **gera automaticamente uma cobrança `PENDENTE`** (se a taxa do processo for maior que zero) para o candidato pagar dentro do prazo e registra auditoria `ISENCAO_INDEFERIDA` (atualiza a Área do Candidato; não dispara e-mail automático).
 - **Reversão:** decisões já registradas exigem desbloqueio explícito e justificativa técnica.
 
-### B. Conceder isenção administrativamente (`Isentar Inscrição`)
+### B. Atribuir isenção administrativamente (`Isentar Inscrição`)
 
-Disponível apenas quando a inscrição ainda **não está paga** nem isenta:
+Disponível apenas quando a inscrição ainda **não está paga** (`PAGO`) nem isenta (inclusive quando o candidato não solicitou isenção no ato da inscrição ou o prazo regular já encerrou):
 
-1. Na Aba 4 (**Pagamento**), clique em **Isentar Inscrição**.
-2. Informe a **Hipótese de isenção**, a **Justificativa** (mín. 5 caracteres) e, se aplicável, o **NIS** (11 dígitos).
-3. Opcionalmente, selecione os documentos comprobatórios que o candidato deverá enviar após a concessão.
-4. Ao confirmar:
-   - A situação financeira muda imediatamente para **`Isento`**;
+1. Na **Aba 4 — Pagamento**, clique no botão **Isentar Inscrição** para abrir o modal **Isentar Inscrição (Concessão Administrativa)**.
+2. Selecione o **Motivo / Hipótese da Isenção** conforme as hipóteses configuradas no processo/edital (ex.: CadÚnico, PcD Carente/CadÚnico, Decisão Administrativa/Judicial ou Outra Hipótese Prevista em Edital).
+3. Quando a hipótese exigir NIS, o campo **Número do NIS (11 dígitos)** é exibido (opcional na concessão administrativa — pode ser deixado em branco se o candidato for enviar no comprovante).
+4. **Documentos previstos para esta hipótese (opcional):** verifique quais comprovantes já constam na inscrição e marque se deseja solicitar o envio de documentos comprobatórios ao candidato.
+5. Preencha a **Justificativa Administrativa** (obrigatória, mínimo de 5 caracteres) e confirme.
+6. **Efeitos imediatos:**
+   - A situação financeira muda imediatamente para **`Isento`** (regular para fins de homologação);
    - Qualquer cobrança local `PENDENTE` é **cancelada** e eventuais checkouts ativos no PagBank são **inativados automaticamente** após a confirmação;
-   - Se houver solicitação de documentos comprobatórios, o sistema cria registros `REENVIO_SOLICITADO` no escopo `ISENCAO`, envia notificação interna e e-mail ao candidato e exibe o item na **Central de Pendências** do candidato (sem bloquear a homologação por conta do documento de isenção).
-   - Quando o candidato envia os comprovantes, a equipe realiza a conferência normalmente na Aba 3 (**Documentos**).
+   - Se houver solicitação de documentos comprobatórios, o sistema cria registros `REENVIO_SOLICITADO` no escopo `ISENCAO`, envia notificação interna e e-mail ao candidato e exibe o item na **Central de Pendências** do candidato (**sem bloquear a homologação** da inscrição por conta do documento de isenção);
+   - Quando o candidato envia os comprovantes, a equipe realiza a conferência normalmente na **Aba 3 — Documentos**.
 
 ---
 
-## 6. Fluxo — Bonificação administrativa (Aba 3 — Documentos) {#fluxo-bonificacao-administrativa}
+## 6. Fluxo — Atribuir Bonificação / Bonificação administrativa (Aba 3 — Documentos) {#fluxo-bonificacao-administrativa}
 
-- **Decidir pedido do candidato (`DEFERIDA`, `INDEFERIDA`, `REENVIO_SOLICITADO`):** requer `inscricoes.analyze_documents`. Não permite deferir se faltarem comprovantes obrigatórios aprovados; alterar uma decisão já concluída exige reversão justificada.
-- **Conceder bonificação administrativamente (`Atribuir Bonificação`):** requer `bonificacoes.conceder`.
-  - **Modo `Após Comprovação`:** vincula a bonificação com status `AGUARDANDO_DOCUMENTACAO` / `AGUARDANDO_CONFERENCIA` / `PENDENTE`, cria as exigências documentais no escopo `BONIFICACAO` e libera o envio e eventual declaração complementar na Área do Candidato (painel, pendências e Aba Documentos).
-  - **Modo `Imediata`:** registra diretamente como **`DEFERIDA`**.
-  - Se o prazo regular de inscrições já estiver encerrado, o preenchimento da **Referência da autorização** (ex.: número de processo/chamado) é obrigatório.
-  - Preserva intacto o snapshot original da inscrição, cria notificação interna no sino do candidato e, se marcada a opção **Enviar e-mail**, dispara `BONIFICACAO_CONCEDIDA_ADMIN`.
+Na **Aba 3 — Documentos**, no bloco **Bonificações e Pontuação Adicional**, existem dois fluxos:
+
+### A. Decidir solicitação feita pelo candidato (`Deferir`, `Indeferir`, `Solicitar Reenvio`)
+
+- Requer permissão `inscricoes.analyze_documents`.
+- Não permite deferir se faltarem comprovantes obrigatórios aprovados; alterar uma decisão já concluída exige reversão justificada.
+
+### B. Atribuir bonificação administrativamente (`Atribuir Bonificação`)
+
+Requer permissão específica `bonificacoes.conceder` (ou Super Admin). Não fica disponível para inscrições canceladas nem para tipos de bonificação já deferidos na inscrição.
+
+1. Na **Aba 3 — Documentos**, clique no botão **Atribuir Bonificação** para abrir o modal **Atribuir Bonificação (Concessão Administrativa)**.
+2. Selecione o **Tipo de Bonificação Vinculado ao Processo**. O sistema exibe em modo somente leitura o **Percentual Configurado** (não editável) e a **Forma de Aplicação** conforme o edital.
+3. Escolha a **Regra de Liberação da Pontuação**:
+   - **Aguardar comprovação (`APOS_COMPROVACAO`):** vincula a bonificação com status `AGUARDANDO_DOCUMENTACAO` / `AGUARDANDO_CONFERENCIA` / `PENDENTE`, exige automaticamente os comprovantes obrigatórios previstos no edital e libera o envio e eventual declaração complementar na Área do Candidato. A pontuação **só vale na apuração após conferência e deferimento**.
+   - **Liberar pontuação agora (`IMEDIATA`):** defere imediatamente a bonificação (`DEFERIDA`), aplicando o percentual na apuração desde já. Opcionalmente, você pode marcar comprovantes para o candidato enviar posteriormente apenas para registro na inscrição.
+4. Preencha a **Referência à Autorização da Comissão** (ata, despacho ou protocolo): opcional durante o prazo normal de inscrições, mas **obrigatória** se o prazo de inscrições já estiver encerrado.
+5. Informe a **Justificativa Administrativa** (obrigatória, mínimo de 5 caracteres) e marque, se desejar, **Enviar notificação por e-mail ao candidato**.
+6. Clique em **Confirmar Atribuição** (ou **Atribuir e Liberar Nota** no modo imediato). A concessão preserva intacto o snapshot original da inscrição, cria notificação interna no sino do candidato e registra auditoria completa.
 
 ---
 
-## 7. Fluxo — Reescolha excepcional (Alteração de inscrição)
+## 7. Fluxo — Liberação de período para troca de curso, programa, instituições ou cota (Reescolha excepcional) {#fluxo-reescolha-excepcional}
 
-Quando um candidato precisa alterar **Programa**, **Instituições** (incluindo ordem de preferência) ou **Cota** após a finalização da inscrição:
+!!! important "Por que o administrador não pode escolher diretamente a troca de curso, programa ou cota?"
+    No AREMAN, a escolha de **especialidade/programa**, **ordem de preferência das instituições** e **modalidade de concorrência/cota** constitui uma **declaração formal e pessoal de vontade do candidato**, vinculada a termo de ciência, requisitos específicos do edital e eventuais documentos comprobatórios (como laudos ou autodeclarações de cota).
 
-1. Na Aba 1 (**Resumo**), clique em **Liberar Alteração de Escolhas**.
-2. Selecione exatamente quais campos serão liberados (`programa`, `instituicoes` e/ou `cota`), informe o **Motivo**, a referência administrativa (opcional), a data/hora de início e expiração e se deseja notificar o candidato por e-mail.
-3. **Efeito na Área do Candidato:** o candidato recebe notificação interna, e-mail (`REESCOLHA_LIBERADA`, se marcado) e banners no Painel, Minhas Inscrições, Central de Pendências e Detalhes da Inscrição, podendo confirmar as novas escolhas ou solicitar cancelamento/reembolso conforme descrito em [Alteração de inscrição](../../candidato/inscricao/alteracao-de-inscricao.md).
-4. **Conferência após alteração:** assim que o candidato confirma a retificação, a inscrição passa a exibir na Aba 1 o alerta de retificação com o botão **Visualizar Histórico (Antes x Depois)**, permitindo comparar o snapshot anterior com a nova versão.
-5. **Revogação:** enquanto não utilizada, a liberação pode ser cancelada pelo botão de revogação mediante justificativa (`inscricao.reescolha_revogada`).
+    Por segurança jurídica, isonomia entre candidatos e rastreabilidade em auditoria, **o administrador não altera diretamente essas escolhas no lugar do candidato**. Em vez disso, o sistema permite **liberar um período específico (janela de reescolha)** para que o próprio candidato acesse o portal e efetue a troca de forma registrada e versionada.
+
+### Como liberar o período de alteração de escolhas
+
+1. Na **Aba 1 — Resumo** da ficha da inscrição, clique em **Liberar Alteração de Escolhas** (ou em **Liberar Reescolha de Vaga** quando houver alerta de especialidade/oferta retirada do certame).
+2. No modal **Liberar Alteração de Escolhas**, preencha:
+   - **Motivo da Liberação (obrigatório):** exibido ao candidato no portal e registrado na auditoria;
+   - **Referência Administrativa / Processo SEI / Portaria (opcional):** registro formal do despacho ou edital retificador;
+   - **Campos Permitidos para Alteração:** marque exatamente o que o candidato poderá alterar (**Especialidade**, **Instituições** e/ou **Cota**);
+   - **Início da Janela** e **Prazo Limite (Expiração):** período exato em que a troca ficará disponível para o candidato;
+   - **Enviar notificação por e-mail ao candidato imediatamente** (marcado por padrão).
+3. Clique em **Confirmar e Liberar**.
+4. **Preservação do pagamento e efeito na Área do Candidato:** o **pagamento já confirmado (ou a isenção)** permanece integralmente preservado. O candidato recebe notificação interna, e-mail (`REESCOLHA_LIBERADA`, se marcado) e banners no Painel, Minhas Inscrições, Central de Pendências e Detalhes da Inscrição para concluir a nova escolha dentro do prazo, conforme descrito em [Alteração de inscrição](../../candidato/inscricao/alteracao-de-inscricao.md).
+5. **Conferência após alteração:** assim que o candidato confirma a retificação, o sistema gera uma nova versão do snapshot da inscrição e passa a exibir na Aba 1 o alerta de retificação com o botão **Visualizar Histórico (Antes x Depois)** para conferência da equipe.
+6. **Revogação e liberação em lote:** enquanto a autorização não for utilizada, ela pode ser cancelada pelo botão de revogação mediante justificativa obrigatória (`inscricao.reescolha_revogada`). Em caso de retirada de oferta/programa/cota do certame, a administração também pode disparar a **liberação em lote** para todas as inscrições afetadas.
 
 ---
 

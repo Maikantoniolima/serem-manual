@@ -42,6 +42,28 @@
 
 ---
 
+## Os botões de avaliar, pontuar ou submeter parecer estão bloqueados (Visualização obrigatória)
+
+**Problema:** Ao tentar validar, invalidar, atribuir pontuação a um item curricular ou salvar/submeter um parecer geral, os botões aparecem desabilitados com aviso de cadeado (*"Visualize o(s) documento(s) comprobatório(s) acima para liberar a avaliação e pontuação deste item."* ou *"Visualize todos os anexos do escopo desta avaliação para liberar a pontuação e o parecer."*).
+
+**Possíveis causas:**
+
+- Ainda existe um ou mais documentos ativos no critério (ou no escopo da atribuição) com o selo **Visualização obrigatória** que ainda não foram abertos pela sua conta;
+- O critério possui múltiplos arquivos (`Arquivo 1 de N`) e apenas parte deles foi aberta no visualizador;
+- Outro avaliador ou administrador já visualizou o arquivo anteriormente, mas o controle é **individual por usuário autenticado**.
+
+**O que fazer:**
+
+1. Clique em **Visualizar** (na Avaliação Curricular) ou **Visualizar Anexo** (no Parecer Geral) em **todos** os arquivos ativos do critério/escopo.
+2. Confirme que o selo de cada arquivo mudou de **Visualização obrigatória** para **Visualizado**.
+3. Assim que todos os arquivos do item/escopo estiverem visualizados, os botões de avaliação e pontuação serão liberados automaticamente.
+
+**Quando procurar a coordenação:** Se todos os arquivos já estiverem marcados como **Visualizado** e mesmo após recarregar a página o servidor continuar recusando o lançamento da pontuação.
+
+**Veja também:** [Avaliação Curricular — Visualização protegida e obrigatoriedade para pontuar](../banca/avaliacao-curricular.md#3-visualizacao-protegida-dos-comprovantes) · [Avaliação por Parecer Geral](../banca/avaliacao-geral.md).
+
+---
+
 ## Não consigo abrir um documento ou o arquivo está ilegível / incompatível
 
 **Problema:** Ao clicar em **Visualizar** em um critério curricular, o documento exibe erro de carregamento (*"Não foi possível carregar o documento em tela. Verifique a integridade do arquivo."*) ou o conteúdo está borrado, cortado ou não corresponde ao critério do edital.
@@ -59,7 +81,7 @@
 
 **Quando procurar a coordenação:** Se múltiplos documentos válidos falharem ao abrir no visualizador mesmo após atualizar a página ou testar outro navegador.
 
-**Veja também:** [Avaliação Curricular — Visualização protegida](../banca/avaliacao-curricular.md#3-visualizacao-protegida-dos-comprovantes).
+**Veja também:** [Avaliação Curricular — Visualização protegida e obrigatoriedade para pontuar](../banca/avaliacao-curricular.md#3-visualizacao-protegida-dos-comprovantes).
 
 ---
 

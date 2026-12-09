@@ -5,7 +5,7 @@
 ### Situação
 Um candidato possui inscrição finalizada com taxa em aberto (`PENDENTE` / `AGUARDANDO_PAGAMENTO`) e precisa receber isenção por decisão administrativa (recurso deferido, decisão judicial ou análise da comissão — inclusive após o encerramento do prazo regular de solicitação pelo candidato).
 
-> **Separação fundamental:** **Situação Financeira (`ISENTO`)** é independente de **Situação Documental (`PENDENTE`/`APROVADO`)**. Conceder isenção regulariza a taxa, mas se a modalidade exigir documento comprobatório, a homologação continuará condicionada à aprovação do documento.
+> **Separação fundamental:** **Situação Financeira (`ISENTO`)** é independente de **Situação Documental (`PENDENTE`/`APROVADO`)**. Ao conceder a isenção administrativa (**Isentar Inscrição**), a situação financeira muda imediatamente para **`ISENTO`** (regular para fins de homologação). Mesmo que você marque a opção de solicitar documentos comprobatórios no escopo `ISENCAO`, esse pedido **não bloqueia a homologação** da inscrição — mas os documentos obrigatórios gerais/de cota/de programa continuam sujeitos ao checklist de homologação.
 
 ### Passo a passo operacional (20 etapas)
 1. **Receba ou identifique a solicitação** (chamado de suporte `SUP-000001`, recurso deferido ou despacho da coordenação).
@@ -13,14 +13,14 @@ Um candidato possui inscrição finalizada com taxa em aberto (`PENDENTE` / `AGU
 3. **Localize a inscrição** em **Processos Seletivos → Inscrições** pelo protocolo (`INS-2026-DEMO01`).
 4. **Confira a situação financeira atual** (verifique se está `PENDENTE`/`AGUARDANDO_PAGAMENTO` e se já não houve liquidação `PAGO`).
 5. **Verifique as regras aplicáveis** do edital (modalidade de isenção, critérios e documentos exigidos).
-6. **Acesse a aba de Isenção** dentro da ficha detalhada da inscrição.
-7. **Selecione o tipo / modalidade de isenção** previsto no processo seletivo.
-8. **Informe o motivo / justificativa administrativa** obrigatória (ex.: número do despacho, recurso ou chamado).
-9. **Verifique os documentos comprobatórios exigidos** pela modalidade selecionada.
-10. **Acione a solicitação de documentação** (quando o comprovante ainda precisar ser enviado pelo candidato).
-11. **Confirme a operação** de atribuição/deferimento administrativo.
-12. **Confira a nova situação financeira** na ficha da inscrição (deve mudar de `PENDENTE` para **`ISENTO`**).
-13. **Verifique o tratamento da cobrança existente:** a inscrição deixa de exigir pagamento de taxa (cobranças em aberto deixam de bloquear a inscrição; se houver boleto/PIX pendente, ele não é mais obrigatório).
+6. **Acesse a Aba 4 — Pagamento** dentro da ficha detalhada da inscrição e clique em **Isentar Inscrição** (ou, se o candidato já tiver pedido em aberto, utilize **Deferir Isenção** / **Indeferir Isenção**).
+7. **Selecione o Motivo / Hipótese da Isenção** previsto no processo seletivo (e informe o **NIS** de 11 dígitos quando aplicável; o campo é opcional na concessão administrativa).
+8. **Informe a Justificativa Administrativa** obrigatória (mínimo de 5 caracteres — ex.: número do despacho, recurso ou chamado).
+9. **Verifique os documentos comprobatórios previstos** pela hipótese selecionada.
+10. **Acione a solicitação de documentação** (opcional, quando desejar que o candidato envie comprovante posterior para registro).
+11. **Confirme a operação** de concessão administrativa.
+12. **Confira a nova situação financeira** na ficha da inscrição (deve mudar imediatamente de `PENDENTE` para **`ISENTO`**).
+13. **Verifique o tratamento da cobrança existente:** qualquer cobrança local `PENDENTE` é **cancelada** e eventuais checkouts ativos no PagBank são **inativados automaticamente** após a confirmação.
 14. **Verifique as pendências geradas:** se houve pedido de comprovante, uma pendência de **Comprovação de Isenção Solicitada** aparece imediatamente para o candidato.
 15. **Verifique as comunicações enviadas:** o sistema enfileira e-mail transacional (`ALTA`) e alerta na Área do Candidato.
 16. **Acompanhe o envio do documento pelo candidato** (na Área do Candidato, ele envia o comprovante diretamente em **Pendências** ou **Detalhes da Inscrição**, sem botão finalizador adicional).
@@ -45,8 +45,8 @@ Um candidato possui inscrição finalizada com taxa em aberto (`PENDENTE` / `AGU
 </div>
 
 ### Situações adicionais de isenção
-- **Inscrição com pagamento já confirmado (`PAGO`):** o sistema não realiza estorno automático. Se o candidato tiver direito à devolução por força do edital ou decisão formal, trate o reembolso externamente pelo fluxo financeiro institucional/PagBank.
-- **Isenção concedida com documentação pendente:** a inscrição consta financeiramente como `ISENTO`, mas permanece impedida de homologação até o documento ser enviado e aprovado.
+- **Inscrição com pagamento já confirmado (`PAGO`):** o sistema bloqueia a concessão de isenção administrativa e não realiza estorno automático. Se o candidato tiver direito à devolução por força do edital ou decisão formal, trate o reembolso externamente pelo fluxo financeiro institucional/PagBank.
+- **Isenção concedida com solicitação de documentos (`escopo ISENCAO`):** a inscrição consta financeiramente como `ISENTO` e **não fica bloqueada para homologação** por causa do comprovante de isenção, mas a pendência fica visível para o candidato enviar o arquivo e a equipe conferir na Aba 3 (**Documentos**).
 - **Isenção atribuída incorretamente:** revise/reverta a decisão na ficha da inscrição com justificativa obrigatória; a situação financeira retorna à exigência de taxa (se dentro do prazo) e o evento fica auditado.
 
 ### Modelo sugerido de resposta ao chamado
@@ -70,11 +70,14 @@ O candidato esqueceu de marcar a bonificação (ex.: PRMGFC 10%) durante a inscr
 4. **Aplicação na nota:** somente bonificações **`Deferidas`** entram no cálculo da **Nota Final** no módulo [Apuração de Resultados](../../etapas-de-selecao/apuracao-de-resultados.md) (respeitando o teto configurado no edital).
 
 ### Como resolver
-1. Acesse **Processos Seletivos → Inscrições → [Ficha da Inscrição] → Aba Bonificação**.
-2. Selecione a bonificação configurada para o processo seletivo, informe a **justificativa obrigatória** e defina se exige envio de comprovante pelo candidato.
-3. Confirme a vinculação: o candidato recebe alerta no painel, pendência de comprovação e e-mail transacional.
-4. Após o envio e confirmação da declaração pelo candidato, analise o documento e marque como **Deferida** ou **Indeferida**.
-5. **Se a Apuração de Resultados já tiver sido executada:** a alteração marcará a apuração como **`DESATUALIZADA`** (SHA-256). Acesse **Apuração de Resultados** e execute um novo processamento (ou **Reabertura** formal se já estiver fechada) para refletir a bonificação na nota final.
+1. Acesse **Processos Seletivos → Inscrições → [Ficha da Inscrição] → Aba 3 (Documentos)** e localize o bloco **Bonificações e Pontuação Adicional**.
+2. Clique em **Atribuir Bonificação** *(requer permissão `bonificacoes.conceder`)* e selecione o **Tipo de Bonificação Vinculado ao Processo** (o percentual e a forma de aplicação vêm configurados do edital e são somente leitura).
+3. Escolha a **Regra de Liberação da Pontuação**:
+   - **Aguardar comprovação:** exige os documentos comprobatórios previstos ao candidato e só aplica a pontuação após conferência e deferimento;
+   - **Liberar pontuação agora:** defere imediatamente (`DEFERIDA`), podendo opcionalmente solicitar comprovante posterior apenas para registro.
+4. Informe a **Referência à Autorização da Comissão** (obrigatória se o prazo normal de inscrições já estiver encerrado), a **Justificativa Administrativa** obrigatória (mín. 5 caracteres) e se deseja **Enviar notificação por e-mail ao candidato**.
+5. Confirme a atribuição: o snapshot original da inscrição é preservado; no modo *Aguardar comprovação*, o candidato recebe alerta no painel, pendência de comprovação e e-mail transacional para anexar o comprovante e confirmar a declaração complementar, após o que a equipe define **Deferida** ou **Indeferida**.
+6. **Se a Apuração de Resultados já tiver sido executada:** a alteração marcará a apuração como **`DESATUALIZADA`** (SHA-256). Acesse **Apuração de Resultados** e execute um novo processamento (ou **Reabertura** formal se já estiver fechada) para refletir a bonificação na nota final.
 
 ### Modelo sugerido de resposta ao chamado
 

@@ -32,7 +32,7 @@ No menu lateral esquerdo, expanda **Etapas de Seleção → Avaliação Curricul
 
 O assistente de criação/edição (`/admin/avaliacoes/novo`) possui **2 etapas**:
 
-- **Etapa 1 — Dados Gerais e Período:** nome, processo seletivo vinculado, edital (opcional), data/hora de início e encerramento do envio, status (`RASCUNHO`, `PUBLICADO`, `ENCERRADO`) e descrição. A exclusão de um processo curricular é bloqueada se já existirem submissões registradas.
+- **Etapa 1 — Dados Gerais e Período:** nome, processo seletivo vinculado, edital (opcional), data/hora de início e encerramento do envio, status (`RASCUNHO`, `ATIVO`, `PUBLICADO`, `ENCERRADO`) e descrição. A exclusão de um processo curricular é bloqueada se já existirem submissões registradas.
 - **Etapa 2 — Itens Curriculares por Edital:** cadastro de cada critério com:
   - **Código** (único por processo curricular + edital, ex.: `1.1`, `2.1`), **Descrição**, **Ordem**, **Tipo de Documento esperado** (opcional — habilita o botão **Confirmar aproveitamento** na Área do Candidato) e **Orientações documentais**;
   - **Natureza:** `PONTUAVEL`, `ELIMINATORIO` (nota máxima fixada em `0,00`) ou `MISTO`;
@@ -64,10 +64,12 @@ O motor opera em **4 etapas** (`1. Configuração` → `2. Simulação` → `3. 
 
 ## 3. Intervenções administrativas na Ficha Curricular
 
-A ficha administrativa (`/admin/avaliacoes/inscricoes/{id}`) compartilha o mesmo workspace visual da banca (visualizador PDF.js protegido com marca d'água, pontuação em 2 casas decimais, pareceres e histórico imutável — ver [Manual do Avaliador de Banca](../../avaliador/banca/avaliacao-curricular.md)), acrescido de **dois recursos exclusivos da administração**:
+A ficha administrativa (`/admin/avaliacoes/inscricoes/{id}`) compartilha o mesmo workspace visual da banca (visualizador PDF.js protegido com marca d'água, pontuação em 2 casas decimais, pareceres e histórico imutável — ver [Manual do Avaliador de Banca](../../avaliador/banca/avaliacao-curricular.md)), acrescido das seguintes regras operacionais e recursos exclusivos da administração:
 
-1. **Forçar Desbloqueio (`Forçar Desbloqueio`):** quando a ficha está sob reserva exclusiva de um avaliador (lease de 15 minutos renovado a cada 60s), apenas o administrador visualiza o campo de **justificativa obrigatória** (mín. 5 caracteres) e o botão **Forçar Desbloqueio**, registrando evento `WARNING` na auditoria (`AVALIACAO_CURRICULAR_LOCK_LIBERADO`).
-2. **Revisão Pós-Finalização:** enquanto o avaliador fica bloqueado após finalizar (`CONCLUIDA`), a coordenação administrativa pode revisar a decisão ou pontuação de um critério informando justificativa técnica obrigatória. A ação incrementa a versão da decisão, recalcula a `nota_total_consolidada` e grava um registro imutável (`REVISAO_POS_FINALIZACAO`) no **Histórico Imutável da Ficha**.
+1. **Regra de visualização obrigatória de comprovantes para a banca avaliadora:** para **avaliadores de banca**, o sistema exige a abertura de cada comprovante ativo do item no visualizador interno antes de validar, invalidar, atribuir nota, salvar rascunho ou finalizar a ficha. Esse controle é individual por avaliador e por arquivo enviado: se o candidato enviar uma nova versão após solicitação complementar ou reabertura, o avaliador precisa abrir a nova versão. **Não existe botão administrativo para dispensar essa exigência ao avaliador** (garantia de rastreabilidade da leitura).
+2. **Atuação direta do administrador na ficha:** quando um operador com perfil administrativo atua diretamente na ficha curricular, a interface não aplica o bloqueio de visualização exigido dos avaliadores externos, permitindo intervenções formais imediatas.
+3. **Forçar Desbloqueio (`Forçar Desbloqueio`):** quando a ficha está sob reserva exclusiva de um avaliador (lease de 15 minutos renovado a cada 60s), apenas o administrador visualiza o campo de **justificativa obrigatória** (mín. 5 caracteres) e o botão **Forçar Desbloqueio**, registrando evento `WARNING` na auditoria (`AVALIACAO_CURRICULAR_LOCK_LIBERADO`).
+4. **Revisão Pós-Finalização:** enquanto o avaliador fica bloqueado após finalizar (`CONCLUIDA`), a coordenação administrativa pode revisar a decisão ou pontuação de um critério informando justificativa técnica obrigatória. A ação incrementa a versão da decisão, recalcula a `nota_total_consolidada` e grava um registro imutável (`REVISAO_POS_FINALIZACAO`) no **Histórico Imutável da Ficha**.
 
 ## Impactos no Candidato e no Avaliador
 

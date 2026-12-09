@@ -21,5 +21,10 @@
 
 ### A Apuração de Resultados aparece com o alerta `DESATUALIZADA`
 
-- **Causa:** o sistema calcula uma assinatura criptográfica (**SHA-256**) sobre todos os dados de entrada (notas teóricas, notas curriculares, bonificações, status das inscrições e parâmetros). Se qualquer nota, recurso ou inscrição for alterado depois do cálculo, a apuração é marcada automaticamente como **`DESATUALIZADA`**.
-- **Como resolver:** execute um novo processamento de cálculo em [Apuração de Resultados](../etapas-de-selecao/apuracao-de-resultados.md) antes de publicar ou fechar a apuração. Se a apuração já estiver fechada e precisar ser recalculada por força de recurso ou retificação, utilize a ação formal de **Reabertura** com justificativa obrigatória.
+- **Causa:** o sistema calcula uma assinatura criptográfica (**SHA-256**) sobre 6 frentes de entrada (inscrições/datas de nascimento/instituições, notas teóricas, avaliação curricular, bonificações, recursos e regras da apuração). Se qualquer dado for alterado depois do cálculo, a apuração é marcada automaticamente como **`DESATUALIZADA`**.
+- **Como resolver:** execute um novo processamento de cálculo em [Apuração de Resultados](../etapas-de-selecao/apuracao-de-resultados.md) antes de conferir ou fechar. Se a apuração já estiver fechada e precisar ser recalculada por força de recurso ou retificação, utilize a ação formal de **Reabertura** com justificativa obrigatória.
+
+### Processamento preso em `Em processamento` ou Fechamento Definitivo bloqueado
+
+- **Processamento travado:** abra o botão **Diagnóstico** da apuração e execute **Recuperar processamento pendente** (atua apenas quando não há tarefa realmente ativa na fila).
+- **Fechamento Definitivo bloqueado:** verifique no Diagnóstico se há regras ainda provisórias, `Política de teto = Não definido`, `Idade ≥ 60 anos` sem data oficial de referência, critério `Área de conhecimento` selecionado, período recursal impactante aberto ou `Empate Pendente` (inclusive quando depender de `Sorteio público`, que exige deliberação e ata manual da comissão). Para divulgar listas ainda sujeitas a recursos ou sorteio, utilize **Fechamento Preliminar**.

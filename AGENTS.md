@@ -11,7 +11,8 @@ Este documento estabelece as regras permanentes para qualquer agente de IA ou co
 - **Nunca inventar** telas, menus, campos, botões, status, mensagens, validações, regras de negócio, permissões, prazos (SLAs) ou funcionalidades inexistentes.
 - Quando uma funcionalidade não existir na Área do Candidato (ex.: tabela de classificação interna, notas por critério na Avaliação Curricular ou botão de encerrar chamado pelo candidato), documentar isso com transparência e clareza.
 - Ao documentar fluxos do candidato, auditar também as ações administrativas correspondentes no sistema principal para confirmar impactos reais (alertas, notificações, e-mails, pendências e regras de homologação), mantendo sempre o texto na perspectiva do usuário final.
-- Manter atualizadas as matrizes de controle fora de `docs/` (`gestao/matriz-cobertura-candidato.md`, `gestao/matriz-cobertura-avaliador.md`, `gestao/matriz-menu-administrador.md`, `gestao/matriz-cobertura-administrador.md`, `gestao/matriz-procedimentos-administrativos.md`, `gestao/matriz-menu-portal.md`, `gestao/matriz-cobertura-portal.md` e `gestao/matriz-conhecimento-suporte.md`) sempre que telas, perfis, permissões, fluxos excepcionais, validações, status, alertas, comunicações ou intervenções administrativas forem incluídas ou alteradas.
+- Manter atualizadas as matrizes de controle fora de `docs/` (`gestao/matriz-homologacao-operacoes.md`, `gestao/matriz-auditoria-completude.md`, `gestao/matriz-cobertura-candidato.md`, `gestao/matriz-cobertura-avaliador.md`, `gestao/matriz-menu-administrador.md`, `gestao/matriz-cobertura-administrador.md`, `gestao/matriz-procedimentos-administrativos.md`, `gestao/matriz-menu-portal.md`, `gestao/matriz-cobertura-portal.md` e `gestao/matriz-conhecimento-suporte.md`) sempre que telas, perfis, permissões, fluxos excepcionais, validações, status, alertas, comunicações ou intervenções administrativas forem incluídas ou alteradas.
+- **Preservação das regras validadas e separação do backlog técnico:** preservar integralmente todas as decisões funcionais validadas pelo responsável pelo projeto (incluindo os dois contextos do Modo Assistência, alteração de escolhas pelo candidato mediante janela administrativa, bloqueio de isenção com pagamento `PAGO`, duas modalidades de bonificação, checklist de 8 condições de homologação, visualização obrigatória e revisão pós-finalização curricular, Motor de Distribuição, efeitos de recursos no módulo de origem, fechamento da apuração independente da publicação, critérios de desempate sem automação integral, Backup Externo R2/B2 para documentos vs. MySQL no deploy, comunicações efetivamente existentes, consulta global de Editais/Ofertas e Etapa 8 Cronograma com JSON sem equivaler à duplicação de processo). Manter o **backlog técnico de defeitos e evoluções futuras estritamente separado** do manual público — nunca expor detalhes técnicos de defeitos internos neste repositório.
 
 ---
 
@@ -38,7 +39,7 @@ Este documento estabelece as regras permanentes para qualquer agente de IA ou co
   - Menu superior e menu lateral: 13px · Índice lateral: 12px–13px · Legendas: 12px
 - **Navegação superior padrão:** `Início`, `Candidato`, `Administrador`, `Avaliador`, `Portal Público` e `Novidades`.
 - **Critério rigoroso de completude operacional (permanente):**
-  - Uma página criada, uma tela capturada ou um build aprovado **não** comprovam que um módulo está concluído — a cobertura deve ser comprovada por funcionalidade, aba, etapa, estado, validação e impacto em `gestao/matriz-auditoria-completude.md`.
+  - **Nunca** utilizar a quantidade de telas capturadas, a existência de iframes ou o sucesso do build como comprovação automática de cobertura funcional integral — a cobertura deve ser comprovada operação por operação em `gestao/matriz-homologacao-operacoes.md` e `gestao/matriz-auditoria-completude.md`.
   - Uma tela exclusivamente vazia **não** representa um módulo de gestão completo (demonstrar sempre o estado preenchido).
   - Todo assistente (wizard) deve demonstrar todas as suas etapas; toda tela com abas deve demonstrar as abas operacionais relevantes; toda regra de cálculo deve ter exemplos legíveis sem LaTeX cru (o MkDocs atual não renderiza `$...$`); toda ação crítica deve detalhar pré-requisitos e consequências; a linguagem deve usar os rótulos reais da interface, compreensíveis para usuários sem conhecimento de programação.
 - **Alinhamento ao menu real do sistema:** a árvore lateral do manual deve acompanhar a nomenclatura, os grupos e a ordem efetivamente renderizados pelo sistema (preservando seções auxiliares como `Primeiros Passos`, `Serviços Complementares` e `Ajuda`, sem quebrar URLs já publicadas).
@@ -73,10 +74,13 @@ Este documento estabelece as regras permanentes para qualquer agente de IA ou co
 
 - **Sistema principal (privado):** `../novo` — somente leitura durante tarefas de documentação (nunca alterar código, banco de produção ou workflow de deploy do sistema principal sem autorização).
 - **Domínio institucional:** `https://manual.cermam.com.br/` (`site_url` em `mkdocs.yml`). Utilizar exclusivamente caminhos relativos em `docs/` e não manter links absolutos apontando para `/serem-manual/`.
-- Antes de encerrar qualquer alteração, executar obrigatoriamente:
+- Antes de encerrar qualquer alteração documental, executar obrigatoriamente os **quatro validadores oficiais**:
   ```powershell
   .venv\Scripts\python.exe scripts\validar_manual.py
   .venv\Scripts\mkdocs.exe build --strict
   node scripts\testar_simulador.mjs
+  node scripts\testar_navegador.mjs
   ```
+- **Testes de navegador específicos:** toda nova funcionalidade ou alteração relevante nas interfaces reproduzidas deverá receber cenários de teste dedicados em `scripts/testar_navegador.mjs` (validando interações reais, estados, downloads, responsividade, zero chamadas ao backend real e zero erros de console).
+- **Paridade matemática da Apuração de Resultados:** sempre que houver alteração nas regras de cálculo da Apuração de Resultados em `../novo` (`ApuracaoCalculadoraService`), atualizar obrigatoriamente o simulador local (`docs/assets/telas/adaptador-tela.js`) e os cenários de paridade PHP BCMath em `scripts/testar_simulador.mjs`.
 - Nunca executar `git commit` ou `git push` sem autorização expressa do usuário.

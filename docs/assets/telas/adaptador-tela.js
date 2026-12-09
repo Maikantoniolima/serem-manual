@@ -84,7 +84,7 @@
   }
 
   // Substituto 100% local para chamadas de rede presentes nos templates reais
-  window.__aremanDemoFetch = function (url) {
+  window.__aremanDemoFetch = function (url, options) {
     const strUrl = String(url || '');
     const cepMatch = strUrl.match(/(\d{8})/);
 
@@ -398,6 +398,379 @@
             'Bonificação deferida (+10%): 8,0500 × 10% = +0,8050',
             'Nota final bruta: 8,8550 (abaixo do teto 10,00) → Nota final exibida: 8,86'
           ]
+        }
+      });
+    }
+
+    if (/\/admin\/apuracoes\/processos\/\d+\/dados/.test(strUrl)) {
+      return makeJsonResponse({
+        ok: true,
+        editais: [
+          { id: 1145, nome: 'Edital nº 01/2026 — Acesso Direto (Exemplo)' }
+        ],
+        fontes_curriculares: {
+          '1145': [
+            { id: 201, titulo: 'Avaliação Curricular — Acesso Direto 2026 (Exemplo)', status: 'PUBLICADO', nota_maxima: 10 }
+          ]
+        },
+        escalas_teoricas: {
+          '1145': { nota_maxima: 100, publicados: 3 }
+        },
+        bonificacoes_processo: [
+          { nome: 'PROVAB / PRMGFC (+10%)', percentual: '10.00', forma_aplicacao: 'POR_FASE' }
+        ],
+        pesos_cronograma: {
+          origem_pesos: 'CRONOGRAMA',
+          peso_teorico: 90,
+          peso_curricular: 10
+        }
+      });
+    }
+
+    if (/\/admin\/apuracoes\/simular$/.test(strUrl)) {
+      let bodySim = {};
+      try {
+        bodySim = options && options.body ? JSON.parse(options.body) : {};
+      } catch (_e) {}
+
+      const regrasSim = bodySim.regras || {};
+      const notaTeorica = bodySim.nota_teorica === null ? null : Number(bodySim.nota_teorica ?? 88);
+      const escTeorica = Number(bodySim.escala_teorica ?? 100) || 100;
+      const notaCurricular = bodySim.nota_curricular === null ? null : Number(bodySim.nota_curricular ?? 9.5);
+      const escCurricular = Number(bodySim.escala_curricular ?? 10) || 10;
+      const pesoT = Number(regrasSim.peso_teorico ?? 90);
+      const pesoC = Number(regrasSim.peso_curricular ?? 10);
+      const modoNorm = String(regrasSim.modo_normalizacao || 'PROPORCIONAL_10').toUpperCase();
+      const momentoArred = String(regrasSim.momento_arredondamento || 'APENAS_FINAL').toUpperCase();
+      const modoArred = String(regrasSim.modo_arredondamento || 'HALF_UP').toUpperCase();
+      const casasCalc = Math.max(0, Math.min(4, Number(regrasSim.casas_decimais_calculo ?? 2)));
+      const precisaoClassif = Math.max(0, Math.min(6, Number(regrasSim.precisao_classificacao ?? 2)));
+      const casasExib = Math.max(0, Math.min(4, Number(regrasSim.casas_decimais_exibicao ?? 2)));
+      const tratExib = String(
+        regrasSim.tratamento_excedentes_exibicao ||
+        (momentoArred === 'NENHUM' ? 'TRUNCATE' : modoArred)
+      ).toUpperCase();
+      const politicaTeto = String(regrasSim.politica_teto || 'NAO_DEFINIDO').toUpperCase();
+      const tetoFixo = Number(regrasSim.teto_valor_fixo ?? regrasSim.valor_teto_fixo ?? 0);
+      const aplicarBonus = regrasSim.aplicar_bonificacoes !== false;
+      const etapasBonus = Array.isArray(regrasSim.etapas_bonificacao)
+        ? regrasSim.etapas_bonificacao.map(function (s) { return String(s).toUpperCase(); })
+        : ['PROVA_TEORICA', 'AVALIACAO_CURRICULAR'];
+
+      // Resolve percentual efetivo (suporta bônus único ou lista com regra acumulável vs não acumulável)
+      function resolverPctBonus(formaAlvo) {
+        if (!aplicarBonus) return 0;
+        if (Array.isArray(bodySim.bonificacoes) && bodySim.bonificacoes.length > 0) {
+          const elegiveis = bodySim.bonificacoes.filter(function (b) {
+            return String(b.forma || 'POR_FASE').toUpperCase() === formaAlvo && Number(b.percentual || 0) > 0;
+          });
+          if (!elegiveis.length) return 0;
+          const naoAcum = elegiveis.filter(function (b) { return !b.acumulavel; });
+          const acum = elegiveis.filter(function (b) { return Boolean(b.acumulavel); });
+          const maiorNaoAcum = naoAcum.length
+            ? Math.max.apply(null, naoAcum.map(function (b) { return Number(b.percentual || 0); }))
+            : 0;
+          const somaAcum = acum.reduce(function (acc, b) { return acc + Number(b.percentual || 0); }, 0);
+          return maiorNaoAcum + somaAcum;
+        }
+        const bonusPctUnico = Math.max(0, Number(bodySim.bonificacao_percentual ?? 0));
+        const bonusFormaUnica = String(bodySim.bonificacao_forma || 'POR_FASE').toUpperCase();
+        return bonusFormaUnica === formaAlvo ? bonusPctUnico : 0;
+      }
+
+      function arredSim(val, casas, modo) {
+        const fator = Math.pow(10, casas);
+        if (modo === 'TRUNCATE') {
+          return Math.trunc(val * fator + 1e-12) / fator;
+        }
+        return Math.round((val + 1e-12) * fator) / fator;
+      }
+
+      const escalaDest = modoNorm === 'PROPORCIONAL_10' ? 10 : (modoNorm === 'PROPORCIONAL_100' ? 100 : null);
+      const tNorm = notaTeorica === null ? null : (escalaDest ? (notaTeorica / escTeorica) * escalaDest : notaTeorica);
+      const cNorm = notaCurricular === null ? null : (escalaDest ? (notaCurricular / escCurricular) * escalaDest : notaCurricular);
+
+      let tPond = tNorm === null ? null : tNorm * (pesoT / 100);
+      let cPond = cNorm === null ? null : cNorm * (pesoC / 100);
+      if (momentoArred === 'POR_ETAPA') {
+        if (tPond !== null) tPond = arredSim(tPond, casasCalc, modoArred);
+        if (cPond !== null) cPond = arredSim(cPond, casasCalc, modoArred);
+      }
+
+      const pctPorFase = resolverPctBonus('POR_FASE');
+      const pctNotaFinal = resolverPctBonus('NOTA_FINAL');
+
+      const aplicaT = tPond !== null && pctPorFase > 0 && etapasBonus.includes('PROVA_TEORICA');
+      const aplicaC = cPond !== null && pctPorFase > 0 && etapasBonus.includes('AVALIACAO_CURRICULAR');
+      const bonifTPct = aplicaT ? pctPorFase : 0;
+      const bonifCPct = aplicaC ? pctPorFase : 0;
+      let bonifTVal = aplicaT ? tPond * (pctPorFase / 100) : 0;
+      let bonifCVal = aplicaC ? cPond * (pctPorFase / 100) : 0;
+      if (momentoArred === 'POR_ETAPA') {
+        bonifTVal = arredSim(bonifTVal, casasCalc, modoArred);
+        bonifCVal = arredSim(bonifCVal, casasCalc, modoArred);
+      }
+
+      const totalT = tPond === null ? null : (tPond + bonifTVal);
+      const totalC = cPond === null ? null : (cPond + bonifCVal);
+      const podeConsolidar = (pesoT <= 0 || totalT !== null) && (pesoC <= 0 || totalC !== null);
+
+      const semBonus = podeConsolidar ? ((tPond ?? 0) + (cPond ?? 0)) : null;
+      let bonifFinalVal = (podeConsolidar && pctNotaFinal > 0)
+        ? semBonus * (pctNotaFinal / 100)
+        : 0;
+      if (momentoArred === 'POR_ETAPA') {
+        bonifFinalVal = arredSim(bonifFinalVal, casasCalc, modoArred);
+      }
+
+      const totalBonus = bonifTVal + bonifCVal + bonifFinalVal;
+      const bruta = podeConsolidar ? ((totalT ?? 0) + (totalC ?? 0) + bonifFinalVal) : null;
+
+      let tetoAplicado = null;
+      if (politicaTeto === 'VALOR_FIXO' && tetoFixo > 0) {
+        tetoAplicado = tetoFixo;
+      } else if (politicaTeto === 'LIMITAR_ESCALA') {
+        tetoAplicado = escalaDest || (escTeorica === escCurricular ? escTeorica : null);
+      }
+
+      const posTeto = bruta === null ? null : ((tetoAplicado !== null && bruta > tetoAplicado) ? tetoAplicado : bruta);
+      const notaFinal = posTeto === null ? null : (momentoArred === 'NENHUM'
+        ? arredSim(posTeto, 4, 'TRUNCATE')
+        : arredSim(posTeto, precisaoClassif, modoArred));
+      const notaExib = posTeto === null ? null : arredSim(posTeto, casasExib, tratExib);
+      const notaExibStr = notaExib === null ? '—' : (casasExib > 0
+        ? notaExib.toFixed(casasExib).replace('.', ',')
+        : String(Math.round(notaExib)));
+
+      return makeJsonResponse({
+        ok: true,
+        simulacao: {
+          nota_teorica_original: notaTeorica === null ? null : notaTeorica.toFixed(4),
+          escala_teorica_origem: escTeorica.toFixed(4),
+          nota_teorica_normalizada: tNorm === null ? null : tNorm.toFixed(6),
+          peso_teorico: pesoT.toFixed(4),
+          nota_teorica_ponderada: tPond === null ? null : tPond.toFixed(6),
+          bonificacao_teorica_percentual: bonifTPct.toFixed(4),
+          bonificacao_teorica_valor: bonifTVal.toFixed(6),
+          total_teorico: totalT === null ? null : totalT.toFixed(6),
+          nota_curricular_original: notaCurricular === null ? null : notaCurricular.toFixed(4),
+          escala_curricular_origem: escCurricular.toFixed(4),
+          nota_curricular_normalizada: cNorm === null ? null : cNorm.toFixed(6),
+          peso_curricular: pesoC.toFixed(4),
+          nota_curricular_ponderada: cPond === null ? null : cPond.toFixed(6),
+          bonificacao_curricular_percentual: bonifCPct.toFixed(4),
+          bonificacao_curricular_valor: bonifCVal.toFixed(6),
+          total_curricular: totalC === null ? null : totalC.toFixed(6),
+          nota_sem_bonificacao: semBonus === null ? null : semBonus.toFixed(6),
+          total_bonificacao: totalBonus.toFixed(6),
+          nota_final_bruta: bruta === null ? null : bruta.toFixed(6),
+          nota_final: notaFinal === null ? null : notaFinal.toFixed(4),
+          nota_apresentacao: notaExibStr,
+          memoria: {
+            teto_aplicado: (bruta !== null && tetoAplicado !== null && bruta > tetoAplicado) ? tetoAplicado.toFixed(4) : null
+          }
+        }
+      });
+    }
+
+    if (/\/admin\/apuracoes(?:\/\d+)?\/validar/.test(strUrl)) {
+      let bodyVal = {};
+      try {
+        bodyVal = options && options.body ? JSON.parse(options.body) : {};
+      } catch (_e) {}
+
+      const regrasVal = bodyVal.regras || {};
+      const somaPesos = (Number(regrasVal.peso_teorico ?? 90) + Number(regrasVal.peso_curricular ?? 10));
+      const pesoOk = Math.abs(somaPesos - 100) < 0.001;
+      const arredOk = Boolean(regrasVal.arredondamento_confirmado);
+      const desempOk = Boolean(regrasVal.desempate_confirmado) && Array.isArray(regrasVal.criterios_desempate) && regrasVal.criterios_desempate.length > 0;
+      const tetoOk = String(regrasVal.politica_teto || 'VALOR_FIXO') !== 'NAO_DEFINIDO';
+      const provisoria = Boolean(regrasVal.regras_provisorias);
+      const areaPend = Array.isArray(regrasVal.criterios_desempate) && regrasVal.criterios_desempate.includes('MAIOR_NOTA_AREA_CONHECIMENTO');
+      const regrasPendentes = (!pesoOk || !arredOk || !desempOk || !tetoOk || provisoria || areaPend) ? 1 : 0;
+
+      const situacaoGeral = !pesoOk
+        ? { status: 'INCONSISTENTE', titulo: 'Impedimento matemático detectado', descricao: 'A soma dos pesos das etapas deve totalizar exatamente 100%.' }
+        : (regrasPendentes > 0
+          ? { status: 'REQUER_AVALIACAO', titulo: 'Pronta para processamento provisório com avisos normativos', descricao: 'Fontes elegíveis validadas. O processamento provisório, a conferência e o fechamento preliminar estão liberados; confirme as regras definitivas antes do fechamento definitivo.' }
+          : { status: 'VALIDADO', titulo: 'Fontes e regras validadas para consolidação', descricao: 'Todos os módulos de origem e parâmetros acadêmicos estão consistentes para processamento e fechamento.' });
+
+      return makeJsonResponse({
+        ok: true,
+        desatualizacao: { desatualizada: false, modulos_alterados: [] },
+        estado_operacional: { edicao_bloqueada: false, exige_reabertura: false, titulo: '', descricao: '' },
+        diagnostico: {
+          validado_em: 'Agora (Demonstração)',
+          situacao_geral: situacaoGeral,
+          pode_processar_provisorio: pesoOk,
+          pode_fechar_preliminar: pesoOk,
+          pode_fechar_definitivo: pesoOk && regrasPendentes === 0,
+          inconsistencias: [],
+          contagem_categorias: {
+            VALIDADO: 5,
+            AGUARDANDO_CONCLUSAO: 0,
+            REQUER_AVALIACAO: regrasPendentes > 0 ? 1 : 0,
+            INCONSISTENTE: pesoOk ? 0 : 1,
+            INFORMATIVO: 1
+          },
+          resumo: {
+            inscricoes_elegiveis: 3,
+            notas_teoricas_disponiveis: 3,
+            provas_aprovados: 3,
+            provas_pendentes: 0,
+            notas_curriculares_concluidas: 3,
+            avaliacoes_curriculares_pendentes: 0,
+            bonificacoes_deferidas: 1,
+            bonificacoes_pendentes: 0,
+            recursos_pendentes: 0,
+            efeitos_recursos_pendentes: 0,
+            periodos_recurso_abertos: 0,
+            regras_pendentes_count: regrasPendentes,
+            inconsistencias_impeditivas: pesoOk ? 0 : 1
+          },
+          grupos: [
+            {
+              chave: 'contexto',
+              modulo: 'Processo e Elegibilidade',
+              icone: 'badge',
+              status: 'VALIDADO',
+              resumo: '3 inscrição(ões) elegível(is) identificada(s)',
+              expandido_padrao: false,
+              itens: [{
+                titulo: 'Inscrições homologadas aptas',
+                status: 'VALIDADO',
+                encontrado: '3 inscrições homologadas vinculadas ao Edital nº 01/2026.',
+                contexto: 'Somente inscrições homologadas entram no cálculo de classificação.',
+                avaliar: 'Conferir se há recursos de homologação pendentes antes do fechamento definitivo.',
+                impacto: 'Base de elegíveis íntegra para geração da versão de trabalho.'
+              }]
+            },
+            {
+              chave: 'prova_teorica',
+              modulo: 'Prova Teórica',
+              icone: 'quiz',
+              status: 'VALIDADO',
+              resumo: '3 aprovado(s), 0 reprovado(s), 0 pendente(s)',
+              expandido_padrao: false,
+              itens: [{
+                titulo: 'Notas publicadas da Prova Teórica',
+                status: 'VALIDADO',
+                encontrado: 'Todas as 3 inscrições elegíveis possuem nota publicada (escala máxima 100,00).',
+                contexto: 'Peso configurado: ' + Number(regrasVal.peso_teorico ?? 90) + '%.',
+                avaliar: 'Nenhuma pendência de lançamento ou publicação.',
+                impacto: 'Compõe normalmente a nota consolidada.'
+              }]
+            },
+            {
+              chave: 'avaliacao_curricular',
+              modulo: 'Avaliação Curricular',
+              icone: 'fact_check',
+              status: 'VALIDADO',
+              resumo: '3 ficha(s) concluída(s), 0 pendente(s)',
+              expandido_padrao: false,
+              itens: [{
+                titulo: 'Consolidação das fichas curriculares',
+                status: 'VALIDADO',
+                encontrado: '3 fichas finalizadas na Avaliação Curricular vinculada (escala máxima 10,00).',
+                contexto: 'Peso configurado: ' + Number(regrasVal.peso_curricular ?? 10) + '%.',
+                avaliar: 'Acompanhar eventuais revisões pós-finalização antes do fechamento definitivo.',
+                impacto: 'Notas curriculares prontas para ponderação.'
+              }]
+            },
+            {
+              chave: 'compatibilidade_notas',
+              modulo: 'Compatibilidade das Notas e Escalas',
+              icone: 'straighten',
+              status: pesoOk ? 'VALIDADO' : 'INCONSISTENTE',
+              resumo: pesoOk ? ('Pesos ' + Number(regrasVal.peso_teorico ?? 90) + '% / ' + Number(regrasVal.peso_curricular ?? 10) + '% compatíveis') : 'Soma dos pesos diferente de 100%',
+              expandido_padrao: !pesoOk,
+              itens: [{
+                titulo: 'Escalas e soma ponderada',
+                status: pesoOk ? 'VALIDADO' : 'INCONSISTENTE',
+                encontrado: 'Prova (0 a 100) e Currículo (0 a 10) ajustados pela normalização configurada.',
+                contexto: 'Soma atual dos pesos: ' + somaPesos.toFixed(0) + '%.',
+                avaliar: pesoOk ? 'Compatibilidade matemática confirmada.' : 'Ajuste os pesos na Etapa 2 para totalizar 100%.',
+                impacto: pesoOk ? 'Permite processamento determinístico em BCMath.' : 'Bloqueia processamento enquanto pesos não somarem 100%.'
+              }]
+            },
+            {
+              chave: 'bonificacoes',
+              modulo: 'Bonificações',
+              icone: 'workspace_premium',
+              status: 'INFORMATIVO',
+              resumo: '1 deferida(s), 0 indeferida(s), 0 pendente(s)',
+              expandido_padrao: false,
+              itens: [{
+                titulo: 'Bonificações deferidas elegíveis',
+                status: 'INFORMATIVO',
+                encontrado: '1 inscrição com bonificação PROVAB/PRMGFC (+10%) deferida.',
+                contexto: 'Trava anti-duplicidade entre fases ativa para itens não acumuláveis.',
+                avaliar: 'Conferir política de teto da nota final.',
+                impacto: 'Percentual aplicado automaticamente no processamento.'
+              }]
+            },
+            {
+              chave: 'recursos',
+              modulo: 'Recursos',
+              icone: 'gavel',
+              status: 'VALIDADO',
+              resumo: '0 pendente(s) · 0 efeito(s) · 0 prazo(s) aberto(s)',
+              expandido_padrao: false,
+              itens: [{
+                titulo: 'Situação dos recursos administrativos',
+                status: 'VALIDADO',
+                encontrado: 'Não há recursos em tramitação nem efeitos pendentes de aplicação.',
+                contexto: 'Todos os efeitos deferidos já estão refletidos nos módulos de origem.',
+                avaliar: 'Nenhuma ação adicional requerida.',
+                impacto: 'Não bloqueia fechamento preliminar nem definitivo.'
+              }]
+            },
+            {
+              chave: 'regras_academicas',
+              modulo: 'Regras Acadêmicas',
+              icone: 'rule',
+              status: regrasPendentes > 0 ? 'REQUER_AVALIACAO' : 'VALIDADO',
+              resumo: regrasPendentes > 0 ? 'Regras provisórias ou critérios pendentes de confirmação para fechamento definitivo' : 'Todas as regras obrigatórias confirmadas',
+              expandido_padrao: regrasPendentes > 0,
+              itens: [{
+                titulo: 'Confirmação para fechamento definitivo',
+                status: regrasPendentes > 0 ? 'REQUER_AVALIACAO' : 'VALIDADO',
+                encontrado: regrasPendentes > 0 ? 'Há regra marcada como provisória ou pendente de confirmação do edital (ou critério sem automação integral).' : 'Arredondamento, teto e desempate confirmados.',
+                contexto: 'Regras provisórias permitem processar e fechar em caráter preliminar.',
+                avaliar: 'Revise as caixas de confirmação na Etapa 2 antes do Fechamento Definitivo.',
+                impacto: regrasPendentes > 0 ? 'Libera Fechamento Preliminar; bloqueia Fechamento Definitivo.' : 'Apto para Fechamento Definitivo.',
+                etapa_voltar: 2,
+                campo_alvo: 'secao_criterios_desempate',
+                link_label: 'Revisar Etapa 2'
+              }]
+            }
+          ],
+          aptidao_operacional: [
+            { chave: 'validacao_fontes', titulo: 'Diagnóstico das fontes', disponivel: true, com_avisos: false, motivo: 'Concluído com dados demonstrativos dos módulos de origem.' },
+            { chave: 'simulacao_provisoria', titulo: 'Processamento provisório e reprocessamento', disponivel: pesoOk, com_avisos: regrasPendentes > 0, motivo: pesoOk ? 'Disponível para processamento provisório, conferência e memória de cálculo.' : 'Requer soma dos pesos igual a 100%.' },
+            { chave: 'fechamento_preliminar', titulo: 'Fechamento preliminar', disponivel: pesoOk, com_avisos: false, motivo: 'Disponível após processamento e conferência administrativa.' },
+            { chave: 'fechamento_definitivo', titulo: 'Fechamento definitivo', disponivel: pesoOk && regrasPendentes === 0, com_avisos: false, motivo: (pesoOk && regrasPendentes === 0) ? 'Apta para fechamento definitivo.' : 'Exige confirmação oficial das regras na Etapa 2 e ausência de empates pendentes.' }
+          ]
+        }
+      });
+    }
+
+    if (/\/admin\/apuracoes\/\d+\/(processar|recuperar-processamento|conferir|fechar|reabrir)/.test(strUrl)) {
+      return makeJsonResponse({
+        ok: true,
+        sucesso: true,
+        modo: 'sincrono',
+        mensagem: 'Operação de apuração executada no ambiente demonstrativo (sem alteração em produção).',
+        progresso: {
+          apuracao_id: 1,
+          nome: 'Apuração Geral — Acesso Direto 2026 (Exemplo)',
+          em_processamento: false,
+          status: 'PROCESSADA',
+          percentual: 100,
+          total_elegiveis: 3,
+          processados: 3,
+          consolidadas: 3,
+          pendencias: 0
         }
       });
     }
@@ -1108,6 +1481,80 @@
       window.location.reload();
     }
   });
+
+  // Fallback local para Inteligência Gerencial (admin-relatorios.html) no modo demonstrativo
+  if (typeof window.cermamAnalyticsBi !== 'function') {
+    window.cermamAnalyticsBi = function (bootstrapId) {
+      let boot = {};
+      try {
+        const el = document.getElementById(bootstrapId || 'analytics-bi-bootstrap');
+        if (el && el.textContent) boot = JSON.parse(el.textContent);
+      } catch (_e) {}
+      return {
+        abaAtiva: boot.abaInicial || 'overview',
+        abasPermitidas: boot.abasPermitidas || ['overview'],
+        carregando: false,
+        atualizando: false,
+        erro: null,
+        erroMensagem: '',
+        estado: 'pronto',
+        avisoReconciliacao: null,
+        toastTipo: 'info',
+        toastMensagem: '',
+        filtros: boot.filtros || { processo_id: '', periodo: '30d', edital_id: '', programa_id: '', instituicao_id: '', cota_id: '' },
+        processoId: (boot.filtros && boot.filtros.processo_id) || '',
+        dados: boot.dadosIniciais || {},
+        dadosAtuais: boot.dadosIniciais || {},
+        meta: boot.meta || { atualizado_em: 'Agora (Demo)', origem: 'snapshot' },
+        metaAtual: boot.meta || { atualizado_em: 'Agora (Demo)', origem: 'snapshot' },
+        infraStatus: { snapshots_validos: 10, snapshots_desatualizados: 0, ultima_bem_sucedida: 'Hoje 09:00', versao_calculo: 'v1.0' },
+        permissoes: boot.permissoes || { financial: true, candidates: true, academic: true, operational: true, compare: true, export: true, refresh: true, configure: true },
+        configuracoes: Object.assign({ min_group_size: 5, cooldown_segundos: 60, sla_analise_horas: 48 }, boot.configuracoes || {}),
+        programasLista: [],
+        instituicoesLista: [],
+        cotasLista: [],
+        historicoSeries: [],
+        respostasRapidas: {
+          demanda: { titulo: 'Clínica Médica', sub: '14,2 candidatos/vaga' },
+          procura: { titulo: 'Clínica Médica', sub: '312 inscrições ativas' },
+          concorrencia: { titulo: '14,2 c/v', sub: 'Maior relação do certame' },
+          arrecadacao: { titulo: 'R$ 128.400,00', sub: 'Taxa de conversão 89%' },
+          perda: { titulo: '8,4%', sub: 'Inscrições não finalizadas' },
+          risco: { titulo: 'Baixo', sub: 'Sem pendências críticas' }
+        },
+        resumoFiltrosExportacao: 'Todos os processos · Últimos 30 dias',
+        nomeAbaAtiva: 'Visão Geral',
+        expMenuOpen: false,
+        expScope: 'aba',
+        todosProcura: [],
+        instituicaoDetalhe: null,
+        modalInstituicaoAberto: false,
+        modalInstituicaoCarregando: false,
+        modalConfigAberto: false,
+        modalAjudaAberto: false,
+        salvandoConfig: false,
+        openChartMenu: null,
+        openTables: {},
+        sortProc: { col: 'inscricoes', dir: 'desc' },
+        podeExportar: true,
+        podeAtualizar: true,
+        podeConfigurar: true,
+        init: function () {},
+        exibirSecao: function () { return true; },
+        formatNumber: function (v) { return Number(v || 0).toLocaleString('pt-BR'); },
+        formatCurrency: function (v) { return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); },
+        trocarAba: function (aba) { this.abaAtiva = aba; },
+        selecionarAba: function (aba) { this.abaAtiva = aba; },
+        aplicarFiltros: function () {},
+        limparFiltros: function () {},
+        atualizarIndicadores: function () {},
+        exportar: function () {},
+        salvarConfiguracoes: function () { this.salvandoConfig = false; this.modalConfigAberto = false; },
+        abrirAjuda: function () { this.modalAjudaAberto = true; },
+        fecharAjuda: function () { this.modalAjudaAberto = false; }
+      };
+    };
+  }
 
   document.addEventListener('alpine:initialized', function () {
     unlockRealSidebar();
