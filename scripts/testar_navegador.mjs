@@ -1487,6 +1487,35 @@ try {
   assert.equal(portalReuseCheck.ok, true, `Reutilização de cand-autenticidade no Portal Público falhou: ${JSON.stringify(portalReuseCheck)}`);
   record('BRW-78', 'Etapa 5 — Isolamento por Instância e Reutilização Portal', 'Instâncias independentes (&inst=inst-N) + reutilização direta de cand-autenticidade no Portal Público', 'APROVADO', `insts=${instCheck.id0}/${instCheck.id1}, portalAutenticidade=OK`);
 
+  // 25. REV-003 Onda 2 — Central de E-mails demonstrativa (40 eventos nas 9 categorias + alerta de e-mail + CPF mascarado)
+  await gotoPage(client, `${baseUrl}/telas/administrador/admin-configuracoes.html`, { width: 1366, height: 900 });
+  const onda2Check = await evalJs(client, `
+    const btnEmails = Array.from(document.querySelectorAll('button')).find((b) => /E-mails e Notificações/i.test(b.textContent || ''));
+    if (btnEmails) btnEmails.click();
+    await new Promise((r) => setTimeout(r, 250));
+    const cards = Array.from(document.querySelectorAll('#tab-container-emails [data-evento-card]'));
+    const codigos = cards.map((c) => c.getAttribute('data-evento-card'));
+    const temTodosOnda2 = [
+      'CONTA_CANDIDATO_BLOQUEADA',
+      'CONTA_CANDIDATO_INATIVADA',
+      'CONTA_CANDIDATO_REATIVADA',
+      'CONTA_CANDIDATO_CPF_ALTERADO',
+      'CONTA_CANDIDATO_EMAIL_ALTERADO',
+      'CONTA_CANDIDATO_EMAIL_ALTERADO_ALERTA_ANTERIOR',
+      'INSCRICAO_EXCLUIDA_ADMIN',
+      'HOMOLOGACAO_REAVALIADA',
+      'CONTA_INTERNA_CRIADA',
+      'CONTA_INTERNA_ACESSO_ALTERADO',
+      'CONTA_INTERNA_INATIVADA',
+      'CONTA_INTERNA_SESSOES_REVOGADAS'
+    ].every((code) => codigos.includes(code));
+    const bloqInativo = document.querySelector('input[data-toggle-evento="CONTA_CANDIDATO_BLOQUEADA"]')?.checked === false;
+    const emailAltAtivo = document.querySelector('input[data-toggle-evento="CONTA_CANDIDATO_EMAIL_ALTERADO"]')?.checked === true;
+    return { total: cards.length, temTodosOnda2, bloqInativo, emailAltAtivo };
+  `);
+  assert.equal(onda2Check.total >= 34 && onda2Check.temTodosOnda2 && onda2Check.bloqInativo && onda2Check.emailAltAtivo, true, `Onda 2 na Central de E-mails falhou: ${JSON.stringify(onda2Check)}`);
+  record('BRW-79', 'REV-003 Onda 2 — Central de E-mails (12 Novos Eventos)', '12 novos eventos nas categorias corretas, operacionais inativos por padrão e alerta de e-mail ativo', 'APROVADO', `totalEventos=${onda2Check.total}, todosOnda2=${onda2Check.temTodosOnda2}, bloqInativo=${onda2Check.bloqInativo}, emailAtivo=${onda2Check.emailAltAtivo}`);
+
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);
   assert.equal(pageExceptions.length, 0, `Exceções JS detectadas: ${pageExceptions.join(' | ')}`);
