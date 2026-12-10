@@ -10,7 +10,7 @@ No menu lateral esquerdo, expanda **Etapas de Seleção → Prova Teórica** (re
 
 ## Conhecendo a interface
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-prova-teorica" data-guia-titulo="Gestão da Prova Teórica (Resultados, Publicação e Auditoria)">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-prova-teorica.html" data-src="../../../telas/administrador/admin-prova-teorica.html" title="Módulo Prova Teórica" style="height: 860px;"></iframe>
   </div>

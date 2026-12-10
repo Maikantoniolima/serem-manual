@@ -10,7 +10,7 @@ No topo da tela são exibidos **3 indicadores**:
 - **Enviados:** quantidade de documentos de perfil que você já enviou e possui ativos.
 - **Em Inscrições:** quantidade de arquivos vinculados às suas inscrições já iniciadas ou finalizadas.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-meus-documentos" data-guia-titulo="Acervo Permanente em Meus Documentos">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/meus-documentos.html" data-src="../../../telas/candidato/meus-documentos.html" title="Central Meus Documentos" style="height: 880px;"></iframe>
   </div>

@@ -1759,7 +1759,7 @@
                         ></span>
                         <div class="space-y-0.5">
                             <div class="font-bold">
-                                <span x-text="fim.status === 'ERRO' ? ('Falha ao processar \"' + fim.nome + '\"') : ('Apuração \"' + fim.nome + '\" processada com sucesso')"></span>
+                                <span x-text="fim.status === 'ERRO' ? ('Falha ao processar &quot;' + fim.nome + '&quot;') : ('Apuração &quot;' + fim.nome + '&quot; processada com sucesso')"></span>
                                 <template x-if="fim.versao_numero && fim.status !== 'ERRO'">
                                     <span class="font-mono" x-text="' (v' + fim.versao_numero + ')'"></span>
                                 </template>

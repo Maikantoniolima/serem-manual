@@ -76,7 +76,7 @@ Nos **Detalhes da Inscrição**, o banner âmbar informa exatamente quais campos
 5. **Revise e confirme:** marque a caixa de aceite do termo de ciência e clique em **Confirmar Novas Escolhas**.
 6. **Opção de cancelamento com reembolso** <span class="doc-tag doc-tag--cond">Condicional</span>: caso não deseje escolher outra vaga durante a reescolha, clique em **Não desejo outras vagas: Solicitar Cancelamento e Reembolso**, informe o motivo (mínimo 5 caracteres) e, se a taxa já estiver paga, informe tipo e chave PIX. Atenção: ao confirmar o cancelamento, a inscrição passa **imediatamente** para o status **Cancelada**.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-reescolha-autorizada" data-guia-titulo="Alteração de Escolhas Autorizada (Reescolha)">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/reescolha-autorizada.html" data-src="../../../telas/candidato/reescolha-autorizada.html" title="Tela de Alteração de Escolhas Autorizada (Reescolha Excepcional)" style="height: 920px;" loading="lazy"></iframe>
   </div>

@@ -8,7 +8,7 @@ Os comprovantes oficiais de **Inscrição** e de **Protocolo de Recurso Administ
 2. **Comprovante de Protocolo de Recurso:** em [Recursos → Meus Protocolos](../etapas/recursos.md), clique em **Comprovante**. Além do PDF, a página web do comprovante traz o atalho direto **Validar autenticidade**.
 3. **Como validar:** acesse o autenticador público (link **Verificar Autenticidade** no Portal Público ou o endereço indicado no rodapé do documento) e informe a chave e/ou o protocolo.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-autenticidade" data-guia-titulo="Validar Autenticidade de Comprovante Oficial">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/autenticidade.html" data-src="../../../telas/candidato/autenticidade.html" title="Consulta no Autenticador Público de Documentos" style="height: 820px;" loading="lazy"></iframe>
   </div>

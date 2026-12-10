@@ -10,7 +10,7 @@ Se você esqueceu sua senha de acesso ou excedeu o limite de tentativas de login
 4. Acesse sua caixa de entrada (verifique também as pastas de spam, lixo eletrônico ou promoções) e clique no link recebido.
 5. Na tela de redefinição, informe a nova senha (mínimo de 8 caracteres ou o mínimo exigido pelo sistema), confirme a nova senha e finalize.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-recuperar-senha" data-guia-titulo="Recuperação de Senha">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/esqueci-senha.html" data-src="../../../telas/candidato/esqueci-senha.html" title="Tela Recuperar Senha" style="height: 760px;"></iframe>
   </div>

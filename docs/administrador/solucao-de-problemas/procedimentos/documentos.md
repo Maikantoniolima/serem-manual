@@ -30,6 +30,21 @@ Perfil `ADMIN` ou operador com permissão de análise documental.
    - **Recusar (`RECUSADO`):** registre a justificativa formal obrigatória.
 3. Após o candidato enviar a nova versão, ela aparecerá como versão atual (`v2`, `v3`...) com status `PENDENTE` para nova conferência.
 
+### Demonstração interativa
+
+<div class="areman-tela" data-guia="admin-reenvio-documento" data-guia-titulo="Solicitação de Reenvio Documental">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-inscricao-detalhe.html" data-src="../../../../telas/administrador/admin-inscricao-detalhe.html" title="Ficha da Inscrição — Solicitação de Reenvio Documental" style="height: 820px;"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
 ### Impacto no candidato e Comunicações geradas
 - Em `REENVIO_SOLICITADO`, gera pendência na [Central de Pendências](../../../candidato/inscricao/homologacao-e-pendencias.md) e enfileira e-mail transacional (`ALTA`). No acompanhamento do envio (`SendPulse`), `1 check` indica aceitação/entrega ao servidor e `2 checks` indica evento técnico de abertura — que não garante leitura humana nem deve ser usado isoladamente para indeferimento sem conferir o status na ficha.
 - Já a ação **`RECUSADO`** (recusa definitiva sem pedir reenvio) **não envia e-mail automático**, atualizando apenas o status na ficha do candidato.

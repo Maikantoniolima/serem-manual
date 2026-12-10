@@ -33,7 +33,7 @@ No menu lateral esquerdo, expanda **Etapas de Seleção → Recursos** (gestão 
 
 ## 2. Atribuição, tramitação, parecer e julgamento
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-recurso-analise" data-guia-titulo="Tramitação e Julgamento de Recurso Administrativo">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-recursos-detalhe.html" data-src="../../../telas/administrador/admin-recursos-detalhe.html" title="Detalhes e Análise de Recurso Administrativo" style="height: 860px;"></iframe>
   </div>

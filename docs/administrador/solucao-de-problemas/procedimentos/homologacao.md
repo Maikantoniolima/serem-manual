@@ -27,6 +27,21 @@ Acesse **Processos Seletivos → Inscrições → [Ficha da Inscrição] → Aba
 5. **Bonificação aguardando comprovação:** verificar se a bonificação foi deferida ou se o comprovante está pendente.
 6. **Candidato realizou alteração após reescolha excepcional:** toda reescolha substancial exige nova conferência documental antes de re-homologar.
 
+### Demonstração interativa
+
+<div class="areman-tela" data-guia="admin-homologacao" data-guia-titulo="Homologação de Inscrição">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-inscricao-detalhe.html" data-src="../../../../telas/administrador/admin-inscricao-detalhe.html" title="Ficha da Inscrição — Homologação Administrativa" style="height: 820px;"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
 ## 3. Inscrição homologada ou indeferida incorretamente
 
 - **Como resolver:** abra a ficha da inscrição, revise o checklist e aplique a alteração formal de decisão registrando a **justificativa obrigatória**. A mudança é gravada em **Auditoria** e notifica o candidato.

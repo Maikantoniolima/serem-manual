@@ -12,7 +12,7 @@ Na segunda etapa, você seleciona a especialidade médica vinculada ao edital, e
 4. **Ordem de prioridade** <span class="doc-tag doc-tag--cond">Condicional</span>: quando a ordenação estiver habilitada e houver duas ou mais instituições marcadas, use as setas para cima e para baixo para definir sua preferência.
 5. Clique em **Salvar rascunho** ou em **Salvar e continuar** para avançar à Etapa 3.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-etapa2-programa" data-guia-titulo="Inscrição — Etapa 2: Programa e Instituições">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/etapa2-programa.html" data-src="../../../telas/candidato/etapa2-programa.html" title="Tela Etapa 2 — Programa e Instituições" style="height: 860px;" loading="lazy"></iframe>
   </div>

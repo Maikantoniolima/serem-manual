@@ -25,7 +25,7 @@ O candidato envia chamado informando que efetuou o pagamento via PIX, Boleto ou 
 
 ### Demonstração interativa
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-verificacao-pagamento" data-guia-titulo="Verificação e Conciliação de Pagamento">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-pagamentos.html" data-src="../../../../telas/administrador/admin-pagamentos.html" title="Módulo Pagamentos — Conciliação e Motor de Compensação" style="height: 820px;"></iframe>
   </div>

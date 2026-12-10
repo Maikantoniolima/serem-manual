@@ -14,7 +14,7 @@ Logo após criar sua conta (com 12% de completude inicial e sem inscrições), o
 - **Área central:** estado vazio *"Nenhuma inscrição ativa no momento"* + botão **Explorar Processos Disponíveis**;
 - **Alertas Importantes:** alerta vermelho **Cadastro Incompleto** + alerta azul permanente **Cronograma Oficial**.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-primeiro-acesso" data-guia-titulo="Primeiro Acesso e Alertas de Cadastro Incompleto">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../telas/candidato/painel-primeiro-acesso.html" data-src="../../telas/candidato/painel-primeiro-acesso.html" title="Painel do Candidato no Primeiro Acesso" style="height: 860px;"></iframe>
   </div>
@@ -39,7 +39,7 @@ Com o cadastro completo e uma inscrição em andamento ou finalizada, o Painel p
 - **Faixa consolidada de pendências** quando há itens na aba **Ação necessária**;
 - **Banner prioritário no topo** quando houver autorização ativa de [Alteração de inscrição (Reescolha Excepcional)](inscricao/alteracao-de-inscricao.md).
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-painel" data-guia-titulo="Entendendo o Painel do Candidato">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../telas/candidato/painel.html" data-src="../../telas/candidato/painel.html" title="Painel do Candidato com Inscrição Ativa" style="height: 860px;" loading="lazy"></iframe>
   </div>

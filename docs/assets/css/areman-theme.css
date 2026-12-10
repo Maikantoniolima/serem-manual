@@ -492,6 +492,99 @@
   color: var(--md-accent-fg-color);
 }
 
+/* Barra discreta de controle acima da demonstração guiada */
+.areman-tela__controlbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.85rem;
+  padding: 0.5rem 0.8rem;
+  background: var(--areman-surface-subtle);
+  border-bottom: 1px solid var(--areman-border);
+  font-family: 'Inter', sans-serif;
+}
+
+.areman-tela__controlbar-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.areman-tela__controlbar-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--areman-text);
+  line-height: 1.3;
+}
+
+.areman-tela__controlbar-ficticio {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--areman-border);
+  background: var(--areman-surface);
+  color: var(--areman-text-caption);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.areman-tela__controlbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.areman-tela__mode-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--areman-border);
+  background: var(--areman-surface);
+}
+
+.areman-tela__mode-btn {
+  padding: 0.22rem 0.58rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--areman-text-muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.areman-tela__mode-btn:hover {
+  color: var(--areman-text);
+}
+
+.areman-tela__mode-btn.is-active {
+  background: var(--areman-dark);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+[data-md-color-scheme="slate"] .areman-tela__mode-btn.is-active {
+  background: var(--md-accent-fg-color);
+  color: #061218;
+}
+
+.areman-tela__mode-btn:focus-visible,
+.areman-tela__btn:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
 /* Modo expandido (tela cheia) */
 .areman-tela.is-expanded {
   position: fixed;

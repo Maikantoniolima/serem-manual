@@ -1636,6 +1636,26 @@
         docObservacaoInterna: '',
         urlActionAnalise: '',
 
+        docDemoStatus: 'AGUARDANDO_ANALISE',
+        docDemoRotulo: 'Aguardando Análise',
+        docDemoParecer: '',
+        salvarAnaliseDocDemo() {
+            const mot = String(this.docMotivo || '').trim();
+            if (this.docDecisao !== 'APROVAR' && mot.length < 5) {
+                return;
+            }
+            const mapa = {
+                APROVAR: { status: 'APROVADO', rotulo: 'Aprovado' },
+                RECUSAR: { status: 'RECUSADO', rotulo: 'Recusado' },
+                SOLICITAR_REENVIO: { status: 'REENVIO_SOLICITADO', rotulo: 'Reenvio Solicitado' }
+            };
+            const alvo = mapa[this.docDecisao] || mapa.APROVAR;
+            this.docDemoStatus = alvo.status;
+            this.docDemoRotulo = alvo.rotulo;
+            this.docDemoParecer = mot;
+            this.modalAnaliseDoc = false;
+        },
+
         modalExcluirAberta: false,
         inscricaoParaExcluir: null,
         motivoExclusao: 'Solicitação formal do candidato',
@@ -1799,16 +1819,18 @@
 
         <button
             type="button"
+            data-guia-alvo="aba-documentos"
             @click="activeTab = 'documentos'"
             class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-md text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer"
             :class="activeTab === 'documentos' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'"
         >
             <span class="material-symbols-outlined text-[18px]">folder_open</span>
-            <span>3. Documentos (0)</span>
+            <span>3. Documentos (1)</span>
                     </button>
 
         <button
             type="button"
+            data-guia-alvo="aba-pagamento"
             @click="activeTab = 'pagamento'"
             class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-md text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer"
             :class="activeTab === 'pagamento' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'"
@@ -1819,6 +1841,7 @@
 
         <button
             type="button"
+            data-guia-alvo="aba-homologacao"
             @click="activeTab = 'homologacao'"
             class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-md text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer"
             :class="activeTab === 'homologacao' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'"
@@ -1829,6 +1852,7 @@
 
         <button
             type="button"
+            data-guia-alvo="aba-historico"
             @click="activeTab = 'historico'"
             class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-md text-xs font-bold whitespace-nowrap transition-all shrink-0 cursor-pointer"
             :class="activeTab === 'historico' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'"
@@ -1860,7 +1884,7 @@
         </div>
     
     
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div data-guia-alvo="cards-resumo-inscricao" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="bg-surface-container-lowest rounded-xl border border-surface-container-high p-4 space-y-1 shadow-xs">
             <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider block">Situação da Inscrição</span>
             <div class="text-base font-bold text-gray-900">HOMOLOGADA</div>
@@ -2321,13 +2345,71 @@
                 <p class="text-xs text-gray-500">Exigências documentais gerais configuradas para o processo seletivo e edital.</p>
             </div>
             <span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-gray-800 text-xs font-bold font-mono">
-                0 item(ns)
+                1 item(ns)
             </span>
         </div>
 
-                    <div class="p-6 text-center text-xs text-gray-500">
-                Nenhum documento geral individual parametrizado para esta inscrição.
+        <div class="divide-y divide-surface-container-high">
+            <div data-guia-alvo="item-doc-demo" class="p-4 bg-surface-container-lowest hover:bg-surface-container-low/40 transition-colors flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 text-xs">
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-surface-container-low border border-surface-container-high flex items-center justify-center text-institutional-dark shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-[19px]">description</span>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <strong class="text-sm text-gray-900">Histórico Escolar de Graduação em Medicina</strong>
+                            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-gray-700">HIST-GRAD</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-900 border border-slate-300">Obrigatório</span>
+                            <span
+                                data-guia-alvo="badge-status-doc-demo"
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border"
+                                :class="{
+                                    'bg-emerald-100 text-emerald-900 border-emerald-300': docDemoStatus === 'APROVADO',
+                                    'bg-rose-100 text-rose-900 border-rose-300': docDemoStatus === 'RECUSADO',
+                                    'bg-amber-100 text-amber-900 border-amber-300': docDemoStatus === 'REENVIO_SOLICITADO',
+                                    'bg-sky-100 text-sky-900 border-sky-300': docDemoStatus === 'AGUARDANDO_ANALISE'
+                                }"
+                                x-text="docDemoRotulo"
+                            >Aguardando Análise</span>
+                            <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-gray-100 text-gray-800">v1</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-gray-600">
+                            <span>Arquivo: <strong class="text-gray-800">historico-escolar-graduacao-demo.pdf</strong> (184 KB)</span>
+                            <span>• Origem: <strong class="text-gray-800">Enviado na Inscrição</strong></span>
+                            <span>• Enviado em: <strong class="text-gray-800">03/12/2026 13:02</strong></span>
+                        </div>
+                        <div
+                            x-show="docDemoParecer"
+                            x-cloak
+                            class="p-2.5 rounded-xl border text-[11px] flex items-start gap-1.5"
+                            :class="docDemoStatus === 'REENVIO_SOLICITADO' ? 'bg-amber-50 border-amber-200 text-amber-900' : (docDemoStatus === 'RECUSADO' ? 'bg-rose-50 border-rose-200 text-rose-900' : 'bg-emerald-50 border-emerald-200 text-emerald-900')"
+                        >
+                            <span class="material-symbols-outlined text-[15px] shrink-0 mt-0.5">sync_problem</span>
+                            <div><strong>Parecer registrado:</strong> <span x-text="docDemoParecer"></span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <a
+                        href="../../assets/documentos-demo/historico-escolar-graduacao-demo.pdf"
+                        target="_blank"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-surface-container-high bg-surface-container-low hover:bg-surface-container-high text-gray-800 font-semibold text-xs transition-colors"
+                    >
+                        <span class="material-symbols-outlined text-[15px]">visibility</span>
+                        <span>Visualizar</span>
+                    </a>
+                    <button
+                        type="button"
+                        data-guia-alvo="btn-analisar-doc-demo"
+                        @click="abrirModalAnalise(901, 'Histórico Escolar de Graduação em Medicina', 1, 'APROVAR', '#demo/admin/inscricoes/1474/documentos/901/analisar', docDemoStatus)"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-institutional-dark hover:bg-primary text-white font-bold text-xs transition-colors cursor-pointer shadow-2xs"
+                    >
+                        <span class="material-symbols-outlined text-[15px]">fact_check</span>
+                        <span>Analisar / Decidir</span>
+                    </button>
+                </div>
             </div>
+        </div>
             </div>
 
     
@@ -2371,6 +2453,7 @@
                 <div class="shrink-0 self-start sm:self-center" x-show="podeConcederBonificacaoDemo()">
                     <button
                         type="button"
+                        data-guia-alvo="btn-atribuir-bonificacao"
                         @click="abrirModalConcederBonificacao()"
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-secondary hover:bg-secondary/90 text-white font-bold text-xs whitespace-nowrap transition-colors cursor-pointer shadow-xs"
                     >
@@ -2418,7 +2501,7 @@
 
             <div x-show="bonificacoesAtribuidasDemo.length > 0" x-cloak class="space-y-3">
                 <template x-for="bonifSol in bonificacoesAtribuidasDemo" :key="bonifSol.id">
-                    <div class="rounded-xl border border-surface-container-high bg-white p-4 space-y-3">
+                    <div data-guia-alvo="card-bonificacao-atribuida" class="rounded-xl border border-surface-container-high bg-white p-4 space-y-3">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="px-2 py-0.5 rounded font-mono text-[11px] font-bold bg-surface-container-high text-institutional-dark" x-text="bonifSol.codigo_snapshot"></span>
@@ -2622,6 +2705,7 @@
                             </label>
 
                             <label
+                                data-guia-alvo="label-bonif-imediata"
                                 class="flex items-start gap-2.5 p-3 rounded-xl border transition-all cursor-pointer"
                                 :class="bonifModoLiberacao === 'IMEDIATA'
                                     ? 'border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-600/20'
@@ -2743,6 +2827,7 @@
                     </button>
                     <button
                         type="submit"
+                        data-guia-alvo="btn-confirmar-bonificacao"
                         class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary hover:bg-secondary/90 text-white font-bold text-xs cursor-pointer shadow-xs"
                     >
                         <span class="material-symbols-outlined text-[16px]" x-text="bonifModoLiberacao === 'IMEDIATA' ? 'bolt' : 'military_tech'">military_tech</span>
@@ -2770,7 +2855,28 @@
         mostrarFormIndeferirIsencaoPag: false,
         isencaoDesbloqueadaPag: false,
         modalIsentarAberto: false,
-        hipoteses: JSON.parse('[{\u0022codigo\u0022:\u0022DECISAO_ADMINISTRATIVA\u0022,\u0022nome\u0022:\u0022Decis\\u00e3o Administrativa \\\/ Judicial \\\/ Outro Motivo\u0022,\u0022exige_nis\u0022:false,\u0022instrucoes\u0022:\u0022Concess\\u00e3o direta fundamentada pela comiss\\u00e3o organizadora ou determina\\u00e7\\u00e3o judicial.\u0022,\u0022documentos\u0022:[]}]'),
+        statusFinanceiroDemo: (new URLSearchParams(window.location.search || '').get('guia') === 'admin-isencao') ? 'PENDENTE' : 'PAGO',
+        motivoIsencaoDemo: '',
+        isencaoFeedbackDemo: '',
+        isencaoErroDemo: '',
+        hipoteses: [
+            {
+                codigo: 'CADUNICO',
+                nome: 'CadÚnico — Baixa Renda (Decreto nº 6.135/2007)',
+                exige_nis: true,
+                instrucoes: 'Candidato inscrito no Cadastro Único para Programas Sociais do Governo Federal (NIS opcional na concessão administrativa).',
+                documentos: [
+                    { tipo_documento_id: 801, nome: 'Comprovante de Inscrição no CadÚnico (Folha Resumo)', obrigatorio: true, origem: 'Específico da hipótese', instrucoes: 'Emitido há no máximo 90 dias' }
+                ]
+            },
+            {
+                codigo: 'DECISAO_ADMINISTRATIVA',
+                nome: 'Decisão Administrativa / Judicial / Outro Motivo',
+                exige_nis: false,
+                instrucoes: 'Concessão direta fundamentada pela comissão organizadora ou determinação judicial.',
+                documentos: []
+            }
+        ],
         docsComuns: [],
         tiposJaEnviados: [],
         hipoteseSelecionada: 'DECISAO_ADMINISTRATIVA',
@@ -2803,8 +2909,22 @@
             this.solicitarDocumentos = this.docsSelecionados.length > 0;
         },
         abrirModalIsentar() {
+            this.isencaoErroDemo = '';
             this.sincronizarDocsSelecionados();
             this.modalIsentarAberto = true;
+        },
+        confirmarIsencaoDemo() {
+            const just = String(this.justificativaAdmin || '').trim();
+            if (just.length < 5) {
+                this.isencaoErroDemo = 'Informe a justificativa administrativa com pelo menos 5 caracteres.';
+                return;
+            }
+            const hip = this.obterHipoteseAtual();
+            this.statusFinanceiroDemo = 'ISENTO';
+            this.motivoIsencaoDemo = (hip ? hip.nome : 'Concessão Administrativa') + ' — ' + just;
+            this.modalIsentarAberto = false;
+            this.isencaoErroDemo = '';
+            this.isencaoFeedbackDemo = 'Isenção administrativa concedida com sucesso (demonstração). Situação financeira atualizada para ISENTO e cobranças pendentes canceladas.';
         }
     }"
 >
@@ -2825,7 +2945,17 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2 shrink-0">
-                
+                <button
+                    type="button"
+                    data-guia-alvo="btn-isentar-inscricao"
+                    x-show="statusFinanceiroDemo === 'PENDENTE'"
+                    x-cloak
+                    @click="abrirModalIsentar()"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-secondary hover:bg-secondary/90 text-white font-bold text-xs transition-colors cursor-pointer shadow-xs shrink-0"
+                >
+                    <span class="material-symbols-outlined text-[16px]">verified</span>
+                    <span>Isentar Inscrição</span>
+                </button>
                                     <a
                         href="#demo/admin/pagamentos?busca=INS-2026-DEMO01"
                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-surface-container-high bg-surface-container-low hover:bg-surface-container-high text-gray-800 font-semibold text-xs transition-colors shrink-0"
@@ -2836,16 +2966,39 @@
                             </div>
         </div>
 
-                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
-                <span class="material-symbols-outlined text-emerald-700 text-[22px] shrink-0 mt-0.5">task_alt</span>
-                <div class="space-y-0.5">
-                    <h4 class="font-bold text-emerald-900">Taxa de Inscrição Paga e Compensada</h4>
-                    <p class="text-emerald-800">
-                        Pagamento confirmado no valor de <strong>R$ 350,00</strong>.
-                                                    Data de confirmação: <strong>04/12/2026 às 13:03:07</strong>.
-                                            </p>
-                </div>
+        <div x-show="isencaoFeedbackDemo" x-cloak class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-emerald-700 text-[18px] shrink-0 mt-0.5">check_circle</span>
+            <span x-text="isencaoFeedbackDemo"></span>
+        </div>
+
+        <div x-show="statusFinanceiroDemo === 'PAGO'" class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+            <span class="material-symbols-outlined text-emerald-700 text-[22px] shrink-0 mt-0.5">task_alt</span>
+            <div class="space-y-0.5">
+                <h4 class="font-bold text-emerald-900">Taxa de Inscrição Paga e Compensada</h4>
+                <p class="text-emerald-800">
+                    Pagamento confirmado no valor de <strong>R$ 350,00</strong>.
+                    Data de confirmação: <strong>04/12/2026 às 13:03:07</strong>.
+                </p>
             </div>
+        </div>
+
+        <div x-show="statusFinanceiroDemo === 'PENDENTE'" x-cloak class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+            <span class="material-symbols-outlined text-amber-700 text-[22px] shrink-0 mt-0.5">schedule</span>
+            <div class="space-y-0.5">
+                <h4 class="font-bold text-amber-900">Taxa de Inscrição Pendente de Pagamento</h4>
+                <p class="text-amber-800">
+                    Aguardando compensação da taxa de <strong>R$ 350,00</strong>. Caso haja decisão administrativa ou recurso deferido, utilize <strong>Isentar Inscrição</strong>.
+                </p>
+            </div>
+        </div>
+
+        <div x-show="statusFinanceiroDemo === 'ISENTO'" x-cloak class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+            <span class="material-symbols-outlined text-emerald-700 text-[22px] shrink-0 mt-0.5">verified</span>
+            <div class="space-y-0.5">
+                <h4 class="font-bold text-emerald-900">Inscrição Isenta Administrativamente</h4>
+                <p class="text-emerald-800" x-text="motivoIsencaoDemo || 'Isenção concedida pela comissão organizadora.'"></p>
+            </div>
+        </div>
         
         
         
@@ -2860,7 +3013,7 @@
 
             <div class="p-4 rounded-xl bg-surface-container-low/50 border border-surface-container-high space-y-1">
                 <span class="text-[11px] font-bold text-gray-500 uppercase block">Situação do Pagamento</span>
-                <strong class="text-base text-gray-900 block">
+                <strong class="text-base text-gray-900 block" data-guia-alvo="status-financeiro-pag" x-text="statusFinanceiroDemo">
                     PAGO
                 </strong>
             </div>
@@ -2935,14 +3088,118 @@
             </div>
             </div>
 
-    
-    
+    <div
+        x-show="modalIsentarAberto"
+        x-cloak
+        @keydown.escape.window="modalIsentarAberto = false"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-institutional-dark/60 backdrop-blur-[2px]"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-modal-isentar"
+    >
+        <div
+            @click.outside="modalIsentarAberto = false"
+            class="w-full max-w-2xl bg-white rounded-2xl border border-surface-container-high shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        >
+            <div class="px-6 py-4 border-b border-surface-container-high/80 flex items-center justify-between gap-3 bg-surface-container-lowest">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[20px]">verified</span>
+                    </div>
+                    <div>
+                        <h3 id="titulo-modal-isentar" class="text-sm font-bold text-institutional-dark">Isentar Inscrição (Concessão Administrativa)</h3>
+                        <p class="text-[11.5px] text-on-surface-variant">Protocolo INS-2026-DEMO01 · Taxa atual: R$ 350,00</p>
+                    </div>
+                </div>
+                <button type="button" @click="modalIsentarAberto = false" class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:bg-surface-container-low cursor-pointer" aria-label="Fechar">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                </button>
+            </div>
+
+            <form method="POST" action="#demo/admin/inscricoes/1474/isencao/conceder" @submit.prevent="confirmarIsencaoDemo()" class="flex flex-col flex-1 min-h-0">
+                <div class="p-6 space-y-5 overflow-y-auto">
+                    <div x-show="isencaoErroDemo" x-cloak class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium" x-text="isencaoErroDemo"></div>
+
+                    <div class="space-y-1.5">
+                        <label for="isencao-admin-hipotese" class="block text-xs font-bold text-institutional-dark">
+                            Motivo / Hipótese da Isenção <span class="text-rose-600">*</span>
+                        </label>
+                        <select
+                            id="isencao-admin-hipotese"
+                            name="hipotese_isencao"
+                            x-model="hipoteseSelecionada"
+                            @change="sincronizarDocsSelecionados()"
+                            required
+                            class="w-full h-10 px-3 rounded-xl bg-surface-container-low/80 border border-surface-container-high text-xs font-medium text-on-surface focus:outline-none focus:bg-white focus:border-secondary"
+                        >
+                            <option value="DECISAO_ADMINISTRATIVA">Decisão Administrativa / Judicial / Outro Motivo</option>
+                            <option value="CADUNICO">CadÚnico — Baixa Renda (Decreto nº 6.135/2007)</option>
+                        </select>
+                        <p x-show="obterHipoteseAtual()?.instrucoes" class="text-[11px] text-on-surface-variant" x-text="obterHipoteseAtual()?.instrucoes"></p>
+                    </div>
+
+                    <div data-guia-alvo="bloco-nis-isencao" x-show="obterHipoteseAtual()?.exige_nis" x-cloak class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="isencao-admin-nis" class="text-xs font-bold text-indigo-950 flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-[16px] text-indigo-700">badge</span>
+                                <span>Número do NIS (11 dígitos)</span>
+                            </label>
+                            <span class="text-[10.5px] font-semibold text-indigo-700 bg-white px-2 py-0.5 rounded-full border border-indigo-200">Opcional na concessão admin</span>
+                        </div>
+                        <input id="isencao-admin-nis" type="text" name="nis" x-model="nisInformado" maxlength="14" placeholder="Ex.: 12345678901" class="w-full h-9 px-3 rounded-lg bg-white border border-indigo-200 text-xs font-mono text-gray-900">
+                    </div>
+
+                    <div x-show="obterDocumentosDaHipotese().length > 0" x-cloak class="p-4 rounded-xl bg-surface-container-low/70 border border-surface-container-high space-y-3">
+                        <span class="font-bold text-institutional-dark text-xs block">Documentos previstos para esta hipótese</span>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" name="solicitar_documentos" value="1" x-model="solicitarDocumentos" class="rounded border-slate-300 text-secondary w-4 h-4">
+                            <span class="font-semibold text-xs text-institutional-dark">Solicitar ao candidato o envio dos comprovantes (não bloqueia homologação)</span>
+                        </label>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="isencao-admin-justificativa" class="block text-xs font-bold text-institutional-dark">
+                            Justificativa / Motivo Administrativo <span class="text-rose-600">*</span>
+                        </label>
+                        <textarea
+                            id="isencao-admin-justificativa"
+                            name="justificativa"
+                            x-model="justificativaAdmin"
+                            required
+                            minlength="5"
+                            rows="3"
+                            placeholder="Informe o fundamento da concessão administrativa de isenção..."
+                            class="w-full p-3 rounded-xl bg-surface-container-low/80 border border-surface-container-high text-xs text-on-surface focus:outline-none focus:bg-white focus:border-secondary resize-y"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="px-6 py-3.5 border-t border-surface-container-high/80 bg-surface-container-lowest flex items-center justify-end gap-2.5">
+                    <button type="button" @click="modalIsentarAberto = false" class="px-4 py-2 rounded-xl border border-surface-container-high bg-white hover:bg-surface-container-low text-gray-700 font-semibold text-xs cursor-pointer">Cancelar</button>
+                    <button type="submit" data-guia-alvo="btn-confirmar-isencao" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary hover:bg-secondary/90 text-white font-bold text-xs cursor-pointer shadow-xs">
+                        <span class="material-symbols-outlined text-[16px]">verified</span>
+                        <span>Confirmar Isenção</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
 </div>
 
     </div>
 
     <div x-show="activeTab === 'homologacao'" style="display: none;">
-        <div class="space-y-6 text-xs" x-data="{ acaoHomologacao: 'PENDENCIA' }">
+        <div class="space-y-6 text-xs" x-data="{
+            acaoHomologacao: 'HOMOLOGAR',
+            statusHomologacaoDemo: (new URLSearchParams(window.location.search || '').get('guia') === 'admin-homologacao') ? 'EM_ANALISE' : 'HOMOLOGADA',
+            obsHomologacaoDemo: '',
+            homologacaoFeedbackDemo: '',
+            homologarInscricaoDemo() {
+                this.statusHomologacaoDemo = 'HOMOLOGADA';
+                this.homologacaoFeedbackDemo = 'Inscrição INS-2026-DEMO01 homologada formalmente com sucesso (demonstração).';
+            }
+        }">
 
     
     <div class="bg-surface-container-lowest rounded-2xl border border-surface-container-high p-6 space-y-4 shadow-xs">
@@ -2957,13 +3214,17 @@
                 </p>
             </div>
 
-                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
-                    <span class="material-symbols-outlined text-[15px]">verified</span>
-                    <span>Inscrição Homologada</span>
+                            <span
+                    data-guia-alvo="badge-status-homologacao"
+                    class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border"
+                    :class="statusHomologacaoDemo === 'HOMOLOGADA' ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-emerald-50 text-emerald-800 border-emerald-200'"
+                >
+                    <span class="material-symbols-outlined text-[15px]" x-text="statusHomologacaoDemo === 'HOMOLOGADA' ? 'verified' : 'check_circle'">verified</span>
+                    <span x-text="statusHomologacaoDemo === 'HOMOLOGADA' ? 'Inscrição Homologada' : 'Apta para Homologação'">Inscrição Homologada</span>
                 </span>
                     </div>
 
-        <div class="divide-y divide-surface-container-high border border-surface-container-high rounded-2xl overflow-hidden">
+        <div data-guia-alvo="checklist-homologacao-8" class="divide-y divide-surface-container-high border border-surface-container-high rounded-2xl overflow-hidden">
                             <div class="p-3.5 flex items-start justify-between gap-4 bg-surface-container-lowest">
                     <div class="flex items-start gap-3">
                                                     <span class="material-symbols-outlined text-emerald-600 text-[20px] shrink-0 mt-0.5">check_circle</span>
@@ -3088,13 +3349,89 @@
     </div>
 
     
-            <div class="bg-surface-container-lowest rounded-2xl border border-surface-container-high p-6 space-y-5 shadow-xs">
+            <div class="bg-surface-container-lowest rounded-2xl border border-surface-container-high p-6 space-y-5 shadow-xs" data-guia-alvo="painel-homologacao-decisao">
             <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider flex items-center gap-2">
                 <span class="material-symbols-outlined text-institutional-dark text-[18px]">gavel</span>
                 <span>Registrar Decisão Administrativa sobre a Inscrição</span>
             </h3>
 
-                            <div class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-high space-y-3">
+            <div x-show="homologacaoFeedbackDemo" x-cloak class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-emerald-700 text-[18px] shrink-0 mt-0.5">verified</span>
+                <span x-text="homologacaoFeedbackDemo"></span>
+            </div>
+
+            <div x-show="statusHomologacaoDemo !== 'HOMOLOGADA'" x-cloak class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl border border-surface-container-high bg-surface-container-low/40 flex flex-col justify-between space-y-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+                            <span class="material-symbols-outlined text-[20px]">verified</span>
+                            <span>1. Homologar Inscrição</span>
+                        </div>
+                        <p class="text-[11px] text-gray-600">
+                            Confirma que a inscrição cumpriu todos os requisitos documentais, cadastrais e financeiros do edital.
+                        </p>
+                    </div>
+
+                    <form method="POST" action="#demo/admin/inscricoes/1474/homologar" @submit.prevent="homologarInscricaoDemo()" class="space-y-2.5">
+                        <input
+                            type="text"
+                            name="observacao"
+                            data-guia-alvo="input-obs-homologacao"
+                            x-model="obsHomologacaoDemo"
+                            placeholder="Observação de homologação (opcional)..."
+                            class="w-full h-9 px-3 rounded-xl bg-surface-container-lowest border border-surface-container-high text-xs"
+                        >
+                        <button
+                            type="submit"
+                            data-guia-alvo="btn-confirmar-homologacao"
+                            class="w-full py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shadow-2xs"
+                        >
+                            <span class="material-symbols-outlined text-[16px]">verified_user</span>
+                            <span>Homologar Inscrição</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="p-4 rounded-2xl border border-surface-container-high bg-surface-container-low/40 flex flex-col justify-between space-y-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 text-amber-800 font-bold text-sm">
+                            <span class="material-symbols-outlined text-[20px]">report_problem</span>
+                            <span>2. Registrar Pendência</span>
+                        </div>
+                        <p class="text-[11px] text-gray-600">
+                            Registra uma pendência administrativa na inscrição mantendo-a aberta para regularização ou nova conferência.
+                        </p>
+                    </div>
+                    <form method="POST" action="#demo/admin/inscricoes/1474/pendencia" class="space-y-2.5">
+                        <input type="text" name="justificativa" required placeholder="Descreva a pendência para o candidato..." class="w-full h-9 px-3 rounded-xl bg-surface-container-lowest border border-surface-container-high text-xs">
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs">
+                            <span class="material-symbols-outlined text-[16px]">warning</span>
+                            <span>Registrar Pendência</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="p-4 rounded-2xl border border-surface-container-high bg-surface-container-low/40 flex flex-col justify-between space-y-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 text-rose-800 font-bold text-sm">
+                            <span class="material-symbols-outlined text-[20px]">cancel</span>
+                            <span>3. Indeferir Inscrição</span>
+                        </div>
+                        <p class="text-[11px] text-gray-600">
+                            Indefere formalmente a inscrição mediante justificativa obrigatória registrada em auditoria.
+                        </p>
+                    </div>
+                    <form method="POST" action="#demo/admin/inscricoes/1474/indeferir" class="space-y-2.5">
+                        <input type="text" name="justificativa" required placeholder="Justificativa do indeferimento..." class="w-full h-9 px-3 rounded-xl bg-surface-container-lowest border border-surface-container-high text-xs">
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs">
+                            <span class="material-symbols-outlined text-[16px]">cancel</span>
+                            <span>Indeferir Inscrição</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+                            <div x-show="statusHomologacaoDemo === 'HOMOLOGADA'" class="p-4 rounded-2xl bg-surface-container-low border border-surface-container-high space-y-3">
                     <div class="flex items-center justify-between">
                         <div>
                             <strong class="text-sm text-gray-900">
@@ -3259,7 +3596,7 @@
                 </button>
             </div>
 
-            <form method="POST" :action="urlActionAnalise" class="p-5 space-y-4 text-xs">
+            <form method="POST" :action="urlActionAnalise" @submit.prevent="salvarAnaliseDocDemo()" class="p-5 space-y-4 text-xs">
                 
                 <template x-if="docAlvoVersao === 0">
                     <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs space-y-1">
@@ -3297,6 +3634,7 @@
                         </label>
 
                         <label
+                            data-guia-alvo="label-decisao-reenvio"
                             class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border font-bold cursor-pointer transition-all"
                             :class="docDecisao === 'SOLICITAR_REENVIO' ? 'bg-amber-50 border-amber-400 text-amber-900 ring-1 ring-amber-400' : 'bg-surface-container-low border-surface-container-high text-gray-700 hover:bg-gray-100'"
                             @click="docDesbloqueado = true"
@@ -3327,6 +3665,7 @@
                     </label>
                     <textarea
                         name="motivo"
+                        data-guia-alvo="textarea-motivo-doc"
                         x-model="docMotivo"
                         rows="3"
                         :required="docDecisao !== 'APROVAR' || docAlvoVersao === 0 || docAlvoStatus === 'APROVADO'"
@@ -3342,6 +3681,7 @@
                     <label class="block font-bold text-gray-800 mb-1">Observação Interna de Backoffice (Opcional)</label>
                     <textarea
                         name="observacao_interna"
+                        data-guia-alvo="textarea-obs-interna-doc"
                         x-model="docObservacaoInterna"
                         rows="2"
                         placeholder="Anotação restrita à equipe administrativa (não visível ao candidato)..."
@@ -3359,6 +3699,7 @@
                     </button>
                     <button
                         type="submit"
+                        data-guia-alvo="btn-salvar-analise-doc"
                         class="px-4 py-2 rounded-xl text-white font-bold cursor-pointer shadow-xs transition-colors"
                         :class="docAlvoStatus === 'APROVADO' && (docDecisao === 'RECUSAR' || docDecisao === 'SOLICITAR_REENVIO')
                             ? 'bg-rose-600 hover:bg-rose-700'

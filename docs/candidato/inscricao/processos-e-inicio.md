@@ -10,7 +10,7 @@ A tela **Processos Disponíveis** lista os processos seletivos publicados, permi
 4. **Escolha do edital** <span class="doc-tag doc-tag--cond">Condicional</span>: quando o processo possuir mais de um edital publicado, selecione o edital na lista suspensa do cartão.
 5. Clique em **Selecionar edital** para criar o rascunho e abrir a Etapa 1. Se você já iniciou um rascunho nesse processo, o botão exibido será **Continuar Inscrição**; se já finalizou, será **Ver Inscrição**.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-processos" data-guia-titulo="Consultar Processos Seletivos e Iniciar Inscrição">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/processos.html" data-src="../../../telas/candidato/processos.html" title="Tela Processos Disponíveis" style="height: 820px;" loading="lazy"></iframe>
   </div>

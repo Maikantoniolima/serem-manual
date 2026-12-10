@@ -31,7 +31,7 @@ Perfil `ADMIN` ou operador com permissão de gestão de inscrições e liberaç�
 
 ### Demonstração interativa
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-reenvio-documento" data-guia-titulo="Solicitação de Reenvio Documental">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-inscricao-detalhe.html" data-src="../../../../telas/administrador/admin-inscricao-detalhe.html" title="Ficha da Inscrição — Reescolha e Ações" style="height: 820px;"></iframe>
   </div>

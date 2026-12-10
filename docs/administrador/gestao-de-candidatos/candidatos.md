@@ -120,7 +120,7 @@ Hoje o sistema possui **dois contextos independentes de assistência auditada**:
 
 ## Interface demonstrativa — Ficha do Candidato (8 Abas)
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-candidato-assistencia" data-guia-titulo="Modo Assistência e Ações da Ficha do Candidato">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-candidato-detalhe.html" data-src="../../../telas/administrador/admin-candidato-detalhe.html" title="Ficha do Candidato (8 Abas)" style="height: 860px;"></iframe>
   </div>

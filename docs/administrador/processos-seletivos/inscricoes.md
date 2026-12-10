@@ -27,7 +27,7 @@ A listagem traz 6 indicadores compactos no topo, filtros por processo, edital, s
 
 ## 2. Tela de detalhes da inscrição (6 abas)
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-homologacao" data-guia-titulo="Homologação de Inscrição (Ficha em 6 Abas)">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-inscricao-detalhe.html" data-src="../../../telas/administrador/admin-inscricao-detalhe.html" title="Detalhes Administrativos da Inscrição (6 Abas)" style="height: 920px;" loading="lazy"></iframe>
   </div>

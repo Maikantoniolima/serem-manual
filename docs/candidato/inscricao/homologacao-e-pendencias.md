@@ -13,7 +13,7 @@ No topo da tela são exibidos **4 indicadores clicáveis** calculados sobre o to
 | **Aguardando análise** | *Em conferência administrativa* | Itens já enviados por você que aguardam análise/homologação pela comissão | **Aguardando análise** |
 | **Regularizadas** | *Itens aprovados / histórico* | Itens concluídos, aprovados, pagos, isentos ou homologados | **Histórico** |
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-pendencias" data-guia-titulo="Central de Pendências e Tarefas">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/pendencias.html" data-src="../../../telas/candidato/pendencias.html" title="Central de Pendências e Tarefas" style="height: 860px;"></iframe>
   </div>

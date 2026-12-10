@@ -17,7 +17,7 @@ A tela principal apresenta **4 indicadores consolidados** no topo e **4 abas ope
 - **Fechadas:** apurações fechadas em caráter preliminar ou definitivo.
 - **Desatualizadas:** apurações cujos dados de origem mudaram após o último processamento (exigem reprocessamento antes de conferir ou fechar).
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-apuracao-operacao" data-guia-titulo="Validação e Reabertura Formal de Apuração">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-apuracoes.html" data-src="../../../telas/administrador/admin-apuracoes.html" title="Apuração de Resultados — Aba Processos de Apuração" style="height: 860px;"></iframe>
   </div>
@@ -49,7 +49,7 @@ A tela principal apresenta **4 indicadores consolidados** no topo e **4 abas ope
 
 Ao clicar em **Nova Apuração** (ou **Editar** em uma apuração aberta), o sistema abre o assistente estruturado em **4 etapas reais**:
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-apuracao-assistente" data-guia-titulo="Assistente de Apuração de Resultados (4 Etapas e Simulador)">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-apuracao-nova.html" data-src="../../../telas/administrador/admin-apuracao-nova.html" title="Assistente de Apuração em 4 Etapas (Preenchido)" style="height: 860px;"></iframe>
   </div>

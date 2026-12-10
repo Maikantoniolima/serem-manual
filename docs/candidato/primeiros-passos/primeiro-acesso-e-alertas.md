@@ -8,7 +8,7 @@ Esta página explica exatamente o que aparece no primeiro login, o que cada avis
 
 Ao entrar pela primeira vez com uma conta recém-criada, o sistema exibe o **Painel** com alertas de cadastro incompleto e nenhum processo iniciado:
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-primeiro-acesso" data-guia-titulo="Primeiro Acesso e Alertas de Cadastro Incompleto">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/painel-primeiro-acesso.html" data-src="../../../telas/candidato/painel-primeiro-acesso.html" title="Painel do Candidato no Primeiro Acesso" style="height: 860px;"></iframe>
   </div>

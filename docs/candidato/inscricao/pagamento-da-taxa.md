@@ -13,7 +13,7 @@ Na tela **Pagamentos**, você encontra:
   - **Pendentes** (*Aguardando pagamento*): quantidade de cobranças ainda em aberto;
   - **Valor Pendente** (*Total a quitar*): soma em reais das taxas pendentes.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-pagamentos" data-guia-titulo="Acompanhar e Pagar a Taxa de Inscrição">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/pagamentos.html" data-src="../../../telas/candidato/pagamentos.html" title="Central Meus Pagamentos — Cobrança Pendente" style="height: 860px;"></iframe>
   </div>

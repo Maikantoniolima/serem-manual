@@ -10,7 +10,7 @@ No menu lateral esquerdo, expanda **Etapas de Seleção → Avaliação Curricul
 
 ## Conhecendo a interface (4 abas)
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-avaliacao-distribuicao" data-guia-titulo="Avaliação Curricular e Motor de Distribuição">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-avaliacoes.html" data-src="../../../telas/administrador/admin-avaliacoes.html" title="Módulo Administrativo de Avaliação Curricular" style="height: 860px;"></iframe>
   </div>

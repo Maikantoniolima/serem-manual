@@ -58,7 +58,7 @@ Em **Itens do Meu Edital**, cada critério ativo do seu edital apresenta código
 3. **Visualizar comprovante:** clique em **Visualizar** em qualquer documento enviado ou disponível no cadastro para abrir o visualizador interno (com botões **Maximizar / Restaurar**, **Tela Cheia** e **Fechar**). Todo acesso é registrado na auditoria.
 4. **Substituir ou remover arquivo:** enquanto a janela estiver aberta (ou sob solicitação ativa de comprovação complementar), você pode clicar em **Remover** para excluir um comprovante incorreto ou enviar nova versão para substituí-lo. Após o encerramento do prazo, exclusões e substituições ficam bloqueadas.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-avaliacao-curricular" data-guia-titulo="Submissão da Avaliação Curricular">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/avaliacao-curricular.html" data-src="../../../telas/candidato/avaliacao-curricular.html" title="Ficha da Avaliação Curricular" style="height: 920px;" loading="lazy"></iframe>
   </div>

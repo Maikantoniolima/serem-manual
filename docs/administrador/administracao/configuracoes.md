@@ -12,7 +12,7 @@ No menu lateral esquerdo, expanda **Administração → Configurações**.
 
 ## Conhecendo a interface
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-config-emails" data-guia-titulo="Central de E-mails e Notificações (Configurações)">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-configuracoes.html" data-src="../../../telas/administrador/admin-configuracoes.html" title="Módulo de Configurações" style="height: 860px;"></iframe>
   </div>

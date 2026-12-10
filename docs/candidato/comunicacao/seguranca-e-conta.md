@@ -25,7 +25,7 @@ Quando houver acessos em outros equipamentos:
 
 Não existe encerramento individual de uma única sessão: a ação desconecta simultaneamente todas as demais sessões, preservando apenas o dispositivo que você está utilizando no momento.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-seguranca" data-guia-titulo="Alterar Senha e Gerenciar Sessões">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/seguranca.html" data-src="../../../telas/candidato/seguranca.html" title="Tela Segurança da Conta" style="height: 860px;"></iframe>
   </div>

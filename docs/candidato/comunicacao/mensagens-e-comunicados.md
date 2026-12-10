@@ -31,7 +31,7 @@ Você pode abrir suas mensagens de três formas na Área do Candidato:
 
 Na demonstração abaixo estão reproduzidos os quatro eventos mais frequentes da jornada: **Envio de comprovante de bonificação solicitado (MFC)**, **Documentos de isenção solicitados**, **Inscrição finalizada com sucesso** e **Inscrição iniciada**.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-mensagens" data-guia-titulo="Consultar Mensagens e Comunicados Oficiais">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/mensagens.html" data-src="../../../telas/candidato/mensagens.html" title="Tela Mensagens e Comunicados" style="height: 880px;"></iframe>
   </div>

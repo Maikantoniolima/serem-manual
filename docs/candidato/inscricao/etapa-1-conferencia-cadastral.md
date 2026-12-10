@@ -10,7 +10,7 @@ Na primeira etapa da inscrição, você confere ou completa seus dados pessoais,
 2. Caso precise continuar depois, clique em **Salvar rascunho** (grava o preenchimento parcial sem bloquear por campos ainda vazios).
 3. Clique em **Salvar e continuar** para avançar à Etapa 2.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-etapa1-conferencia" data-guia-titulo="Inscrição — Etapa 1: Conferência Cadastral">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/etapa1-conferencia.html" data-src="../../../telas/candidato/etapa1-conferencia.html" title="Tela Etapa 1 — Conferência Cadastral" style="height: 860px;" loading="lazy"></iframe>
   </div>

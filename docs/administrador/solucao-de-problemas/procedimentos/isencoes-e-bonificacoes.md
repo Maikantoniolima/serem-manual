@@ -31,9 +31,9 @@ Um candidato possui inscrição finalizada com taxa em aberto (`PENDENTE` / `AGU
 
 ### Demonstração interativa
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-isencao" data-guia-titulo="Atribuição Administrativa de Isenção">
   <div class="areman-tela__frame-wrap">
-    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-inscricao-detalhe.html" data-src="../../../../telas/administrador/admin-inscricao-detalhe.html" title="Ficha da Inscrição — Isenção e Bonificação Administrativa" style="height: 820px;"></iframe>
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-inscricao-detalhe.html" data-src="../../../../telas/administrador/admin-inscricao-detalhe.html" title="Ficha da Inscrição — Isenção Administrativa" style="height: 820px;"></iframe>
   </div>
   <div class="areman-tela__bar">
     <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios.</p>
@@ -78,6 +78,21 @@ O candidato esqueceu de marcar a bonificação (ex.: PRMGFC 10%) durante a inscr
 4. Informe a **Referência à Autorização da Comissão** (obrigatória se o prazo normal de inscrições já estiver encerrado), a **Justificativa Administrativa** obrigatória (mín. 5 caracteres) e se deseja **Enviar notificação por e-mail ao candidato**.
 5. Confirme a atribuição: o snapshot original da inscrição é preservado; no modo *Aguardar comprovação*, o candidato recebe alerta no painel, pendência de comprovação e e-mail transacional para anexar o comprovante e confirmar a declaração complementar, após o que a equipe define **Deferida** ou **Indeferida**.
 6. **Se a Apuração de Resultados já tiver sido executada:** a alteração marcará a apuração como **`DESATUALIZADA`** (SHA-256). Acesse **Apuração de Resultados** e execute um novo processamento (ou **Reabertura** formal se já estiver fechada) para refletir a bonificação na nota final.
+
+### Demonstração interativa
+
+<div class="areman-tela" data-guia="admin-bonificacao" data-guia-titulo="Atribuição Administrativa de Bonificação">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-inscricao-detalhe.html" data-src="../../../../telas/administrador/admin-inscricao-detalhe.html" title="Ficha da Inscrição — Bonificação Administrativa" style="height: 820px;"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
 
 ### Modelo sugerido de resposta ao chamado
 

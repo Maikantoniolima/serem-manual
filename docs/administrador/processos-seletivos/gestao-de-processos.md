@@ -33,7 +33,7 @@ Na listagem você pode buscar e filtrar processos, consultar os cartões de resu
 
 Ao clicar em **`+ Novo Processo`** (ou editar um processo existente), o sistema abre o assistente estruturado em **9 etapas sequenciais**:
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-processo-wizard" data-guia-titulo="Assistente de Processo Seletivo (9 Etapas)">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-processo-wizard.html" data-src="../../../telas/administrador/admin-processo-wizard.html" title="Assistente de Configuração de Processo Seletivo (9 Etapas)" style="height: 860px;" loading="lazy"></iframe>
   </div>

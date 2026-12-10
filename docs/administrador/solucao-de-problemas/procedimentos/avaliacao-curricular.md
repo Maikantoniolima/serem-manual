@@ -35,7 +35,7 @@
 
 ### Demonstração interativa
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-avaliacao-distribuicao" data-guia-titulo="Avaliação Curricular e Motor de Distribuição">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-avaliacoes.html" data-src="../../../../telas/administrador/admin-avaliacoes.html" title="Módulo Avaliação Curricular — Distribuição e Intervenções" style="height: 820px;"></iframe>
   </div>

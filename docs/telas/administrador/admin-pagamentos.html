@@ -2658,6 +2658,7 @@
             
             <button
                 type="button"
+                data-guia-alvo="btn-detalhes-pagamento-69"
                 @click="abrirDetalhes('#demo/admin/pagamentos/69')"
                 class="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-surface-container-high transition-colors cursor-pointer"
                 title="Visualizar detalhes"
@@ -2678,6 +2679,7 @@
             
             <button
                 type="button"
+                data-guia-alvo="btn-conciliar-pagamento-69"
                 @click="conciliarItem(69, '#demo/admin/pagamentos/69/conciliar')"
                 :disabled="conciliandoId === 69"
                 class="p-1.5 rounded-lg text-primary-700 hover:text-primary-900 hover:bg-primary-50 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-wait"
@@ -2705,13 +2707,13 @@
         class="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
         @keydown.escape.window="modalDetalhes = false"
     >
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-5 shadow-2xl border border-surface-container-high" @click.outside="modalDetalhes = false">
+        <div data-guia-alvo="modal-detalhes-pagamento-box" class="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-5 shadow-2xl border border-surface-container-high" @click.outside="modalDetalhes = false">
             <div class="flex items-center justify-between border-b border-gray-100 pb-3">
                 <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-primary-700 text-[24px]">receipt_long</span>
                     <h3 class="text-base font-bold text-gray-900 font-headline-md tracking-tight">Detalhes do Pagamento & Webhooks</h3>
                 </div>
-                <button @click="modalDetalhes = false" class="text-gray-400 hover:text-gray-600 cursor-pointer">
+                <button type="button" data-guia-alvo="btn-fechar-detalhes-pagamento" @click="modalDetalhes = false" class="text-gray-400 hover:text-gray-600 cursor-pointer">
                     <span class="material-symbols-outlined text-[20px]">close</span>
                 </button>
             </div>
@@ -3775,8 +3777,31 @@
             metricas: {
                 valor_arrecadado: 0,
                 total_pagos: 0,
-                total_pendentes: 0,
+                total_pendentes: (new URLSearchParams(window.location.search || '').get('guia') === 'admin-verificacao-pagamento') ? 1 : 0,
                 total_estornados_cancelados: 0,
+            },
+            init() {
+                try {
+                    const guia = new URLSearchParams(window.location.search || '').get('guia');
+                    if (guia === 'admin-verificacao-pagamento') {
+                        const row = document.querySelector('tr[data-pagamento-row="69"]');
+                        if (row) {
+                            const tds = row.querySelectorAll('td');
+                            if (tds[1]) {
+                                tds[1].innerHTML = '<span class="text-primary-800">INS-2026-DEMO01</span><span class="block text-[10px] text-gray-500 font-normal">Situação: AGUARDANDO PAGAMENTO</span>';
+                            }
+                            if (tds[5]) {
+                                tds[5].innerHTML = '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border whitespace-nowrap bg-teal-50 text-teal-800 border-teal-200"><span class="material-symbols-outlined text-[13px]" aria-hidden="true">qr_code_2</span><span>PIX</span></span>';
+                            }
+                            if (tds[7]) {
+                                tds[7].innerHTML = '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300"><span class="material-symbols-outlined text-[13px]">schedule</span>PENDENTE</span>';
+                            }
+                            if (tds[8]) {
+                                tds[8].innerHTML = '<span class="block font-medium">08/12/2026 13:03</span><span class="block text-[10px] text-amber-700 font-semibold">Aguardando retorno PagBank</span>';
+                            }
+                        }
+                    }
+                } catch (_e) {}
             },
 
             resolverTipoToastConciliacao(data) {

@@ -9,7 +9,7 @@ Na terceira etapa, você escolhe a modalidade de concorrência (**Ampla Concorr�
 3. Quando disponível, utilize o link **Baixar Modelo** para obter o formulário padrão da cota.
 4. Selecione a modalidade desejada e clique em **Salvar e continuar** para prosseguir à Etapa 4.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-etapa3-cotas" data-guia-titulo="Inscrição — Etapa 3: Modalidade de Concorrência e Cotas">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/etapa3-cotas.html" data-src="../../../telas/candidato/etapa3-cotas.html" title="Tela Etapa 3 — Modalidade de Concorrência e Cotas" style="height: 820px;" loading="lazy"></iframe>
   </div>

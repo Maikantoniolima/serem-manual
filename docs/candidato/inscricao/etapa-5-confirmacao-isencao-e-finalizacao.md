@@ -14,7 +14,7 @@ Na última etapa do assistente, você revisa todos os dados da inscrição, esco
    - Marque a **Declaração de Veracidade e Exatidão das Informações** e a **Ciência e Concordância com as Regras do Edital**.
 5. Clique em **Finalizar Inscrição** e confirme em **Sim, Finalizar Inscrição** na janela de confirmação.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-etapa5-confirmacao" data-guia-titulo="Inscrição — Etapa 5: Confirmação, Isenção e Finalização">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/etapa5-confirmacao.html" data-src="../../../telas/candidato/etapa5-confirmacao.html" title="Tela Etapa 5 — Confirmação e Finalização" style="height: 920px;" loading="lazy"></iframe>
   </div>

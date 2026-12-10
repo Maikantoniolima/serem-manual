@@ -13,7 +13,7 @@ Na quarta etapa, você envia os documentos exigidos pelo edital e, quando dispon
 4. **Bonificações e Pontuação Adicional** <span class="doc-tag doc-tag--cond">Condicional</span>: quando habilitadas no processo, marque a bonificação aplicável, anexe o comprovante (se exigido) e marque a declaração de elegibilidade.
 5. Aguarde a conclusão de todos os envios e clique em **Salvar e continuar** para seguir à Etapa 5.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-etapa4-documentos" data-guia-titulo="Inscrição — Etapa 4: Documentação e Bonificações">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/etapa4-documentos.html" data-src="../../../telas/candidato/etapa4-documentos.html" title="Tela Etapa 4 — Documentação e Bonificações" style="height: 860px;" loading="lazy"></iframe>
   </div>

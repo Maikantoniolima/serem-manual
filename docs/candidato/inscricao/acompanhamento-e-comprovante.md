@@ -36,7 +36,7 @@ Ao clicar em **Ver Detalhes**, a inscrição abre sempre na aba **1. Resumo** e 
 4. **4. Histórico:** linha do tempo dos eventos auditáveis da inscrição (incluindo homologação, reavaliação, retificações de reescolha e eventos complementares de bonificação).
 5. **5. Mensagens:** chamados de suporte vinculados a esta inscrição.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-detalhes-inscricao" data-guia-titulo="Acompanhar Detalhes da Inscrição (5 Abas)">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/detalhes-inscricao.html" data-src="../../../telas/candidato/detalhes-inscricao.html" title="Tela Detalhes da Inscrição" style="height: 840px;" loading="lazy"></iframe>
   </div>

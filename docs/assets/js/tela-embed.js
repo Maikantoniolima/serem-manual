@@ -37,6 +37,107 @@
     wrap.style.height = Math.ceil(baseHeight * scale) + 'px';
   }
 
+  function buildIframeSrc(baseSrc, guiaId, modo) {
+    if (!baseSrc) return '';
+    if (!guiaId) return baseSrc;
+    const parts = baseSrc.split('#');
+    const clean = parts[0].split('?')[0];
+    const hash = parts.length > 1 ? '#' + parts.slice(1).join('#') : '';
+    const modeParam = modo === 'livre' ? 'livre' : 'guiado';
+    return clean + '?guia=' + encodeURIComponent(guiaId) + '&modo=' + encodeURIComponent(modeParam) + hash;
+  }
+
+  function mountControlBar(box, iframe, guiaId) {
+    if (box.querySelector('.areman-tela__controlbar')) return;
+
+    const titulo = box.getAttribute('data-guia-titulo') || (iframe && iframe.getAttribute('title')) || 'Demonstração interativa';
+    const bar = document.createElement('div');
+    bar.className = 'areman-tela__controlbar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Controles da demonstração: ' + titulo);
+    bar.innerHTML =
+      '<div class="areman-tela__controlbar-info">' +
+        '<span class="areman-tela__controlbar-title"></span>' +
+        '<span class="areman-tela__controlbar-ficticio">Dados fictícios</span>' +
+      '</div>' +
+      '<div class="areman-tela__controlbar-actions">' +
+        '<div class="areman-tela__mode-group" role="group" aria-label="Modo da demonstração">' +
+          '<button type="button" class="areman-tela__mode-btn is-active" data-guia-mode="guiado" aria-pressed="true">Guiado</button>' +
+          '<button type="button" class="areman-tela__mode-btn" data-guia-mode="livre" aria-pressed="false">Explorar livre</button>' +
+        '</div>' +
+        '<button type="button" class="areman-tela__btn" data-guia-action="restart">Recomeçar</button>' +
+        '<button type="button" class="areman-tela__btn" data-tela-action="expand-top">Expandir</button>' +
+      '</div>';
+
+    bar.querySelector('.areman-tela__controlbar-title').textContent = titulo;
+    box.insertBefore(bar, box.firstChild);
+    box.dataset.guiaModo = 'guiado';
+
+    const btnGuiado = bar.querySelector('[data-guia-mode="guiado"]');
+    const btnLivre = bar.querySelector('[data-guia-mode="livre"]');
+    const btnRestart = bar.querySelector('[data-guia-action="restart"]');
+    const btnExpandTop = bar.querySelector('[data-tela-action="expand-top"]');
+
+    function setModeUI(modo) {
+      const isGuiado = modo !== 'livre';
+      box.dataset.guiaModo = isGuiado ? 'guiado' : 'livre';
+      btnGuiado.classList.toggle('is-active', isGuiado);
+      btnGuiado.setAttribute('aria-pressed', isGuiado ? 'true' : 'false');
+      btnLivre.classList.toggle('is-active', !isGuiado);
+      btnLivre.setAttribute('aria-pressed', !isGuiado ? 'true' : 'false');
+    }
+
+    box.__setGuiaModeUI = setModeUI;
+
+    function reloadIframe(modo) {
+      const baseSrc = iframe.getAttribute('data-src') || iframe.getAttribute('src');
+      if (!baseSrc) return;
+      try {
+        if (iframe.contentWindow) {
+          iframe.contentWindow.postMessage({ type: 'areman-tela-reset' }, '*');
+        }
+      } catch (_e) {}
+      const targetMode = modo || box.dataset.guiaModo || 'guiado';
+      iframe.setAttribute('src', buildIframeSrc(baseSrc, guiaId, targetMode));
+    }
+
+    box.__reloadGuiaIframe = reloadIframe;
+
+    btnGuiado.addEventListener('click', function () {
+      setModeUI('guiado');
+      try {
+        if (iframe.contentWindow) {
+          iframe.contentWindow.postMessage({ type: 'areman-guia-set-mode', modo: 'guiado' }, '*');
+        }
+      } catch (_e) {}
+    });
+
+    btnLivre.addEventListener('click', function () {
+      setModeUI('livre');
+      try {
+        if (iframe.contentWindow) {
+          iframe.contentWindow.postMessage({ type: 'areman-guia-set-mode', modo: 'livre' }, '*');
+        }
+      } catch (_e) {}
+    });
+
+    btnRestart.addEventListener('click', function () {
+      reloadIframe(box.dataset.guiaModo || 'guiado');
+    });
+
+    btnExpandTop.addEventListener('click', function () {
+      const btnExpandBottom = box.querySelector('[data-tela-action="expand"]');
+      if (btnExpandBottom) {
+        btnExpandBottom.click();
+      } else {
+        const expanded = box.classList.toggle('is-expanded');
+        btnExpandTop.textContent = expanded ? 'Fechar' : 'Expandir';
+        document.body.style.overflow = expanded ? 'hidden' : '';
+        applyScale(box);
+      }
+    });
+  }
+
   function initTelas() {
     document.querySelectorAll('.areman-tela').forEach(function (box) {
       if (box.dataset.ready === '1') return;
@@ -46,10 +147,22 @@
       const iframe = box.querySelector('.areman-tela__iframe');
       const btnReset = box.querySelector('[data-tela-action="reset"]');
       const btnExpand = box.querySelector('[data-tela-action="expand"]');
+      const guiaId = (box.getAttribute('data-guia') || (iframe && iframe.getAttribute('data-guia')) || '').trim();
 
       if (iframe && !iframe.dataset.designHeight) {
         const inlineH = parseInt(iframe.style.height, 10);
         iframe.dataset.designHeight = String(Number.isFinite(inlineH) && inlineH >= 500 ? inlineH : DEFAULT_HEIGHT);
+      }
+
+      if (guiaId && iframe) {
+        mountControlBar(box, iframe, guiaId);
+        const baseSrc = iframe.getAttribute('data-src') || iframe.getAttribute('src');
+        if (baseSrc) {
+          const expectedSrc = buildIframeSrc(baseSrc, guiaId, 'guiado');
+          if (iframe.getAttribute('src') !== expectedSrc) {
+            iframe.setAttribute('src', expectedSrc);
+          }
+        }
       }
 
       applyScale(box);
@@ -63,6 +176,10 @@
 
       if (btnReset && iframe) {
         btnReset.addEventListener('click', function () {
+          if (guiaId && typeof box.__reloadGuiaIframe === 'function') {
+            box.__reloadGuiaIframe(box.dataset.guiaModo || 'guiado');
+            return;
+          }
           try {
             if (iframe.contentWindow) {
               iframe.contentWindow.postMessage({ type: 'areman-tela-reset' }, '*');
@@ -79,6 +196,8 @@
         btnExpand.addEventListener('click', function () {
           const expanded = box.classList.toggle('is-expanded');
           btnExpand.textContent = expanded ? 'Fechar' : 'Expandir';
+          const btnExpandTop = box.querySelector('[data-tela-action="expand-top"]');
+          if (btnExpandTop) btnExpandTop.textContent = expanded ? 'Fechar' : 'Expandir';
           document.body.style.overflow = expanded ? 'hidden' : '';
           applyScale(box);
         });
@@ -87,7 +206,34 @@
   }
 
   window.addEventListener('message', function (event) {
-    if (!event.data || event.data.type !== 'areman-tela-height') return;
+    if (!event.data || typeof event.data !== 'object') return;
+
+    if (event.data.type === 'areman-guia-state') {
+      document.querySelectorAll('.areman-tela__iframe').forEach(function (iframe) {
+        if (iframe.contentWindow === event.source) {
+          const box = iframe.closest('.areman-tela');
+          if (box && typeof box.__setGuiaModeUI === 'function') {
+            box.__setGuiaModeUI(event.data.modo);
+          }
+        }
+      });
+      return;
+    }
+
+    if (event.data.type === 'areman-guia-request-restart') {
+      document.querySelectorAll('.areman-tela__iframe').forEach(function (iframe) {
+        if (iframe.contentWindow === event.source) {
+          const box = iframe.closest('.areman-tela');
+          if (box && typeof box.__reloadGuiaIframe === 'function') {
+            if (typeof box.__setGuiaModeUI === 'function') box.__setGuiaModeUI(event.data.modo || 'guiado');
+            box.__reloadGuiaIframe(event.data.modo || 'guiado');
+          }
+        }
+      });
+      return;
+    }
+
+    if (event.data.type !== 'areman-tela-height') return;
     const height = Number(event.data.height);
     if (!Number.isFinite(height) || height < 520 || height > 1400) return;
 

@@ -41,7 +41,7 @@ Na página inicial de **Suporte**, você visualiza:
 !!! warning "Segurança nos chamados"
     Nunca informe sua senha de acesso, códigos temporários nem números de cartão de crédito na descrição ou nos anexos de um chamado.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-suporte-novo" data-guia-titulo="Abrir Chamado na Central de Suporte">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/suporte-novo.html" data-src="../../../telas/candidato/suporte-novo.html" title="Tela Abrir Novo Chamado" style="height: 860px;" loading="lazy"></iframe>
   </div>

@@ -9,7 +9,7 @@ Para participar de um processo seletivo, crie sua conta com CPF e e-mail válido
 3. Marque a caixa de aceite dos Termos de Uso e da Política de Privacidade.
 4. Clique em **Criar cadastro**.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-cadastro" data-guia-titulo="Criar Conta no AREMAN">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/cadastro.html" data-src="../../../telas/candidato/cadastro.html" title="Tela Criar cadastro" style="height: 760px;"></iframe>
   </div>
@@ -45,7 +45,7 @@ Quando a verificação de e-mail estiver ativa no sistema, após criar a conta v
 
 Enquanto a verificação estiver pendente, as demais páginas da Área do Candidato permanecem bloqueadas. Cada código tem validade padrão de 10 minutos e permite até 5 tentativas de validação.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-verificar-email" data-guia-titulo="Verificação de E-mail (Código de 6 Dígitos)">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/verificar-email.html" data-src="../../../telas/candidato/verificar-email.html" title="Tela Verificação de E-mail" style="height: 760px;" loading="lazy"></iframe>
   </div>

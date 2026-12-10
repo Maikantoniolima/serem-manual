@@ -4212,7 +4212,7 @@
                                 <span 
                                     class="px-2 py-0.5 rounded text-[10px] font-bold uppercase"
                                     :class="doc.operador === 'E' ? 'bg-blue-50 text-blue-800 border border-blue-200' : 'bg-amber-50 text-amber-800 border border-amber-200'"
-                                    x-text="doc.operador === 'E' ? 'Regra \"E\" (Cumulativo: Exige Todos)' : 'Regra \"OU\" (Alternativo: Ao Menos 1)'"
+                                    x-text="doc.operador === 'E' ? 'Regra &quot;E&quot; (Cumulativo: Exige Todos)' : 'Regra &quot;OU&quot; (Alternativo: Ao Menos 1)'"
                                 ></span>
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-200 uppercase">
                                     Obrigatório
@@ -4424,7 +4424,7 @@
             <div class="flex items-center justify-between pb-3 border-b border-surface-container-high">
                 <div class="flex items-center gap-2.5">
                     <span class="material-symbols-outlined text-secondary text-[22px]">alt_route</span>
-                    <h3 class="font-bold text-base text-institutional-dark" x-text="modalGrupoAlternativo.grupo_alternativa_uuid ? 'Editar Grupo Alternativo (Regra \"OU\")' : 'Criar Grupo Alternativo (Regra \"OU\")'"></h3>
+                    <h3 class="font-bold text-base text-institutional-dark" x-text="modalGrupoAlternativo.grupo_alternativa_uuid ? 'Editar Grupo Alternativo (Regra &quot;OU&quot;)' : 'Criar Grupo Alternativo (Regra &quot;OU&quot;)'"></h3>
                 </div>
                 <button @click="fecharModalGrupoAlternativo()" type="button" class="text-on-surface-variant hover:text-on-surface p-1">
                     <span class="material-symbols-outlined text-[20px]">close</span>

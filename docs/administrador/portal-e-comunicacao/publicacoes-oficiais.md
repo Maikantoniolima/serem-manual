@@ -10,7 +10,7 @@ No menu lateral esquerdo, expanda **Portal e Comunicação → Publicações Ofi
 
 ## Conhecendo a interface
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-publicacoes-gestao" data-guia-titulo="Gestão e Desativação Auditada de Publicações Oficiais">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-publicacoes.html" data-src="../../../telas/administrador/admin-publicacoes.html" title="Módulo Publicações Oficiais" style="height: 860px;"></iframe>
   </div>

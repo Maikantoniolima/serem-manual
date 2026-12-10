@@ -10,7 +10,7 @@ No menu lateral esquerdo, expanda **Relatórios → Resultados e Classificação
 
 ## Conhecendo a interface
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-resultados-item" data-guia-titulo="Resultados e Classificação por Item (Presets e Colunas)">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-resultados-item.html" data-src="../../../telas/administrador/admin-resultados-item.html" title="Resultados e Classificação por Item" style="height: 860px;"></iframe>
   </div>

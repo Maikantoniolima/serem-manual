@@ -27,7 +27,7 @@ Se a bonificação não aparece na Nota Final, verifique na ficha da inscrição
 
 ### Demonstração interativa
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-apuracao-operacao" data-guia-titulo="Validação e Reabertura Formal de Apuração">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-apuracoes.html" data-src="../../../../telas/administrador/admin-apuracoes.html" title="Módulo Apuração de Resultados" style="height: 820px;"></iframe>
   </div>

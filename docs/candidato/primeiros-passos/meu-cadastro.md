@@ -10,7 +10,7 @@ A tela **Meu Cadastro** reúne suas informações pessoais, endereço residencia
    - **Endereço Residencial** (35% da completude): informe o CEP para preencher automaticamente logradouro, bairro, cidade e estado, informe o número e clique em **Salvar Endereço**.
    - **Formação e CRM** (30% da completude): informe nível de formação, curso, instituição e ano de conclusão e clique em **Salvar Formação e CRM**.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-meu-cadastro" data-guia-titulo="Completar e Atualizar Meu Cadastro (3 Abas)">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/meu-cadastro.html" data-src="../../../telas/candidato/meu-cadastro.html" title="Tela Meu Cadastro" style="height: 820px;" loading="lazy"></iframe>
   </div>

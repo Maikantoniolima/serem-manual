@@ -48,6 +48,10 @@
   }
 
   function navigateTo(nextFile, flashMessage, flashType) {
+    if (window.__aremanGuiaEngine && window.__aremanGuiaEngine.ativo && !window.__aremanGuiaEngine.concluido) {
+      if (flashMessage) showInlineNotice(flashMessage, flashType || 'success');
+      return;
+    }
     if (flashMessage) setFlash(flashMessage, flashType || 'success');
     window.location.href = nextFile;
   }
@@ -357,6 +361,67 @@
           status_avaliacao: 'CONCLUIDA',
           concluida: true
         }
+      });
+    }
+
+    if (strUrl.indexOf('#demo/admin/pagamentos/69/conciliar') !== -1) {
+      const rowHtml =
+        '<tr data-pagamento-row="69" class="hover:bg-surface-container-low/40 transition-colors">' +
+          '<td class="py-3.5 px-4 font-mono font-medium text-gray-600">#69<span class="block text-[10px] text-gray-400 font-mono">CHK-DEMO-0069</span></td>' +
+          '<td class="py-3.5 px-4 font-bold text-gray-900"><span class="text-primary-800">INS-2026-DEMO01</span><span class="block text-[10px] text-gray-500 font-normal">Situação: EM ANÁLISE</span></td>' +
+          '<td class="py-3.5 px-4"><span class="font-semibold text-gray-800 block">Mariana Souza Oliveira</span><span class="text-[11px] text-gray-500 block">CPF: 12345678909</span></td>' +
+          '<td class="py-3.5 px-4 text-gray-700"><span class="font-medium block">PSU-2026-DEMO</span><span class="text-[10px] text-gray-400 block">Processo Seletivo Unificado de...</span></td>' +
+          '<td class="py-3.5 px-4 font-bold text-gray-900 text-sm">R$ 350,00</td>' +
+          '<td class="py-3.5 px-4"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border whitespace-nowrap bg-teal-50 text-teal-800 border-teal-200"><span class="material-symbols-outlined text-[13px]" aria-hidden="true">qr_code_2</span><span>PIX</span></span></td>' +
+          '<td class="py-3.5 px-4"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-200">SANDBOX</span></td>' +
+          '<td class="py-3.5 px-4"><span data-pagamento-status="PAGO" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300"><span class="material-symbols-outlined text-[13px]">check_circle</span> <span>PAGO</span></span></td>' +
+          '<td class="py-3.5 px-4 text-gray-600"><span class="block font-medium">08/12/2026 13:03</span><span class="block text-[10px] text-emerald-700 font-semibold">Compensado: Agora (Demo)</span></td>' +
+          '<td class="py-3.5 px-4 text-right"><div class="inline-flex items-center gap-1.5">' +
+            '<button type="button" data-guia-alvo="btn-detalhes-pagamento-69" @click="abrirDetalhes(\'#demo/admin/pagamentos/69\')" class="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-surface-container-high transition-colors cursor-pointer" title="Visualizar detalhes"><span class="material-symbols-outlined text-[18px]">visibility</span></button>' +
+            '<button type="button" @click="abrirDebug(\'#demo/admin/pagamentos/69/debug\')" class="p-1.5 rounded-lg text-amber-700 hover:text-amber-900 hover:bg-amber-100 transition-colors cursor-pointer" title="Diagnóstico PagBank / Webhooks"><span class="material-symbols-outlined text-[18px]">bug_report</span></button>' +
+            '<button type="button" data-guia-alvo="btn-conciliar-pagamento-69" @click="conciliarItem(69, \'#demo/admin/pagamentos/69/conciliar\')" class="p-1.5 rounded-lg text-primary-700 hover:text-primary-900 hover:bg-primary-50 transition-colors cursor-pointer" title="Verificar compensação"><span class="material-symbols-outlined text-[18px]">sync</span></button>' +
+          '</div></td>' +
+        '</tr>';
+      return makeJsonResponse({
+        sucesso: true,
+        alterado: true,
+        status_anterior: 'PENDENTE',
+        status_novo: 'PAGO',
+        mensagem: 'Conciliação concluída no PagBank (demonstração): pagamento #69 atualizado de PENDENTE para PAGO.',
+        row_html: rowHtml,
+        metricas: {
+          valor_arrecadado: 350,
+          total_pagos: 1,
+          total_pendentes: 0,
+          total_estornados_cancelados: 0
+        }
+      });
+    }
+
+    if (strUrl.indexOf('#demo/admin/pagamentos/69') !== -1 && strUrl.indexOf('/debug') === -1) {
+      return makeJsonResponse({
+        pagamento: {
+          id: 69,
+          status: 'PENDENTE',
+          valor: 350,
+          valor_formatado: 'R$ 350,00',
+          ambiente: 'SANDBOX',
+          gateway_checkout_id: 'CHK-DEMO-0069',
+          gateway_order_id: 'ORDE-DEMO-0069',
+          gateway_reference: 'INS-2026-DEMO01',
+          created_at: '08/12/2026 13:03',
+          pago_em: null,
+          inscricao: {
+            protocolo: 'INS-2026-DEMO01',
+            candidato: { nome_completo: 'Mariana Souza Oliveira', cpf: '123.456.789-09' }
+          }
+        },
+        modo_pagamento: { rotulo: 'PIX', icone: 'qr_code_2' },
+        motivo_pagbank: 'Aguardando confirmação final do webhook PagBank. Acione Conciliar para consultar em tempo real.',
+        eventos: [
+          { id: 1, tipo: 'CHECKOUT_CRIADO', status: 'PENDENTE', criado_em: '08/12/2026 13:03', resumo: 'Checkout PIX gerado no PagBank (R$ 350,00).' },
+          { id: 2, tipo: 'WEBHOOK_AGUARDANDO', status: 'PENDENTE', criado_em: '08/12/2026 13:15', resumo: 'Notificação pendente de confirmação oficial.' }
+        ]
       });
     }
 
@@ -1321,6 +1386,28 @@
       return;
     }
 
+    // Tela: Ficha do Candidato — Correção administrativa de CPF / E-mail
+    if (action.indexOf('/corrigir-identificacao') !== -1) {
+      const emailInput = form.querySelector('[name="email"]');
+      const justInput = form.querySelector('[name="justificativa"]');
+      const novoEmail = (emailInput && emailInput.value || '').trim();
+      const just = (justInput && justInput.value || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(novoEmail)) {
+        showInlineNotice('Informe um endereço de e-mail oficial válido.', 'error');
+        return;
+      }
+      if (just.length < 5) {
+        showInlineNotice('Informe a justificativa administrativa obrigatória (mínimo de 5 caracteres).', 'error');
+        return;
+      }
+      const emailDisplay = document.querySelector('[data-guia-alvo="valor-email-cadastrado"]');
+      if (emailDisplay) emailDisplay.textContent = novoEmail;
+      const closeBtn = form.closest('[x-show="modalCorrigirCpf"]')?.querySelector('button[type="button"]');
+      if (closeBtn) closeBtn.click();
+      showInlineNotice('E-mail oficial atualizado para ' + novoEmail + ' com registro auditado (demonstração).', 'success');
+      return;
+    }
+
     showInlineNotice('Operação executada no ambiente demonstrativo.', 'success');
   }
 
@@ -1454,6 +1541,7 @@
         return;
       }
       if (href.indexOf('#demo/') === 0) {
+        if (a.hasAttribute('data-no-shell-nav')) return;
         const destino = resolveDemoRoute(href);
         e.preventDefault();
         if (destino) {
@@ -1562,10 +1650,53 @@
     reportHeight();
   });
 
+  function loadGuidedTrainingAssets() {
+    try {
+      const sp = new URLSearchParams(window.location.search || '');
+      if (!sp.get('guia')) return;
+      if (window.__aremanGuiaAssetsLoaded) return;
+      window.__aremanGuiaAssetsLoaded = true;
+
+      let basePath = '../../assets/telas/';
+      const scripts = document.querySelectorAll('script[src]');
+      for (let i = 0; i < scripts.length; i++) {
+        const src = scripts[i].getAttribute('src') || '';
+        const idx = src.indexOf('adaptador-tela.js');
+        if (idx !== -1) {
+          basePath = src.slice(0, idx);
+          break;
+        }
+      }
+
+      if (!document.querySelector('link[data-areman-guia-css]')) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = basePath + 'treinamento-guiado.css';
+        link.setAttribute('data-areman-guia-css', '1');
+        document.head.appendChild(link);
+      }
+
+      const guiaParam = (sp.get('guia') || '').trim();
+      const roteirosFile = guiaParam.indexOf('cand-') === 0
+        ? 'roteiros-candidato.js'
+        : 'roteiros-guiados.js';
+
+      const s1 = document.createElement('script');
+      s1.src = basePath + roteirosFile;
+      s1.onload = function () {
+        const s2 = document.createElement('script');
+        s2.src = basePath + 'treinamento-guiado.js';
+        document.body.appendChild(s2);
+      };
+      document.body.appendChild(s1);
+    } catch (_e) {}
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     unlockRealSidebar();
     consumeFlash();
     interceptLinks();
+    loadGuidedTrainingAssets();
     reportHeight();
     setTimeout(function () {
       unlockRealSidebar();

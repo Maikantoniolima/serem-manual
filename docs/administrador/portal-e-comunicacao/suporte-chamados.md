@@ -45,7 +45,7 @@ No menu lateral esquerdo, expanda **Portal e Comunicação → Suporte (Chamados
 
 ## Fluxo operacional completo: atendimento ao candidato
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-suporte-atendimento" data-guia-titulo="Atendimento e Resposta em Chamado de Suporte">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-suporte-detalhe.html" data-src="../../../telas/administrador/admin-suporte-detalhe.html" title="Atendimento de Chamado de Suporte" style="height: 860px;"></iframe>
   </div>

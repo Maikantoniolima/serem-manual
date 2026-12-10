@@ -50,7 +50,7 @@ Ao selecionar uma inscrição, o sistema exibe os períodos recursais publicados
 6. Marque a declaração obrigatória de ciência de que o recurso é **imutável após o protocolo**.
 7. Clique em **Revisar e Protocolar**, confira o resumo no modal de confirmação e clique em **Confirmar e Protocolar**.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-recursos-solicitar" data-guia-titulo="Protocolar Recurso Administrativo">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/candidato/recursos-solicitar.html" data-src="../../../telas/candidato/recursos-solicitar.html" title="Formulário de Solicitação de Recurso" style="height: 880px;" loading="lazy"></iframe>
   </div>

@@ -10,7 +10,7 @@ No menu lateral esquerdo, clique em **Visão Geral → Painel Geral** (tela carr
 
 ## Conhecendo a interface
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-painel-geral" data-guia-titulo="Navegação e Filtros do Painel Geral">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-painel.html" data-src="../../../telas/administrador/admin-painel.html" title="Painel Geral Administrativo" style="height: 920px;"></iframe>
   </div>

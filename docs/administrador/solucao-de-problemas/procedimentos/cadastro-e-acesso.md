@@ -29,9 +29,9 @@ Perfil `ADMIN` ou operador autorizado à edição cadastral de candidatos.
 
 ### Demonstração interativa
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-correcao-email" data-guia-titulo="Correção Administrativa de E-mail">
   <div class="areman-tela__frame-wrap">
-    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-candidato-detalhe.html" data-src="../../../../telas/administrador/admin-candidato-detalhe.html" title="Ficha do Candidato — Alteração Cadastral" style="height: 820px;"></iframe>
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-candidato-detalhe.html" data-src="../../../../telas/administrador/admin-candidato-detalhe.html" title="Ficha do Candidato — Correção de E-mail" style="height: 820px;"></iframe>
   </div>
   <div class="areman-tela__bar">
     <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios.</p>

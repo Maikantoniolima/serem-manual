@@ -16,7 +16,7 @@ No menu lateral esquerdo, clique em **Gestão Financeira → Pagamentos**.
 
 ## Conhecendo a interface
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="admin-verificacao-pagamento" data-guia-titulo="Verificação e Conciliação de Pagamento">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-pagamentos.html" data-src="../../../telas/administrador/admin-pagamentos.html" title="Módulo de Pagamentos" style="height: 860px;"></iframe>
   </div>

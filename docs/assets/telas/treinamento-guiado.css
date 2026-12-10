@@ -1,0 +1,338 @@
+/* ==========================================================================
+   Manual AREMAN — Motor Compartilhado de Treinamento Guiado (Spotlight + Balão)
+   Estilo institucional sóbrio, leve e sem dependências externas.
+   ========================================================================== */
+
+.areman-guia-backdrop-part {
+  position: fixed;
+  z-index: 9990;
+  background: rgba(13, 35, 46, 0.54);
+  transition: top 180ms ease, left 180ms ease, width 180ms ease, height 180ms ease, opacity 180ms ease;
+  cursor: not-allowed;
+}
+
+.areman-guia-ring {
+  position: fixed;
+  z-index: 9992;
+  pointer-events: none;
+  border: 2px solid #006A6A;
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px rgba(0, 106, 106, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.9);
+  transition: top 180ms ease, left 180ms ease, width 180ms ease, height 180ms ease;
+  animation: areman-guia-pulse 2s ease-in-out infinite;
+}
+
+.areman-guia-ring.is-warning {
+  border-color: #D97706;
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.95);
+}
+
+@keyframes areman-guia-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(0, 106, 106, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.9);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(0, 106, 106, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.95);
+  }
+}
+
+.areman-guia-popover {
+  position: fixed;
+  z-index: 9995;
+  width: 356px;
+  max-width: calc(100vw - 24px);
+  background: #FFFFFF;
+  color: #191C1D;
+  border: 1px solid #CBD5E1;
+  border-top: 3px solid #006A6A;
+  border-radius: 12px;
+  box-shadow: 0 16px 38px rgba(13, 35, 46, 0.24), 0 4px 12px rgba(13, 35, 46, 0.12);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.48;
+  overflow: hidden;
+  transition: top 180ms ease, left 180ms ease, opacity 160ms ease;
+}
+
+.areman-guia-popover__head {
+  padding: 10px 14px 8px;
+  background: #F7F9FA;
+  border-bottom: 1px solid #E5EAEE;
+}
+
+.areman-guia-popover__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.areman-guia-popover__step {
+  font-size: 11px;
+  font-weight: 700;
+  color: #006A6A;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.areman-guia-popover__badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #475569;
+  background: #E2E8F0;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.areman-guia-popover__progress {
+  width: 100%;
+  height: 4px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.areman-guia-popover__progress-fill {
+  height: 100%;
+  background: #006A6A;
+  border-radius: 999px;
+  transition: width 220ms ease;
+}
+
+.areman-guia-popover__body {
+  padding: 12px 14px;
+}
+
+.areman-guia-popover__title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0D232E;
+  line-height: 1.32;
+}
+
+.areman-guia-popover__inst {
+  margin: 0 0 10px;
+  color: #1E293B;
+  font-size: 12.5px;
+}
+
+.areman-guia-popover__why {
+  padding: 8px 10px;
+  background: #F0FDFA;
+  border: 1px solid #CCFBF1;
+  border-radius: 8px;
+  color: #115E59;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.areman-guia-popover__why strong {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+  color: #0F766E;
+}
+
+.areman-guia-popover__alert {
+  margin-top: 9px;
+  padding: 7px 10px;
+  background: #FFFBEB;
+  border: 1px solid #FCD34D;
+  border-radius: 8px;
+  color: #92400E;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: none;
+}
+
+.areman-guia-popover__alert.is-visible {
+  display: block;
+}
+
+.areman-guia-popover__foot {
+  padding: 9px 14px 11px;
+  background: #F8FAFC;
+  border-top: 1px solid #E5EAEE;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.areman-guia-popover__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.areman-guia-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.areman-guia-btn:focus-visible {
+  outline: 2px solid #006A6A;
+  outline-offset: 2px;
+}
+
+.areman-guia-btn--primary {
+  background: #0D232E;
+  color: #FFFFFF;
+}
+
+.areman-guia-btn--primary:hover {
+  background: #163747;
+}
+
+.areman-guia-btn--secondary {
+  background: #ECFDF5;
+  color: #065F46;
+  border-color: #A7F3D0;
+}
+
+.areman-guia-btn--secondary:hover {
+  background: #D1FAE5;
+}
+
+.areman-guia-btn--ghost {
+  background: #FFFFFF;
+  color: #475569;
+  border-color: #CBD5E1;
+}
+
+.areman-guia-btn--ghost:hover {
+  color: #0D232E;
+  border-color: #94A3B8;
+  background: #F1F5F9;
+}
+
+.areman-guia-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Modal de conclusão do treinamento */
+.areman-guia-done-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(13, 35, 46, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.areman-guia-done-card {
+  width: 100%;
+  max-width: 480px;
+  background: #FFFFFF;
+  color: #191C1D;
+  border: 1px solid #CBD5E1;
+  border-top: 4px solid #059669;
+  border-radius: 14px;
+  box-shadow: 0 20px 44px rgba(13, 35, 46, 0.28);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.areman-guia-done-card__head {
+  padding: 18px 20px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #E5EAEE;
+  background: #F0FDF4;
+}
+
+.areman-guia-done-card__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #059669;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.areman-guia-done-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #064E3B;
+}
+
+.areman-guia-done-card__subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #047857;
+}
+
+.areman-guia-done-card__body {
+  padding: 16px 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.areman-guia-done-card__list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: #1E293B;
+}
+
+.areman-guia-done-card__list li {
+  margin-bottom: 5px;
+}
+
+.areman-guia-done-card__foot {
+  padding: 12px 20px 16px;
+  background: #F8FAFC;
+  border-top: 1px solid #E5EAEE;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .areman-guia-popover {
+    width: calc(100vw - 20px);
+    left: 10px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .areman-guia-ring {
+    animation: none;
+  }
+  .areman-guia-backdrop-part,
+  .areman-guia-ring,
+  .areman-guia-popover,
+  .areman-guia-popover__progress-fill {
+    transition: none;
+  }
+}

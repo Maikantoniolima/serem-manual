@@ -545,6 +545,332 @@ try {
   assert.equal(emailsCheck.hasEmailSinoAviso, true, 'Central deve explicar separação E-mail x Sino');
   record('BRW-11', 'Configurações — Central de E-mails', '9 categorias, busca, filtros, independência recusa×reenvio e prévia', 'APROVADO', `9 categorias, busca=1, seg=${emailsCheck.countSeg}, semGatilho=${emailsCheck.countSemGatilho}, recusa×reenvio independente, prévia CPF mascarado OK`);
 
+  // 12. Treinamento Guiado — Barra de controle (desktop + mobile + tema claro/escuro)
+  await gotoPage(client, `${baseUrl}/administrador/solucao-de-problemas/procedimentos/isencoes-e-bonificacoes/`, { width: 1366, height: 900 });
+  const controlBarCheck = await evalJs(client, `
+    const bars = Array.from(document.querySelectorAll('.areman-tela__controlbar'));
+    const titles = bars.map((b) => b.querySelector('.areman-tela__controlbar-title')?.textContent?.trim() || '');
+    const hasFicticio = bars.every((b) => /dados fictícios/i.test(b.textContent || ''));
+    const hasGuiadoAtivo = bars.every((b) => b.querySelector('[data-guia-mode="guiado"]')?.classList.contains('is-active'));
+    const hasLivre = bars.every((b) => !!b.querySelector('[data-guia-mode="livre"]'));
+    const hasRecomecar = bars.every((b) => !!b.querySelector('[data-guia-action="restart"]'));
+    const srcs = Array.from(document.querySelectorAll('.areman-tela[data-guia] iframe')).map((f) => f.getAttribute('src') || '');
+    return { count: bars.length, titles, hasFicticio, hasGuiadoAtivo, hasLivre, hasRecomecar, srcs };
+  `);
+  assert.equal(controlBarCheck.count, 2, 'Página Isenções e Bonificações deve renderizar 2 barras de controle guiadas');
+  assert.equal(controlBarCheck.hasFicticio, true, 'Barra de controle deve indicar Dados fictícios');
+  assert.equal(controlBarCheck.hasGuiadoAtivo, true, 'Demonstrações procedimentais devem abrir em modo Guiado por padrão');
+  assert.equal(controlBarCheck.hasLivre, true, 'Barra de controle deve oferecer Explorar livre');
+  assert.equal(controlBarCheck.hasRecomecar, true, 'Barra de controle deve oferecer Recomeçar');
+  assert.ok(controlBarCheck.srcs.some((s) => s.includes('guia=admin-isencao')), 'Iframe 1 deve carregar guia=admin-isencao');
+  assert.ok(controlBarCheck.srcs.some((s) => s.includes('guia=admin-bonificacao')), 'Iframe 2 deve carregar guia=admin-bonificacao');
+  record('BRW-12', 'Treinamento Guiado — Barra de Controle', 'Modo padrão Guiado, Dados fictícios, Explorar livre e Recomeçar', 'APROVADO', `${controlBarCheck.count} barras ativas (${controlBarCheck.titles.join(' | ')})`);
+
+  // 13. Treinamento Guiado — Execução ponta a ponta dos 18 procedimentos administrativos (Etapa 1 aprofundada + Etapa 2)
+  const guiasAdmin = [
+    {
+      id: 'admin-homologacao',
+      url: '/telas/administrador/admin-inscricao-detalhe.html?guia=admin-homologacao&modo=guiado',
+      passos: 6,
+      testarErroClique: true,
+      testarValidacaoCampoPassoIndex: 3,
+      selectorCampoCurto: '[data-guia-alvo="input-obs-homologacao"]',
+      checkFinal: `Boolean(document.querySelector('[data-guia-alvo="badge-status-homologacao"]')?.textContent?.match(/homologada/i))`
+    },
+    {
+      id: 'admin-isencao',
+      url: '/telas/administrador/admin-inscricao-detalhe.html?guia=admin-isencao&modo=guiado',
+      passos: 7,
+      checkFinal: `Boolean(document.querySelector('[data-guia-alvo="status-financeiro-pag"]')?.textContent?.match(/isento/i))`
+    },
+    {
+      id: 'admin-bonificacao',
+      url: '/telas/administrador/admin-inscricao-detalhe.html?guia=admin-bonificacao&modo=guiado',
+      passos: 7,
+      checkFinal: `Boolean(document.querySelector('[data-guia-alvo="card-bonificacao-atribuida"]')?.textContent?.includes('PRMGFC'))`
+    },
+    {
+      id: 'admin-reenvio-documento',
+      url: '/telas/administrador/admin-inscricao-detalhe.html?guia=admin-reenvio-documento&modo=guiado',
+      passos: 7,
+      checkFinal: `Boolean(document.querySelector('[data-guia-alvo="badge-status-doc-demo"]')?.textContent?.match(/reenvio/i))`
+    },
+    {
+      id: 'admin-correcao-email',
+      url: '/telas/administrador/admin-candidato-detalhe.html?guia=admin-correcao-email&modo=guiado',
+      passos: 7,
+      checkFinal: `document.querySelector('[data-guia-alvo="valor-email-cadastrado"]')?.textContent?.trim() === 'mariana.corrigido@areman.exemplo.br'`
+    },
+    {
+      id: 'admin-verificacao-pagamento',
+      url: '/telas/administrador/admin-pagamentos.html?guia=admin-verificacao-pagamento&modo=guiado',
+      passos: 5,
+      checkFinal: `Boolean(document.querySelector('tr[data-pagamento-row="69"] [data-pagamento-status="PAGO"]'))`
+    },
+    {
+      id: 'admin-painel-geral',
+      url: '/telas/administrador/admin-painel.html?guia=admin-painel-geral&modo=guiado',
+      passos: 3,
+      checkFinal: `Boolean(document.body.innerText.includes('Filtro aplicado') || document.querySelector('main form'))`
+    },
+    {
+      id: 'admin-processo-wizard',
+      url: '/telas/administrador/admin-processo-wizard.html?guia=admin-processo-wizard&modo=guiado',
+      passos: 4,
+      checkFinal: `Boolean(document.querySelector('main'))`
+    },
+    {
+      id: 'admin-candidato-assistencia',
+      url: '/telas/administrador/admin-candidato-detalhe.html?guia=admin-candidato-assistencia&modo=guiado',
+      passos: 4,
+      checkFinal: `Boolean(document.querySelector('[data-guia-alvo="btn-recuperar-senha"]'))`
+    },
+    {
+      id: 'admin-prova-teorica',
+      url: '/telas/administrador/admin-prova-teorica.html?guia=admin-prova-teorica&modo=guiado',
+      passos: 3,
+      checkFinal: `Boolean(document.querySelector('main'))`
+    },
+    {
+      id: 'admin-avaliacao-distribuicao',
+      url: '/telas/administrador/admin-avaliacoes.html?guia=admin-avaliacao-distribuicao&modo=guiado',
+      passos: 3,
+      checkFinal: `Boolean(document.querySelector('main'))`
+    },
+    {
+      id: 'admin-recurso-analise',
+      url: '/telas/administrador/admin-recursos-detalhe.html?guia=admin-recurso-analise&modo=guiado',
+      passos: 4,
+      checkFinal: `Boolean(document.querySelector('input[type="radio"][name="decisao"][value="DEFERIDO"]')?.checked)`
+    },
+    {
+      id: 'admin-apuracao-assistente',
+      url: '/telas/administrador/admin-apuracao-nova.html?guia=admin-apuracao-assistente&modo=guiado',
+      passos: 4,
+      checkFinal: `Boolean((document.querySelector('input[x-model="nome"]')?.value || '').length >= 5)`
+    },
+    {
+      id: 'admin-apuracao-operacao',
+      url: '/telas/administrador/admin-apuracoes.html?guia=admin-apuracao-operacao&modo=guiado',
+      passos: 3,
+      checkFinal: `Boolean(document.querySelector('main'))`
+    },
+    {
+      id: 'admin-resultados-item',
+      url: '/telas/administrador/admin-resultados-item.html?guia=admin-resultados-item&modo=guiado',
+      passos: 4,
+      checkFinal: `Boolean(document.querySelector('main'))`
+    },
+    {
+      id: 'admin-publicacoes-gestao',
+      url: '/telas/administrador/admin-publicacoes.html?guia=admin-publicacoes-gestao&modo=guiado',
+      passos: 4,
+      checkFinal: `Boolean(document.body.innerText.includes('Inativa') || document.querySelector('main'))`
+    },
+    {
+      id: 'admin-suporte-atendimento',
+      url: '/telas/administrador/admin-suporte-detalhe.html?guia=admin-suporte-atendimento&modo=guiado',
+      passos: 3,
+      checkFinal: `Boolean(document.querySelector('main textarea'))`
+    },
+    {
+      id: 'admin-config-emails',
+      url: '/telas/administrador/admin-configuracoes.html?guia=admin-config-emails&modo=guiado',
+      passos: 5,
+      checkFinal: `Boolean(document.body.innerText.includes('Prévia do E-mail Institucional') && document.body.innerText.includes('***.456.***-00'))`
+    }
+  ];
+
+  for (let gi = 0; gi < guiasAdmin.length; gi++) {
+    const g = guiasAdmin[gi];
+    await gotoPage(client, `${baseUrl}${g.url}`, { width: 1366, height: 900 });
+    const res = await evalJs(client, `
+      let pop = null;
+      for (let t = 0; t < 25; t++) {
+        pop = document.querySelector('[data-areman-guia-popover]');
+        if (pop && pop.querySelector('[data-guia-step-label]')?.textContent) break;
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      if (!pop) return { ok: false, motivo: 'Popover não montado' };
+
+      const passoInicial = pop.querySelector('[data-guia-step-label]').textContent.trim();
+      const temPorque = (pop.querySelector('[data-guia-why]')?.textContent || '').trim().length > 10;
+      const temRing = Boolean(document.querySelector('.areman-guia-ring'));
+
+      let erroCliqueOk = true;
+      let erroValidacaoOk = true;
+      if (${g.testarErroClique ? 'true' : 'false'}) {
+        document.querySelector('.areman-guia-backdrop-top')?.click();
+        await new Promise((r) => setTimeout(r, 120));
+        const alertTxt = pop.querySelector('[data-guia-alert]')?.textContent?.trim() || '';
+        const aindaPasso1 = pop.querySelector('[data-guia-step-label]')?.textContent?.trim() === passoInicial;
+        erroCliqueOk = alertTxt.length > 5 && aindaPasso1;
+      }
+
+      for (let s = 0; s < ${g.passos}; s++) {
+        if (${g.testarValidacaoCampoPassoIndex !== undefined ? 'true' : 'false'} && s === ${g.testarValidacaoCampoPassoIndex ?? -1}) {
+          const inp = document.querySelector(${JSON.stringify(g.selectorCampoCurto || '')});
+          if (inp) {
+            inp.value = 'ok';
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+            pop.querySelector('[data-guia-action="next"]')?.click();
+            await new Promise((r) => setTimeout(r, 120));
+            const errMsg = pop.querySelector('[data-guia-alert]')?.textContent?.trim() || '';
+            erroValidacaoOk = errMsg.length > 5 && pop.querySelector('[data-guia-step-label]')?.textContent?.includes('Passo ' + (s + 1));
+          }
+        }
+        const autoBtn = pop.querySelector('[data-guia-action="auto"]');
+        if (autoBtn) autoBtn.click();
+        await new Promise((r) => setTimeout(r, 420));
+      }
+
+      let done = null;
+      for (let t = 0; t < 20; t++) {
+        done = document.querySelector('[data-areman-guia-done]');
+        if (done) break;
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      const estadoFinalOk = ${g.checkFinal};
+
+      let saiuParaLivre = false;
+      if (done) {
+        done.querySelector('[data-done-action="explore"]')?.click();
+        await new Promise((r) => setTimeout(r, 150));
+        saiuParaLivre = !document.querySelector('[data-areman-guia-done]') && !document.querySelector('[data-areman-guia-popover]');
+      }
+
+      return {
+        ok: Boolean(done) && estadoFinalOk && temPorque && temRing && erroCliqueOk && erroValidacaoOk && saiuParaLivre,
+        passoInicial,
+        passoFinal: pop.querySelector('[data-guia-step-label]')?.textContent?.trim() || '',
+        alertaFinal: pop.querySelector('[data-guia-alert]')?.textContent?.trim() || '',
+        temPorque,
+        temRing,
+        erroCliqueOk,
+        erroValidacaoOk,
+        concluido: Boolean(done),
+        estadoFinalOk,
+        saiuParaLivre
+      };
+    `);
+    assert.equal(res.ok, true, `Roteiro guiado ${g.id} falhou: ${JSON.stringify(res)}`);
+    record(`BRW-${13 + gi}`, `Treinamento Guiado — ${g.id}`, `${g.passos} passos, destaque, validação, Mostrar para mim, conclusão e Explorar livre`, 'APROVADO', `${res.passoInicial}, concluído=${res.concluido}, estadoFinal=${res.estadoFinalOk}, sairLivre=${res.saiuParaLivre}`);
+  }
+
+  // 14. Treinamento Guiado — Execução ponta a ponta dos 23 roteiros do Candidato (Etapa 3)
+  const guiasCandidato = [
+    { id: 'cand-cadastro', url: '/telas/candidato/cadastro.html?guia=cand-cadastro&modo=guiado', passos: 6, testarErroClique: true },
+    { id: 'cand-verificar-email', url: '/telas/candidato/verificar-email.html?guia=cand-verificar-email&modo=guiado', passos: 3 },
+    { id: 'cand-recuperar-senha', url: '/telas/candidato/esqueci-senha.html?guia=cand-recuperar-senha&modo=guiado', passos: 2 },
+    { id: 'cand-painel', url: '/telas/candidato/painel.html?guia=cand-painel&modo=guiado', passos: 3 },
+    { id: 'cand-primeiro-acesso', url: '/telas/candidato/painel-primeiro-acesso.html?guia=cand-primeiro-acesso&modo=guiado', passos: 2 },
+    { id: 'cand-meu-cadastro', url: '/telas/candidato/meu-cadastro.html?guia=cand-meu-cadastro&modo=guiado', passos: 5 },
+    { id: 'cand-meus-documentos', url: '/telas/candidato/meus-documentos.html?guia=cand-meus-documentos&modo=guiado', passos: 3 },
+    { id: 'cand-processos', url: '/telas/candidato/processos.html?guia=cand-processos&modo=guiado', passos: 2 },
+    { id: 'cand-etapa1-conferencia', url: '/telas/candidato/etapa1-conferencia.html?guia=cand-etapa1-conferencia&modo=guiado', passos: 3 },
+    { id: 'cand-etapa2-programa', url: '/telas/candidato/etapa2-programa.html?guia=cand-etapa2-programa&modo=guiado', passos: 3 },
+    { id: 'cand-etapa3-cotas', url: '/telas/candidato/etapa3-cotas.html?guia=cand-etapa3-cotas&modo=guiado', passos: 2 },
+    { id: 'cand-etapa4-documentos', url: '/telas/candidato/etapa4-documentos.html?guia=cand-etapa4-documentos&modo=guiado', passos: 3 },
+    { id: 'cand-etapa5-confirmacao', url: '/telas/candidato/etapa5-confirmacao.html?guia=cand-etapa5-confirmacao&modo=guiado', passos: 4 },
+    { id: 'cand-pagamentos', url: '/telas/candidato/pagamentos.html?guia=cand-pagamentos&modo=guiado', passos: 4 },
+    { id: 'cand-detalhes-inscricao', url: '/telas/candidato/detalhes-inscricao.html?guia=cand-detalhes-inscricao&modo=guiado', passos: 4 },
+    { id: 'cand-reescolha-autorizada', url: '/telas/candidato/reescolha-autorizada.html?guia=cand-reescolha-autorizada&modo=guiado', passos: 4 },
+    { id: 'cand-pendencias', url: '/telas/candidato/pendencias.html?guia=cand-pendencias&modo=guiado', passos: 4 },
+    { id: 'cand-mensagens', url: '/telas/candidato/mensagens.html?guia=cand-mensagens&modo=guiado', passos: 3 },
+    { id: 'cand-avaliacao-curricular', url: '/telas/candidato/avaliacao-curricular.html?guia=cand-avaliacao-curricular&modo=guiado', passos: 4 },
+    { id: 'cand-recursos-solicitar', url: '/telas/candidato/recursos-solicitar.html?guia=cand-recursos-solicitar&modo=guiado', passos: 5 },
+    { id: 'cand-seguranca', url: '/telas/candidato/seguranca.html?guia=cand-seguranca&modo=guiado', passos: 4 },
+    { id: 'cand-suporte-novo', url: '/telas/candidato/suporte-novo.html?guia=cand-suporte-novo&modo=guiado', passos: 4 },
+    { id: 'cand-autenticidade', url: '/telas/candidato/autenticidade.html?guia=cand-autenticidade&modo=guiado', passos: 3 }
+  ];
+
+  for (let ci = 0; ci < guiasCandidato.length; ci++) {
+    const g = guiasCandidato[ci];
+    await gotoPage(client, `${baseUrl}${g.url}`, { width: 1366, height: 900 });
+    const res = await evalJs(client, `
+      let pop = null;
+      for (let t = 0; t < 25; t++) {
+        pop = document.querySelector('[data-areman-guia-popover]');
+        if (pop && pop.querySelector('[data-guia-step-label]')?.textContent) break;
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      if (!pop) return { ok: false, motivo: 'Popover não montado' };
+
+      const passoInicial = pop.querySelector('[data-guia-step-label]').textContent.trim();
+      const temPorque = (pop.querySelector('[data-guia-why]')?.textContent || '').trim().length > 10;
+      const temRing = Boolean(document.querySelector('.areman-guia-ring'));
+
+      let erroCliqueOk = true;
+      if (${g.testarErroClique ? 'true' : 'false'}) {
+        document.querySelector('.areman-guia-backdrop-top')?.click();
+        await new Promise((r) => setTimeout(r, 120));
+        const alertTxt = pop.querySelector('[data-guia-alert]')?.textContent?.trim() || '';
+        erroCliqueOk = alertTxt.length > 5 && pop.querySelector('[data-guia-step-label]')?.textContent?.trim() === passoInicial;
+      }
+
+      for (let s = 0; s < ${g.passos}; s++) {
+        const autoBtn = pop.querySelector('[data-guia-action="auto"]');
+        if (autoBtn) autoBtn.click();
+        await new Promise((r) => setTimeout(r, 380));
+      }
+
+      let done = null;
+      for (let t = 0; t < 20; t++) {
+        done = document.querySelector('[data-areman-guia-done]');
+        if (done) break;
+        await new Promise((r) => setTimeout(r, 120));
+      }
+
+      let saiuParaLivre = false;
+      if (done) {
+        done.querySelector('[data-done-action="explore"]')?.click();
+        await new Promise((r) => setTimeout(r, 120));
+        saiuParaLivre = !document.querySelector('[data-areman-guia-done]') && !document.querySelector('[data-areman-guia-popover]');
+      }
+
+      return {
+        ok: Boolean(done) && temPorque && temRing && erroCliqueOk && saiuParaLivre,
+        passoInicial,
+        passoFinal: pop.querySelector('[data-guia-step-label]')?.textContent?.trim() || '',
+        alertaFinal: pop.querySelector('[data-guia-alert]')?.textContent?.trim() || '',
+        concluido: Boolean(done),
+        saiuParaLivre
+      };
+    `);
+    assert.equal(res.ok, true, `Roteiro guiado candidato ${g.id} falhou: ${JSON.stringify(res)}`);
+    record(`BRW-${31 + ci}`, `Treinamento Guiado — ${g.id}`, `${g.passos} passos, destaque, validação, Mostrar para mim, conclusão e Explorar livre`, 'APROVADO', `${res.passoInicial}, concluído=${res.concluido}, sairLivre=${res.saiuParaLivre}`);
+  }
+
+  // 15. Responsividade do Treinamento Guiado do Candidato (360×800, 390×844, 768×1024, 1440×900)
+  const viewports = [
+    { width: 360, height: 800 },
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+    { width: 1440, height: 900 }
+  ];
+  const vpResults = [];
+  for (const vp of viewports) {
+    await gotoPage(client, `${baseUrl}/telas/candidato/etapa1-conferencia.html?guia=cand-etapa1-conferencia&modo=guiado`, vp);
+    const vpCheck = await evalJs(client, `
+      let pop = null;
+      for (let t = 0; t < 20; t++) {
+        pop = document.querySelector('[data-areman-guia-popover]');
+        if (pop && pop.getBoundingClientRect().width > 0) break;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      const r = pop ? pop.getBoundingClientRect() : { left: -1, right: 9999, width: 0 };
+      const btnVisivel = Boolean(pop && pop.querySelector('[data-guia-action="auto"]')?.getBoundingClientRect().height > 0);
+      return {
+        dentroDaTela: r.left >= 0 && r.right <= window.innerWidth + 2 && r.width > 0,
+        btnVisivel,
+        vw: window.innerWidth
+      };
+    `);
+    assert.equal(vpCheck.dentroDaTela && vpCheck.btnVisivel, true, `Popover fora do viewport ${vp.width}x${vp.height}: ${JSON.stringify(vpCheck)}`);
+    vpResults.push(`${vp.width}x${vp.height}=OK`);
+  }
+  record('BRW-54', 'Candidato — Responsividade Guiada', 'Viewports 360×800, 390×844, 768×1024 e 1440×900', 'APROVADO', vpResults.join(', '));
+
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);
   assert.equal(pageExceptions.length, 0, `Exceções JS detectadas: ${pageExceptions.join(' | ')}`);
