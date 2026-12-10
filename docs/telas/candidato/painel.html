@@ -627,7 +627,7 @@
             },
             calibrar() {
                 this.$nextTick(() => {
-                    const activeSlide = this.$el.querySelector('[data-notice-sig='' + this.activeSig + '']');
+                    const activeSlide = this.$el.querySelector('[data-notice-sig=&quot;' + this.activeSig + '&quot;]');
                     if (!activeSlide) return;
                     const track = activeSlide.querySelector('.cermam-portal-ticker-track');
                     const grupo = activeSlide.querySelector('.cermam-portal-ticker-group');

@@ -626,28 +626,29 @@
         },
         {
           id: 'e5-declaracoes',
-          titulo: 'Marque as declarações obrigatórias de veracidade',
-          instrucao: 'Confirme as declarações obrigatórias de veracidade e ciência do edital para habilitar a finalização.',
+          titulo: 'Marque as declarações obrigatórias de veracidade e edital',
+          instrucao: 'Confirme as duas declarações obrigatórias (Veracidade e Ciência do Edital) para habilitar o botão Finalizar Inscrição.',
           porque: 'O aceite das declarações é um dos 8 requisitos obrigatórios conferidos para homologação da inscrição.',
           resolver: function (doc) {
-            return doc.querySelector('#formConfirmacaoInscricao input[type="checkbox"][required]') || doc.querySelector('#formConfirmacaoInscricao input[type="checkbox"]');
+            return doc.querySelector('#formConfirmacaoInscricao input[x-model="declaracaoVeracidade"]')?.closest('label') || doc.querySelector('#formConfirmacaoInscricao input[type="checkbox"]');
           },
           tipo: 'click',
           executar: function (_el, doc) {
-            doc.querySelectorAll('#formConfirmacaoInscricao input[type="checkbox"][required]').forEach(function (cb) {
-              if (!cb.checked) cb.click();
+            ['declaracaoVeracidade', 'aceiteEdital'].forEach(function (model) {
+              const cb = doc.querySelector('#formConfirmacaoInscricao input[x-model="' + model + '"]');
+              if (cb && !cb.checked) cb.click();
             });
           }
         },
         {
           id: 'e5-finalizar',
           titulo: 'Finalize sua inscrição e gere o protocolo',
-          instrucao: 'Clique em "Finalizar Inscrição" para emitir seu número de protocolo oficial.',
+          instrucao: 'Clique em "Finalizar Inscrição" para abrir a confirmação final e emitir seu protocolo oficial.',
           porque: 'Atenção: finalizar a inscrição gera seu protocolo, mas ainda NÃO significa que ela está homologada — a homologação depende da confirmação financeira e da aprovação documental.',
           resolver: function (doc) {
-            return findButtonByText(doc, /Finalizar Inscrição|Confirmar e Finalizar/i, doc.querySelector('#formConfirmacaoInscricao')) || doc.querySelector('#formConfirmacaoInscricao button[type="submit"]');
+            return doc.querySelector('button[\\@click="abrirModalFinalizar()"]') || findButtonByText(doc, /Finalizar Inscrição/i, doc.querySelector('#formConfirmacaoInscricao'));
           },
-          tipo: 'submit'
+          tipo: 'click'
         }
       ],
       resumoConclusao: [
