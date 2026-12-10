@@ -6,7 +6,7 @@ Ao clicar em um processo na página **Início** ou em **Processos seletivos**, v
 
 ## Conhecendo a interface real
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="portal-processo-detalhe" data-guia-titulo="Consulta de Edital, Cronograma e Vagas do Processo">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../telas/portal/portal-processo-detalhe.html" data-src="../../telas/portal/portal-processo-detalhe.html" title="Detalhes Públicos do Processo Seletivo" style="height: 860px;"></iframe>
   </div>

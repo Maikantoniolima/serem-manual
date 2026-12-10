@@ -10,7 +10,7 @@ No menu principal do Portal Público, clique em **Central de ajuda** (ou pelo li
 
 ## Conhecendo a interface real
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="portal-ajuda" data-guia-titulo="Pesquisa na Central de Ajuda do Portal Público">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../telas/portal/portal-ajuda.html" data-src="../../telas/portal/portal-ajuda.html" title="Central de Ajuda do Portal Público" style="height: 820px;"></iframe>
   </div>

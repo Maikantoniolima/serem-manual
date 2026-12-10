@@ -9,8 +9,54 @@
 (function () {
   'use strict';
 
-  function getReplayStorageKey(roteiroId) {
-    return 'areman_guia_replay_target::' + window.location.pathname + '::' + (roteiroId || '');
+  function getReplayStorageKey(roteiroId, instId) {
+    return 'areman_guia_replay_target::' + window.location.pathname + '::' + (roteiroId || '') + '::' + (instId || '');
+  }
+
+  function findScrollableAncestor(el) {
+    let cur = el ? el.parentElement : null;
+    while (cur && cur !== document.body && cur !== document.documentElement) {
+      const st = window.getComputedStyle(cur);
+      const oy = st.overflowY;
+      if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && cur.scrollHeight > cur.clientHeight + 4) {
+        return cur;
+      }
+      cur = cur.parentElement;
+    }
+    return null;
+  }
+
+  function scrollInternalContainerTo(target) {
+    if (!target || !target.isConnected) return;
+    // 1. Se o alvo está dentro de um container rolável interno (ex.: modal longo), rola apenas esse container
+    const scroller = findScrollableAncestor(target);
+    if (scroller) {
+      const sRect = scroller.getBoundingClientRect();
+      const tRect = target.getBoundingClientRect();
+      const pad = 28;
+      if (tRect.top < sRect.top + pad) {
+        scroller.scrollTop = Math.max(0, scroller.scrollTop + (tRect.top - sRect.top) - pad);
+      } else if (tRect.bottom > sRect.bottom - pad) {
+        scroller.scrollTop = scroller.scrollTop + (tRect.bottom - sRect.bottom) + pad;
+      }
+    }
+
+    // 2. Se o documento interno do iframe possui rolagem própria e o alvo não é fixed, ajusta apenas o scroll interno
+    // (nunca usar target.scrollIntoView(), pois o browser propaga a rolagem para a janela pai sem descontar o .md-header)
+    const inFixed = Boolean(target.closest('[role="dialog"], .fixed'));
+    const docEl = document.scrollingElement || document.documentElement;
+    const vh = window.innerHeight || 800;
+    if (!inFixed && docEl && docEl.scrollHeight > vh + 8) {
+      const r = target.getBoundingClientRect();
+      const pad = 40;
+      if (r.top < pad) {
+        window.scrollBy({ top: Math.round(r.top - pad), behavior: 'auto' });
+      } else if (r.bottom > vh - pad) {
+        const isTall = r.height > vh * 0.6;
+        const delta = isTall ? (r.top - pad) : (r.bottom - (vh - pad));
+        window.scrollBy({ top: Math.round(delta), behavior: 'auto' });
+      }
+    }
   }
 
   function evaluateValidation(step, target) {
@@ -30,10 +76,11 @@
       const sp = new URLSearchParams(window.location.search || '');
       return {
         guia: (sp.get('guia') || '').trim(),
-        modo: (sp.get('modo') || 'guiado').trim().toLowerCase()
+        modo: (sp.get('modo') || 'guiado').trim().toLowerCase(),
+        inst: (sp.get('inst') || '').trim()
       };
     } catch (_e) {
-      return { guia: '', modo: 'guiado' };
+      return { guia: '', modo: 'guiado', inst: '' };
     }
   }
 
@@ -109,8 +156,9 @@
   }
 
   class AremanTreinamentoGuiado {
-    constructor(roteiroId, roteiro, initialMode) {
+    constructor(roteiroId, roteiro, initialMode, instId) {
       this.roteiroId = roteiroId;
+      this.instId = instId || '';
       this.roteiro = roteiro;
       this.modo = initialMode === 'livre' ? 'livre' : 'guiado';
       this.passoAtual = 0;
@@ -120,6 +168,7 @@
       this.replaying = false;
       this.ui = null;
       this.currentTarget = null;
+      this.parentBounds = null;
       this.boundTargetListeners = [];
       this.rafId = null;
       this.observer = null;
@@ -141,9 +190,9 @@
 
       window.addEventListener('message', this._onMessage);
 
-      // Verifica se há pedido de retorno determinístico (replay) após reload limpo (isolado por tela + roteiro)
+      // Verifica se há pedido de retorno determinístico (replay) após reload limpo (isolado por tela + roteiro + instância)
       let replayTarget = null;
-      const replayKey = getReplayStorageKey(this.roteiroId);
+      const replayKey = getReplayStorageKey(this.roteiroId, this.instId);
       try {
         const raw = sessionStorage.getItem(replayKey);
         if (raw) {
@@ -219,7 +268,7 @@
     }
 
     restart() {
-      try { sessionStorage.removeItem(getReplayStorageKey(this.roteiroId)); } catch (_e) {}
+      try { sessionStorage.removeItem(getReplayStorageKey(this.roteiroId, this.instId)); } catch (_e) {}
       if (window.parent && window.parent !== window) {
         window.parent.postMessage({
           type: 'areman-guia-request-restart',
@@ -260,7 +309,34 @@
         }
       } else if (data.type === 'areman-guia-restart') {
         this.restart();
+      } else if (data.type === 'areman-guia-visible-bounds') {
+        const top = Number(data.top);
+        const bottom = Number(data.bottom);
+        if (Number.isFinite(top) && Number.isFinite(bottom) && bottom - top >= 140) {
+          this.parentBounds = {
+            top: Math.max(0, top),
+            bottom: bottom,
+            expanded: Boolean(data.expanded)
+          };
+          if (this.ativo) this._schedulePosition();
+        }
       }
+    }
+
+    _notifyParentEnsureVisible(preferContainerTop) {
+      if (!window.parent || window.parent === window || !this.currentTarget || !this.ui || !this.ui.popover) return;
+      try {
+        const tr = this.currentTarget.getBoundingClientRect();
+        const pr = this.ui.popover.getBoundingClientRect();
+        window.parent.postMessage({
+          type: 'areman-guia-ensure-visible',
+          targetTop: tr.top,
+          targetBottom: tr.bottom,
+          popTop: pr.top,
+          popBottom: pr.bottom,
+          preferContainerTop: Boolean(preferContainerTop)
+        }, '*');
+      } catch (_e) {}
     }
 
     _ensureUI() {
@@ -567,7 +643,7 @@
 
       // Retorno seguro com reconstrução determinística do estado inicial até o passo anterior
       try {
-        sessionStorage.setItem(getReplayStorageKey(this.roteiroId), JSON.stringify({
+        sessionStorage.setItem(getReplayStorageKey(this.roteiroId, this.instId), JSON.stringify({
           guia: this.roteiroId,
           targetStep: targetIndex
         }));
@@ -624,17 +700,26 @@
         this._syncNavButtons();
 
         if (target && shouldScroll) {
-          try {
-            const tr = target.getBoundingClientRect();
-            const isTall = tr.height > (window.innerHeight * 0.6);
-            target.scrollIntoView({ behavior: 'smooth', block: isTall ? 'start' : 'center', inline: 'nearest' });
-          } catch (_e) {}
+          scrollInternalContainerTo(target);
         }
 
+        const preferTop = index === 0 || Boolean(target && target.closest('[role="dialog"], .fixed'));
         this._positionElements();
-        setTimeout(() => this._positionElements(), 220);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (!this.ativo) return;
+            this._positionElements();
+            if (shouldScroll) {
+              this._notifyParentEnsureVisible(preferTop);
+            }
+          });
+        });
+        setTimeout(() => {
+          if (!this.ativo) return;
+          this._positionElements();
+        }, 200);
         if (typeof window.__aremanReportHeight === 'function') {
-          setTimeout(() => window.__aremanReportHeight(false), 180);
+          setTimeout(() => window.__aremanReportHeight(false), 160);
         }
         this._notifyParent();
       };
@@ -897,19 +982,27 @@
       this.ui.ring.style.width = width + 'px';
       this.ui.ring.style.height = height + 'px';
 
-      // Posicionamento inteligente sem cortar o balão e sem cobrir o alvo
+      // Posicionamento inteligente dentro da área efetivamente visível (interseção iframe ∩ janela externa)
+      const visTop = (this.parentBounds && !this.parentBounds.expanded)
+        ? Math.max(margin, Math.min(vh - 180, this.parentBounds.top + margin))
+        : margin;
+      const visBottom = (this.parentBounds && !this.parentBounds.expanded)
+        ? Math.min(vh - margin, Math.max(visTop + 170, this.parentBounds.bottom - margin))
+        : (vh - margin);
+      const visHeight = Math.max(170, visBottom - visTop);
+
       const gap = 12;
       const pw = Math.min(pop.offsetWidth || 360, vw - margin * 2);
       const naturalPh = pop.scrollHeight || pop.offsetHeight || 250;
 
-      const spaceBelow = Math.max(0, vh - bottom - gap - margin);
-      const spaceAbove = Math.max(0, top - gap - margin);
+      const spaceBelow = Math.max(0, visBottom - bottom - gap);
+      const spaceAbove = Math.max(0, top - visTop - gap);
       const spaceRight = Math.max(0, vw - right - gap - margin);
       const spaceLeft = Math.max(0, left - gap - margin);
 
-      let popTop = margin;
+      let popTop = visTop;
       let popLeft = margin;
-      let maxH = vh - margin * 2;
+      let maxH = visHeight;
 
       if (spaceBelow >= naturalPh) {
         popTop = bottom + gap;
@@ -917,35 +1010,35 @@
       } else if (spaceAbove >= naturalPh) {
         popTop = top - gap - naturalPh;
         popLeft = Math.min(Math.max(margin, left), vw - pw - margin);
-      } else if (spaceRight >= pw && vh - margin * 2 >= Math.min(naturalPh, 220)) {
+      } else if (spaceRight >= pw && visHeight >= Math.min(naturalPh, 220)) {
         popLeft = right + gap;
-        const clampedH = Math.min(naturalPh, vh - margin * 2);
-        popTop = Math.min(Math.max(margin, top), vh - clampedH - margin);
-        maxH = vh - margin * 2;
-      } else if (spaceLeft >= pw && vh - margin * 2 >= Math.min(naturalPh, 220)) {
+        const clampedH = Math.min(naturalPh, visHeight);
+        popTop = Math.min(Math.max(visTop, top), visBottom - clampedH);
+        maxH = visHeight;
+      } else if (spaceLeft >= pw && visHeight >= Math.min(naturalPh, 220)) {
         popLeft = left - gap - pw;
-        const clampedH = Math.min(naturalPh, vh - margin * 2);
-        popTop = Math.min(Math.max(margin, top), vh - clampedH - margin);
-        maxH = vh - margin * 2;
+        const clampedH = Math.min(naturalPh, visHeight);
+        popTop = Math.min(Math.max(visTop, top), visBottom - clampedH);
+        maxH = visHeight;
       } else if (spaceBelow >= spaceAbove && spaceBelow >= 170) {
         maxH = spaceBelow;
         popTop = bottom + gap;
         popLeft = Math.min(Math.max(margin, left), vw - pw - margin);
       } else if (spaceAbove >= 170) {
         maxH = spaceAbove;
-        popTop = margin;
+        popTop = visTop;
         popLeft = Math.min(Math.max(margin, left), vw - pw - margin);
       } else {
-        // Fallback responsivo em telas muito baixas ou elementos gigantes: encaixa na borda mais distante
-        maxH = Math.max(170, Math.min(naturalPh, Math.floor(vh * 0.48)));
-        const placeAtBottom = top > (vh - bottom);
-        popTop = placeAtBottom ? margin : Math.max(margin, vh - maxH - margin);
+        // Fallback responsivo em telas muito baixas ou elementos gigantes: encaixa na borda mais distante da faixa visível
+        maxH = Math.max(170, Math.min(naturalPh, Math.floor(visHeight * 0.52)));
+        const placeAtTop = (top - visTop) > (visBottom - bottom);
+        popTop = placeAtTop ? visTop : Math.max(visTop, visBottom - maxH);
         popLeft = Math.min(Math.max(margin, Math.round((vw - pw) / 2)), vw - pw - margin);
       }
 
       pop.style.maxHeight = Math.max(160, Math.floor(maxH)) + 'px';
       const finalPh = Math.min(pop.offsetHeight || naturalPh, Math.floor(maxH));
-      popTop = Math.min(Math.max(margin, popTop), Math.max(margin, vh - finalPh - margin));
+      popTop = Math.min(Math.max(visTop, popTop), Math.max(visTop, visBottom - finalPh));
       popLeft = Math.min(Math.max(margin, popLeft), Math.max(margin, vw - pw - margin));
 
       pop.style.top = Math.round(popTop) + 'px';
@@ -960,7 +1053,7 @@
     const roteiro = registry[params.guia];
     if (!roteiro) return;
 
-    const engine = new AremanTreinamentoGuiado(params.guia, roteiro, params.modo);
+    const engine = new AremanTreinamentoGuiado(params.guia, roteiro, params.modo, params.inst);
     window.__aremanGuiaEngine = engine;
     engine.init();
   }

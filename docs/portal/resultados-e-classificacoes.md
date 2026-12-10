@@ -10,7 +10,7 @@ No menu principal do Portal Público, clique em **Resultados** (ou, dentro da p�
 
 ## Conhecendo a interface real
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="portal-resultados" data-guia-titulo="Consulta Pública de Resultados e Classificações">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../telas/portal/portal-resultados.html" data-src="../../telas/portal/portal-resultados.html" title="Consulta Pública de Resultados" style="height: 820px;"></iframe>
   </div>

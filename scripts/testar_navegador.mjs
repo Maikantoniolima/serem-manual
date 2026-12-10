@@ -1325,6 +1325,168 @@ try {
   }
   record('BRW-70', 'Etapa 4 — Isolamento e Responsividade Avaliadores', 'Isolamento multi-iframe (banca-ficha × banca-bloqueada) + 5 viewports (1440/1280/768/390/360)', 'APROVADO', `isolamento=${avalPageCheck.firstLivre}/${avalPageCheck.secondStillGuiado}, ${avalVpSummary.join(', ')}`);
 
+  // 22. Etapa 5 — Execução ponta a ponta dos 6 novos treinamentos guiados do Portal Público
+  const guiasPortal = [
+    { id: 'portal-inicio', url: '/telas/portal/portal-inicio.html?guia=portal-inicio&modo=guiado', passos: 3 },
+    { id: 'portal-processos', url: '/telas/portal/portal-processos.html?guia=portal-processos&modo=guiado', passos: 3 },
+    { id: 'portal-processo-detalhe', url: '/telas/portal/portal-processo-detalhe.html?guia=portal-processo-detalhe&modo=guiado', passos: 4 },
+    { id: 'portal-publicacoes', url: '/telas/portal/portal-publicacoes.html?guia=portal-publicacoes&modo=guiado', passos: 3 },
+    { id: 'portal-resultados', url: '/telas/portal/portal-resultados.html?guia=portal-resultados&modo=guiado', passos: 3 },
+    { id: 'portal-ajuda', url: '/telas/portal/portal-ajuda.html?guia=portal-ajuda&modo=guiado', passos: 4 }
+  ];
+
+  for (let pi = 0; pi < guiasPortal.length; pi++) {
+    const g = guiasPortal[pi];
+    await gotoPage(client, `${baseUrl}${g.url}`, { width: 1366, height: 900 });
+    const res = await evalJs(client, `
+      let pop = null;
+      for (let t = 0; t < 25; t++) {
+        pop = document.querySelector('[data-areman-guia-popover]');
+        if (pop && pop.querySelector('[data-guia-step-label]')?.textContent) break;
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      if (!pop) return { ok: false, motivo: 'Popover não montado' };
+      const passoInicial = pop.querySelector('[data-guia-step-label]').textContent.trim();
+      const temPorque = (pop.querySelector('[data-guia-why]')?.textContent || '').trim().length > 10;
+      const prevDesabilitadoPasso1 = Boolean(pop.querySelector('[data-guia-action="prev"]')?.disabled);
+      const temBotaoX = pop.querySelector('[data-guia-action="exit"]')?.getAttribute('aria-label') === 'Sair do guia';
+      let semAutoAvancoOk = true;
+      let labelConcluirOk = false;
+
+      for (let s = 0; s < ${g.passos}; s++) {
+        const expectedLabel = 'Passo ' + (s + 1) + ' de ' + ${g.passos};
+        for (let w = 0; w < 25; w++) {
+          if (pop.querySelector('[data-guia-step-label]')?.textContent?.trim() === expectedLabel) break;
+          await new Promise((r) => setTimeout(r, 80));
+        }
+        const nextBtn = pop.querySelector('[data-guia-action="next"]');
+        const autoBtn = pop.querySelector('[data-guia-action="auto"]');
+        const isObserve = !autoBtn || autoBtn.style.display === 'none';
+        if (!isObserve) {
+          if (autoBtn) autoBtn.click();
+          for (let w = 0; w < 30; w++) {
+            if (nextBtn && !nextBtn.disabled) break;
+            await new Promise((r) => setTimeout(r, 80));
+          }
+          if (pop.querySelector('[data-guia-step-label]')?.textContent?.trim() !== expectedLabel) {
+            semAutoAvancoOk = false;
+          }
+        }
+        if (s === ${g.passos} - 1) labelConcluirOk = /concluir/i.test(nextBtn?.textContent || '');
+        if (nextBtn && !nextBtn.disabled) nextBtn.click();
+        await new Promise((r) => setTimeout(r, 200));
+      }
+
+      let done = null;
+      for (let t = 0; t < 25; t++) {
+        done = document.querySelector('[data-areman-guia-done]');
+        if (done) break;
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      let saiuParaLivre = false;
+      if (done) {
+        done.querySelector('[data-done-action="explore"]')?.click();
+        await new Promise((r) => setTimeout(r, 120));
+        saiuParaLivre = !document.querySelector('[data-areman-guia-done]') && !document.querySelector('[data-areman-guia-popover]');
+      }
+      return { ok: Boolean(done) && temPorque && prevDesabilitadoPasso1 && temBotaoX && semAutoAvancoOk && labelConcluirOk && saiuParaLivre, passoInicial, concluido: Boolean(done), saiuParaLivre };
+    `);
+    assert.equal(res.ok, true, `Roteiro guiado portal ${g.id} falhou: ${JSON.stringify(res)}`);
+    record(`BRW-${71 + pi}`, `Treinamento Guiado — ${g.id}`, `${g.passos} passos, destaque, validação, Mostrar para mim, conclusão e Explorar livre`, 'APROVADO', `${res.passoInicial}, concluído=${res.concluido}, sairLivre=${res.saiuParaLivre}`);
+  }
+
+  // 23. Etapa 5 — Visibilidade real na janela externa do MkDocs (Bonificação Passo 4 de 7 + 6 viewports)
+  const vpsEtapa5 = [
+    { width: 1920, height: 1080 },
+    { width: 1440, height: 900 },
+    { width: 1280, height: 720 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+    { width: 360, height: 800 }
+  ];
+  const winGeomSummary = [];
+  for (const vp of vpsEtapa5) {
+    await gotoPage(client, `${baseUrl}/administrador/solucao-de-problemas/procedimentos/isencoes-e-bonificacoes/`, vp);
+    await wait(900);
+    const check = await evalJs(client, `
+      const wrap = document.querySelectorAll('.areman-tela[data-guia]')[1];
+      wrap.scrollIntoView({ block: 'start' });
+      await new Promise((r) => setTimeout(r, 300));
+      const iframe = wrap.querySelector('iframe');
+      const doc = iframe.contentDocument;
+      for (let s = 0; s < 3; s++) {
+        const pop = doc.querySelector('[data-areman-guia-popover]');
+        const autoBtn = pop.querySelector('[data-guia-action="auto"]');
+        const nextBtn = pop.querySelector('[data-guia-action="next"]');
+        if (autoBtn && autoBtn.style.display !== 'none') autoBtn.click();
+        for (let w = 0; w < 25; w++) { if (!nextBtn.disabled) break; await new Promise((r) => setTimeout(r, 80)); }
+        nextBtn.click();
+        await new Promise((r) => setTimeout(r, 320));
+      }
+      await new Promise((r) => setTimeout(r, 350));
+      const ifrRect = iframe.getBoundingClientRect();
+      const pop = doc.querySelector('[data-areman-guia-popover]');
+      const popRect = pop.getBoundingClientRect();
+      const ringRect = doc.querySelector('.areman-guia-ring').getBoundingClientRect();
+      const header = document.querySelector('.md-header');
+      const tabs = document.querySelector('.md-tabs');
+      let headerH = header ? header.getBoundingClientRect().bottom : 0;
+      if (tabs && window.getComputedStyle(tabs).display !== 'none' && tabs.getBoundingClientRect().height > 0) {
+        headerH = Math.max(headerH, tabs.getBoundingClientRect().bottom);
+      }
+      const scale = ifrRect.width / (iframe.offsetWidth || ifrRect.width);
+      const popTopWin = ifrRect.top + popRect.top * scale;
+      const popBotWin = ifrRect.top + popRect.bottom * scale;
+      const ringTopWin = ifrRect.top + ringRect.top * scale;
+      const ringBotWin = ifrRect.top + ringRect.bottom * scale;
+
+      const popVisibleInWin = popTopWin >= headerH - 6 && popBotWin <= window.innerHeight + 6;
+      const ringVisibleInWin = ringTopWin >= headerH - 6 && ringBotWin <= window.innerHeight + 6;
+      return {
+        ok: popVisibleInWin && ringVisibleInWin,
+        step: pop.querySelector('[data-guia-step-label]')?.textContent?.trim() || '',
+        headerH: Math.round(headerH),
+        winH: window.innerHeight,
+        popTopWin: Math.round(popTopWin),
+        popBotWin: Math.round(popBotWin),
+        ringTopWin: Math.round(ringTopWin),
+        ringBotWin: Math.round(ringBotWin)
+      };
+    `);
+    assert.equal(check.ok, true, `Bonificação Passo 4 cortada na janela externa (${vp.width}x${vp.height}): ${JSON.stringify(check)}`);
+    winGeomSummary.push(`${vp.width}x${vp.height}=OK`);
+  }
+  record('BRW-77', 'Etapa 5 — Visibilidade Real na Janela Externa (6 Viewports)', 'Bonificação Passo 4 de 7 na página real do MkDocs: alvo e balão 100% abaixo do cabeçalho fixo e dentro da janela', 'APROVADO', winGeomSummary.join(', '));
+
+  // 24. Etapa 5 — Isolamento por instância (&inst=), limpeza e reutilização de cand-autenticidade no Portal
+  await gotoPage(client, `${baseUrl}/administrador/solucao-de-problemas/procedimentos/isencoes-e-bonificacoes/`, { width: 1440, height: 900 });
+  await wait(700);
+  const instCheck = await evalJs(client, `
+    const wraps = Array.from(document.querySelectorAll('.areman-tela[data-guia]'));
+    const insts = wraps.map((w) => w.dataset.guiaInst || '');
+    const srcs = wraps.map((w) => w.querySelector('iframe')?.getAttribute('src') || '');
+    const uniqueInsts = new Set(insts).size === wraps.length && insts.every((i) => i.startsWith('inst-'));
+    const srcsHaveInst = srcs.every((s) => s.includes('inst=inst-'));
+    // Testar chaves de replay distintas mesmo se duas instâncias compartilhassem o mesmo roteiro
+    const doc0 = wraps[0].querySelector('iframe').contentDocument;
+    const doc1 = wraps[1].querySelector('iframe').contentDocument;
+    const id0 = doc0.defaultView.__aremanGuiaEngine?.instId || '';
+    const id1 = doc1.defaultView.__aremanGuiaEngine?.instId || '';
+    return { ok: uniqueInsts && srcsHaveInst && Boolean(id0) && Boolean(id1) && id0 !== id1, insts, id0, id1 };
+  `);
+  assert.equal(instCheck.ok, true, `Isolamento por instância falhou: ${JSON.stringify(instCheck)}`);
+
+  await gotoPage(client, `${baseUrl}/portal/autenticidade-de-documentos/`, { width: 1440, height: 900 });
+  await wait(700);
+  const portalReuseCheck = await evalJs(client, `
+    const wrap = document.querySelector('.areman-tela[data-guia="cand-autenticidade"]');
+    const src = wrap?.querySelector('iframe')?.getAttribute('src') || '';
+    const pop = wrap?.querySelector('iframe')?.contentDocument?.querySelector('[data-areman-guia-popover]');
+    return { ok: Boolean(wrap) && src.includes('guia=cand-autenticidade') && Boolean(pop), src };
+  `);
+  assert.equal(portalReuseCheck.ok, true, `Reutilização de cand-autenticidade no Portal Público falhou: ${JSON.stringify(portalReuseCheck)}`);
+  record('BRW-78', 'Etapa 5 — Isolamento por Instância e Reutilização Portal', 'Instâncias independentes (&inst=inst-N) + reutilização direta de cand-autenticidade no Portal Público', 'APROVADO', `insts=${instCheck.id0}/${instCheck.id1}, portalAutenticidade=OK`);
+
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);
   assert.equal(pageExceptions.length, 0, `Exceções JS detectadas: ${pageExceptions.join(' | ')}`);

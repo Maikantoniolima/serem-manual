@@ -164,3 +164,50 @@ Aplicado de forma centralizada nos arquivos compartilhados (`treinamento-guiado.
 - `banca-notas-pareceres.html` (`notas-e-pareceres.md`): listagem consultiva de histórico de notas e pareceres já emitidos.
 - `recursos-ficha-julgado.html` (`parecer-e-decisao.md`): estado pós-julgamento antes da publicação para consulta de alteração/reversão.
 - `recursos-ficha-publicado.html` (`parecer-e-decisao.md`): estado final publicado somente consulta com efeitos aplicados.
+
+---
+
+## 6. Resumo Consolidado — Etapa 5 (Portal Público e Correções Finais de UX)
+
+| Métrica | Quantidade |
+|---|---:|
+| **Telas HTML existentes em `docs/telas/portal/`** | **10** |
+| **Demonstrações (`<iframe>`) avaliadas em `docs/portal/`** | **11** (10 telas próprias + 1 reutilização de `autenticidade.html`) |
+| **Treinamentos guiados distintos do Portal Público implementados** | **6** (carregados sob demanda em `roteiros-portal.js`) |
+| **Incorporações guiadas ativas em páginas do Portal Público** | **7** (6 novos + 1 reutilização direta de `cand-autenticidade`) |
+| **Total de passos guiados novos do Portal Público** | **20 passos** |
+| **Demonstrações do Portal Público mantidas em Exploração livre** | **4** (leituras/consultas simples) |
+
+### 6.1. Treinamentos Guiados Implementados e Reutilizados (Portal Público)
+
+| Seção | Procedimento | Página | Reprodução (HTML) | Roteiro (`data-guia`) | Passos | Classificação | Teste | Resultado |
+|---|---|---|---|---|---:|---|---|---|
+| Início | Navegação na Página Inicial | `portal/pagina-inicial.md` | `portal-inicio.html` | `portal-inicio` | 3 | Treinamento guiado implementado | `BRW-71` | APROVADO |
+| Processos | Consulta e Filtragem de Processos Seletivos | `portal/processos-seletivos.md` | `portal-processos.html` | `portal-processos` | 3 | Treinamento guiado implementado | `BRW-72` | APROVADO |
+| Processo | Consulta de Edital, Cronograma e Vagas | `portal/detalhes-do-processo.md` | `portal-processo-detalhe.html` | `portal-processo-detalhe` | 4 | Treinamento guiado implementado | `BRW-73` | APROVADO |
+| Publicações | Consulta e Filtragem de Publicações Oficiais | `portal/publicacoes-oficiais.md` | `portal-publicacoes.html` | `portal-publicacoes` | 3 | Treinamento guiado implementado | `BRW-74` | APROVADO |
+| Resultados | Consulta Pública de Resultados e Classificações | `portal/resultados-e-classificacoes.md` | `portal-resultados.html` | `portal-resultados` | 3 | Treinamento guiado implementado | `BRW-75` | APROVADO |
+| Ajuda | Pesquisa na Central de Ajuda | `portal/central-de-ajuda.md` | `portal-ajuda.html` | `portal-ajuda` | 4 | Treinamento guiado implementado | `BRW-76` | APROVADO |
+| Autenticidade | Validação Pública de Autenticidade de Documentos | `portal/autenticidade-de-documentos.md` | `autenticidade.html` | `cand-autenticidade` | 3 | Treinamento existente reutilizado | `BRW-53`, `BRW-78` | APROVADO |
+
+### 6.2. Demonstrações do Portal Público Mantidas em Exploração Livre (4 iframes)
+- `portal-comunicados.html` (`comunicados-e-avisos.md`): listagem simples de comunicados oficiais.
+- `portal-comunicado-detalhe.html` (`comunicados-e-avisos.md`): leitura direta de comunicado.
+- `portal-publicacao-detalhe.html` (`publicacoes-oficiais.md`): leitura direta de ato publicado.
+- `portal-pagina-institucional.html` (`paginas-institucionais.md`): leitura de Política de Privacidade.
+
+---
+
+## 7. Quadro Consolidado Final das 4 Áreas (Auditado Diretamente nos Catálogos e Markdown)
+
+| Área | Telas HTML | Demonstrações (`<iframe>`) | Roteiros Distintos | Incorporações Guiadas | Reutilizações Diretas | Passos nos Roteiros | Exploração Livre | Pendências |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Administrador** | 37 | 51 | 18 | 23 | 5 | 83 | 28 | 0 |
+| **Candidato** | 46 | 50 | 23 | 24 | 1 | 80 | 26 | 0 |
+| **Avaliadores** | 16 | 17 | 11 | 11 | 0 | 47 | 6 | 0 |
+| **Portal Público** | 10 | 11 | 6 | 7 | 1 | 20 | 4 | 0 |
+| **TOTAL GERAL** | **109** | **129** | **58** | **65** | **7** | **230** | **64** | **0** |
+
+> **Observações de transparência (Seções 14 e 15):**
+> - As 5 etapas do Wizard de Inscrição do Candidato (`cand-etapa1-conferencia` a `cand-etapa5-confirmacao`) operam em reproduções individuais independentes com continuidade explicada na documentação; não há persistência de estado entre as 5 páginas HTML estáticas.
+> - Todas as operações são 100% locais e fictícias (`externalRequests = 0`, `pageExceptions = 0`), com isolamento por instância (`&inst=inst-N`) e posicionamento sincronizado à área efetivamente visível na janela do navegador (`BRW-77`, `BRW-78`).

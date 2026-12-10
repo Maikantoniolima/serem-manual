@@ -37,14 +37,137 @@
     wrap.style.height = Math.ceil(baseHeight * scale) + 'px';
   }
 
-  function buildIframeSrc(baseSrc, guiaId, modo) {
+  let instCounter = 0;
+
+  function buildIframeSrc(baseSrc, guiaId, modo, instId) {
     if (!baseSrc) return '';
     if (!guiaId) return baseSrc;
     const parts = baseSrc.split('#');
     const clean = parts[0].split('?')[0];
     const hash = parts.length > 1 ? '#' + parts.slice(1).join('#') : '';
     const modeParam = modo === 'livre' ? 'livre' : 'guiado';
-    return clean + '?guia=' + encodeURIComponent(guiaId) + '&modo=' + encodeURIComponent(modeParam) + hash;
+    const instSuffix = instId ? '&inst=' + encodeURIComponent(instId) : '';
+    return clean + '?guia=' + encodeURIComponent(guiaId) + '&modo=' + encodeURIComponent(modeParam) + instSuffix + hash;
+  }
+
+  function getParentHeaderOffset() {
+    let topOffset = 0;
+    const header = document.querySelector('.md-header');
+    if (header) {
+      const hr = header.getBoundingClientRect();
+      if (hr.bottom > topOffset && hr.top <= 4) topOffset = Math.max(topOffset, hr.bottom);
+    }
+    const tabs = document.querySelector('.md-tabs');
+    if (tabs) {
+      const tr = tabs.getBoundingClientRect();
+      const st = window.getComputedStyle(tabs);
+      if (st.display !== 'none' && tr.height > 0 && tr.bottom > topOffset && tr.top < topOffset + 8) {
+        topOffset = Math.max(topOffset, tr.bottom);
+      }
+    }
+    return Math.ceil(topOffset);
+  }
+
+  function getIframeScale(iframe) {
+    if (!iframe) return 1;
+    const rect = iframe.getBoundingClientRect();
+    const baseW = iframe.offsetWidth || rect.width || 1;
+    const scale = rect.width / baseW;
+    return Number.isFinite(scale) && scale > 0.1 ? scale : 1;
+  }
+
+  function sendVisibleBounds(box, iframe) {
+    if (!box || !iframe || !iframe.contentWindow) return;
+    const expanded = box.classList.contains('is-expanded');
+    const scale = getIframeScale(iframe);
+    const rect = iframe.getBoundingClientRect();
+    const ifrW = iframe.offsetWidth || Math.round(rect.width / scale) || 1280;
+    const ifrH = iframe.offsetHeight || Math.round(rect.height / scale) || 820;
+
+    if (expanded) {
+      try {
+        iframe.contentWindow.postMessage({
+          type: 'areman-guia-visible-bounds',
+          top: 0,
+          bottom: ifrH,
+          left: 0,
+          right: ifrW,
+          expanded: true
+        }, '*');
+      } catch (_e) {}
+      return;
+    }
+
+    const headerOffset = getParentHeaderOffset();
+    const winTop = headerOffset + 6;
+    const winBottom = window.innerHeight - 6;
+    const visWinTop = Math.max(rect.top, winTop);
+    const visWinBottom = Math.min(rect.bottom, winBottom);
+
+    let top = Math.max(0, Math.round((visWinTop - rect.top) / scale));
+    let bottom = Math.min(ifrH, Math.round((visWinBottom - rect.top) / scale));
+    if (bottom - top < 180) {
+      top = 0;
+      bottom = ifrH;
+    }
+
+    try {
+      iframe.contentWindow.postMessage({
+        type: 'areman-guia-visible-bounds',
+        top: top,
+        bottom: bottom,
+        left: 0,
+        right: ifrW,
+        expanded: false
+      }, '*');
+    } catch (_e) {}
+  }
+
+  function ensureIframeRegionVisible(box, iframe, payload) {
+    if (!box || !iframe || box.classList.contains('is-expanded')) {
+      sendVisibleBounds(box, iframe);
+      return;
+    }
+    const scale = getIframeScale(iframe);
+    const rect = iframe.getBoundingClientRect();
+    const headerOffset = getParentHeaderOffset();
+    const safeTop = headerOffset + 14;
+    const safeBottom = window.innerHeight - 14;
+    const availH = Math.max(240, safeBottom - safeTop);
+
+    const tTop = Number(payload.targetTop);
+    const tBot = Number(payload.targetBottom);
+    const pTop = Number.isFinite(Number(payload.popTop)) ? Number(payload.popTop) : tTop;
+    const pBot = Number.isFinite(Number(payload.popBottom)) ? Number(payload.popBottom) : tBot;
+    if (!Number.isFinite(tTop) || !Number.isFinite(tBot)) {
+      sendVisibleBounds(box, iframe);
+      return;
+    }
+
+    const unionTopInWin = rect.top + Math.min(tTop, pTop) * scale;
+    const unionBotInWin = rect.top + Math.max(tBot, pBot) * scale;
+    const targetTopInWin = rect.top + tTop * scale;
+    const targetBotInWin = rect.top + tBot * scale;
+    const boxTopInWin = box.getBoundingClientRect().top;
+
+    let deltaY = 0;
+    if (payload.preferContainerTop && boxTopInWin < safeTop && (unionBotInWin - boxTopInWin) <= availH) {
+      deltaY = boxTopInWin - safeTop;
+    } else if (unionTopInWin < safeTop) {
+      deltaY = unionTopInWin - safeTop - 12;
+    } else if (unionBotInWin > safeBottom) {
+      const neededDown = unionBotInWin - safeBottom + 12;
+      // Nunca empurrar o alvo acima do cabeçalho fixo do MkDocs
+      const maxDownWithoutClippingTarget = Math.max(0, targetTopInWin - safeTop - 12);
+      deltaY = Math.min(neededDown, maxDownWithoutClippingTarget);
+    }
+
+    if (Math.abs(deltaY) > 6) {
+      window.scrollBy({ top: Math.round(deltaY), behavior: 'auto' });
+    }
+    requestAnimationFrame(function () {
+      sendVisibleBounds(box, iframe);
+    });
   }
 
   function mountControlBar(box, iframe, guiaId) {
@@ -98,7 +221,7 @@
         }
       } catch (_e) {}
       const targetMode = modo || box.dataset.guiaModo || 'guiado';
-      iframe.setAttribute('src', buildIframeSrc(baseSrc, guiaId, targetMode));
+      iframe.setAttribute('src', buildIframeSrc(baseSrc, guiaId, targetMode, box.dataset.guiaInst || ''));
     }
 
     box.__reloadGuiaIframe = reloadIframe;
@@ -155,14 +278,19 @@
       }
 
       if (guiaId && iframe) {
+        const instId = box.dataset.guiaInst || ('inst-' + (++instCounter));
+        box.dataset.guiaInst = instId;
         mountControlBar(box, iframe, guiaId);
         const baseSrc = iframe.getAttribute('data-src') || iframe.getAttribute('src');
         if (baseSrc) {
-          const expectedSrc = buildIframeSrc(baseSrc, guiaId, 'guiado');
+          const expectedSrc = buildIframeSrc(baseSrc, guiaId, 'guiado', instId);
           if (iframe.getAttribute('src') !== expectedSrc) {
             iframe.setAttribute('src', expectedSrc);
           }
         }
+        iframe.addEventListener('load', function () {
+          setTimeout(function () { sendVisibleBounds(box, iframe); }, 180);
+        });
       }
 
       applyScale(box);
@@ -238,6 +366,26 @@
       return;
     }
 
+    if (event.data.type === 'areman-guia-ensure-visible') {
+      document.querySelectorAll('.areman-tela__iframe').forEach(function (iframe) {
+        if (iframe.contentWindow === event.source) {
+          const box = iframe.closest('.areman-tela');
+          if (box) ensureIframeRegionVisible(box, iframe, event.data);
+        }
+      });
+      return;
+    }
+
+    if (event.data.type === 'areman-guia-request-bounds') {
+      document.querySelectorAll('.areman-tela__iframe').forEach(function (iframe) {
+        if (iframe.contentWindow === event.source) {
+          const box = iframe.closest('.areman-tela');
+          if (box) sendVisibleBounds(box, iframe);
+        }
+      });
+      return;
+    }
+
     if (event.data.type !== 'areman-tela-height') return;
     const height = Number(event.data.height);
     if (!Number.isFinite(height) || height < 420 || height > 1400) return;
@@ -251,8 +399,22 @@
     });
   });
 
+  let boundsRaf = null;
+  function broadcastAllBounds() {
+    if (boundsRaf) return;
+    boundsRaf = requestAnimationFrame(function () {
+      boundsRaf = null;
+      document.querySelectorAll('.areman-tela[data-guia]').forEach(function (box) {
+        const iframe = box.querySelector('.areman-tela__iframe');
+        if (iframe) sendVisibleBounds(box, iframe);
+      });
+    });
+  }
+
+  window.addEventListener('scroll', broadcastAllBounds, { passive: true });
   window.addEventListener('resize', function () {
     document.querySelectorAll('.areman-tela').forEach(applyScale);
+    broadcastAllBounds();
   });
 
   window.addEventListener('keydown', function (event) {

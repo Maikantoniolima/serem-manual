@@ -28,7 +28,7 @@ Apenas **dois tipos de documentos oficiais** possuem chave gravada e consultáve
 2. Informe a **Chave de Autenticação Digital (SHA-256)** (aceita com ou sem hífens, sem diferenciar maiúsculas de minúsculas) e/ou o **Protocolo** (`INS-...` ou `REC-...`). O formulário aceita somente a chave, somente o protocolo ou ambos juntos para validação cruzada.
 3. Clique em **Verificar Autenticidade**.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="cand-autenticidade" data-guia-titulo="Validação Pública de Autenticidade de Documentos">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../telas/candidato/autenticidade.html" data-src="../../telas/candidato/autenticidade.html" title="Autenticador Público de Documentos" style="height: 820px;"></iframe>
   </div>

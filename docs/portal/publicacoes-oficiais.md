@@ -10,7 +10,7 @@ No menu principal do Portal Público, clique em **Publicações Oficiais** (para
 
 ## Conhecendo a interface real
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="portal-publicacoes" data-guia-titulo="Consulta e Filtragem de Publicações Oficiais">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../telas/portal/portal-publicacoes.html" data-src="../../telas/portal/portal-publicacoes.html" title="Listagem de Publicações Oficiais" style="height: 820px;"></iframe>
   </div>

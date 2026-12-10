@@ -10,7 +10,7 @@ No menu principal do Portal Público, clique em **Processos seletivos** (ou no l
 
 ## Conhecendo a interface real
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="portal-processos" data-guia-titulo="Consulta e Filtragem de Processos Seletivos">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../telas/portal/portal-processos.html" data-src="../../telas/portal/portal-processos.html" title="Listagem Pública de Processos Seletivos" style="height: 860px;"></iframe>
   </div>

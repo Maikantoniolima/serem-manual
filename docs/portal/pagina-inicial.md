@@ -6,7 +6,7 @@ A **Página Inicial** (`/`) concentra os principais destaques do portal em uma s
 
 ## Conhecendo a interface real
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="portal-inicio" data-guia-titulo="Navegação na Página Inicial do Portal Público">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../telas/portal/portal-inicio.html" data-src="../../telas/portal/portal-inicio.html" title="Página Inicial do Portal Público" style="height: 860px;"></iframe>
   </div>
