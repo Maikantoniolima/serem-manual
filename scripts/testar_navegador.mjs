@@ -1513,7 +1513,7 @@ try {
     const emailAltAtivo = document.querySelector('input[data-toggle-evento="CONTA_CANDIDATO_EMAIL_ALTERADO"]')?.checked === true;
     return { total: cards.length, temTodosOnda2, bloqInativo, emailAltAtivo };
   `);
-  assert.equal(onda2Check.total >= 34 && onda2Check.temTodosOnda2 && onda2Check.bloqInativo && onda2Check.emailAltAtivo, true, `Onda 2 na Central de E-mails falhou: ${JSON.stringify(onda2Check)}`);
+  assert.equal(onda2Check.total === 40 && onda2Check.temTodosOnda2 && onda2Check.bloqInativo && onda2Check.emailAltAtivo, true, `Onda 2 na Central de E-mails falhou: ${JSON.stringify(onda2Check)}`);
   record('BRW-79', 'REV-003 Onda 2 — Central de E-mails (12 Novos Eventos)', '12 novos eventos nas categorias corretas, operacionais inativos por padrão e alerta de e-mail ativo', 'APROVADO', `totalEventos=${onda2Check.total}, todosOnda2=${onda2Check.temTodosOnda2}, bloqInativo=${onda2Check.bloqInativo}, emailAtivo=${onda2Check.emailAltAtivo}`);
 
   // 10. Conferir isolamento de rede e console

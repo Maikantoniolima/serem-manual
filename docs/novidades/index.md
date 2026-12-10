@@ -2,6 +2,10 @@
 
 Registro de atualizações publicadas no Manual AREMAN.
 
+## Atualização — Central de E-mails e Notificações completa
+
+- A demonstração da aba **E-mails e Notificações** em [Configurações](../administrador/administracao/configuracoes.md) passou a exibir todos os **40 eventos** reais das 9 categorias, incluindo **Bonificação Indeferida**, **Bonificação — Reenvio de Documento**, as convocações de recurso (**Convocação para Comparecimento**, **Convocação Reagendada** e **Convocação Cancelada**) e os comunicados de **Recebimento Suspenso** e **Recebimento Retomado** de recursos. O item demonstrativo *Homologação Aprovada*, que não corresponde a um evento do sistema, foi removido.
+
 ## Versão 2.1 — Homologação Funcional em Navegador Real e Fechamento das Lacunas Restantes
 
 - **Três reproduções preenchidas e interativas:** população com dados fictícios coerentes e interatividade local de **Publicações Oficiais** (`admin-publicacoes.html`, com 4 atos, busca, PDFs reais, modal `Desativar` atualizando status/KPIs e procedimento completo pós-fechamento da Apuração), **Resultados e Classificação por Item** (`admin-resultados-item.html`, com 3 candidatos demonstrando `—`, `0,00` e `Pendente`, 4 presets funcionais, modal de colunas e arquivos demonstrativos `.xlsx` e `.pdf`) e **Central de Ajuda** (`portal-ajuda.html`, com 8 FAQs em 4 categorias, filtro/busca, expansão `<details>` e responsividade mobile).
