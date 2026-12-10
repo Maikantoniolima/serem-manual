@@ -22,7 +22,7 @@ Enquanto o recurso estiver em situação manual (`Recebido`, `Em triagem` ou `Em
 - O candidato recebe **notificação interna** e **e-mail** com data, local, motivo e orientações, podendo clicar em **Estou ciente** no portal dele (quando confirma, o status da convocação evolui de `Convocado` para `Ciente`, exibindo o horário da ciência na sua ficha).
 - O botão de decisão formal fica temporariamente bloqueado até que o comparecimento seja registrado ou a convocação seja cancelada.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="aval-recursos-convocacao" data-guia-titulo="Convocação Presencial e Registro de Comparecimento">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/avaliador/recursos-ficha-convocacao.html" data-src="../../../telas/avaliador/recursos-ficha-convocacao.html" title="Ficha do Recurso com Convocação Presencial Agendada e Comissão de Heteroidentificação" style="height: 960px;"></iframe>
   </div>

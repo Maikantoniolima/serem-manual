@@ -1156,6 +1156,175 @@ try {
   }
   record('BRW-58', 'Etapa 3.1 — BUG-GUIA-002 (5 Viewports)', 'Balão 100% visível, controles íntegros e sem sobreposição em 1440/1280/768/390/360', 'APROVADO', geomSummary.join(', '));
 
+  // 20. Etapa 4 — Execução ponta a ponta dos 11 treinamentos guiados dos Avaliadores (Banca Curricular + Analista de Recursos)
+  const guiasAvaliador = [
+    { id: 'aval-recursos-2fa', url: '/telas/avaliador/recursos-2fa.html?guia=aval-recursos-2fa&modo=guiado', passos: 3 },
+    { id: 'aval-banca-primeiro-acesso', url: '/telas/avaliador/banca-painel-primeiro-acesso.html?guia=aval-banca-primeiro-acesso&modo=guiado', passos: 3 },
+    { id: 'aval-banca-painel', url: '/telas/avaliador/banca-painel.html?guia=aval-banca-painel&modo=guiado', passos: 3 },
+    { id: 'aval-banca-avaliacoes', url: '/telas/avaliador/banca-avaliacoes.html?guia=aval-banca-avaliacoes&modo=guiado', passos: 4 },
+    {
+      id: 'aval-banca-ficha',
+      url: '/telas/avaliador/banca-ficha-em-analise.html?guia=aval-banca-ficha&modo=guiado',
+      passos: 8,
+      testarErroClique: true,
+      testarNotaAcimaLimitePassoIndex: 4
+    },
+    { id: 'aval-banca-bloqueada', url: '/telas/avaliador/banca-ficha-bloqueada.html?guia=aval-banca-bloqueada&modo=guiado', passos: 3 },
+    { id: 'aval-recursos-fila', url: '/telas/avaliador/recursos-fila.html?guia=aval-recursos-fila&modo=guiado', passos: 3 },
+    { id: 'aval-recursos-parecer', url: '/telas/avaliador/recursos-ficha-parecer.html?guia=aval-recursos-parecer&modo=guiado', passos: 6 },
+    { id: 'aval-recursos-decisao', url: '/telas/avaliador/recursos-ficha-decisao.html?guia=aval-recursos-decisao&modo=guiado', passos: 6 },
+    { id: 'aval-recursos-convocacao', url: '/telas/avaliador/recursos-ficha-convocacao.html?guia=aval-recursos-convocacao&modo=guiado', passos: 3 },
+    { id: 'aval-perfil-seguranca', url: '/telas/avaliador/banca-perfil-seguranca.html?guia=aval-perfil-seguranca&modo=guiado', passos: 5 }
+  ];
+
+  for (let ai = 0; ai < guiasAvaliador.length; ai++) {
+    const g = guiasAvaliador[ai];
+    await gotoPage(client, `${baseUrl}${g.url}`, { width: 1366, height: 900 });
+    const res = await evalJs(client, `
+      let pop = null;
+      for (let t = 0; t < 25; t++) {
+        pop = document.querySelector('[data-areman-guia-popover]');
+        if (pop && pop.querySelector('[data-guia-step-label]')?.textContent) break;
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      if (!pop) return { ok: false, motivo: 'Popover não montado' };
+
+      const passoInicial = pop.querySelector('[data-guia-step-label]').textContent.trim();
+      const temPorque = (pop.querySelector('[data-guia-why]')?.textContent || '').trim().length > 10;
+      const temRing = Boolean(document.querySelector('.areman-guia-ring'));
+      const prevDesabilitadoPasso1 = Boolean(pop.querySelector('[data-guia-action="prev"]')?.disabled);
+      const temBotaoX = pop.querySelector('[data-guia-action="exit"]')?.getAttribute('aria-label') === 'Sair do guia';
+
+      let erroCliqueOk = true;
+      let erroNotaLimiteOk = true;
+      let semAutoAvancoOk = true;
+      let labelConcluirOk = false;
+
+      if (${g.testarErroClique ? 'true' : 'false'}) {
+        document.querySelector('.areman-guia-backdrop-top')?.click();
+        await new Promise((r) => setTimeout(r, 120));
+        const alertTxt = pop.querySelector('[data-guia-alert]')?.textContent?.trim() || '';
+        erroCliqueOk = alertTxt.length > 5 && pop.querySelector('[data-guia-step-label]')?.textContent?.trim() === passoInicial;
+      }
+
+      for (let s = 0; s < ${g.passos}; s++) {
+        const expectedLabel = 'Passo ' + (s + 1) + ' de ' + ${g.passos};
+        for (let w = 0; w < 25; w++) {
+          if (pop.querySelector('[data-guia-step-label]')?.textContent?.trim() === expectedLabel) break;
+          await new Promise((r) => setTimeout(r, 80));
+        }
+        const nextBtn = pop.querySelector('[data-guia-action="next"]');
+        const autoBtn = pop.querySelector('[data-guia-action="auto"]');
+        const isObserve = !autoBtn || autoBtn.style.display === 'none';
+
+        if (${g.testarNotaAcimaLimitePassoIndex !== undefined ? 'true' : 'false'} && s === ${g.testarNotaAcimaLimitePassoIndex ?? -1}) {
+          const inpNota = document.querySelector('input[name="nota_atribuida"]');
+          if (inpNota) {
+            inpNota.value = '9.99';
+            inpNota.dispatchEvent(new Event('input', { bubbles: true }));
+            await new Promise((r) => setTimeout(r, 120));
+            erroNotaLimiteOk = Boolean(nextBtn && nextBtn.disabled) && pop.querySelector('[data-guia-step-label]')?.textContent?.trim() === expectedLabel;
+          }
+        }
+
+        if (!isObserve) {
+          if (autoBtn) autoBtn.click();
+          for (let w = 0; w < 30; w++) {
+            if (nextBtn && !nextBtn.disabled) break;
+            await new Promise((r) => setTimeout(r, 80));
+          }
+          if (pop.querySelector('[data-guia-step-label]')?.textContent?.trim() !== expectedLabel) {
+            semAutoAvancoOk = false;
+          }
+        }
+        if (s === ${g.passos} - 1) {
+          labelConcluirOk = /concluir/i.test(nextBtn?.textContent || '');
+        }
+        if (nextBtn && !nextBtn.disabled) nextBtn.click();
+        await new Promise((r) => setTimeout(r, 220));
+      }
+
+      let done = null;
+      for (let t = 0; t < 25; t++) {
+        done = document.querySelector('[data-areman-guia-done]');
+        if (done) break;
+        await new Promise((r) => setTimeout(r, 120));
+      }
+
+      let saiuParaLivre = false;
+      if (done) {
+        done.querySelector('[data-done-action="explore"]')?.click();
+        await new Promise((r) => setTimeout(r, 120));
+        saiuParaLivre = !document.querySelector('[data-areman-guia-done]') && !document.querySelector('[data-areman-guia-popover]');
+      }
+
+      return {
+        ok: Boolean(done) && temPorque && temRing && prevDesabilitadoPasso1 && temBotaoX && erroCliqueOk && erroNotaLimiteOk && semAutoAvancoOk && labelConcluirOk && saiuParaLivre,
+        passoInicial,
+        passoFinal: pop.querySelector('[data-guia-step-label]')?.textContent?.trim() || '',
+        alertaFinal: pop.querySelector('[data-guia-alert]')?.textContent?.trim() || '',
+        prevDesabilitadoPasso1,
+        temBotaoX,
+        erroCliqueOk,
+        erroNotaLimiteOk,
+        semAutoAvancoOk,
+        labelConcluirOk,
+        concluido: Boolean(done),
+        saiuParaLivre
+      };
+    `);
+    assert.equal(res.ok, true, `Roteiro guiado avaliador ${g.id} falhou: ${JSON.stringify(res)}`);
+    record(`BRW-${59 + ai}`, `Treinamento Guiado — ${g.id}`, `${g.passos} passos, destaque, validação, Mostrar para mim, conclusão e Explorar livre`, 'APROVADO', `${res.passoInicial}, concluído=${res.concluido}, notaLimite=${res.erroNotaLimiteOk}, sairLivre=${res.saiuParaLivre}`);
+  }
+
+  // 21. Etapa 4 — Isolamento entre demonstrações na mesma página + responsividade 5 viewports dos Avaliadores
+  await gotoPage(client, `${baseUrl}/avaliador/banca/avaliacao-curricular/`, { width: 1440, height: 900 });
+  await wait(800);
+  const avalPageCheck = await evalJs(client, `
+    const wraps = Array.from(document.querySelectorAll('.areman-tela[data-guia]'));
+    const guias = wraps.map((w) => w.getAttribute('data-guia'));
+    const bar0 = wraps[0]?.querySelector('.areman-tela__controlbar');
+    const bar1 = wraps[1]?.querySelector('.areman-tela__controlbar');
+    // Fechar pelo X a primeira demonstração não deve alterar o modo da segunda
+    const doc0 = wraps[0]?.querySelector('iframe')?.contentDocument;
+    doc0?.querySelector('[data-guia-action="exit"]')?.click();
+    await new Promise((r) => setTimeout(r, 250));
+    const firstLivre = wraps[0]?.querySelector('[data-guia-mode="livre"]')?.classList.contains('is-active') === true;
+    const secondStillGuiado = wraps[1]?.querySelector('[data-guia-mode="guiado"]')?.classList.contains('is-active') === true;
+    return { ok: guias.length === 2 && Boolean(bar0) && Boolean(bar1) && firstLivre && secondStillGuiado, guias, firstLivre, secondStillGuiado };
+  `);
+  assert.equal(avalPageCheck.ok, true, `Isolamento entre demonstrações na página do avaliador falhou: ${JSON.stringify(avalPageCheck)}`);
+
+  const avalVpMatrix = [
+    { width: 1440, height: 900, url: '/telas/avaliador/banca-ficha-em-analise.html?guia=aval-banca-ficha&modo=guiado' },
+    { width: 1280, height: 720, url: '/telas/avaliador/recursos-ficha-parecer.html?guia=aval-recursos-parecer&modo=guiado' },
+    { width: 768, height: 1024, url: '/telas/avaliador/recursos-ficha-decisao.html?guia=aval-recursos-decisao&modo=guiado' },
+    { width: 390, height: 844, url: '/telas/avaliador/banca-perfil-seguranca.html?guia=aval-perfil-seguranca&modo=guiado' },
+    { width: 360, height: 800, url: '/telas/avaliador/recursos-2fa.html?guia=aval-recursos-2fa&modo=guiado' }
+  ];
+  const avalVpSummary = [];
+  for (const vp of avalVpMatrix) {
+    await gotoPage(client, `${baseUrl}${vp.url}`, { width: vp.width, height: vp.height });
+    const vpRes = await evalJs(client, `
+      let pop = null;
+      for (let t = 0; t < 25; t++) {
+        pop = document.querySelector('[data-areman-guia-popover]');
+        if (pop && pop.getBoundingClientRect().width > 0) break;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      await new Promise((r) => setTimeout(r, 200));
+      const pr = pop.getBoundingClientRect();
+      const nextBtn = pop.querySelector('[data-guia-action="next"]').getBoundingClientRect();
+      const closeBtn = pop.querySelector('[data-guia-action="exit"]').getBoundingClientRect();
+      return {
+        ok: pr.left >= 0 && pr.right <= window.innerWidth + 2 && pr.top >= 0 && pr.bottom <= window.innerHeight + 2 && nextBtn.height >= 28 && closeBtn.height >= 28
+      };
+    `);
+    assert.equal(vpRes.ok, true, `Geometria avaliador falhou em ${vp.width}x${vp.height}: ${JSON.stringify(vpRes)}`);
+    avalVpSummary.push(`${vp.width}x${vp.height}=OK`);
+  }
+  record('BRW-70', 'Etapa 4 — Isolamento e Responsividade Avaliadores', 'Isolamento multi-iframe (banca-ficha × banca-bloqueada) + 5 viewports (1440/1280/768/390/360)', 'APROVADO', `isolamento=${avalPageCheck.firstLivre}/${avalPageCheck.secondStillGuiado}, ${avalVpSummary.join(', ')}`);
+
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);
   assert.equal(pageExceptions.length, 0, `Exceções JS detectadas: ${pageExceptions.join(' | ')}`);

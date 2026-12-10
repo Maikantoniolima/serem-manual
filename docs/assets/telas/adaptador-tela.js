@@ -1627,7 +1627,14 @@
   window.addEventListener('message', function (event) {
     if (event.data && event.data.type === 'areman-tela-reset') {
       try { sessionStorage.removeItem(FLASH_KEY); } catch (_e) {}
-      try { sessionStorage.removeItem('areman_guia_replay_target'); } catch (_e) {}
+      try {
+        sessionStorage.removeItem('areman_guia_replay_target');
+        const sp = new URLSearchParams(window.location.search || '');
+        const g = (sp.get('guia') || '').trim();
+        if (g) {
+          sessionStorage.removeItem('areman_guia_replay_target::' + window.location.pathname + '::' + g);
+        }
+      } catch (_e) {}
       window.location.reload();
     } else if (event.data && event.data.type === 'areman-tela-expanded') {
       document.documentElement.classList.toggle('areman-expanded-mode', !!event.data.expanded);
@@ -1746,7 +1753,7 @@
       const guiaParam = (sp.get('guia') || '').trim();
       const roteirosFile = guiaParam.indexOf('cand-') === 0
         ? 'roteiros-candidato.js'
-        : 'roteiros-guiados.js';
+        : (guiaParam.indexOf('aval-') === 0 ? 'roteiros-avaliador.js' : 'roteiros-guiados.js');
 
       const s1 = document.createElement('script');
       s1.src = basePath + roteirosFile;

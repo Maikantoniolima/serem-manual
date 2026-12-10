@@ -21,7 +21,7 @@ Na barra superior de filtros você dispõe de:
 - **Busca rápida da barra superior (`Buscar no painel...`):** ao digitar um protocolo e pressionar `Enter`, redireciona para esta tela já filtrada.
 - **Paginação:** exibe até **15 inscrições por página**.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="aval-banca-avaliacoes" data-guia-titulo="Localização de Ficha Curricular em Minhas Avaliações">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/avaliador/banca-avaliacoes.html" data-src="../../../telas/avaliador/banca-avaliacoes.html" title="Tela Minhas Avaliações do Avaliador de Banca" style="height: 860px;"></iframe>
   </div>

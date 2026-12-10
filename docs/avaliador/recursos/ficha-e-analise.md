@@ -15,7 +15,7 @@ No cabeçalho e na faixa de metadados superiores da ficha aparecem:
     - **Visíveis:** nome completo, CPF formatado, protocolo da inscrição, programa, peça protocolada e anexos enviados especificamente no recurso.
     - **Não visíveis:** e-mail, telefone, RG, endereço, formação, documentos gerais da inscrição, ficha da avaliação curricular e cartão-resposta da prova teórica.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="aval-recursos-parecer" data-guia-titulo="Análise Técnica e Parecer do Relator de Recursos">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/avaliador/recursos-ficha-parecer.html" data-src="../../../telas/avaliador/recursos-ficha-parecer.html" title="Ficha do Recurso — Peça Protocolada, Anexos, Notas Internas e Parecer Técnico" style="height: 980px;"></iframe>
   </div>

@@ -19,7 +19,7 @@ No primeiro acesso pelo navegador, ambos os perfis exibem automaticamente uma ja
 
 ### Primeiro acesso no Avaliador de Banca (sem atribuições)
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="aval-banca-primeiro-acesso" data-guia-titulo="Primeiro Acesso do Avaliador de Banca Curricular">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/avaliador/banca-painel-primeiro-acesso.html" data-src="../../../telas/avaliador/banca-painel-primeiro-acesso.html" title="Primeiro Acesso do Avaliador de Banca com Modal Inicial" style="height: 840px;"></iframe>
   </div>

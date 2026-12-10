@@ -51,7 +51,7 @@ Na tela de 2FA:
 2. Digite os 6 dígitos no campo **Código de Liberação** e clique em **Validar e Entrar**.
 3. Se o código não chegar ou expirar, aguarde **60 segundos** e clique em **Reenviar código por e-mail** (limite de 5 envios por hora e 15 por dia).
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="aval-recursos-2fa" data-guia-titulo="Verificação em Dois Fatores (2FA) — Analista de Recursos">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/avaliador/recursos-2fa.html" data-src="../../../telas/avaliador/recursos-2fa.html" title="Tela de Verificação em Dois Fatores (2FA) para Analista de Recursos" style="height: 820px;" loading="lazy"></iframe>
   </div>

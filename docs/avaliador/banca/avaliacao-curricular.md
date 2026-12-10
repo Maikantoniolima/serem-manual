@@ -13,7 +13,7 @@ Logo abaixo, o cartão de resumo apresenta quatro blocos:
 3. **Entrega Curricular:** situação do envio pelo candidato (ex.: `PARCIAL` ou `ENVIADO`), quantidade de critérios com documento enviado e a nota obtida na **Prova Teórica**.
 4. **Total Provisório / Total Consolidado:** soma atual das pontuações válidas comparada à nota máxima total dos critérios do edital (sempre em **2 casas decimais**, ex.: `1,50 / 6,00 pts`).
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="aval-banca-ficha" data-guia-titulo="Avaliação Curricular: Visualização Obrigatória, Pontuação e Finalização">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/avaliador/banca-ficha-em-analise.html" data-src="../../../telas/avaliador/banca-ficha-em-analise.html" title="Ficha de Avaliação Curricular em Análise (Interativa)" style="height: 980px;"></iframe>
   </div>
@@ -35,7 +35,7 @@ Para evitar que duas pessoas alterem a mesma ficha ao mesmo tempo (por exemplo, 
 - **Liberação ao sair:** clique sempre em **Voltar à Fila** ou **Sair da Avaliação e Liberar Reserva** (coluna direita) ao encerrar sua consulta. Se você apenas fechar a aba do navegador, a ficha continuará reservada por até 15 minutos (ou até desbloqueio administrativo).
 - **Modo Somente Consulta:** se outro usuário já detiver a reserva exclusiva, o sistema exibe o aviso âmbar **Ficha em Edição Exclusiva por [Nome]** com o horário limite e abre todos os dados apenas para leitura. O avaliador **não** possui botão para forçar desbloqueio (recurso exclusivo da administração).
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="aval-banca-bloqueada" data-guia-titulo="Bloqueio Exclusivo da Ficha (Reserva Temporária)">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/avaliador/banca-ficha-bloqueada.html" data-src="../../../telas/avaliador/banca-ficha-bloqueada.html" title="Ficha de Avaliação Curricular em Modo Somente Consulta (Bloqueada por Outro Usuário)" style="height: 860px;" loading="lazy"></iframe>
   </div>

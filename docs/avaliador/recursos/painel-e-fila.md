@@ -6,7 +6,7 @@ A tela **Recursos Administrativos** (`/admin/recursos/recebidos`) funciona ao me
 
 Quando a coordenação publica avisos internos direcionados ao portal **Recursos**, uma única **faixa superior de avisos** aparece acima de todo o cabeçalho e menu lateral (1 aviso por vez, com alternância `1/N` e botão `×`). Logo abaixo do cabeçalho, a página apresenta os 6 cartões de situação, a barra de filtros e a tabela de protocolos.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="aval-recursos-fila" data-guia-titulo="Fila de Recursos Atribuídos ao Analista">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/avaliador/recursos-fila.html" data-src="../../../telas/avaliador/recursos-fila.html" title="Tela Recursos Administrativos — Fila do Avaliador de Recursos" style="height: 920px;"></iframe>
   </div>

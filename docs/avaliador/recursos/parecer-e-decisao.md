@@ -23,7 +23,7 @@ Todo analista atribuído a um recurso em tramitação (`Recebido`, `Em triagem`,
 
 O formulário **Registrar Decisão Formal** aparece na ficha **somente quando a gestão marcou a opção de autorização de decisão (`pode_decidir`) na sua atribuição ativa**.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="aval-recursos-decisao" data-guia-titulo="Registro de Decisão Formal (Analista Autorizado)">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/avaliador/recursos-ficha-decisao.html" data-src="../../../telas/avaliador/recursos-ficha-decisao.html" title="Ficha do Recurso — Analista Autorizado a Registrar Decisão Formal" style="height: 980px;"></iframe>
   </div>

@@ -9,7 +9,21 @@
 (function () {
   'use strict';
 
-  const REPLAY_STORAGE_KEY = 'areman_guia_replay_target';
+  function getReplayStorageKey(roteiroId) {
+    return 'areman_guia_replay_target::' + window.location.pathname + '::' + (roteiroId || '');
+  }
+
+  function evaluateValidation(step, target) {
+    if (!step || typeof step.validar !== 'function') return { ok: true, mensagem: '' };
+    const res = step.validar(target, document);
+    if (res === false) {
+      return { ok: false, mensagem: step.mensagemErro || 'Preencha corretamente este campo antes de avançar.' };
+    }
+    if (res && typeof res === 'object' && res.ok === false) {
+      return { ok: false, mensagem: res.mensagem || step.mensagemErro || 'Preencha corretamente este campo antes de avançar.' };
+    }
+    return { ok: true, mensagem: '' };
+  }
 
   function getParams() {
     try {
@@ -127,14 +141,15 @@
 
       window.addEventListener('message', this._onMessage);
 
-      // Verifica se há pedido de retorno determinístico (replay) após reload limpo
+      // Verifica se há pedido de retorno determinístico (replay) após reload limpo (isolado por tela + roteiro)
       let replayTarget = null;
+      const replayKey = getReplayStorageKey(this.roteiroId);
       try {
-        const raw = sessionStorage.getItem(REPLAY_STORAGE_KEY);
+        const raw = sessionStorage.getItem(replayKey);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.guia === this.roteiroId && Number.isInteger(parsed.targetStep)) {
-            sessionStorage.removeItem(REPLAY_STORAGE_KEY);
+            sessionStorage.removeItem(replayKey);
             replayTarget = parsed.targetStep;
           }
         }
@@ -204,7 +219,7 @@
     }
 
     restart() {
-      try { sessionStorage.removeItem(REPLAY_STORAGE_KEY); } catch (_e) {}
+      try { sessionStorage.removeItem(getReplayStorageKey(this.roteiroId)); } catch (_e) {}
       if (window.parent && window.parent !== window) {
         window.parent.postMessage({
           type: 'areman-guia-request-restart',
@@ -514,11 +529,11 @@
 
       // Revalida campos antes de permitir avanço
       if (step && (step.tipo === 'input' || step.tipo === 'select') && typeof step.validar === 'function' && target) {
-        const res = step.validar(target, document);
-        if (res && res.ok === false) {
+        const res = evaluateValidation(step, target);
+        if (!res.ok) {
           this.stepCompleted = false;
           this._syncNavButtons();
-          this._showAlert(res.mensagem || 'Preencha corretamente este campo antes de avançar.');
+          this._showAlert(res.mensagem);
           try { target.focus(); } catch (_e) {}
           return;
         }
@@ -552,7 +567,7 @@
 
       // Retorno seguro com reconstrução determinística do estado inicial até o passo anterior
       try {
-        sessionStorage.setItem(REPLAY_STORAGE_KEY, JSON.stringify({
+        sessionStorage.setItem(getReplayStorageKey(this.roteiroId), JSON.stringify({
           guia: this.roteiroId,
           targetStep: targetIndex
         }));
@@ -601,8 +616,8 @@
 
         // Se o campo já estiver válido (ex.: ao voltar ao passo anterior), habilita Próximo
         if ((step.tipo === 'input' || step.tipo === 'select') && target && typeof step.validar === 'function') {
-          const pre = step.validar(target, document);
-          if (!pre || pre.ok !== false) {
+          const pre = evaluateValidation(step, target);
+          if (pre.ok) {
             this.stepCompleted = true;
           }
         }
@@ -610,7 +625,9 @@
 
         if (target && shouldScroll) {
           try {
-            target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+            const tr = target.getBoundingClientRect();
+            const isTall = tr.height > (window.innerHeight * 0.6);
+            target.scrollIntoView({ behavior: 'smooth', block: isTall ? 'start' : 'center', inline: 'nearest' });
           } catch (_e) {}
         }
 
@@ -643,11 +660,11 @@
         const handler = () => {
           if (!this.ativo) return;
           if (typeof step.validar === 'function') {
-            const res = step.validar(target, document);
-            if (res && res.ok === false) {
+            const res = evaluateValidation(step, target);
+            if (!res.ok) {
               this.stepCompleted = false;
               this._syncNavButtons();
-              this._showAlert(res.mensagem || 'Conclua a validação exigida antes de avançar.');
+              this._showAlert(res.mensagem);
               return;
             }
           }
@@ -661,12 +678,12 @@
         const checkVal = (showErrorIfInvalid) => {
           if (!this.ativo) return;
           if (typeof step.validar === 'function') {
-            const res = step.validar(target, document);
-            if (res && res.ok === false) {
+            const res = evaluateValidation(step, target);
+            if (!res.ok) {
               this.stepCompleted = false;
               this._syncNavButtons();
               if (showErrorIfInvalid) {
-                this._showAlert(res.mensagem || 'Preencha corretamente este campo.');
+                this._showAlert(res.mensagem);
               }
               return;
             }
@@ -685,11 +702,11 @@
         this._addTargetListener(target, 'change', () => {
           if (!this.ativo) return;
           if (typeof step.validar === 'function') {
-            const res = step.validar(target, document);
-            if (res && res.ok === false) {
+            const res = evaluateValidation(step, target);
+            if (!res.ok) {
               this.stepCompleted = false;
               this._syncNavButtons();
-              this._showAlert(res.mensagem || 'Selecione uma opção válida.');
+              this._showAlert(res.mensagem);
               return;
             }
           }
@@ -743,9 +760,9 @@
         setTimeout(() => {
           if (!this.ativo) return;
           if (typeof step.validar === 'function') {
-            const res = step.validar(target, document);
-            if (res && res.ok === false) {
-              this._showAlert(res.mensagem || 'Não foi possível validar o campo automaticamente.');
+            const res = evaluateValidation(step, target);
+            if (!res.ok) {
+              this._showAlert(res.mensagem);
               return;
             }
           }

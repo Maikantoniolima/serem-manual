@@ -30,7 +30,7 @@ Clique em **Salvar Dados do Perfil** para gravar as alterações. O cartão late
    - Lista todos os acessos ativos da sua conta com navegador, sistema operacional, endereço IP, última atividade e identificação de **Dispositivo Atual** ou **Outra Sessão**.
    - Quando houver mais de um dispositivo conectado, clique em **Encerrar Outras Sessões (N)**, informe sua senha atual na janela de confirmação e clique em **Confirmar e Desconectar Outros**.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="aval-perfil-seguranca" data-guia-titulo="Perfil e Segurança da Conta do Avaliador">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/avaliador/banca-perfil-seguranca.html" data-src="../../../telas/avaliador/banca-perfil-seguranca.html" title="Tela Minha Conta — Banca Examinadora (Meu Perfil e Segurança)" style="height: 860px;"></iframe>
   </div>

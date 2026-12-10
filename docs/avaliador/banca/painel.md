@@ -6,7 +6,7 @@ O **Painel Geral** (`/avaliador`) é a tela inicial do **Avaliador de Banca**. E
 
 No topo da tela são exibidos o título **Painel do Avaliador**, o selo **Banca Examinadora** e o botão **Ver Minhas Avaliações** (que abre a fila completa). Quando a coordenação publica avisos internos para o portal **Avaliador**, uma única **faixa superior de avisos** aparece acima de todo o cabeçalho e do menu lateral.
 
-<div class="areman-tela">
+<div class="areman-tela" data-guia="aval-banca-painel" data-guia-titulo="Painel do Avaliador de Banca Curricular">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/avaliador/banca-painel.html" data-src="../../../telas/avaliador/banca-painel.html" title="Painel do Avaliador com Atribuições e Faixa Superior de Avisos" style="height: 860px;"></iframe>
   </div>

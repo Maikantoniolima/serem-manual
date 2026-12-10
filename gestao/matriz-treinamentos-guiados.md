@@ -125,3 +125,42 @@ Aplicado de forma centralizada nos arquivos compartilhados (`treinamento-guiado.
 | `UX-GUIA-003` | Avanço controlado pelo usuário (sem auto-avanço): valida ação → exibe confirmação discreta → habilita `Próximo`/`Concluir`; passos `observe` já iniciam habilitados; removido `Confirmar passo` redundante | `BRW-13`..`BRW-53`, `BRW-55`, `BRW-56` | APROVADO |
 | `UX-GUIA-004` | Navegação retroativa segura (`Anterior`) in-place no mesmo contexto ou reconstrução determinística via reload + replay silencioso (`sessionStorage`) através de abas, modais e mudanças de estado | `BRW-55`, `BRW-56` | APROVADO |
 | `UX-GUIA-005` | `Mostrar para mim` preservado como ação auxiliar acima do rodapé: executa a ação real, valida e habilita `Próximo` sem avançar automaticamente | `BRW-13`..`BRW-53`, `BRW-55` | APROVADO |
+
+---
+
+## 5. Resumo Consolidado — Etapa 4 (Manual dos Avaliadores)
+
+| Métrica | Quantidade |
+|---|---:|
+| **Telas HTML existentes na área dos Avaliadores (`docs/telas/avaliador/`)** | **16** |
+| **Demonstrações (iframes) avaliadas em `docs/avaliador/`** | **17** (16 telas próprias + 1 reutilização de `login.html`) |
+| **Treinamentos guiados distintos dos Avaliadores implementados** | **11** (carregados sob demanda em `roteiros-avaliador.js`) |
+| **Incorporações guiadas ativas em páginas dos Avaliadores** | **11** (5 Banca Curricular + 5 Analista de Recursos/2FA + 1 Perfil/Segurança) |
+| **Total de passos guiados dos Avaliadores (soma dos 11 roteiros)** | **47 passos** |
+| **Telas HTML dos Avaliadores reutilizadas nos treinamentos** | **11** (zero arquivos HTML duplicados) |
+| **Demonstrações dos Avaliadores mantidas em Exploração livre** | **6** (consultas/históricos/estados finais somente leitura + login unificado) |
+
+### 5.1. Treinamentos Guiados Implementados (Avaliadores)
+
+| Perfil / Seção | Procedimento | Página | Reprodução (HTML) | Roteiro (`data-guia`) | Passos | Situação inicial | Resultado esperado | Classificação | Teste | Resultado | Limitações |
+|---|---|---|---|---|---:|---|---|---|---|---|---|
+| Analista de Recursos | Verificação em Dois Fatores (2FA) | `avaliador/primeiros-passos/acesso-e-perfis.md` | `recursos-2fa.html` | `aval-recursos-2fa` | 3 | Código 2FA pendente | Código de 6 dígitos validado e envio demonstrativo | Treinamento guiado implementado | `BRW-59` | APROVADO | Código demonstrativo local |
+| Banca Curricular | Primeiro Acesso (Modal Inicial) | `avaliador/primeiros-passos/primeiro-acesso-e-alertas.md` | `banca-painel-primeiro-acesso.html` | `aval-banca-primeiro-acesso` | 3 | Modal inicial aberto | Leitura das orientações, confirmação e painel liberado | Treinamento guiado implementado | `BRW-60` | APROVADO | Sem sessão real |
+| Banca Curricular | Painel do Avaliador de Banca | `avaliador/banca/painel.md` | `banca-painel.html` | `aval-banca-painel` | 3 | Painel ativo | Conferência de indicadores/prazos, sino de notificações e atalho Minhas Avaliações | Treinamento guiado implementado | `BRW-61` | APROVADO | Dados fictícios |
+| Banca Curricular | Localização de Ficha (Minhas Avaliações) | `avaliador/banca/minhas-avaliacoes.md` | `banca-avaliacoes.html` | `aval-banca-avaliacoes` | 4 | Fila de atribuições | Busca por protocolo, filtro de situação e identificação de abertura | Treinamento guiado implementado | `BRW-62` | APROVADO | Filtragem local |
+| Banca Curricular | Ficha de Avaliação Curricular (Visualização Obrigatória + Pontuação) | `avaliador/banca/avaliacao-curricular.md` | `banca-ficha-em-analise.html` | `aval-banca-ficha` | 8 | Item 2.1 travado sem leitura | Visualização obrigatória do PDF, liberação real, validação de teto (2,00), parecer e conferência da finalização | Treinamento guiado implementado | `BRW-63` | APROVADO | Sem publicação automática |
+| Banca Curricular | Bloqueio Exclusivo da Ficha (Lock) | `avaliador/banca/avaliacao-curricular.md` | `banca-ficha-bloqueada.html` | `aval-banca-bloqueada` | 3 | Ficha reservada por outro usuário | Compreensão do modo somente consulta e procedimento permitido de retomada | Treinamento guiado implementado | `BRW-64` | APROVADO | Sem desbloqueio forçado pelo avaliador |
+| Analista de Recursos | Fila de Recursos Atribuídos | `avaliador/recursos/painel-e-fila.md` | `recursos-fila.html` | `aval-recursos-fila` | 3 | Fila de recursos aberta | Conferência de prazos, busca `REC-000024` e acesso à ficha | Treinamento guiado implementado | `BRW-65` | APROVADO | Consulta local |
+| Analista de Recursos | Análise Técnica e Parecer do Relator | `avaliador/recursos/ficha-e-analise.md` | `recursos-ficha-parecer.html` | `aval-recursos-parecer` | 6 | Recurso aguardando parecer | Peça/anexos, nota interna restrita, parecer fundamentado, sugestão e separação parecer × decisão/publicação | Treinamento guiado implementado | `BRW-66` | APROVADO | Sem permissão de decisão formal |
+| Analista de Recursos | Decisão Formal (`pode_decidir`) | `avaliador/recursos/parecer-e-decisao.md` | `recursos-ficha-decisao.html` | `aval-recursos-decisao` | 6 | Recurso pronto para julgamento | Seleção `DEFERIDO`, fundamentação oficial, confirmação, registro e separação decisão × efeitos × publicação | Treinamento guiado implementado | `BRW-67` | APROVADO | Sem publicação automática |
+| Analista de Recursos | Convocação Presencial e Comparecimento | `avaliador/recursos/convocacao-e-historico.md` | `recursos-ficha-convocacao.html` | `aval-recursos-convocacao` | 3 | Convocação agendada | Conferência dos dados da convocação e abertura do formulário de comparecimento | Treinamento guiado implementado | `BRW-68` | APROVADO | Registro local |
+| Minha Conta (Ambos) | Perfil e Segurança do Avaliador | `avaliador/minha-conta/perfil-e-seguranca.md` | `banca-perfil-seguranca.html` | `aval-perfil-seguranca` | 5 | Aba Meu Perfil | Conferência cadastral, aba Segurança e validação de troca de senha com dados fictícios | Treinamento guiado implementado | `BRW-69` | APROVADO | Senhas fictícias apenas |
+
+### 5.2. Demonstrações dos Avaliadores Mantidas em Exploração Livre (6 iframes)
+
+- `login.html` (`acesso-e-perfis.md`): tela compartilhada de login unificado (exploração livre suficiente).
+- `recursos-fila-vazia.html` (`primeiro-acesso-e-alertas.md`): estado inicial de fila vazia informativo; o fluxo completo de fila e análise é guiado em `aval-recursos-fila` e `aval-recursos-parecer`.
+- `banca-ficha-concluida.html` (`avaliacao-curricular.md`): ficha finalizada somente consulta com histórico imutável.
+- `banca-notas-pareceres.html` (`notas-e-pareceres.md`): listagem consultiva de histórico de notas e pareceres já emitidos.
+- `recursos-ficha-julgado.html` (`parecer-e-decisao.md`): estado pós-julgamento antes da publicação para consulta de alteração/reversão.
+- `recursos-ficha-publicado.html` (`parecer-e-decisao.md`): estado final publicado somente consulta com efeitos aplicados.
