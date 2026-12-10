@@ -199,6 +199,11 @@
           const btnExpandTop = box.querySelector('[data-tela-action="expand-top"]');
           if (btnExpandTop) btnExpandTop.textContent = expanded ? 'Fechar' : 'Expandir';
           document.body.style.overflow = expanded ? 'hidden' : '';
+          try {
+            if (iframe && iframe.contentWindow) {
+              iframe.contentWindow.postMessage({ type: 'areman-tela-expanded', expanded: expanded }, '*');
+            }
+          } catch (_e) {}
           applyScale(box);
         });
       }
@@ -235,7 +240,7 @@
 
     if (event.data.type !== 'areman-tela-height') return;
     const height = Number(event.data.height);
-    if (!Number.isFinite(height) || height < 520 || height > 1400) return;
+    if (!Number.isFinite(height) || height < 420 || height > 1400) return;
 
     document.querySelectorAll('.areman-tela__iframe').forEach(function (iframe) {
       if (iframe.contentWindow === event.source) {
@@ -256,7 +261,15 @@
       box.classList.remove('is-expanded');
       const btnExpand = box.querySelector('[data-tela-action="expand"]');
       if (btnExpand) btnExpand.textContent = 'Expandir';
+      const btnExpandTop = box.querySelector('[data-tela-action="expand-top"]');
+      if (btnExpandTop) btnExpandTop.textContent = 'Expandir';
       document.body.style.overflow = '';
+      const iframe = box.querySelector('.areman-tela__iframe');
+      try {
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage({ type: 'areman-tela-expanded', expanded: false }, '*');
+        }
+      } catch (_e) {}
       applyScale(box);
     });
   });

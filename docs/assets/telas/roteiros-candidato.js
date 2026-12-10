@@ -33,7 +33,7 @@
         {
           id: 'cad-cpf',
           titulo: 'Informe um CPF válido (use o CPF fictício)',
-          instrucao: 'Digite o CPF demonstrativo 123.456.789-09 no campo CPF e clique em "Confirmar passo".',
+          instrucao: 'Digite o CPF demonstrativo 123.456.789-09 no campo CPF e clique em "Próximo".',
           porque: 'Seu CPF é a chave principal de identificação no processo seletivo. Após o cadastro, ele fica protegido contra edição direta.',
           selector: '#cpf',
           tipo: 'input',
@@ -49,7 +49,7 @@
         {
           id: 'cad-nome',
           titulo: 'Preencha seu nome completo',
-          instrucao: 'Informe nome e sobrenome no campo Nome Completo (ex.: Mariana Souza Oliveira) e clique em "Confirmar passo".',
+          instrucao: 'Informe nome e sobrenome no campo Nome Completo (ex.: Mariana Souza Oliveira) e clique em "Próximo".',
           porque: 'O nome completo constará no comprovante de inscrição, listas oficiais e resultados publicados.',
           selector: '#nome_completo',
           tipo: 'input',
@@ -65,7 +65,7 @@
         {
           id: 'cad-email',
           titulo: 'Informe seu e-mail principal',
-          instrucao: 'Digite um endereço de e-mail válido (ex.: mariana.demo@areman.exemplo.br) e clique em "Confirmar passo".',
+          instrucao: 'Digite um endereço de e-mail válido (ex.: mariana.demo@areman.exemplo.br) e clique em "Próximo".',
           porque: 'O código de confirmação de 6 dígitos, avisos de pendências e links de recuperação de senha são enviados para este e-mail.',
           selector: '#email',
           tipo: 'input',
@@ -80,7 +80,7 @@
         {
           id: 'cad-telefone',
           titulo: 'Informe um telefone com DDD',
-          instrucao: 'Preencha o campo Telefone com DDD (ex.: (92) 99999-0001) e clique em "Confirmar passo".',
+          instrucao: 'Preencha o campo Telefone com DDD (ex.: (92) 99999-0001) e clique em "Próximo".',
           porque: 'O telefone permite contato rápido da coordenação em caso de orientações urgentes do certame.',
           selector: '#telefone',
           tipo: 'input',
@@ -144,7 +144,7 @@
         {
           id: 'ver-preencher-codigo',
           titulo: 'Digite o código de 6 dígitos recebido por e-mail',
-          instrucao: 'Informe os 6 dígitos de exemplo (123456) no campo de verificação e clique em "Confirmar passo".',
+          instrucao: 'Informe os 6 dígitos de exemplo (123456) no campo de verificação e clique em "Próximo".',
           porque: 'A verificação confirma que sua caixa postal está ativa para receber avisos de homologação, pendências e resultados.',
           resolver: function (doc) {
             return doc.querySelector('input[inputmode="numeric"]') || doc.querySelector('input[name="codigo"]') || doc.querySelector('input[type="text"]');
@@ -195,7 +195,7 @@
         {
           id: 'rec-senha-login',
           titulo: 'Informe seu CPF ou e-mail cadastrado',
-          instrucao: 'Digite o e-mail fictício mariana.demo@areman.exemplo.br no campo de identificação e clique em "Confirmar passo".',
+          instrucao: 'Digite o e-mail fictício mariana.demo@areman.exemplo.br no campo de identificação e clique em "Próximo".',
           porque: 'O sistema envia um link seguro e temporário de redefinição diretamente para o e-mail vinculado à sua conta.',
           selector: '#login',
           tipo: 'input',
@@ -318,7 +318,7 @@
         {
           id: 'mc-nome-social',
           titulo: 'Atualize um dado permitido na Aba Dados Pessoais',
-          instrucao: 'Preencha ou confira o campo Nome Completo (ex.: Mariana Souza Oliveira) e clique em "Confirmar passo".',
+          instrucao: 'Preencha ou confira o campo Nome Completo (ex.: Mariana Souza Oliveira) e clique em "Próximo".',
           porque: 'Dados pessoais, telefone, endereço e formação podem ser atualizados por você sempre que necessário.',
           selector: '#nome_completo',
           tipo: 'input',
@@ -454,7 +454,7 @@
         {
           id: 'e1-nome',
           titulo: 'Confirme seu nome completo',
-          instrucao: 'Verifique o campo Nome Completo (ajuste se houver erro de digitação) e clique em "Confirmar passo".',
+          instrucao: 'Verifique o campo Nome Completo (ajuste se houver erro de digitação) e clique em "Próximo".',
           porque: 'Os dados conferidos nesta etapa serão usados nos comprovantes e listas oficiais do certame.',
           selector: '#nome_completo',
           tipo: 'input',
@@ -959,7 +959,7 @@
         {
           id: 'rec-categoria',
           titulo: 'Selecione a categoria do recurso',
-          instrucao: 'Escolha uma categoria disponível para o período recursal aberto e clique em "Confirmar passo".',
+          instrucao: 'Escolha uma categoria disponível para o período recursal aberto e clique em "Próximo".',
           porque: 'A categoria direciona seu recurso para a banca ou comissão correta dentro do prazo do edital.',
           selector: '#categoria_id',
           tipo: 'select',
@@ -977,7 +977,7 @@
         {
           id: 'rec-assunto',
           titulo: 'Informe o assunto objetivo do recurso',
-          instrucao: 'Preencha o campo Assunto (ex.: Revisão de pontuação do item de monitoria acadêmica) e clique em "Confirmar passo".',
+          instrucao: 'Preencha o campo Assunto (ex.: Revisão de pontuação do item de monitoria acadêmica) e clique em "Próximo".',
           porque: 'Um assunto claro facilita a triagem e a identificação do ponto contestado.',
           selector: '#assunto',
           tipo: 'input',
@@ -992,7 +992,7 @@
         {
           id: 'rec-fundamentacao',
           titulo: 'Escreva a fundamentação do recurso',
-          instrucao: 'Explique detalhadamente os motivos do seu pedido (mínimo de 10 caracteres) e clique em "Confirmar passo".',
+          instrucao: 'Explique detalhadamente os motivos do seu pedido (mínimo de 10 caracteres) e clique em "Próximo".',
           porque: 'Após protocolado, o recurso não pode ser editado; capriche na clareza e objetividade dos argumentos.',
           resolver: function (doc) {
             return doc.querySelector('textarea[name="fundamentacao"]');
@@ -1009,7 +1009,7 @@
         {
           id: 'rec-pedido',
           titulo: 'Informe o pedido objetivo',
-          instrucao: 'Resuma o que está sendo solicitado (ex.: Reconsideração da nota do critério) e clique em "Confirmar passo".',
+          instrucao: 'Resuma o que está sendo solicitado (ex.: Reconsideração da nota do critério) e clique em "Próximo".',
           porque: 'O pedido objetivo deixa claro para a banca qual decisão você espera ao final da análise.',
           resolver: function (doc) {
             return doc.querySelector('textarea[name="pedido"], input[name="pedido"]');
@@ -1048,7 +1048,7 @@
         {
           id: 'seg-atual',
           titulo: 'Informe sua senha atual (exemplo fictício)',
-          instrucao: 'Digite uma senha fictícia no campo Senha Atual (ex.: SenhaAtual@2026) e clique em "Confirmar passo".',
+          instrucao: 'Digite uma senha fictícia no campo Senha Atual (ex.: SenhaAtual@2026) e clique em "Próximo".',
           porque: 'Confirmar a senha atual impede alterações não autorizadas caso você deixe o computador aberto.',
           selector: '#senha_atual',
           tipo: 'input',
@@ -1063,7 +1063,7 @@
         {
           id: 'seg-nova',
           titulo: 'Defina uma nova senha (mínimo 8 caracteres)',
-          instrucao: 'Digite uma nova senha fictícia diferente da atual (ex.: NovaSenha@2026) e clique em "Confirmar passo".',
+          instrucao: 'Digite uma nova senha fictícia diferente da atual (ex.: NovaSenha@2026) e clique em "Próximo".',
           porque: 'Use pelo menos 8 caracteres combinando letras, números e símbolos para proteger sua conta.',
           selector: '#password',
           tipo: 'input',
@@ -1083,7 +1083,7 @@
         {
           id: 'seg-conf',
           titulo: 'Confirme a nova senha',
-          instrucao: 'Repita exatamente a nova senha fictícia e clique em "Confirmar passo".',
+          instrucao: 'Repita exatamente a nova senha fictícia e clique em "Próximo".',
           porque: 'A confirmação evita erros de digitação que impediriam seu próximo login.',
           selector: '#password_confirmation',
           tipo: 'input',
@@ -1122,7 +1122,7 @@
         {
           id: 'supn-titulo',
           titulo: 'Informe o assunto do chamado',
-          instrucao: 'Digite um resumo claro do seu problema (ex.: Dúvida sobre confirmação de pagamento PIX) e clique em "Confirmar passo".',
+          instrucao: 'Digite um resumo claro do seu problema (ex.: Dúvida sobre confirmação de pagamento PIX) e clique em "Próximo".',
           porque: 'Um assunto objetivo ajuda a equipe a priorizar e direcionar seu atendimento mais rapidamente.',
           selector: '#titulo',
           tipo: 'input',
@@ -1137,7 +1137,7 @@
         {
           id: 'supn-categoria',
           titulo: 'Selecione a categoria do atendimento',
-          instrucao: 'Escolha a categoria correspondente ao seu pedido (ex.: Pagamento ou Cadastro) e clique em "Confirmar passo".',
+          instrucao: 'Escolha a categoria correspondente ao seu pedido (ex.: Pagamento ou Cadastro) e clique em "Próximo".',
           porque: 'Cada categoria encaminha o chamado para o setor de atendimento adequado (financeiro, documentação, cadastro etc.).',
           selector: '#categoria',
           tipo: 'select',
@@ -1155,7 +1155,7 @@
         {
           id: 'supn-mensagem',
           titulo: 'Descreva o ocorrido com clareza',
-          instrucao: 'Detalhe sua dúvida ou solicitação (informe o protocolo da inscrição se houver, sem enviar senhas) e clique em "Confirmar passo".',
+          instrucao: 'Detalhe sua dúvida ou solicitação (informe o protocolo da inscrição se houver, sem enviar senhas) e clique em "Próximo".',
           porque: 'Quanto mais claro o relato, menos trocas de mensagens serão necessárias para resolver seu pedido.',
           selector: '#mensagem',
           tipo: 'input',
@@ -1193,7 +1193,7 @@
         {
           id: 'aut-protocolo',
           titulo: 'Informe o protocolo do comprovante',
-          instrucao: 'Digite o protocolo demonstrativo INS-2026-DEMO01 no campo Protocolo e clique em "Confirmar passo".',
+          instrucao: 'Digite o protocolo demonstrativo INS-2026-DEMO01 no campo Protocolo e clique em "Próximo".',
           porque: 'Qualquer pessoa ou instituição pode verificar se um comprovante de inscrição ou de recurso emitido pelo AREMAN é autêntico.',
           selector: '#protocolo',
           tipo: 'input',

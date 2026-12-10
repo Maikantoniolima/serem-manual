@@ -972,16 +972,77 @@
     return fake;
   };
 
-  function reportHeight() {
-    if (window.parent && window.parent !== window) {
-      const tela = document.documentElement.getAttribute('data-areman-tela') || '';
-      const isAuth = tela === 'cadastro.html' || tela === 'login.html' || tela === 'esqueci-senha.html' || tela === 'verificar-email.html';
-      const h = isAuth
-        ? 820
-        : Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, 820);
-      window.parent.postMessage({ type: 'areman-tela-height', height: Math.min(h, 1180) }, '*');
-    }
+  let lastReportedHeight = 0;
+  let reportHeightTimer = null;
+
+  function injectEmbeddedCompactStyle() {
+    if (!(window.parent && window.parent !== window)) return;
+    document.documentElement.classList.add('areman-embedded');
+    if (document.getElementById('areman-embedded-height-fix')) return;
+    const st = document.createElement('style');
+    st.id = 'areman-embedded-height-fix';
+    st.textContent =
+      'html.areman-embedded:not(.areman-expanded-mode), html.areman-embedded:not(.areman-expanded-mode) body { min-height: 0 !important; height: auto !important; }' +
+      'html.areman-embedded:not(.areman-expanded-mode) .admin-main-wrapper, html.areman-embedded:not(.areman-expanded-mode) [data-shell-wrapper] { min-height: 0 !important; height: auto !important; }' +
+      'html.areman-embedded:not(.areman-expanded-mode) main[data-shell-main] { flex: 0 0 auto !important; min-height: 0 !important; }';
+    document.head.appendChild(st);
   }
+
+  function measureContentHeight() {
+    const tela = document.documentElement.getAttribute('data-areman-tela') || '';
+    const isAuth = tela === 'cadastro.html' || tela === 'login.html' || tela === 'esqueci-senha.html' || tela === 'verificar-email.html';
+    if (isAuth) {
+      const formWrap = document.querySelector('main, form, body > div');
+      const authH = formWrap ? Math.ceil(formWrap.getBoundingClientRect().bottom + 24) : 760;
+      return Math.max(540, Math.min(authH, 920));
+    }
+
+    // Mede a altura real do conteúdo sem considerar overlays fixos do treinamento guiado
+    const wrapper = document.querySelector('.admin-main-wrapper, [data-shell-wrapper]');
+    if (wrapper) {
+      const rect = wrapper.getBoundingClientRect();
+      const measured = Math.ceil(rect.height + Math.max(0, rect.top));
+      if (measured >= 320) {
+        return Math.max(480, Math.min(measured, 1280));
+      }
+    }
+
+    let maxBottom = 0;
+    const children = Array.from(document.body ? document.body.children : []);
+    for (let i = 0; i < children.length; i++) {
+      const el = children[i];
+      if (!el || el.hasAttribute('data-areman-guia-ui')) continue;
+      const cls = String(el.className || '');
+      if (cls.indexOf('areman-guia-') !== -1) continue;
+      const cs = window.getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+      const r = el.getBoundingClientRect();
+      if (r.height > 0) {
+        const b = r.bottom + (window.scrollY || 0);
+        if (b > maxBottom) maxBottom = b;
+      }
+    }
+    const fallback = maxBottom > 240 ? Math.ceil(maxBottom + 12) : Math.max(document.body ? document.body.scrollHeight : 640, 560);
+    return Math.max(480, Math.min(fallback, 1280));
+  }
+
+  function reportHeight(force) {
+    if (!(window.parent && window.parent !== window)) return;
+    if (document.documentElement.classList.contains('areman-expanded-mode')) return;
+    const h = measureContentHeight();
+    if (!force && Math.abs(h - lastReportedHeight) < 8) return;
+    lastReportedHeight = h;
+    window.parent.postMessage({ type: 'areman-tela-height', height: h }, '*');
+  }
+
+  function scheduleReportHeight() {
+    if (reportHeightTimer) clearTimeout(reportHeightTimer);
+    reportHeightTimer = setTimeout(function () {
+      reportHeight(false);
+    }, 90);
+  }
+
+  window.__aremanReportHeight = reportHeight;
 
   function handleFormSubmission(form, submitter) {
     const tela = document.documentElement.getAttribute('data-areman-tela') || '';
@@ -1566,7 +1627,13 @@
   window.addEventListener('message', function (event) {
     if (event.data && event.data.type === 'areman-tela-reset') {
       try { sessionStorage.removeItem(FLASH_KEY); } catch (_e) {}
+      try { sessionStorage.removeItem('areman_guia_replay_target'); } catch (_e) {}
       window.location.reload();
+    } else if (event.data && event.data.type === 'areman-tela-expanded') {
+      document.documentElement.classList.toggle('areman-expanded-mode', !!event.data.expanded);
+      if (!event.data.expanded) {
+        setTimeout(function () { reportHeight(true); }, 120);
+      }
     }
   });
 
@@ -1693,16 +1760,26 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    injectEmbeddedCompactStyle();
     unlockRealSidebar();
     consumeFlash();
     interceptLinks();
     loadGuidedTrainingAssets();
-    reportHeight();
+    reportHeight(true);
+    if (typeof ResizeObserver !== 'undefined') {
+      const roTarget = document.querySelector('.admin-main-wrapper, main, body');
+      if (roTarget) {
+        const ro = new ResizeObserver(function () {
+          scheduleReportHeight();
+        });
+        ro.observe(roTarget);
+      }
+    }
     setTimeout(function () {
       unlockRealSidebar();
       interceptForms();
-      reportHeight();
+      reportHeight(true);
     }, 350);
-    window.addEventListener('resize', reportHeight);
+    window.addEventListener('resize', scheduleReportHeight);
   });
 })();

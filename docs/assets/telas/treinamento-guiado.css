@@ -1,13 +1,14 @@
 /* ==========================================================================
-   Manual AREMAN — Motor Compartilhado de Treinamento Guiado (Spotlight + Balão)
-   Estilo institucional sóbrio, leve e sem dependências externas.
+   Manual AREMAN — Motor Compartilhado de Treinamento Guiado (Etapa 3.1)
+   Spotlight sem bloqueio do alvo + Balão responsivo com X, Mostrar para mim,
+   Anterior e Próximo/Concluir. Zero dependências externas.
    ========================================================================== */
 
 .areman-guia-backdrop-part {
   position: fixed;
   z-index: 9990;
   background: rgba(13, 35, 46, 0.54);
-  transition: top 180ms ease, left 180ms ease, width 180ms ease, height 180ms ease, opacity 180ms ease;
+  transition: top 160ms ease, left 160ms ease, width 160ms ease, height 160ms ease, opacity 160ms ease;
   cursor: not-allowed;
 }
 
@@ -17,30 +18,39 @@
   pointer-events: none;
   border: 2px solid #006A6A;
   border-radius: 10px;
-  box-shadow: 0 0 0 3px rgba(0, 106, 106, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.9);
-  transition: top 180ms ease, left 180ms ease, width 180ms ease, height 180ms ease;
+  box-shadow: 0 0 0 3px rgba(0, 106, 106, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.92);
+  transition: top 160ms ease, left 160ms ease, width 160ms ease, height 160ms ease;
   animation: areman-guia-pulse 2s ease-in-out infinite;
 }
 
 .areman-guia-ring.is-warning {
   border-color: #D97706;
-  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.95);
+}
+
+.areman-guia-ring.is-success {
+  border-color: #059669;
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.95);
 }
 
 @keyframes areman-guia-pulse {
   0%, 100% {
-    box-shadow: 0 0 0 3px rgba(0, 106, 106, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 3px rgba(0, 106, 106, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.92);
   }
   50% {
     box-shadow: 0 0 0 7px rgba(0, 106, 106, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.95);
   }
 }
 
+/* Balão contextual com flexbox para garantir cabeçalho e rodapé sempre visíveis */
 .areman-guia-popover {
   position: fixed;
   z-index: 9995;
-  width: 356px;
-  max-width: calc(100vw - 24px);
+  width: 360px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100vh - 20px);
+  display: flex;
+  flex-direction: column;
   background: #FFFFFF;
   color: #191C1D;
   border: 1px solid #CBD5E1;
@@ -49,13 +59,14 @@
   box-shadow: 0 16px 38px rgba(13, 35, 46, 0.24), 0 4px 12px rgba(13, 35, 46, 0.12);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 12.5px;
-  line-height: 1.48;
+  line-height: 1.45;
   overflow: hidden;
-  transition: top 180ms ease, left 180ms ease, opacity 160ms ease;
+  transition: top 160ms ease, left 160ms ease, opacity 140ms ease;
 }
 
 .areman-guia-popover__head {
-  padding: 10px 14px 8px;
+  flex-shrink: 0;
+  padding: 9px 12px 8px 14px;
   background: #F7F9FA;
   border-bottom: 1px solid #E5EAEE;
 }
@@ -76,13 +87,29 @@
   letter-spacing: 0.04em;
 }
 
-.areman-guia-popover__badge {
-  font-size: 10px;
-  font-weight: 600;
+.areman-guia-popover__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
   color: #475569;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.areman-guia-popover__close:hover {
   background: #E2E8F0;
-  padding: 2px 7px;
-  border-radius: 999px;
+  color: #0D232E;
+}
+
+.areman-guia-popover__close:focus-visible {
+  outline: 2px solid #006A6A;
+  outline-offset: 2px;
 }
 
 .areman-guia-popover__progress {
@@ -101,36 +128,39 @@
 }
 
 .areman-guia-popover__body {
-  padding: 12px 14px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 11px 14px;
+  min-height: 0;
 }
 
 .areman-guia-popover__title {
-  margin: 0 0 6px;
-  font-size: 14px;
+  margin: 0 0 5px;
+  font-size: 13.5px;
   font-weight: 700;
   color: #0D232E;
-  line-height: 1.32;
+  line-height: 1.3;
 }
 
 .areman-guia-popover__inst {
-  margin: 0 0 10px;
+  margin: 0 0 9px;
   color: #1E293B;
   font-size: 12.5px;
 }
 
 .areman-guia-popover__why {
-  padding: 8px 10px;
+  padding: 7px 10px;
   background: #F0FDFA;
   border: 1px solid #CCFBF1;
   border-radius: 8px;
   color: #115E59;
   font-size: 11.5px;
-  line-height: 1.45;
+  line-height: 1.42;
 }
 
 .areman-guia-popover__why strong {
   display: block;
-  font-size: 11px;
+  font-size: 10.5px;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   margin-bottom: 2px;
@@ -138,7 +168,7 @@
 }
 
 .areman-guia-popover__alert {
-  margin-top: 9px;
+  margin-top: 8px;
   padding: 7px 10px;
   background: #FFFBEB;
   border: 1px solid #FCD34D;
@@ -153,22 +183,43 @@
   display: block;
 }
 
+.areman-guia-popover__ok {
+  margin-top: 8px;
+  padding: 7px 10px;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  border-radius: 8px;
+  color: #065F46;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: none;
+}
+
+.areman-guia-popover__ok.is-visible {
+  display: block;
+}
+
+/* Ação auxiliar: Mostrar para mim */
+.areman-guia-popover__aux {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  background: #FFFFFF;
+  border-top: 1px solid #EEF2F5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Rodapé fixo de navegação: Anterior (esquerda) e Próximo/Concluir (direita) */
 .areman-guia-popover__foot {
-  padding: 9px 14px 11px;
+  flex-shrink: 0;
+  padding: 9px 14px 10px;
   background: #F8FAFC;
   border-top: 1px solid #E5EAEE;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-}
-
-.areman-guia-popover__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
 }
 
 .areman-guia-btn {
@@ -176,15 +227,16 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 6px 11px;
+  min-height: 32px;
+  padding: 6px 12px;
   border-radius: 7px;
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
 }
 
 .areman-guia-btn:focus-visible {
@@ -197,34 +249,47 @@
   color: #FFFFFF;
 }
 
-.areman-guia-btn--primary:hover {
+.areman-guia-btn--primary:hover:not(:disabled) {
   background: #163747;
 }
 
-.areman-guia-btn--secondary {
-  background: #ECFDF5;
-  color: #065F46;
-  border-color: #A7F3D0;
+.areman-guia-btn--complete {
+  background: #006A6A;
+  color: #FFFFFF;
 }
 
-.areman-guia-btn--secondary:hover {
-  background: #D1FAE5;
+.areman-guia-btn--complete:hover:not(:disabled) {
+  background: #005555;
+}
+
+.areman-guia-btn--secondary {
+  background: #F0FDFA;
+  color: #0F766E;
+  border-color: #99F6E4;
+  min-height: 29px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+}
+
+.areman-guia-btn--secondary:hover:not(:disabled) {
+  background: #CCFBF1;
+  border-color: #5EEAD4;
 }
 
 .areman-guia-btn--ghost {
   background: #FFFFFF;
-  color: #475569;
+  color: #334155;
   border-color: #CBD5E1;
 }
 
-.areman-guia-btn--ghost:hover {
+.areman-guia-btn--ghost:hover:not(:disabled) {
   color: #0D232E;
   border-color: #94A3B8;
   background: #F1F5F9;
 }
 
 .areman-guia-btn:disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: not-allowed;
 }
 
@@ -243,6 +308,9 @@
 .areman-guia-done-card {
   width: 100%;
   max-width: 480px;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
   background: #FFFFFF;
   color: #191C1D;
   border: 1px solid #CBD5E1;
@@ -254,7 +322,8 @@
 }
 
 .areman-guia-done-card__head {
-  padding: 18px 20px 12px;
+  flex-shrink: 0;
+  padding: 16px 20px 12px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -263,22 +332,22 @@
 }
 
 .areman-guia-done-card__icon {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   background: #059669;
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .areman-guia-done-card__title {
   margin: 0;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   color: #064E3B;
 }
@@ -290,7 +359,9 @@
 }
 
 .areman-guia-done-card__body {
-  padding: 16px 20px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 15px 20px;
   font-size: 13px;
   line-height: 1.5;
   color: #334155;
@@ -308,7 +379,8 @@
 }
 
 .areman-guia-done-card__foot {
-  padding: 12px 20px 16px;
+  flex-shrink: 0;
+  padding: 12px 20px 14px;
   background: #F8FAFC;
   border-top: 1px solid #E5EAEE;
   display: flex;
@@ -318,10 +390,14 @@
   gap: 8px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 540px) {
   .areman-guia-popover {
-    width: calc(100vw - 20px);
-    left: 10px !important;
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+  }
+  .areman-guia-btn {
+    min-height: 36px;
+    padding: 7px 12px;
   }
 }
 

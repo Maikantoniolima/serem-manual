@@ -1,10 +1,15 @@
 /**
- * Manual AREMAN — Motor Compartilhado de Treinamento Guiado
- * Reutilizável em todas as 4 áreas (Administrador, Candidato, Avaliador, Portal Público)
- * sobre as telas reais capturadas, sem duplicação de HTML e sem chamadas externas.
+ * Manual AREMAN — Motor Compartilhado de Treinamento Guiado (Etapa 3.1)
+ * - Navegação controlada pelo usuário: Anterior | Próximo (Concluir no último passo)
+ * - Fechamento pelo botão X no cabeçalho (Tooltip + aria-label "Sair do guia")
+ * - Mostrar para mim executa a ação real e habilita Próximo sem avançar sozinho
+ * - Retorno seguro ao passo anterior (in-place quando visível ou replay determinístico limpo)
+ * - Posicionamento inteligente nunca cortado pela viewport e sem sobrepor o alvo
  */
 (function () {
   'use strict';
+
+  const REPLAY_STORAGE_KEY = 'areman_guia_replay_target';
 
   function getParams() {
     try {
@@ -40,7 +45,6 @@
         if (isElementVisible(nodes[j])) return nodes[j];
       }
     }
-    // Fallback: retorna o primeiro match mesmo se ainda estiver animando
     for (let i = 0; i < selectors.length; i++) {
       const first = selectors[i] ? document.querySelector(selectors[i]) : null;
       if (first) return first;
@@ -64,21 +68,50 @@
     el.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
+  function executeStepAction(step, target) {
+    if (!step || !target) return;
+    if (typeof step.executar === 'function') {
+      step.executar(target, document, { setInputValue });
+      return;
+    }
+    if (step.tipo === 'input') {
+      setInputValue(target, step.valorDemo || '');
+      return;
+    }
+    if (step.tipo === 'select') {
+      const val = step.valorDemo || target.value;
+      setInputValue(target, val);
+      return;
+    }
+    if (step.tipo === 'radio') {
+      target.click();
+      target.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
+    }
+    if (step.tipo === 'observe') {
+      return;
+    }
+    target.click();
+  }
+
   class AremanTreinamentoGuiado {
     constructor(roteiroId, roteiro, initialMode) {
       this.roteiroId = roteiroId;
       this.roteiro = roteiro;
       this.modo = initialMode === 'livre' ? 'livre' : 'guiado';
       this.passoAtual = 0;
+      this.stepCompleted = false;
       this.concluido = false;
       this.ativo = false;
+      this.replaying = false;
       this.ui = null;
       this.currentTarget = null;
       this.boundTargetListeners = [];
       this.rafId = null;
       this.observer = null;
-      this.pendingAdvanceTimer = null;
-      this.warningTimer = null;
+      this.pendingVerifyTimer = null;
+      this.ringStatusTimer = null;
+      this.globalBound = false;
 
       this._onViewportChange = this._schedulePosition.bind(this);
       this._onKeyDown = this._handleKeyDown.bind(this);
@@ -94,11 +127,61 @@
 
       window.addEventListener('message', this._onMessage);
 
+      // Verifica se há pedido de retorno determinístico (replay) após reload limpo
+      let replayTarget = null;
+      try {
+        const raw = sessionStorage.getItem(REPLAY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.guia === this.roteiroId && Number.isInteger(parsed.targetStep)) {
+            sessionStorage.removeItem(REPLAY_STORAGE_KEY);
+            replayTarget = parsed.targetStep;
+          }
+        }
+      } catch (_e) {}
+
+      if (replayTarget !== null && replayTarget >= 0) {
+        this._replayToStep(replayTarget);
+        return;
+      }
+
       if (this.modo === 'guiado') {
         this.start();
       } else {
         this._notifyParent();
       }
+    }
+
+    async _replayToStep(targetIndex) {
+      this.replaying = true;
+      this.modo = 'guiado';
+      this.ativo = true;
+      const passos = this.roteiro.passos || [];
+      const clamped = Math.max(0, Math.min(targetIndex, passos.length - 1));
+
+      for (let i = 0; i < clamped; i++) {
+        const st = passos[i];
+        if (typeof st.antesDeExibir === 'function') {
+          try { st.antesDeExibir(document); } catch (_e) {}
+        }
+        let el = null;
+        for (let t = 0; t < 15; t++) {
+          el = findTarget(st);
+          if (el && isElementVisible(el)) break;
+          await new Promise((r) => setTimeout(r, 80));
+        }
+        if (el) {
+          executeStepAction(st, el);
+          await new Promise((r) => setTimeout(r, 220));
+        }
+      }
+
+      this.replaying = false;
+      this.passoAtual = clamped;
+      this._ensureUI();
+      this._attachGlobalObservers();
+      this._renderStep(this.passoAtual, true);
+      this._notifyParent();
     }
 
     start() {
@@ -121,6 +204,7 @@
     }
 
     restart() {
+      try { sessionStorage.removeItem(REPLAY_STORAGE_KEY); } catch (_e) {}
       if (window.parent && window.parent !== window) {
         window.parent.postMessage({
           type: 'areman-guia-request-restart',
@@ -171,6 +255,7 @@
         const div = document.createElement('div');
         div.className = 'areman-guia-backdrop-part ' + cls;
         div.setAttribute('aria-hidden', 'true');
+        div.setAttribute('data-areman-guia-ui', '1');
         div.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -188,6 +273,7 @@
       const ring = document.createElement('div');
       ring.className = 'areman-guia-ring';
       ring.setAttribute('aria-hidden', 'true');
+      ring.setAttribute('data-areman-guia-ui', '1');
       document.body.appendChild(ring);
 
       const popover = document.createElement('div');
@@ -195,11 +281,16 @@
       popover.setAttribute('role', 'dialog');
       popover.setAttribute('aria-live', 'polite');
       popover.setAttribute('data-areman-guia-popover', '1');
+      popover.setAttribute('data-areman-guia-ui', '1');
       popover.innerHTML =
         '<div class="areman-guia-popover__head">' +
           '<div class="areman-guia-popover__meta">' +
             '<span class="areman-guia-popover__step" data-guia-step-label></span>' +
-            '<span class="areman-guia-popover__badge">Treinamento guiado</span>' +
+            '<button type="button" class="areman-guia-popover__close" data-guia-action="exit" title="Sair do guia" aria-label="Sair do guia">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>' +
+              '</svg>' +
+            '</button>' +
           '</div>' +
           '<div class="areman-guia-popover__progress"><div class="areman-guia-popover__progress-fill" data-guia-progress></div></div>' +
         '</div>' +
@@ -208,13 +299,18 @@
           '<p class="areman-guia-popover__inst" data-guia-inst></p>' +
           '<div class="areman-guia-popover__why"><strong>Por quê?</strong><span data-guia-why></span></div>' +
           '<div class="areman-guia-popover__alert" data-guia-alert role="alert"></div>' +
+          '<div class="areman-guia-popover__ok" data-guia-ok role="status"></div>' +
+        '</div>' +
+        '<div class="areman-guia-popover__aux" data-guia-aux>' +
+          '<button type="button" class="areman-guia-btn areman-guia-btn--secondary" data-guia-action="auto">Mostrar para mim</button>' +
         '</div>' +
         '<div class="areman-guia-popover__foot">' +
-          '<div class="areman-guia-popover__actions">' +
-            '<button type="button" class="areman-guia-btn areman-guia-btn--secondary" data-guia-action="auto">Mostrar para mim</button>' +
-            '<button type="button" class="areman-guia-btn areman-guia-btn--primary" data-guia-action="next" style="display:none;">Continuar</button>' +
-          '</div>' +
-          '<button type="button" class="areman-guia-btn areman-guia-btn--ghost" data-guia-action="exit">Sair do guia</button>' +
+          '<button type="button" class="areman-guia-btn areman-guia-btn--ghost" data-guia-action="prev">' +
+            '<span aria-hidden="true">←</span><span>Anterior</span>' +
+          '</button>' +
+          '<button type="button" class="areman-guia-btn areman-guia-btn--primary" data-guia-action="next">' +
+            '<span data-guia-next-label>Próximo</span><span aria-hidden="true" data-guia-next-icon>→</span>' +
+          '</button>' +
         '</div>';
       document.body.appendChild(popover);
 
@@ -225,9 +321,10 @@
         });
       });
 
-      popover.querySelector('[data-guia-action="auto"]').addEventListener('click', () => this.showForMe());
-      popover.querySelector('[data-guia-action="next"]').addEventListener('click', () => this._tryValidateCurrentInput());
       popover.querySelector('[data-guia-action="exit"]').addEventListener('click', () => this.stop('livre'));
+      popover.querySelector('[data-guia-action="auto"]').addEventListener('click', () => this.showForMe());
+      popover.querySelector('[data-guia-action="prev"]').addEventListener('click', () => this.goPrev());
+      popover.querySelector('[data-guia-action="next"]').addEventListener('click', () => this.goNext());
 
       this.ui = { top, right, bottom, left, ring, popover, doneEl: null };
     }
@@ -241,9 +338,15 @@
     }
 
     _attachGlobalObservers() {
+      if (this.globalBound) return;
+      this.globalBound = true;
       window.addEventListener('resize', this._onViewportChange, { passive: true });
       window.addEventListener('scroll', this._onViewportChange, { passive: true, capture: true });
       window.addEventListener('keydown', this._onKeyDown);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', this._onViewportChange, { passive: true });
+        window.visualViewport.addEventListener('scroll', this._onViewportChange, { passive: true });
+      }
 
       if (typeof MutationObserver !== 'undefined' && !this.observer) {
         this.observer = new MutationObserver(() => this._schedulePosition());
@@ -257,9 +360,15 @@
     }
 
     _detachGlobalObservers() {
+      if (!this.globalBound) return;
+      this.globalBound = false;
       window.removeEventListener('resize', this._onViewportChange);
       window.removeEventListener('scroll', this._onViewportChange, true);
       window.removeEventListener('keydown', this._onKeyDown);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', this._onViewportChange);
+        window.visualViewport.removeEventListener('scroll', this._onViewportChange);
+      }
       if (this.observer) {
         this.observer.disconnect();
         this.observer = null;
@@ -267,6 +376,10 @@
       if (this.rafId) {
         cancelAnimationFrame(this.rafId);
         this.rafId = null;
+      }
+      if (this.ringStatusTimer) {
+        clearTimeout(this.ringStatusTimer);
+        this.ringStatusTimer = null;
       }
     }
 
@@ -285,9 +398,9 @@
         } catch (_e) {}
       });
       this.boundTargetListeners = [];
-      if (this.pendingAdvanceTimer) {
-        clearTimeout(this.pendingAdvanceTimer);
-        this.pendingAdvanceTimer = null;
+      if (this.pendingVerifyTimer) {
+        clearTimeout(this.pendingVerifyTimer);
+        this.pendingVerifyTimer = null;
       }
     }
 
@@ -299,21 +412,47 @@
     _showAlert(msg) {
       if (!this.ui || !this.ui.popover) return;
       const alertEl = this.ui.popover.querySelector('[data-guia-alert]');
+      const okEl = this.ui.popover.querySelector('[data-guia-ok]');
       if (!alertEl) return;
       if (!msg) {
         alertEl.textContent = '';
         alertEl.classList.remove('is-visible');
         return;
       }
+      if (okEl) {
+        okEl.textContent = '';
+        okEl.classList.remove('is-visible');
+      }
       alertEl.textContent = msg;
       alertEl.classList.add('is-visible');
       if (this.ui.ring) {
+        this.ui.ring.classList.remove('is-success');
         this.ui.ring.classList.add('is-warning');
-        if (this.warningTimer) clearTimeout(this.warningTimer);
-        this.warningTimer = setTimeout(() => {
+        if (this.ringStatusTimer) clearTimeout(this.ringStatusTimer);
+        this.ringStatusTimer = setTimeout(() => {
           if (this.ui && this.ui.ring) this.ui.ring.classList.remove('is-warning');
         }, 1200);
       }
+      this._schedulePosition();
+    }
+
+    _showStepConfirmed(msg) {
+      if (!this.ui || !this.ui.popover) return;
+      const alertEl = this.ui.popover.querySelector('[data-guia-alert]');
+      const okEl = this.ui.popover.querySelector('[data-guia-ok]');
+      if (alertEl) {
+        alertEl.textContent = '';
+        alertEl.classList.remove('is-visible');
+      }
+      if (okEl) {
+        okEl.textContent = msg || '';
+        okEl.classList.toggle('is-visible', Boolean(msg));
+      }
+      if (this.ui.ring) {
+        this.ui.ring.classList.remove('is-warning');
+        this.ui.ring.classList.toggle('is-success', Boolean(msg));
+      }
+      this._syncNavButtons();
       this._schedulePosition();
     }
 
@@ -323,6 +462,104 @@
         ? step.mensagemErroClique
         : 'Ação fora do passo atual. Interaja com o elemento destacado ou clique em "Mostrar para mim".';
       this._showAlert(msg);
+    }
+
+    _markStepCompleted(source) {
+      if (!this.ativo) return;
+      this.stepCompleted = true;
+      const isLast = this.passoAtual >= (this.roteiro.passos || []).length - 1;
+      const nextWord = isLast ? 'Concluir' : 'Próximo';
+      const msg = source === 'auto'
+        ? '✓ Demonstração executada. Observe o resultado e clique em ' + nextWord + '.'
+        : '✓ Ação validada. Clique em ' + nextWord + ' para continuar.';
+      this._showStepConfirmed(msg);
+    }
+
+    _syncNavButtons() {
+      if (!this.ui || !this.ui.popover) return;
+      const passos = this.roteiro.passos || [];
+      const isFirst = this.passoAtual <= 0;
+      const isLast = this.passoAtual >= passos.length - 1;
+      const step = passos[this.passoAtual];
+
+      const prevBtn = this.ui.popover.querySelector('[data-guia-action="prev"]');
+      const nextBtn = this.ui.popover.querySelector('[data-guia-action="next"]');
+      const nextLabel = this.ui.popover.querySelector('[data-guia-next-label]');
+      const nextIcon = this.ui.popover.querySelector('[data-guia-next-icon]');
+      const auxWrap = this.ui.popover.querySelector('[data-guia-aux]');
+
+      if (prevBtn) {
+        prevBtn.disabled = isFirst;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = !this.stepCompleted;
+        nextBtn.classList.toggle('areman-guia-btn--complete', isLast);
+        nextBtn.classList.toggle('areman-guia-btn--primary', !isLast);
+      }
+      if (nextLabel) {
+        nextLabel.textContent = isLast ? 'Concluir' : 'Próximo';
+      }
+      if (nextIcon) {
+        nextIcon.textContent = isLast ? '✓' : '→';
+      }
+      if (auxWrap) {
+        auxWrap.style.display = (step && step.tipo === 'observe') ? 'none' : 'flex';
+      }
+    }
+
+    goNext() {
+      if (!this.ativo) return;
+      const step = this.roteiro.passos[this.passoAtual];
+      const target = this.currentTarget || findTarget(step);
+
+      // Revalida campos antes de permitir avanço
+      if (step && (step.tipo === 'input' || step.tipo === 'select') && typeof step.validar === 'function' && target) {
+        const res = step.validar(target, document);
+        if (res && res.ok === false) {
+          this.stepCompleted = false;
+          this._syncNavButtons();
+          this._showAlert(res.mensagem || 'Preencha corretamente este campo antes de avançar.');
+          try { target.focus(); } catch (_e) {}
+          return;
+        }
+      }
+
+      if (!this.stepCompleted) {
+        this._showAlert('Conclua a ação destacada (ou clique em "Mostrar para mim") para habilitar Próximo.');
+        return;
+      }
+
+      this._renderStep(this.passoAtual + 1, true);
+    }
+
+    goPrev() {
+      if (!this.ativo || this.passoAtual <= 0) return;
+      const targetIndex = this.passoAtual - 1;
+      const prevStep = this.roteiro.passos[targetIndex];
+      const currentStep = this.roteiro.passos[this.passoAtual];
+
+      // Se o passo atual era apenas observação ou o alvo anterior continua visível no mesmo contexto
+      // (sem mutação de aba/modal), volta imediatamente in-place sem recarregar.
+      const prevTarget = findTarget(prevStep);
+      const canReturnInPlace = prevStep && prevTarget && isElementVisible(prevTarget) &&
+        (prevStep.tipo === 'observe' || prevStep.tipo === 'input' || prevStep.tipo === 'select') &&
+        (!currentStep || currentStep.tipo === 'observe' || currentStep.tipo === 'input' || currentStep.tipo === 'select' || !this.stepCompleted);
+
+      if (canReturnInPlace) {
+        this._renderStep(targetIndex, true);
+        return;
+      }
+
+      // Retorno seguro com reconstrução determinística do estado inicial até o passo anterior
+      try {
+        sessionStorage.setItem(REPLAY_STORAGE_KEY, JSON.stringify({
+          guia: this.roteiroId,
+          targetStep: targetIndex
+        }));
+        window.location.reload();
+      } catch (_e) {
+        this._showAlert('Não foi possível restaurar automaticamente o passo anterior. Utilize "Recomeçar" na barra superior.');
+      }
     }
 
     _renderStep(index, shouldScroll) {
@@ -337,6 +574,10 @@
       const step = passos[index];
       this._clearTargetListeners();
       this._showAlert('');
+      this._showStepConfirmed('');
+
+      // Etapas de observação sem validação obrigatória habilitam Próximo imediatamente
+      this.stepCompleted = (step.tipo === 'observe' && typeof step.validar !== 'function');
 
       if (typeof step.antesDeExibir === 'function') {
         try {
@@ -349,7 +590,7 @@
         const target = findTarget(step);
         if (!target || !isElementVisible(target)) {
           if (attempt < 15) {
-            setTimeout(() => tryMount(attempt + 1), 120);
+            setTimeout(() => tryMount(attempt + 1), 110);
             return;
           }
         }
@@ -357,6 +598,15 @@
         this.currentTarget = target;
         this._updatePopoverContent(step, index, passos.length);
         this._bindStepValidation(step, target);
+
+        // Se o campo já estiver válido (ex.: ao voltar ao passo anterior), habilita Próximo
+        if ((step.tipo === 'input' || step.tipo === 'select') && target && typeof step.validar === 'function') {
+          const pre = step.validar(target, document);
+          if (!pre || pre.ok !== false) {
+            this.stepCompleted = true;
+          }
+        }
+        this._syncNavButtons();
 
         if (target && shouldScroll) {
           try {
@@ -366,6 +616,9 @@
 
         this._positionElements();
         setTimeout(() => this._positionElements(), 220);
+        if (typeof window.__aremanReportHeight === 'function') {
+          setTimeout(() => window.__aremanReportHeight(false), 180);
+        }
         this._notifyParent();
       };
 
@@ -380,17 +633,7 @@
       p.querySelector('[data-guia-title]').textContent = step.titulo || '';
       p.querySelector('[data-guia-inst]').textContent = step.instrucao || '';
       p.querySelector('[data-guia-why]').textContent = step.porque || '';
-
-      const nextBtn = p.querySelector('[data-guia-action="next"]');
-      if (step.tipo === 'input' || step.tipo === 'select') {
-        nextBtn.style.display = 'inline-flex';
-        nextBtn.textContent = step.rotuloConfirmar || 'Confirmar passo';
-      } else if (step.tipo === 'observe') {
-        nextBtn.style.display = 'inline-flex';
-        nextBtn.textContent = step.rotuloConfirmar || 'Conferi — avançar';
-      } else {
-        nextBtn.style.display = 'none';
-      }
+      this._syncNavButtons();
     }
 
     _bindStepValidation(step, target) {
@@ -402,77 +645,82 @@
           if (typeof step.validar === 'function') {
             const res = step.validar(target, document);
             if (res && res.ok === false) {
+              this.stepCompleted = false;
+              this._syncNavButtons();
               this._showAlert(res.mensagem || 'Conclua a validação exigida antes de avançar.');
               return;
             }
           }
-          // Aguarda a reação do Alpine/DOM e valida se o estado esperado foi atingido
-          this._waitAndVerifyAdvance(step, target, 0);
+          this._waitAndVerifyCompletion(step, target, 0, 'manual');
         };
         this._addTargetListener(target, 'click', handler, false);
         if (step.tipo === 'radio') {
           this._addTargetListener(target, 'change', handler, false);
         }
       } else if (step.tipo === 'input') {
-        this._addTargetListener(target, 'input', () => {
+        const checkVal = (showErrorIfInvalid) => {
+          if (!this.ativo) return;
           if (typeof step.validar === 'function') {
             const res = step.validar(target, document);
-            if (!res || res.ok !== false) {
-              this._showAlert('');
+            if (res && res.ok === false) {
+              this.stepCompleted = false;
+              this._syncNavButtons();
+              if (showErrorIfInvalid) {
+                this._showAlert(res.mensagem || 'Preencha corretamente este campo.');
+              }
+              return;
             }
           }
-        }, false);
+          this._markStepCompleted('manual');
+        };
+        this._addTargetListener(target, 'input', () => checkVal(false), false);
+        this._addTargetListener(target, 'blur', () => checkVal(true), false);
         this._addTargetListener(target, 'keydown', (e) => {
           if (e.key === 'Enter' && target.tagName !== 'TEXTAREA') {
             e.preventDefault();
-            this._tryValidateCurrentInput();
+            checkVal(true);
           }
         }, false);
       } else if (step.tipo === 'select') {
         this._addTargetListener(target, 'change', () => {
-          this._tryValidateCurrentInput();
+          if (!this.ativo) return;
+          if (typeof step.validar === 'function') {
+            const res = step.validar(target, document);
+            if (res && res.ok === false) {
+              this.stepCompleted = false;
+              this._syncNavButtons();
+              this._showAlert(res.mensagem || 'Selecione uma opção válida.');
+              return;
+            }
+          }
+          this._markStepCompleted('manual');
         }, false);
       }
     }
 
-    _tryValidateCurrentInput() {
-      if (!this.ativo) return;
-      const step = this.roteiro.passos[this.passoAtual];
-      const target = this.currentTarget || findTarget(step);
-      if (!step || !target) return;
-
-      if (typeof step.validar === 'function') {
-        const res = step.validar(target, document);
-        if (res && res.ok === false) {
-          this._showAlert(res.mensagem || 'Preencha corretamente este campo para avançar.');
-          try { target.focus(); } catch (_e) {}
-          return;
-        }
-      }
-      this._renderStep(this.passoAtual + 1, true);
-    }
-
-    _waitAndVerifyAdvance(step, target, attempt) {
+    _waitAndVerifyCompletion(step, target, attempt, source) {
       if (!this.ativo || this.concluido) return;
-      if (this.pendingAdvanceTimer) {
-        clearTimeout(this.pendingAdvanceTimer);
-        this.pendingAdvanceTimer = null;
+      if (this.pendingVerifyTimer) {
+        clearTimeout(this.pendingVerifyTimer);
+        this.pendingVerifyTimer = null;
       }
       const checkDelay = attempt === 0 ? 140 : 120;
-      this.pendingAdvanceTimer = setTimeout(() => {
-        if (!this.ativo) return;
+      this.pendingVerifyTimer = setTimeout(() => {
+        if (!this.ativo || this.concluido) return;
         if (typeof step.verificarAvanco === 'function') {
           const ok = step.verificarAvanco(target, document);
           if (!ok) {
             if (attempt < 10) {
-              this._waitAndVerifyAdvance(step, target, attempt + 1);
+              this._waitAndVerifyCompletion(step, target, attempt + 1, source);
               return;
             }
-            this._showAlert(step.mensagemErroEstado || 'Complete a ação destacada para avançar para o próximo passo.');
+            this.stepCompleted = false;
+            this._syncNavButtons();
+            this._showAlert(step.mensagemErroEstado || 'Complete a ação destacada para habilitar Próximo.');
             return;
           }
         }
-        this._renderStep(this.passoAtual + 1, true);
+        this._markStepCompleted(source);
       }, checkDelay);
     }
 
@@ -484,40 +732,29 @@
 
       this._showAlert('');
 
-      if (typeof step.executar === 'function') {
-        step.executar(target, document, { setInputValue });
-        if (step.tipo === 'input' || step.tipo === 'select') {
-          setTimeout(() => this._tryValidateCurrentInput(), 160);
-        } else {
-          this._waitAndVerifyAdvance(step, target, 0);
-        }
-        return;
-      }
-
       if (step.tipo === 'observe') {
-        this._renderStep(this.passoAtual + 1, true);
+        this._markStepCompleted('auto');
         return;
       }
 
-      if (step.tipo === 'input') {
-        setInputValue(target, step.valorDemo || '');
-        setTimeout(() => this._tryValidateCurrentInput(), 180);
+      executeStepAction(step, target);
+
+      if (step.tipo === 'input' || step.tipo === 'select') {
+        setTimeout(() => {
+          if (!this.ativo) return;
+          if (typeof step.validar === 'function') {
+            const res = step.validar(target, document);
+            if (res && res.ok === false) {
+              this._showAlert(res.mensagem || 'Não foi possível validar o campo automaticamente.');
+              return;
+            }
+          }
+          this._markStepCompleted('auto');
+        }, 120);
         return;
       }
 
-      if (step.tipo === 'select') {
-        setInputValue(target, step.valorDemo || target.value);
-        return;
-      }
-
-      if (step.tipo === 'radio') {
-        target.click();
-        target.dispatchEvent(new Event('change', { bubbles: true }));
-        return;
-      }
-
-      // click / submit
-      target.click();
+      this._waitAndVerifyCompletion(step, target, 0, 'auto');
     }
 
     _showCompletion() {
@@ -541,6 +778,7 @@
         wrap.setAttribute('role', 'dialog');
         wrap.setAttribute('aria-modal', 'true');
         wrap.setAttribute('data-areman-guia-done', '1');
+        wrap.setAttribute('data-areman-guia-ui', '1');
         wrap.innerHTML =
           '<div class="areman-guia-done-card">' +
             '<div class="areman-guia-done-card__head">' +
@@ -585,8 +823,13 @@
 
       const target = findTarget(step);
       this.currentTarget = target;
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
+      const vv = window.visualViewport;
+      const vw = vv ? Math.floor(vv.width) : window.innerWidth;
+      const vh = vv ? Math.floor(vv.height) : window.innerHeight;
+      const margin = 10;
+
+      const pop = this.ui.popover;
+      pop.style.maxHeight = Math.max(200, vh - margin * 2) + 'px';
 
       if (!target || !isElementVisible(target)) {
         this.ui.top.style.cssText = 'top:0;left:0;width:100vw;height:100vh;';
@@ -594,8 +837,10 @@
         this.ui.bottom.style.cssText = 'width:0;height:0;';
         this.ui.left.style.cssText = 'width:0;height:0;';
         this.ui.ring.style.display = 'none';
-        this.ui.popover.style.top = '24px';
-        this.ui.popover.style.left = Math.max(12, Math.round((vw - this.ui.popover.offsetWidth) / 2)) + 'px';
+        const pw0 = Math.min(pop.offsetWidth || 360, vw - margin * 2);
+        const ph0 = Math.min(pop.offsetHeight || 240, vh - margin * 2);
+        pop.style.top = Math.max(margin, Math.round((vh - ph0) / 2)) + 'px';
+        pop.style.left = Math.max(margin, Math.round((vw - pw0) / 2)) + 'px';
         return;
       }
 
@@ -608,7 +853,7 @@
       const width = Math.max(0, right - left);
       const height = Math.max(0, bottom - top);
 
-      // 4 painéis ao redor do alvo — alvo permanece 100% clicável e interativo
+      // 4 painéis ao redor do alvo — alvo permanece 100% interativo
       this.ui.top.style.top = '0px';
       this.ui.top.style.left = '0px';
       this.ui.top.style.width = vw + 'px';
@@ -635,31 +880,56 @@
       this.ui.ring.style.width = width + 'px';
       this.ui.ring.style.height = height + 'px';
 
-      // Posicionamento inteligente do balão sem sobrepor o alvo
-      const pop = this.ui.popover;
-      const pw = pop.offsetWidth || 356;
-      const ph = pop.offsetHeight || 220;
-      const gap = 14;
+      // Posicionamento inteligente sem cortar o balão e sem cobrir o alvo
+      const gap = 12;
+      const pw = Math.min(pop.offsetWidth || 360, vw - margin * 2);
+      const naturalPh = pop.scrollHeight || pop.offsetHeight || 250;
 
-      let popTop = bottom + gap;
-      let popLeft = left;
+      const spaceBelow = Math.max(0, vh - bottom - gap - margin);
+      const spaceAbove = Math.max(0, top - gap - margin);
+      const spaceRight = Math.max(0, vw - right - gap - margin);
+      const spaceLeft = Math.max(0, left - gap - margin);
 
-      if (bottom + gap + ph <= vh - 10) {
+      let popTop = margin;
+      let popLeft = margin;
+      let maxH = vh - margin * 2;
+
+      if (spaceBelow >= naturalPh) {
         popTop = bottom + gap;
-        popLeft = Math.min(Math.max(12, left), vw - pw - 12);
-      } else if (top - gap - ph >= 10) {
-        popTop = top - gap - ph;
-        popLeft = Math.min(Math.max(12, left), vw - pw - 12);
-      } else if (right + gap + pw <= vw - 10) {
-        popTop = Math.min(Math.max(12, top), vh - ph - 12);
+        popLeft = Math.min(Math.max(margin, left), vw - pw - margin);
+      } else if (spaceAbove >= naturalPh) {
+        popTop = top - gap - naturalPh;
+        popLeft = Math.min(Math.max(margin, left), vw - pw - margin);
+      } else if (spaceRight >= pw && vh - margin * 2 >= Math.min(naturalPh, 220)) {
         popLeft = right + gap;
-      } else if (left - gap - pw >= 10) {
-        popTop = Math.min(Math.max(12, top), vh - ph - 12);
+        const clampedH = Math.min(naturalPh, vh - margin * 2);
+        popTop = Math.min(Math.max(margin, top), vh - clampedH - margin);
+        maxH = vh - margin * 2;
+      } else if (spaceLeft >= pw && vh - margin * 2 >= Math.min(naturalPh, 220)) {
         popLeft = left - gap - pw;
+        const clampedH = Math.min(naturalPh, vh - margin * 2);
+        popTop = Math.min(Math.max(margin, top), vh - clampedH - margin);
+        maxH = vh - margin * 2;
+      } else if (spaceBelow >= spaceAbove && spaceBelow >= 170) {
+        maxH = spaceBelow;
+        popTop = bottom + gap;
+        popLeft = Math.min(Math.max(margin, left), vw - pw - margin);
+      } else if (spaceAbove >= 170) {
+        maxH = spaceAbove;
+        popTop = margin;
+        popLeft = Math.min(Math.max(margin, left), vw - pw - margin);
       } else {
-        popTop = Math.max(12, vh - ph - 12);
-        popLeft = Math.max(12, vw - pw - 12);
+        // Fallback responsivo em telas muito baixas ou elementos gigantes: encaixa na borda mais distante
+        maxH = Math.max(170, Math.min(naturalPh, Math.floor(vh * 0.48)));
+        const placeAtBottom = top > (vh - bottom);
+        popTop = placeAtBottom ? margin : Math.max(margin, vh - maxH - margin);
+        popLeft = Math.min(Math.max(margin, Math.round((vw - pw) / 2)), vw - pw - margin);
       }
+
+      pop.style.maxHeight = Math.max(160, Math.floor(maxH)) + 'px';
+      const finalPh = Math.min(pop.offsetHeight || naturalPh, Math.floor(maxH));
+      popTop = Math.min(Math.max(margin, popTop), Math.max(margin, vh - finalPh - margin));
+      popLeft = Math.min(Math.max(margin, popLeft), Math.max(margin, vw - pw - margin));
 
       pop.style.top = Math.round(popTop) + 'px';
       pop.style.left = Math.round(popLeft) + 'px';
@@ -679,8 +949,8 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 260));
+    document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 240));
   } else {
-    setTimeout(boot, 260);
+    setTimeout(boot, 240);
   }
 })();

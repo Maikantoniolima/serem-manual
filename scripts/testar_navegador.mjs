@@ -696,9 +696,16 @@ try {
       const passoInicial = pop.querySelector('[data-guia-step-label]').textContent.trim();
       const temPorque = (pop.querySelector('[data-guia-why]')?.textContent || '').trim().length > 10;
       const temRing = Boolean(document.querySelector('.areman-guia-ring'));
+      const prevBtnInit = pop.querySelector('[data-guia-action="prev"]');
+      const closeBtnInit = pop.querySelector('[data-guia-action="exit"]');
+      const prevDesabilitadoPasso1 = Boolean(prevBtnInit && prevBtnInit.disabled);
+      const temBotaoX = Boolean(closeBtnInit && closeBtnInit.getAttribute('aria-label') === 'Sair do guia');
 
       let erroCliqueOk = true;
       let erroValidacaoOk = true;
+      let semAutoAvancoOk = true;
+      let labelConcluirOk = false;
+
       if (${g.testarErroClique ? 'true' : 'false'}) {
         document.querySelector('.areman-guia-backdrop-top')?.click();
         await new Promise((r) => setTimeout(r, 120));
@@ -708,24 +715,50 @@ try {
       }
 
       for (let s = 0; s < ${g.passos}; s++) {
+        const expectedLabel = 'Passo ' + (s + 1) + ' de ' + ${g.passos};
+        for (let w = 0; w < 20; w++) {
+          if (pop.querySelector('[data-guia-step-label]')?.textContent?.trim() === expectedLabel) break;
+          await new Promise((r) => setTimeout(r, 80));
+        }
+
+        const nextBtn = pop.querySelector('[data-guia-action="next"]');
+        const autoBtn = pop.querySelector('[data-guia-action="auto"]');
+        const isObserve = !autoBtn || autoBtn.style.display === 'none';
+
         if (${g.testarValidacaoCampoPassoIndex !== undefined ? 'true' : 'false'} && s === ${g.testarValidacaoCampoPassoIndex ?? -1}) {
           const inp = document.querySelector(${JSON.stringify(g.selectorCampoCurto || '')});
           if (inp) {
             inp.value = 'ok';
             inp.dispatchEvent(new Event('input', { bubbles: true }));
-            pop.querySelector('[data-guia-action="next"]')?.click();
             await new Promise((r) => setTimeout(r, 120));
-            const errMsg = pop.querySelector('[data-guia-alert]')?.textContent?.trim() || '';
-            erroValidacaoOk = errMsg.length > 5 && pop.querySelector('[data-guia-step-label]')?.textContent?.includes('Passo ' + (s + 1));
+            const nextAindaTravado = Boolean(nextBtn && nextBtn.disabled);
+            erroValidacaoOk = nextAindaTravado && pop.querySelector('[data-guia-step-label]')?.textContent?.trim() === expectedLabel;
           }
         }
-        const autoBtn = pop.querySelector('[data-guia-action="auto"]');
-        if (autoBtn) autoBtn.click();
-        await new Promise((r) => setTimeout(r, 420));
+
+        if (!isObserve) {
+          if (autoBtn) autoBtn.click();
+          for (let w = 0; w < 30; w++) {
+            if (nextBtn && !nextBtn.disabled) break;
+            await new Promise((r) => setTimeout(r, 80));
+          }
+          // Validar que Mostrar para mim NÃO avançou automaticamente
+          if (pop.querySelector('[data-guia-step-label]')?.textContent?.trim() !== expectedLabel) {
+            semAutoAvancoOk = false;
+          }
+        }
+
+        if (s === ${g.passos} - 1) {
+          labelConcluirOk = /concluir/i.test(nextBtn?.textContent || '');
+        }
+        if (nextBtn && !nextBtn.disabled) {
+          nextBtn.click();
+        }
+        await new Promise((r) => setTimeout(r, 220));
       }
 
       let done = null;
-      for (let t = 0; t < 20; t++) {
+      for (let t = 0; t < 25; t++) {
         done = document.querySelector('[data-areman-guia-done]');
         if (done) break;
         await new Promise((r) => setTimeout(r, 120));
@@ -740,14 +773,18 @@ try {
       }
 
       return {
-        ok: Boolean(done) && estadoFinalOk && temPorque && temRing && erroCliqueOk && erroValidacaoOk && saiuParaLivre,
+        ok: Boolean(done) && estadoFinalOk && temPorque && temRing && prevDesabilitadoPasso1 && temBotaoX && erroCliqueOk && erroValidacaoOk && semAutoAvancoOk && labelConcluirOk && saiuParaLivre,
         passoInicial,
         passoFinal: pop.querySelector('[data-guia-step-label]')?.textContent?.trim() || '',
         alertaFinal: pop.querySelector('[data-guia-alert]')?.textContent?.trim() || '',
         temPorque,
         temRing,
+        prevDesabilitadoPasso1,
+        temBotaoX,
         erroCliqueOk,
         erroValidacaoOk,
+        semAutoAvancoOk,
+        labelConcluirOk,
         concluido: Boolean(done),
         estadoFinalOk,
         saiuParaLivre
@@ -799,8 +836,13 @@ try {
       const passoInicial = pop.querySelector('[data-guia-step-label]').textContent.trim();
       const temPorque = (pop.querySelector('[data-guia-why]')?.textContent || '').trim().length > 10;
       const temRing = Boolean(document.querySelector('.areman-guia-ring'));
+      const prevDesabilitadoPasso1 = Boolean(pop.querySelector('[data-guia-action="prev"]')?.disabled);
+      const temBotaoX = pop.querySelector('[data-guia-action="exit"]')?.getAttribute('aria-label') === 'Sair do guia';
 
       let erroCliqueOk = true;
+      let semAutoAvancoOk = true;
+      let labelConcluirOk = false;
+
       if (${g.testarErroClique ? 'true' : 'false'}) {
         document.querySelector('.areman-guia-backdrop-top')?.click();
         await new Promise((r) => setTimeout(r, 120));
@@ -809,13 +851,33 @@ try {
       }
 
       for (let s = 0; s < ${g.passos}; s++) {
+        const expectedLabel = 'Passo ' + (s + 1) + ' de ' + ${g.passos};
+        for (let w = 0; w < 20; w++) {
+          if (pop.querySelector('[data-guia-step-label]')?.textContent?.trim() === expectedLabel) break;
+          await new Promise((r) => setTimeout(r, 80));
+        }
+        const nextBtn = pop.querySelector('[data-guia-action="next"]');
         const autoBtn = pop.querySelector('[data-guia-action="auto"]');
-        if (autoBtn) autoBtn.click();
-        await new Promise((r) => setTimeout(r, 380));
+        const isObserve = !autoBtn || autoBtn.style.display === 'none';
+        if (!isObserve) {
+          if (autoBtn) autoBtn.click();
+          for (let w = 0; w < 30; w++) {
+            if (nextBtn && !nextBtn.disabled) break;
+            await new Promise((r) => setTimeout(r, 80));
+          }
+          if (pop.querySelector('[data-guia-step-label]')?.textContent?.trim() !== expectedLabel) {
+            semAutoAvancoOk = false;
+          }
+        }
+        if (s === ${g.passos} - 1) {
+          labelConcluirOk = /concluir/i.test(nextBtn?.textContent || '');
+        }
+        if (nextBtn && !nextBtn.disabled) nextBtn.click();
+        await new Promise((r) => setTimeout(r, 200));
       }
 
       let done = null;
-      for (let t = 0; t < 20; t++) {
+      for (let t = 0; t < 25; t++) {
         done = document.querySelector('[data-areman-guia-done]');
         if (done) break;
         await new Promise((r) => setTimeout(r, 120));
@@ -829,10 +891,14 @@ try {
       }
 
       return {
-        ok: Boolean(done) && temPorque && temRing && erroCliqueOk && saiuParaLivre,
+        ok: Boolean(done) && temPorque && temRing && prevDesabilitadoPasso1 && temBotaoX && erroCliqueOk && semAutoAvancoOk && labelConcluirOk && saiuParaLivre,
         passoInicial,
         passoFinal: pop.querySelector('[data-guia-step-label]')?.textContent?.trim() || '',
         alertaFinal: pop.querySelector('[data-guia-alert]')?.textContent?.trim() || '',
+        prevDesabilitadoPasso1,
+        temBotaoX,
+        semAutoAvancoOk,
+        labelConcluirOk,
         concluido: Boolean(done),
         saiuParaLivre
       };
@@ -859,7 +925,11 @@ try {
         await new Promise((r) => setTimeout(r, 100));
       }
       const r = pop ? pop.getBoundingClientRect() : { left: -1, right: 9999, width: 0 };
-      const btnVisivel = Boolean(pop && pop.querySelector('[data-guia-action="auto"]')?.getBoundingClientRect().height > 0);
+      const btnVisivel = Boolean(
+        pop &&
+        pop.querySelector('[data-guia-action="next"]')?.getBoundingClientRect().height > 0 &&
+        pop.querySelector('[data-guia-action="exit"]')?.getBoundingClientRect().height > 0
+      );
       return {
         dentroDaTela: r.left >= 0 && r.right <= window.innerWidth + 2 && r.width > 0,
         btnVisivel,
@@ -870,6 +940,221 @@ try {
     vpResults.push(`${vp.width}x${vp.height}=OK`);
   }
   record('BRW-54', 'Candidato — Responsividade Guiada', 'Viewports 360×800, 390×844, 768×1024 e 1440×900', 'APROVADO', vpResults.join(', '));
+
+  // 16. Etapa 3.1 — Regressão de navegação controlada (Anterior/Próximo/Mostrar para mim/Observação/Concluir)
+  await gotoPage(client, `${baseUrl}/telas/administrador/admin-inscricao-detalhe.html?guia=admin-bonificacao&modo=guiado`, { width: 1440, height: 900 });
+  const navCheck = await evalJs(client, `
+    let pop = null;
+    for (let t = 0; t < 25; t++) {
+      pop = document.querySelector('[data-areman-guia-popover]');
+      if (pop && pop.querySelector('[data-guia-step-label]')?.textContent) break;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    const prevBtn = pop.querySelector('[data-guia-action="prev"]');
+    const nextBtn = pop.querySelector('[data-guia-action="next"]');
+    const autoBtn = pop.querySelector('[data-guia-action="auto"]');
+    const closeBtn = pop.querySelector('[data-guia-action="exit"]');
+    const p1PrevDisabled = prevBtn.disabled === true;
+    const p1NextDisabledBefore = nextBtn.disabled === true;
+    const closeAriaOk = closeBtn?.getAttribute('aria-label') === 'Sair do guia' && closeBtn?.getAttribute('title') === 'Sair do guia';
+
+    // Clique incorreto no backdrop não avança e mantém Próximo travado
+    document.querySelector('.areman-guia-backdrop-top')?.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const wrongClickStayed = pop.querySelector('[data-guia-step-label]').textContent.trim() === 'Passo 1 de 7' && nextBtn.disabled === true;
+
+    // Executar Passo 1 via Mostrar para mim -> habilita Próximo sem avançar sozinho
+    autoBtn.click();
+    for (let w = 0; w < 25; w++) {
+      if (!nextBtn.disabled) break;
+      await new Promise((r) => setTimeout(r, 80));
+    }
+    const p1NoAutoAdvance = pop.querySelector('[data-guia-step-label]').textContent.trim() === 'Passo 1 de 7';
+    const p1OkVisible = pop.querySelector('[data-guia-ok]')?.classList.contains('is-visible') === true;
+    const p1NextEnabledAfter = nextBtn.disabled === false;
+
+    // Avançar manualmente para Passo 2 (abre modal de bonificação)
+    nextBtn.click();
+    await new Promise((r) => setTimeout(r, 260));
+    const atStep2 = pop.querySelector('[data-guia-step-label]').textContent.trim() === 'Passo 2 de 7';
+    const p2PrevEnabled = prevBtn.disabled === false;
+
+    // Executar Passo 2 (abrir modal) e avançar para Passo 3 (dentro do modal)
+    autoBtn.click();
+    for (let w = 0; w < 25; w++) { if (!nextBtn.disabled) break; await new Promise((r) => setTimeout(r, 80)); }
+    nextBtn.click();
+    await new Promise((r) => setTimeout(r, 260));
+    const atStep3Modal = pop.querySelector('[data-guia-step-label]').textContent.trim() === 'Passo 3 de 7';
+
+    // Voltar do modal (Passo 3 -> Passo 2) usando Anterior
+    prevBtn.click();
+    return { p1PrevDisabled, p1NextDisabledBefore, closeAriaOk, wrongClickStayed, p1NoAutoAdvance, p1OkVisible, p1NextEnabledAfter, atStep2, p2PrevEnabled, atStep3Modal };
+  `);
+  // Aguardar possível reload determinístico do Anterior através de modal
+  await wait(900);
+  const afterPrevModal = await evalJs(client, `
+    let pop = null;
+    for (let t = 0; t < 25; t++) {
+      pop = document.querySelector('[data-areman-guia-popover]');
+      if (pop && pop.querySelector('[data-guia-step-label]')?.textContent) break;
+      await new Promise((r) => setTimeout(r, 120));
+    }
+    return {
+      stepLabel: pop?.querySelector('[data-guia-step-label]')?.textContent?.trim() || '',
+      hasRing: Boolean(document.querySelector('.areman-guia-ring'))
+    };
+  `);
+  assert.equal(navCheck.p1PrevDisabled && navCheck.p1NextDisabledBefore && navCheck.closeAriaOk, true, `Controles iniciais inválidos: ${JSON.stringify(navCheck)}`);
+  assert.equal(navCheck.wrongClickStayed && navCheck.p1NoAutoAdvance && navCheck.p1OkVisible && navCheck.p1NextEnabledAfter, true, `Modelo de avanço controlado falhou: ${JSON.stringify(navCheck)}`);
+  assert.equal(navCheck.atStep2 && navCheck.p2PrevEnabled && navCheck.atStep3Modal, true, `Transição para modal falhou: ${JSON.stringify(navCheck)}`);
+  assert.equal(afterPrevModal.stepLabel, 'Passo 2 de 7', `Retorno de modal com Anterior falhou: ${JSON.stringify(afterPrevModal)}`);
+  record('BRW-55', 'Etapa 3.1 — Navegação Controlada e Modal', 'Anterior/Próximo, clique incorreto, Mostrar para mim sem auto-avanço e retorno de modal', 'APROVADO', `Passo 1→2→3(modal)→Anterior=${afterPrevModal.stepLabel}, X aria-label OK`);
+
+  // 17. Etapa 3.1 — Retorno após mudança de aba (admin-isencao) e após mudança de estado (admin-homologacao)
+  await gotoPage(client, `${baseUrl}/telas/administrador/admin-inscricao-detalhe.html?guia=admin-isencao&modo=guiado`, { width: 1440, height: 900 });
+  await evalJs(client, `
+    let pop = null;
+    for (let t = 0; t < 25; t++) { pop = document.querySelector('[data-areman-guia-popover]'); if (pop) break; await new Promise((r) => setTimeout(r, 100)); }
+    const nextBtn = pop.querySelector('[data-guia-action="next"]');
+    // Passo 1 é observação (aba Documentos/Resumo) -> Próximo já habilitado
+    if (nextBtn.disabled) throw new Error('Passo 1 observe deve ter Próximo habilitado');
+    nextBtn.click();
+    await new Promise((r) => setTimeout(r, 240));
+    // Passo 2 troca para aba Pagamento
+    pop.querySelector('[data-guia-action="auto"]')?.click();
+    for (let w = 0; w < 25; w++) { if (!nextBtn.disabled) break; await new Promise((r) => setTimeout(r, 80)); }
+    nextBtn.click();
+    await new Promise((r) => setTimeout(r, 240));
+    // Agora estamos no Passo 3 (na aba Pagamento) -> voltar para Passo 2
+    pop.querySelector('[data-guia-action="prev"]')?.click();
+  `);
+  await wait(850);
+  const tabPrevCheck = await evalJs(client, `
+    let pop = null;
+    for (let t = 0; t < 25; t++) { pop = document.querySelector('[data-areman-guia-popover]'); if (pop && pop.querySelector('[data-guia-step-label]')?.textContent) break; await new Promise((r) => setTimeout(r, 120)); }
+    return {
+      step: pop?.querySelector('[data-guia-step-label]')?.textContent?.trim() || '',
+      hasRing: Boolean(document.querySelector('.areman-guia-ring'))
+    };
+  `);
+  assert.equal(tabPrevCheck.step, 'Passo 2 de 7', `Retorno após mudança de aba falhou: ${JSON.stringify(tabPrevCheck)}`);
+  record('BRW-56', 'Etapa 3.1 — Retorno em Aba e Observação', 'Passo de observação habilitado + retorno seguro após mudança de aba', 'APROVADO', `Passo 1(observe)→2(aba)→3→Anterior=${tabPrevCheck.step}, ring=${tabPrevCheck.hasRing}`);
+
+  // 18. Etapa 3.1 — Fechamento pelo X, atualização da barra superior, Recomeçar, modo Expandir e ausência de espaço branco (BUG-GUIA-001)
+  await gotoPage(client, `${baseUrl}/administrador/solucao-de-problemas/procedimentos/isencoes-e-bonificacoes/`, { width: 1440, height: 900 });
+  await wait(900);
+  const embedCheck = await evalJs(client, `
+    const wraps = Array.from(document.querySelectorAll('.areman-tela[data-guia]'));
+    const wrap = wraps[1]; // Segunda demonstração: Bonificação administrativa
+    const iframe = wrap.querySelector('iframe');
+    const doc = iframe.contentDocument;
+    const iframeRect = iframe.getBoundingClientRect();
+
+    // Medir conteúdo real dentro do iframe (ignorando overlays do guia)
+    const shell = doc.querySelector('.admin-main-wrapper') || doc.body;
+    const shellRect = shell.getBoundingClientRect();
+    const contentBottom = Math.round(shellRect.height);
+    const iframeHeight = Math.round(iframeRect.height);
+    const excessWhitespace = iframeHeight - contentBottom;
+
+    // Clicar no botão X dentro do iframe -> deve encerrar guia e atualizar barra superior para Explorar livre
+    const closeBtn = doc.querySelector('[data-guia-action="exit"]');
+    if (!closeBtn) return { ok: false, motivo: 'Botão X ausente no iframe' };
+    closeBtn.click();
+    await new Promise((r) => setTimeout(r, 300));
+
+    const livreAtivo = wrap.querySelector('[data-guia-mode="livre"]')?.classList.contains('is-active') === true;
+    const popoverRemovido = !doc.querySelector('[data-areman-guia-popover]');
+
+    // Testar modo Expandir e retornar ao normal
+    const expandBtn = wrap.querySelector('[data-tela-action="expand-top"]');
+    expandBtn.click();
+    await new Promise((r) => setTimeout(r, 250));
+    const expandidoOk = wrap.classList.contains('is-expanded');
+    expandBtn.click();
+    await new Promise((r) => setTimeout(r, 250));
+    const voltouNormalOk = !wrap.classList.contains('is-expanded');
+
+    // Testar retorno ao modo Guiado + ausência de listeners duplicados (globalBound)
+    wrap.querySelector('[data-guia-mode="guiado"]').click();
+    await new Promise((r) => setTimeout(r, 300));
+    const guiaReativado = Boolean(doc.querySelector('[data-areman-guia-popover]'));
+    const singleGlobalBound = doc.defaultView.__aremanGuiaEngine?.globalBound === true;
+
+    // Testar Recomeçar na barra superior
+    wrap.querySelector('[data-guia-action="restart"]').click();
+    await new Promise((r) => setTimeout(r, 700));
+    const docAfterRestart = iframe.contentDocument;
+    const restartOk = Boolean(docAfterRestart?.querySelector('[data-areman-guia-popover] [data-guia-step-label]')?.textContent?.includes('Passo 1'));
+
+    return {
+      ok: excessWhitespace <= 120 && livreAtivo && popoverRemovido && expandidoOk && voltouNormalOk && guiaReativado && singleGlobalBound && restartOk,
+      iframeHeight,
+      contentBottom,
+      excessWhitespace,
+      livreAtivo,
+      popoverRemovido,
+      expandidoOk,
+      voltouNormalOk,
+      guiaReativado,
+      singleGlobalBound,
+      restartOk
+    };
+  `);
+  assert.equal(embedCheck.ok, true, `Verificação de espaço branco / X / Expandir / Recomeçar falhou: ${JSON.stringify(embedCheck)}`);
+  record('BRW-57', 'Etapa 3.1 — BUG-GUIA-001, X, Expandir e Recomeçar', 'Sem espaço branco excessivo, fechamento pelo X, Expandir/normal, Recomeçar e zero listeners duplicados', 'APROVADO', `iframe=${embedCheck.iframeHeight}px vs conteúdo=${embedCheck.contentBottom}px (folga=${embedCheck.excessWhitespace}px), X→Livre=${embedCheck.livreAtivo}, Expandir=${embedCheck.expandidoOk}/${embedCheck.voltouNormalOk}, Recomeçar=${embedCheck.restartOk}`);
+
+  // 19. Etapa 3.1 — BUG-GUIA-002: Posicionamento geométrico sem cortes e sem sobreposição em 5 viewports (Seção 13)
+  const vpMatrix = [
+    { name: 'Desktop 1440x900', width: 1440, height: 900, url: '/telas/administrador/admin-inscricao-detalhe.html?guia=admin-bonificacao&modo=guiado' },
+    { name: 'Notebook 1280x720', width: 1280, height: 720, url: '/telas/administrador/admin-inscricao-detalhe.html?guia=admin-homologacao&modo=guiado' },
+    { name: 'Tablet 768x1024', width: 768, height: 1024, url: '/telas/administrador/admin-candidato-detalhe.html?guia=admin-correcao-email&modo=guiado' },
+    { name: 'Celular 390x844', width: 390, height: 844, url: '/telas/candidato/etapa1-conferencia.html?guia=cand-etapa1-conferencia&modo=guiado' },
+    { name: 'Celular 360x800', width: 360, height: 800, url: '/telas/administrador/admin-inscricao-detalhe.html?guia=admin-isencao&modo=guiado' }
+  ];
+  const geomSummary = [];
+  for (const item of vpMatrix) {
+    await gotoPage(client, `${baseUrl}${item.url}`, { width: item.width, height: item.height });
+    const gRes = await evalJs(client, `
+      let pop = null;
+      for (let t = 0; t < 25; t++) {
+        pop = document.querySelector('[data-areman-guia-popover]');
+        if (pop && pop.getBoundingClientRect().width > 0) break;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      await new Promise((r) => setTimeout(r, 250));
+      const pr = pop.getBoundingClientRect();
+      const ring = document.querySelector('.areman-guia-ring');
+      const rr = ring ? ring.getBoundingClientRect() : null;
+      const nextBtn = pop.querySelector('[data-guia-action="next"]').getBoundingClientRect();
+      const prevBtn = pop.querySelector('[data-guia-action="prev"]').getBoundingClientRect();
+      const closeBtn = pop.querySelector('[data-guia-action="exit"]').getBoundingClientRect();
+
+      const withinX = pr.left >= 0 && pr.right <= window.innerWidth + 2;
+      const withinY = pr.top >= 0 && pr.bottom <= window.innerHeight + 2;
+      const controlsVisible = nextBtn.height >= 28 && prevBtn.height >= 28 && closeBtn.height >= 28 && nextBtn.bottom <= window.innerHeight + 2;
+
+      // Verificar sobreposição indevida ao elemento destacado (tolerância para elementos maiores que a tela)
+      let overlapArea = 0;
+      if (rr && rr.height < window.innerHeight * 0.65 && rr.width < window.innerWidth * 0.85) {
+        const ix = Math.max(0, Math.min(pr.right, rr.right) - Math.max(pr.left, rr.left));
+        const iy = Math.max(0, Math.min(pr.bottom, rr.bottom) - Math.max(pr.top, rr.top));
+        overlapArea = Math.round(ix * iy);
+      }
+
+      return {
+        ok: withinX && withinY && controlsVisible && overlapArea === 0,
+        withinX,
+        withinY,
+        controlsVisible,
+        overlapArea,
+        popBox: { l: Math.round(pr.left), t: Math.round(pr.top), r: Math.round(pr.right), b: Math.round(pr.bottom) }
+      };
+    `);
+    assert.equal(gRes.ok, true, `Geometria do balão falhou em ${item.name}: ${JSON.stringify(gRes)}`);
+    geomSummary.push(`${item.width}x${item.height}=OK`);
+  }
+  record('BRW-58', 'Etapa 3.1 — BUG-GUIA-002 (5 Viewports)', 'Balão 100% visível, controles íntegros e sem sobreposição em 1440/1280/768/390/360', 'APROVADO', geomSummary.join(', '));
 
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);

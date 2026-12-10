@@ -66,7 +66,7 @@
         {
           id: 'preencher-observacao-homologacao',
           titulo: 'Registre a observação de conferência',
-          instrucao: 'Informe uma observação no cartão "1. Homologar Inscrição" (ex.: Checklist de 8 requisitos conferido pela comissão) e clique em "Confirmar passo".',
+          instrucao: 'Informe uma observação no cartão "1. Homologar Inscrição" (ex.: Checklist de 8 requisitos conferido pela comissão) e clique em "Próximo".',
           porque: 'Embora opcional na homologação, a observação documenta a conferência da equipe na linha do tempo e na auditoria.',
           selector: '[data-guia-alvo="input-obs-homologacao"]',
           tipo: 'input',
@@ -172,7 +172,7 @@
         {
           id: 'preencher-justificativa-isencao',
           titulo: 'Informe a Justificativa Administrativa obrigatória',
-          instrucao: 'Digite o fundamento formal da concessão (mínimo de 5 caracteres, ex.: Recurso deferido — Chamado SUP-000001) e clique em "Confirmar passo".',
+          instrucao: 'Digite o fundamento formal da concessão (mínimo de 5 caracteres, ex.: Recurso deferido — Chamado SUP-000001) e clique em "Próximo".',
           porque: 'Toda concessão administrativa exige justificativa gravada de forma imutável na Auditoria.',
           selector: '#isencao-admin-justificativa',
           tipo: 'input',
@@ -255,7 +255,7 @@
         {
           id: 'preencher-referencia-bonificacao',
           titulo: 'Informe a Referência à Autorização da Comissão',
-          instrucao: 'Preencha a ata, despacho ou protocolo (ex.: Ata da Comissão nº 14/2026) e clique em "Confirmar passo".',
+          instrucao: 'Preencha a ata, despacho ou protocolo (ex.: Ata da Comissão nº 14/2026) e clique em "Próximo".',
           porque: 'Este campo é opcional durante o prazo regular de inscrições, mas torna-se obrigatório após o encerramento das inscrições.',
           selector: '#bonif-admin-referencia',
           tipo: 'input',
@@ -271,7 +271,7 @@
         {
           id: 'preencher-justificativa-bonificacao',
           titulo: 'Preencha a Justificativa Administrativa obrigatória',
-          instrucao: 'Descreva o fundamento da concessão (mínimo de 5 caracteres) e clique em "Confirmar passo".',
+          instrucao: 'Descreva o fundamento da concessão (mínimo de 5 caracteres) e clique em "Próximo".',
           porque: 'A justificativa fica visível no cartão da bonificação e garante rastreabilidade completa na Auditoria.',
           selector: '#bonif-admin-justificativa',
           tipo: 'input',
@@ -354,7 +354,7 @@
         {
           id: 'preencher-instrucao-reenvio',
           titulo: 'Escreva a instrução objetiva ao candidato',
-          instrucao: 'Informe exatamente o que precisa ser corrigido (mínimo de 5 caracteres) e clique em "Confirmar passo".',
+          instrucao: 'Informe exatamente o que precisa ser corrigido (mínimo de 5 caracteres) e clique em "Próximo".',
           porque: 'Esta mensagem aparece diretamente na Central de Pendências do candidato e no e-mail de notificação.',
           selector: '[data-guia-alvo="textarea-motivo-doc"]',
           tipo: 'input',
@@ -370,7 +370,7 @@
         {
           id: 'preencher-obs-interna-doc',
           titulo: 'Registre a Observação Interna de Backoffice (opcional)',
-          instrucao: 'Anote um registro interno para a equipe (ex.: Conferido pela triagem — aguardando v2) e clique em "Confirmar passo".',
+          instrucao: 'Anote um registro interno para a equipe (ex.: Conferido pela triagem — aguardando v2) e clique em "Próximo".',
           porque: 'A observação interna fica restrita à equipe administrativa e não é exibida ao candidato.',
           selector: '[data-guia-alvo="textarea-obs-interna-doc"]',
           tipo: 'input',
@@ -450,7 +450,7 @@
         {
           id: 'preencher-novo-email',
           titulo: 'Informe o novo E-mail Oficial Corrigido',
-          instrucao: 'Substitua pelo novo e-mail exclusivo do candidato (ex.: mariana.corrigido@areman.exemplo.br) e clique em "Confirmar passo".',
+          instrucao: 'Substitua pelo novo e-mail exclusivo do candidato (ex.: mariana.corrigido@areman.exemplo.br) e clique em "Próximo".',
           porque: 'O login por e-mail, links de recuperação de senha e futuras notificações passam a ser enviados imediatamente para o novo endereço.',
           selector: '[data-guia-alvo="input-email-corrigido"]',
           tipo: 'input',
@@ -469,7 +469,7 @@
         {
           id: 'preencher-justificativa-email',
           titulo: 'Registre a Justificativa Obrigatória',
-          instrucao: 'Informe o número do chamado ou motivo administrativo (mínimo de 5 caracteres) e clique em "Confirmar passo".',
+          instrucao: 'Informe o número do chamado ou motivo administrativo (mínimo de 5 caracteres) e clique em "Próximo".',
           porque: 'Retificações de CPF e e-mail gravam evento imutável de nível WARNING (ADMIN_CANDIDATO_IDENTIFICACAO_CORRIGIDA) na Auditoria.',
           selector: '[data-guia-alvo="textarea-justificativa-email"]',
           tipo: 'input',
@@ -682,7 +682,7 @@
         {
           id: 'assist-preencher-justificativa',
           titulo: 'Informe a justificativa do atendimento administrativo',
-          instrucao: 'Preencha o motivo do atendimento (mínimo de 5 caracteres, ex.: Chamado SUP-000001 — atualização assistida) e clique em "Confirmar passo".',
+          instrucao: 'Preencha o motivo do atendimento (mínimo de 5 caracteres, ex.: Chamado SUP-000001 — atualização assistida) e clique em "Próximo".',
           porque: 'Todas as edições feitas durante a sessão recebem a marcação em_modo_assistencia = true na Auditoria (LGPD).',
           selector: '[x-show="modalAssistenciaAberta"] textarea',
           tipo: 'input',
@@ -870,7 +870,7 @@
         {
           id: 'ap-nome',
           titulo: 'Etapa 1 — Identifique a apuração',
-          instrucao: 'Informe um nome claro para a apuração (ex.: Apuração Final — Edital 01/2026) e clique em "Confirmar passo".',
+          instrucao: 'Informe um nome claro para a apuração (ex.: Apuração Final — Edital 01/2026) e clique em "Próximo".',
           porque: 'Nomes descritivos diferenciam apurações preliminares, pós-recursos e definitivas no histórico do certame.',
           selector: 'input[x-model="nome"]',
           tipo: 'input',
@@ -1013,7 +1013,7 @@
         {
           id: 'pub-buscar-ato',
           titulo: 'Localize uma publicação oficial pela busca',
-          instrucao: 'Digite "Edital" no campo de pesquisa para filtrar os atos publicados e clique em "Confirmar passo".',
+          instrucao: 'Digite "Edital" no campo de pesquisa para filtrar os atos publicados e clique em "Próximo".',
           porque: 'Em certames com múltiplos editais, retificações e resultados, a busca textual localiza rapidamente o ato exato.',
           selector: 'input[placeholder*="Buscar por título"]',
           tipo: 'input',
@@ -1041,7 +1041,7 @@
         {
           id: 'pub-justificativa-desativar',
           titulo: 'Preencha o motivo da desativação',
-          instrucao: 'Informe a justificativa administrativa (mínimo de 5 caracteres) e clique em "Confirmar passo".',
+          instrucao: 'Informe a justificativa administrativa (mínimo de 5 caracteres) e clique em "Próximo".',
           porque: 'O motivo fica registrado na Auditoria e preserva a rastreabilidade de todos os atos oficiais do certame.',
           selector: '[x-show="modalDesativar"] textarea',
           tipo: 'input',
@@ -1088,7 +1088,7 @@
         {
           id: 'sup-escrever-resposta',
           titulo: 'Redija a resposta oficial ao candidato',
-          instrucao: 'Digite uma orientação objetiva no campo de resposta do chamado (mínimo de 10 caracteres) e clique em "Confirmar passo".',
+          instrucao: 'Digite uma orientação objetiva no campo de resposta do chamado (mínimo de 10 caracteres) e clique em "Próximo".',
           porque: 'A resposta fica registrada no histórico do chamado e gera notificação ao candidato na Área do Candidato.',
           resolver: function (doc) {
             return doc.querySelector('main textarea');

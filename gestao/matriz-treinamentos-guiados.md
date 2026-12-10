@@ -109,3 +109,19 @@
 
 - **Comprovantes e estados estáticos somente leitura (10):** `comprovante-pendente.html`, `comprovante-pago.html`, `comprovante-isento.html`, `conclusao-pagamento.html`, `pagamentos-isento.html`, `etapa5-isencao-encerrada.html`, `detalhes-retificada.html`, `painel-isento-progresso.html`, `resultados.html`, `resultado-prova.html` — telas informativas/consultivas sem fluxo sequencial de preenchimento.
 - **Telas de listagem simples e variantes secundárias (16):** `login.html`, `minhas-inscricoes.html`, `painel-fluxos-excepcionais.html`, `detalhes-reescolha-autorizada.html` (x2), `pendencias-primeiro-acesso.html` (x2), `pendencias-excepcionais.html` (x2), `avaliacao-curricular-lista.html`, `recursos.html`, `recursos-periodos.html`, `recursos-protocolos.html`, `recursos-detalhe.html`, `suporte.html`, `suporte-detalhe.html` — fluxos principais já guiados nas telas operacionais correspondentes.
+
+---
+
+## 4. Refinamento de UX e Correção do Motor — Etapa 3.1
+
+Aplicado de forma centralizada nos arquivos compartilhados (`treinamento-guiado.js`, `treinamento-guiado.css`, `adaptador-tela.js` e `tela-embed.js`), beneficiando automaticamente todos os **41 roteiros existentes** (18 administrativos + 23 do candidato) e os futuros roteiros.
+
+| Item | Correção / Melhoria | Cenários de Validação | Resultado |
+|---|---|---|---|
+| `BUG-GUIA-001` | Override de `min-h-screen` no modo embutido (`html.areman-embedded`), medição real do conteúdo ignorando overlays do guia e `ResizeObserver` com banda morta de 8px | `BRW-57` | APROVADO |
+| `BUG-GUIA-002` | Posicionamento inteligente em 4 lados com `visualViewport`, limitação de altura com rolagem interna no corpo e controles de navegação sempre visíveis | `BRW-54`, `BRW-58` | APROVADO |
+| `UX-GUIA-001` | Substituição do botão textual *Sair do guia* por botão `X` no canto superior direito do cabeçalho (`title` e `aria-label="Sair do guia"`) preservando estado e sincronizando barra superior para *Explorar livre* | `BRW-13`..`BRW-53`, `BRW-55`, `BRW-57` | APROVADO |
+| `UX-GUIA-002` | Rodapé fixo com `← Anterior` (esquerda, desabilitado no passo 1) e `Próximo →` / `Concluir ✓` (direita) | `BRW-13`..`BRW-53`, `BRW-55` | APROVADO |
+| `UX-GUIA-003` | Avanço controlado pelo usuário (sem auto-avanço): valida ação → exibe confirmação discreta → habilita `Próximo`/`Concluir`; passos `observe` já iniciam habilitados; removido `Confirmar passo` redundante | `BRW-13`..`BRW-53`, `BRW-55`, `BRW-56` | APROVADO |
+| `UX-GUIA-004` | Navegação retroativa segura (`Anterior`) in-place no mesmo contexto ou reconstrução determinística via reload + replay silencioso (`sessionStorage`) através de abas, modais e mudanças de estado | `BRW-55`, `BRW-56` | APROVADO |
+| `UX-GUIA-005` | `Mostrar para mim` preservado como ação auxiliar acima do rodapé: executa a ação real, valida e habilita `Próximo` sem avançar automaticamente | `BRW-13`..`BRW-53`, `BRW-55` | APROVADO |
