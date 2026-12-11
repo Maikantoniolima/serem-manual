@@ -2,6 +2,13 @@
 
 Registro de atualizações publicadas no Manual AREMAN.
 
+## Atualização — Avisos para avaliadores e relatores de recursos
+
+- A central de [E-mails e Notificações](../administrador/administracao/configuracoes.md) ganhou dois eventos, ambos **desativados** até que a coordenação os ative: **Atribuição Curricular Manual ao Avaliador** e **Recurso — Relator Atribuído**. A demonstração passa a exibir **42 eventos**.
+- O avaliador de banca passa a receber notificação no sino quando perde uma ficha (troca ou remoção do avaliador), quando fichas são redistribuídas pelo Motor (um único aviso com a quantidade) e quando a coordenação força o desbloqueio de uma reserva de edição ainda válida. Veja [Comunicações e intervenções](../avaliador/mensagens/comunicacoes-e-intervencoes.md).
+- O analista de recursos passa a ver no sino os recursos atribuídos a ele e as atribuições encerradas ou substituídas pela coordenação, sem o motivo informado. Veja [Recursos](../administrador/etapas-de-selecao/recursos.md).
+- A revisão pós-finalização feita pela coordenação continua registrada apenas no histórico da ficha, sem aviso ao avaliador nem ao candidato. Veja [Avaliação Curricular](../administrador/etapas-de-selecao/avaliacao-curricular.md).
+
 ## Atualização — Central de E-mails e Notificações completa
 
 - A demonstração da aba **E-mails e Notificações** em [Configurações](../administrador/administracao/configuracoes.md) passou a exibir todos os **40 eventos** reais das 9 categorias, incluindo **Bonificação Indeferida**, **Bonificação — Reenvio de Documento**, as convocações de recurso (**Convocação para Comparecimento**, **Convocação Reagendada** e **Convocação Cancelada**) e os comunicados de **Recebimento Suspenso** e **Recebimento Retomado** de recursos. O item demonstrativo *Homologação Aprovada*, que não corresponde a um evento do sistema, foi removido.

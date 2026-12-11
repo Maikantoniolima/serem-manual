@@ -49,6 +49,10 @@ No menu lateral esquerdo, expanda **Etapas de Seleção → Recursos** (gestão 
 Dentro da ficha do recurso (`/admin/recursos/recebidos/{uuid}`), todas as operações críticas usam controle otimista de versão (`lock_version`):
 
 1. **Atribuir Relator / Membros:** defina o papel (`Relator` ou `Membro da banca`) e se o avaliador possui permissão de decisão (`pode_decidir`). Substituir um Relator ou encerrar uma atribuição exige justificativa (mín. 10 caracteres).
+    - Quem recebe a atribuição vê uma notificação no sino com o protocolo e o papel. O aviso é marcado como lido quando a pessoa abre o recurso.
+    - O relator também pode receber o e-mail **Recurso — Relator Atribuído**, que **nasce desativado** e só é enviado se a coordenação ativá-lo em [Configurações → E-mails e Notificações](../administracao/configuracoes.md). O e-mail traz apenas protocolo, processo e papel, sem fundamentação, anexos ou pareceres.
+    - Na substituição ou no encerramento, quem deixa o recurso recebe só uma notificação no sino, sem o motivo informado e sem e-mail. Encerrar uma atribuição **não** equivale a julgar o recurso e não gera aviso ao candidato.
+    - Quem atribui o recurso a si mesmo não recebe aviso.
 2. **Tramitação manual:** alterna entre `Recebido`, `Em triagem` e `Em análise` (regredir situação exige motivo ≥ 10 caracteres).
 3. **Notas internas:** registros imutáveis visíveis exclusivamente à equipe administrativa e avaliadores (nunca exibidos ao candidato).
 4. **Parecer Técnico (Interno):** permite **Salvar rascunho** (privado por usuário) ou **Registrar parecer** (versionado e imutável, com sugestão opcional de decisão). O parecer técnico **não** altera a decisão formal nem fica visível ao candidato.

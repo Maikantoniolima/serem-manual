@@ -18,9 +18,9 @@ Quando a administração publica avisos internos direcionados ao seu portal (`Av
   1. **Fichas pendentes na fila:** *"{N} candidato(s) aguardando sua avaliação curricular"*;
   2. **Prazo próximo (`<= 3 dias`) ou vencido:** *"Atenção ao prazo: Avaliação {protocolo}"* ou *"Prazo encerrado: Avaliação {protocolo}"*;
   3. **Comprovação complementar respondida pelo candidato:** *"Comprovação enviada pelo candidato ({protocolo})"*;
-  4. Eventuais notificações registradas no banco para a conta.
+  4. Notificações registradas para a conta, como **atribuição curricular encerrada pela coordenação**, **fichas redistribuídas pelo Motor** (aviso único com a quantidade) e **reserva de edição encerrada pela coordenação** (desbloqueio administrativo de uma reserva ainda válida).
   *(Observação: o botão **Marcar todas lidas** marca notificações gravadas em banco, mas os alertas dinâmicos de prazo, fila pendente e comprovação respondida permanecem visíveis até que a respectiva ficha seja concluída ou analisada.)*
-- **Avaliador de Recursos:** o ícone do sino permanece visível na barra superior, porém **atribuições, alterações ou ciência de convocação em recursos não geram alertas no sino** (exibe *"Nenhuma notificação no momento."* e oculta os botões *Marcar todas lidas* e *Ir para Central de Suporte*).
+- **Avaliador de Recursos:** o sino exibe a notificação **"Recurso {protocolo} atribuído a você ({papel})"** quando a coordenação atribui um recurso a você (inclusive em substituição de relator) e **"Sua atribuição ao recurso {protocolo} foi encerrada pela coordenação"** quando a atribuição é encerrada ou substituída. O aviso de atribuição é marcado como lido quando você abre o recurso; o de encerramento, quando você clica nele. Ciência de convocação, publicação e efeitos continuam sem alerta no sino. Os botões *Marcar todas lidas* e *Ir para Central de Suporte* permanecem ocultos para este perfil.
 
 ## 2. Inventário completo: o que gera e o que NÃO gera comunicação
 
@@ -30,11 +30,17 @@ Quando a administração publica avisos internos direcionados ao seu portal (`Av
 | **Redefinição de senha ou `/esqueci-senha`** | Não | Não | Não | Não |
 | **Código de Verificação 2FA no login** *(quando ativo)* | Não se aplica | Não se aplica | **Sim (envio imediato)** | Não |
 | **Distribuição em lote pelo Motor Curricular** | **Sim** *(para quem recebe fichas)* | **Sim** *(alerta dinâmico de pendentes)* | Não se aplica | Não se aplica |
-| **Atribuição manual avulsa de ficha curricular** | Não | **Sim** *(alerta dinâmico de pendentes/prazo)* | Não se aplica | Não se aplica |
-| **Revogação / remoção de atribuição curricular** | Não | Não *(ficha some da fila)* | Não se aplica | Não se aplica |
+| **Atribuição manual avulsa de ficha curricular** | **Opcional** *(somente se a coordenação ativar o gatilho; nasce desativado)* | **Sim** *(alerta dinâmico de pendentes/prazo)* | Não se aplica | Não se aplica |
+| **Revogação / remoção de atribuição curricular** | Não | **Sim** *(notificação para quem perdeu a ficha; aponta para Minhas Avaliações)* | Não se aplica | Não se aplica |
+| **Redistribuição pelo Motor (avaliador de origem)** | Não | **Sim** *(um único aviso com a quantidade de fichas transferidas)* | Não se aplica | Não se aplica |
+| **Desbloqueio administrativo de reserva válida** | Não | **Sim** *(reserva de edição encerrada pela coordenação)* | Não se aplica | Não se aplica |
+| **Expiração natural da reserva ou liberação pelo próprio avaliador** | Não | Não | Não se aplica | Não se aplica |
+| **Revisão pós-finalização feita pela coordenação** | Não | Não *(registrada no Histórico Imutável da Ficha)* | Não se aplica | Não se aplica |
 | **Prazo de avaliação curricular próximo (`<= 3d`) ou vencido** | Não | **Sim** *(alerta dinâmico no sino)* | Não se aplica | Não se aplica |
 | **Candidato envia e confirma comprovação complementar** | Não | **Sim** *(alerta dinâmico no sino)* | Não se aplica | Não se aplica |
-| **Atribuição, substituição ou encerramento em Recurso** | Não se aplica | Não se aplica | Não | Não *(protocolo entra/sai da fila)* |
+| **Atribuição como Relator (inclusive substituição)** | Não se aplica | Não se aplica | **Opcional** *(somente se a coordenação ativar o gatilho; nasce desativado)* | **Sim** |
+| **Atribuição como Membro da banca** | Não se aplica | Não se aplica | Não | **Sim** |
+| **Encerramento da sua atribuição ou substituição por outro relator** | Não se aplica | Não se aplica | Não | **Sim** *(sem o motivo; não significa julgamento)* |
 | **Candidato confirma ciência em convocação de recurso** | Não se aplica | Não se aplica | Não | Não *(status muda para `Ciente` na ficha)* |
 | **Publicação, retificação ou efeitos em Recurso** | Não se aplica | Não se aplica | Não | Não *(atualiza a ficha para consulta)* |
 | **Aviso interno publicado para o portal** | Não | **Sim** *(Faixa superior `Avaliador`)* | Não | **Sim** *(Faixa superior `Recursos`)* |

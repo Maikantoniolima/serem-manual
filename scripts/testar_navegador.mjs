@@ -237,7 +237,7 @@ client.on('Runtime.exceptionThrown', (p) => {
 
 client.on('Log.entryAdded', (p) => {
   if (p.entry?.level === 'error') {
-    consoleErrors.push(p.entry.text);
+    consoleErrors.push(`${p.entry.text} | url=${p.entry.url || '-'} | source=${p.entry.source || '-'}`);
   }
 });
 
@@ -1511,15 +1511,42 @@ try {
     ].every((code) => codigos.includes(code));
     const bloqInativo = document.querySelector('input[data-toggle-evento="CONTA_CANDIDATO_BLOQUEADA"]')?.checked === false;
     const emailAltAtivo = document.querySelector('input[data-toggle-evento="CONTA_CANDIDATO_EMAIL_ALTERADO"]')?.checked === true;
-    return { total: cards.length, temTodosOnda2, bloqInativo, emailAltAtivo };
+    const categoriaDe = (code) => cards
+      .find((c) => c.getAttribute('data-evento-card') === code)
+      ?.parentElement?.closest('div:has(> [data-categoria-toggle])')
+      ?.querySelector(':scope > [data-categoria-toggle]')
+      ?.getAttribute('data-categoria-toggle') ?? null;
+    const onda3 = {
+      curricularPresente: codigos.includes('AVALIACAO_CURRICULAR_ATRIBUIDA'),
+      relatorPresente: codigos.includes('RECURSO_RELATOR_ATRIBUIDO'),
+      curricularInativo: document.querySelector('input[data-toggle-evento="AVALIACAO_CURRICULAR_ATRIBUIDA"]')?.checked === false,
+      relatorInativo: document.querySelector('input[data-toggle-evento="RECURSO_RELATOR_ATRIBUIDO"]')?.checked === false,
+      categoriaCurricular: categoriaDe('AVALIACAO_CURRICULAR_ATRIBUIDA'),
+      categoriaRelator: categoriaDe('RECURSO_RELATOR_ATRIBUIDO'),
+      semEventosSomenteInternos: !['AVALIACAO_CURRICULAR_ATRIBUICAO_REVOGADA', 'AVALIACAO_CURRICULAR_DESBLOQUEADA_ADMIN', 'RECURSO_RELATOR_ATRIBUICAO_ENCERRADA'].some((code) => codigos.includes(code))
+    };
+    return { total: cards.length, temTodosOnda2, bloqInativo, emailAltAtivo, onda3 };
   `);
-  assert.equal(onda2Check.total === 40 && onda2Check.temTodosOnda2 && onda2Check.bloqInativo && onda2Check.emailAltAtivo, true, `Onda 2 na Central de E-mails falhou: ${JSON.stringify(onda2Check)}`);
+  assert.equal(onda2Check.total === 42 && onda2Check.temTodosOnda2 && onda2Check.bloqInativo && onda2Check.emailAltAtivo, true, `Onda 2 na Central de E-mails falhou: ${JSON.stringify(onda2Check)}`);
   record('BRW-79', 'REV-003 Onda 2 — Central de E-mails (12 Novos Eventos)', '12 novos eventos nas categorias corretas, operacionais inativos por padrão e alerta de e-mail ativo', 'APROVADO', `totalEventos=${onda2Check.total}, todosOnda2=${onda2Check.temTodosOnda2}, bloqInativo=${onda2Check.bloqInativo}, emailAtivo=${onda2Check.emailAltAtivo}`);
+
+  const o3 = onda2Check.onda3;
+  assert.equal(
+    o3.curricularPresente && o3.relatorPresente && o3.curricularInativo && o3.relatorInativo && o3.semEventosSomenteInternos
+      && o3.categoriaCurricular === 'avaliacao_curricular' && o3.categoriaRelator === 'recursos',
+    true,
+    `Onda 3 na Central de E-mails falhou: ${JSON.stringify(o3)}`
+  );
+  record('BRW-80', 'REV-003 Onda 3 — Central de E-mails (Avaliadores e Relatores)', 'Atribuição curricular manual e relator de recurso presentes e inativos por padrão; avisos somente internos não aparecem como e-mail', 'APROVADO', `curricular=${o3.categoriaCurricular}, relator=${o3.categoriaRelator}, inativos=${o3.curricularInativo && o3.relatorInativo}, somenteInternosAusentes=${o3.semEventosSomenteInternos}`);
 
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);
   assert.equal(pageExceptions.length, 0, `Exceções JS detectadas: ${pageExceptions.join(' | ')}`);
   record('BRW-10', 'Segurança e Isolamento', 'Zero chamadas externas e zero exceções JS', 'APROVADO', `externalRequests=0, pageExceptions=0, consoleErrors=${consoleErrors.length}`);
+
+  if (consoleErrors.length > 0) {
+    console.log(`\nErros de console registrados (${consoleErrors.length}):\n- ${consoleErrors.join('\n- ')}`);
+  }
 
   console.log(`\nRESUMO NAVEGADOR: ${results.length}/${results.length} cenários APROVADOS em Chrome Headless real.`);
 } finally {

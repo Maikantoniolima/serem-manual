@@ -7,7 +7,7 @@
 **Possíveis causas:**
 
 - A coordenação ainda não executou a distribuição ou atribuição de fichas para a sua conta;
-- A atribuição foi **revogada ou redistribuída** pela administração para outro avaliador (essa ação não envia e-mail automático);
+- A atribuição foi **revogada ou redistribuída** pela administração para outro avaliador (essa ação não envia e-mail, mas gera uma notificação no sino);
 - Existe um filtro de **Situação** ou termo de busca ativo em **Minhas Avaliações**;
 - Você digitou o **nome do candidato** no campo de busca (a busca de **Minhas Avaliações** pesquisa exclusivamente pelo **protocolo da inscrição**).
 

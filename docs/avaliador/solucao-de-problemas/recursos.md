@@ -7,7 +7,7 @@
 **Possíveis causas:**
 
 - O protocolo ainda não foi atribuído à sua conta pela gestão;
-- Sua atribuição foi **encerrada** ou houve **substituição do Relator** pela coordenação (o acesso é revogado imediatamente, sem e-mail automático);
+- Sua atribuição foi **encerrada** ou houve **substituição do Relator** pela coordenação (o acesso é revogado imediatamente; você recebe uma notificação no sino, sem e-mail);
 - Existe um cartão indicador (KPI) selecionado ou filtro ativo em **Mais filtros**.
 
 **O que fazer:**
