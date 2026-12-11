@@ -265,6 +265,9 @@ A aba **Histórico** (visível para perfis autorizados) preserva de forma imutá
 - Exige **justificativa obrigatória com no mínimo 10 caracteres** (e referência opcional do ato administrativo/recurso).
 - Altera o status para **Reaberta**, mantém a versão oficial anterior intacta no histórico e libera novo processamento, nova conferência e novo fechamento.
 
+!!! info "Fechar a apuração não é publicar"
+    Processar, conferir, fechar e reabrir a apuração são operações **internas**: não enviam e-mail nem notificação ao candidato e não publicam resultado. A comunicação ao candidato ocorre apenas na **publicação oficial** (por exemplo, a publicação das notas da [Prova Teórica](prova-teorica.md)), e o e-mail correspondente é configurável e nasce desativado.
+
 ---
 
 ## 8. Exportação e Publicação Oficial no Portal Público

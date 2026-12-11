@@ -539,7 +539,7 @@ try {
   assert.equal(emailsCheck.catsFound, 9, 'Aba E-mails deve exibir todas as 9 categorias');
   assert.equal(emailsCheck.afterSearch, 1, 'Busca por REESCOLHA_LIBERADA deve filtrar 1 cartão');
   assert.equal(emailsCheck.countSeg, 3, 'Filtro Segurança deve exibir 3 eventos essenciais');
-  assert.equal(emailsCheck.countSemGatilho, 2, 'Filtro Sem gatilho deve exibir 2 modelos reservados');
+  assert.equal(emailsCheck.countSemGatilho, 1, 'Filtro Sem gatilho deve exibir 1 modelo reservado (PRAZO_ENCERRADO)');
   assert.equal(emailsCheck.independente, true, 'REENVIO_SOLICITADO e DOCUMENTO_PENDENTE devem alternar de forma independente');
   assert.equal(emailsCheck.modalOk, true, 'Modal de prévia deve abrir com CPF mascarado (***.456.***-00)');
   assert.equal(emailsCheck.hasEmailSinoAviso, true, 'Central deve explicar separação E-mail x Sino');

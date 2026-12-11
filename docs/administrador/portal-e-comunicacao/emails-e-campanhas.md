@@ -83,7 +83,7 @@ A aba de fila organiza os envios em **3 sub-abas**:
 
 ## 4. Matriz de eventos de comunicação: o que gera e-mail automático × o que não gera
 
-O sistema possui **26 eventos transacionais** mapeados no catálogo de templates (além dos fluxos dedicados de código 2FA administrativo e distribuição de carga para avaliadores). Modelos ainda sem gatilho automático implementado (como `PRAZO_ENCERRADO` e `RESULTADO_PUBLICADO`) são identificados na Central de E-mails e Notificações com o selo **Sem gatilho implementado**. A tabela abaixo mostra exatamente **o que gera disparo automático de e-mail** e quem o aciona:
+O sistema possui **26 eventos transacionais** mapeados no catálogo de templates (além dos fluxos dedicados de código 2FA administrativo e distribuição de carga para avaliadores). Modelos ainda sem gatilho automático implementado (como `PRAZO_ENCERRADO`) são identificados na Central de E-mails e Notificações com o selo **Sem gatilho implementado**. A tabela abaixo mostra exatamente **o que gera disparo automático de e-mail** e quem o aciona:
 
 | Evento / Fluxo | Gatilho no sistema | Prioridade | Quem dispara |
 |---|---|---|---|

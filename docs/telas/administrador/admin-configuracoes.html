@@ -2369,10 +2369,10 @@
                     {
                         key: 'prova_resultados',
                         titulo: 'Prova Teórica e Resultados',
-                        descricao: 'Modelos reservados para evolução futura (claramente marcados quando sem gatilho).',
+                        descricao: 'Aviso de resultado oficial publicado e modelos reservados para evolução futura (claramente marcados quando sem gatilho).',
                         icone: 'leaderboard',
                         itens: [
-                            { evento: 'RESULTADO_PUBLICADO', titulo: 'Resultado Publicado', descricao: 'Modelo reservado para comunicação futura de resultados oficiais (não dispara automaticamente).', icone: 'leaderboard', destinatario: 'Candidato', prioridade: 'NORMAL', tipo: 'sem_gatilho', ativo: false, permiteToggle: false, versao: 2, assunto: 'Resultado publicado — PSURM 2027', corpo: 'Modelo preservado aguardando implementação de gatilho em lote.' },
+                            { evento: 'RESULTADO_PUBLICADO', titulo: 'Resultado Publicado', descricao: 'Aviso de disponibilidade enviado aos candidatos do edital quando as notas e resultados da prova teórica são oficialmente publicados (nasce desativado). Não informa nota, classificação ou situação. Fechar a apuração não dispara este aviso.', icone: 'leaderboard', destinatario: 'Candidato', prioridade: 'BAIXA', tipo: 'operacional', ativo: false, permiteToggle: true, versao: 2, assunto: 'Resultado publicado — PSURM 2027', corpo: 'Olá, {{nome}}. Há um novo resultado publicado. Consulte pela sua área: {{url}}' },
                             { evento: 'PRAZO_ENCERRADO', titulo: 'Prazo Encerrado', descricao: 'Modelo reservado para aviso automático de encerramento de prazo (sem cron implementado).', icone: 'event_busy', destinatario: 'Candidato', prioridade: 'NORMAL', tipo: 'sem_gatilho', ativo: false, permiteToggle: false, versao: 2, assunto: 'Encerramento de prazo — PSURM 2027', corpo: 'Modelo preservado aguardando implementação de agendamento.' }
                         ]
                     },
