@@ -65,21 +65,40 @@ A aba de fila organiza os envios em **3 sub-abas**:
 - A fila classifica mensagens em 4 níveis: **`CRITICA`**, **`ALTA`**, **`NORMAL`** e **`BAIXA`**.
 - Mensagens de autenticação, código 2FA e recuperação de senha utilizam **Reserva Prioritária**, garantindo que campanhas grandes nunca atrasem o login ou a recuperação de acesso de candidatos e administradores.
 
-### Provedor Principal e Secundário (Failover)
+### Situação na fila e Próximo Processamento
 
-- O AREMAN opera com **provedor principal** (ex.: SendPulse) e **provedor secundário** (ex.: SMTP Padrão) configurados em [Configurações → Integrações](../administracao/configuracoes.md).
-- Em caso de indisponibilidade do provedor principal, o sistema realiza **failover automático** para o secundário.
+A tabela da fila exibe dois indicadores complementares que refletem o estado real persistido de cada envio:
+
+| Condição na fila | Situação exibida | Próximo Processamento |
+|---|---|---|
+| Elegível aguardando disparo | **Aguardando fila** (`PENDENTE`) | **Imediato** |
+| Falha temporária com nova tentativa autorizada | **Retentativa agendada** | **Data e horário programados** |
+| Transmissão ativa no momento | **Em processamento** (`ENVIANDO`) | **Em execução** |
+| Rejeição definitiva consolidada | **Falha no envio** (`FALHA`) | **Não programado** |
+| Retorno externo não confirmado | **Resultado incerto** (`INCERTO`) | **Aguardando reconciliação** |
+| Aceito pelo provedor / cancelado / ambiente de teste | **Aceito pelo transporte** / **Cancelado** / **Simulado** | **Não aplicável** |
+
+### Provedor Principal, Secundário (Failover) e Proteções da Fila
+
+- O AREMAN opera com **provedor principal** (ex.: SendPulse) e **provedor secundário** (ex.: SMTP Padrão) configurados de forma independente em [Configurações → Integrações](../administracao/configuracoes.md).
+- Em caso de indisponibilidade comprovada **antes do aceite** pelo provedor principal, o sistema pode acionar **failover automático** utilizando a identidade do provedor alternativo. Nunca há failover automático diante de status **`INCERTO`** ou após o aceite já registrado.
+- **Bloqueio de IP e circuit breaker estrutural:** se o SendPulse recusar a operação porque o IP do servidor não está autorizado, o envio em curso é encerrado de forma segura com o motivo sanitizado (sem permanecer preso em *Em processamento*), e o circuito de proteção suspende novas tentativas automáticas temporariamente para preservar os demais itens da fila até a regularização no provedor. Quando o **SMTP Padrão** estiver configurado como provedor principal operacional, o aviso específico do SendPulse não bloqueia seus envios legítimos.
+- **Bloqueio preventivo por atualização no banco de dados:** se uma atualização estrutural pendente impedir o processamento seguro da fila, o painel exibe um alerta único (**Processamento temporariamente indisponível**) e desabilita preventivamente os botões **Processar Fila**, **Enviar** individual e **Reprocessar** (mantendo filtros, paginação, consultas e tela de detalhes disponíveis para conferência).
 
 ### Reprocessamento manual e segurança contra duplicidade
 
 - **Processar Lote Manual:** processa até **15 itens** da fila sob demanda diretamente pelo painel.
-- **Reenviar Falhas:** disponível **apenas para status `FALHA`**.
-- **Regra do status `INCERTO`:** registros marcados como `INCERTO` (quando a conexão cai após o envio antes de receber a confirmação do provedor) **nunca são reenviados automaticamente** para evitar envio duplicado ao candidato; avalie o caso antes de qualquer nova ação.
+- **Reenviar Falhas:** disponível **apenas para status `FALHA`** (respeitando bloqueios preventivos de integridade quando ativos).
+- **Regra do status `INCERTO`:** registros marcados como `INCERTO` (quando a conexão cai ou ocorre falha interna após possível transmissão ao provedor, antes de consolidar a confirmação) **nunca são reenviados automaticamente** para evitar envio duplicado ao candidato; avalie os detalhes e o retorno do provedor antes de qualquer nova ação.
+- **Processamentos expirados:** se um processo for interrompido inesperadamente durante a transmissão, a recuperação automática encerra o bloqueio expirado sem devolver cegamente mensagens potencialmente aceitas para reenvio automático.
 - **Exportação:** é possível exportar a fila/histórico em **CSV**.
 
 > **Interpretação técnica correta:**
-> - Status **`ACEITO`** significa que o provedor de e-mail aceitou a mensagem para entrega — **não garante** que ela chegou à caixa de entrada (pode ser filtrada por spam ou bloqueada pelo servidor do destinatário).
-> - Indicadores de **abertura** dependem do carregamento de imagens no cliente de e-mail e **não garantem leitura humana efetiva** (nem a ausência de abertura prova que o e-mail não foi lido).
+> - Status **`ACEITO`** significa que o provedor de e-mail aceitou a mensagem para entrega — **não garante** entrega na caixa de entrada (pode ser filtrada por spam ou rejeitada pelo servidor do destinatário).
+> - **Eventos de entregabilidade (Entregue, Não entregue, Aberto, Clique, Spam, Descadastrado, Reinscrito, Erro temporário e Erro permanente):** são registrados por **webhook automático** (com validação obrigatória de assinatura criptográfica) ou por **consulta manual à API**. Cada evento exibe a **origem da confirmação** (*Webhook* ou *Consulta à API*, distinguindo confirmação **explícita** de **inferida**), o **horário real de ocorrência** e o horário de recebimento no sistema.
+> - **Consistência de estado e não duplicidade:** eventos só são associados ao envio pelo identificador da mensagem no provedor (nunca apenas pelo endereço do destinatário). Eventos repetidos na retentativa do webhook não são duplicados, um evento de *erro temporário* (soft bounce) posterior ao aceite não devolve automaticamente o registro para reenvio na fila (pois o próprio provedor pode retentar a entrega), e eventos tardios mantêm a integridade do estado operacional sem reativar envios cancelados ou já concluídos.
+> - O botão **Atualizar eventos do provedor** (na tela de detalhe/histórico) é uma ação **manual**, restrita a administradores autorizados, com indicador de carregamento e intervalo mínimo entre consultas; apenas abrir uma tela de consulta ou análise documental **não** dispara requisições externas ao provedor.
+> - Indicadores de **abertura** dependem do carregamento de imagens no cliente de e-mail e **não garantem leitura humana efetiva** (assim como cliques automatizados por antivírus corporativos podem registrar cliques sintéticos).
 
 ## 4. Matriz de eventos de comunicação: o que gera e-mail automático × o que não gera
 

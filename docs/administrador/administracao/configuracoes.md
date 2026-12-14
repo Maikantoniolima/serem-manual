@@ -33,6 +33,8 @@ Define a identidade institucional exibida no Portal Público, na Área do Candid
 
 - Nome da instituição, sigla, textos de rodapé, contatos oficiais e regionalização (fuso horário institucional).
 - Upload de ativos visuais institucionais: **Logotipo**, **Favicon** e **Banner padrão**.
+- O cartão de remetente desta aba é a **identidade institucional de fallback**: usada apenas quando o provedor de e-mail não possui remetente ou e-mail de resposta próprios.
+- Os links públicos nos e-mails usam sempre o domínio oficial configurado; o endereço do portal só é aceito se pertencer a esse mesmo domínio.
 
 ---
 
@@ -61,7 +63,9 @@ Centraliza o gerenciamento das integrações externas oficiais do AREMAN diretam
 
 - Cada integração possui **botão de teste de conexão** (e, no caso dos provedores de e-mail, **e-mail de teste** para validar entregas antes de liberar em produção).
 - **Remoção individual e limites do SendPulse:** é possível **remover credenciais/tokens salvos por tipo** (por exemplo, credencial de API, SMTP ou ambas no SendPulse) sem apagar outras integrações, bem como acionar **Sincronizar limites** para atualizar as cotas de envio registradas no provedor.
-- **Boas práticas de segurança:** nunca compartilhe chaves, tokens ou segredos de integração fora do painel administrativo; após trocar credenciais em produção, execute o teste de conexão imediatamente.
+- **Remetente e e-mail de resposta por provedor:** SendPulse e SMTP Padrão operam como provedores **independentes**, podendo utilizar contas, credenciais, transportes (API REST ou SMTP Relay no SendPulse e SMTP próprio no SMTP Padrão), nomes de remetente, e-mails de remetente e **e-mail de resposta (Reply-To)** distintos entre si. Deixar um campo opcional em branco faz o envio recorrer à **identidade institucional de fallback**, e campos ausentes ou não alterados durante o salvamento nunca sobrescrevem credenciais ou configurações já salvas no outro provedor. No failover, a mensagem utiliza exclusivamente a identidade do provedor que efetivamente realiza a transmissão.
+- **Webhook e proteção contra bloqueio de IP (SendPulse):** a configuração do SendPulse inclui a aba **Webhook** (com URL de retorno, token e **Secret Key** para validação criptográfica obrigatória das notificações de entrega, abertura, clique e rejeição, compatível tanto com o formato atual quanto com o formato legado do provedor e com o evento de teste autenticado). Caso o provedor recuse conexões por **IP do servidor não autorizado**, o circuito de proteção interrompe temporariamente novas tentativas para preservar a fila; salvar ajustes apenas de remetente, limites ou webhook não reinicia esse bloqueio automaticamente até que os dados de conexão/autenticação sejam revisados e validados.
+- **Boas práticas de segurança:** nunca compartilhe chaves, tokens, Secret Keys ou credenciais fora do painel administrativo; após trocar credenciais ou revisar a lista de IPs autorizados no provedor, execute o teste de conexão imediatamente.
 
 ---
 
@@ -69,7 +73,7 @@ Centraliza o gerenciamento das integrações externas oficiais do AREMAN diretam
 
 Configura o comportamento global de mensageria e a central unificada de gatilhos e templates do sistema:
 
-- Nome e endereço do remetente institucional padrão, assinatura e parâmetros operacionais da fila de envio.
+- **Identidade institucional de fallback e precedência:** os campos globais de remetente desta aba (nome do remetente, e-mail remetente autorizado e *Reply-To*) atuam exclusivamente como **fallback institucional**, utilizado apenas quando o provedor selecionado não possui identidade própria configurada. A precedência efetiva segue a ordem: *configuração específica do provedor selecionado → identidade institucional de fallback → parâmetros padrão da infraestrutura*. Salvar esta aba nunca sobrescreve a identidade própria configurada individualmente no SendPulse ou no SMTP Padrão.
 - **Organização em 9 categorias recolhíveis** com contador de eventos ativos por categoria: *Cadastro e Segurança*, *Inscrições e Homologação*, *Documentos*, *Pagamentos e Isenções*, *Bonificações*, *Prova Teórica e Resultados*, *Avaliação Curricular*, *Recursos* e *Suporte e Administração*.
 - **Busca e filtros rápidos:** pesquisa instantânea por nome ou código do evento e filtros (*Todos*, *Ativos*, *Inativos*, *Segurança e Autenticação* e *Sem gatilho*).
 - **Indicadores claros de estado efetivo:** cada cartão exibe o estado real de disparo (*Ativo*, *Inativo*, *Condicional*, *Essencial de segurança*, *Inativo em Segurança*, *Fluxo dedicado*, *Modelo suspenso/indisponível* ou *Sem gatilho implementado*).

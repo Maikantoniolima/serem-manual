@@ -16,9 +16,16 @@
    - **Fila (`PENDENTE` / `ENVIANDO`):** aguarde o ciclo automático ou clique em **Processar Lote Manual** (até 15 itens).
    - **Histórico (`ACEITO`):** confirme se o e-mail de destino está correto (sem erro de digitação) e oriente o usuário a checar **Spam / Lixo Eletrônico / Promoções**.
    - **Falhas (`FALHA` / `INCERTO`):**
-     - Se **`FALHA`:** verifique os provedores em [Configurações → Integrações](../../administracao/configuracoes.md) e acione **Reenviar**.
-     - Se **`INCERTO`:** o sistema **nunca reenvia automaticamente** para evitar duplicidade; confirme com o destinatário antes de qualquer novo disparo.
+     - Se **`FALHA`:** confira o motivo resumido nos detalhes do envio e a saúde dos provedores em [Configurações → Integrações](../../administracao/configuracoes.md). Após corrigir eventual bloqueio ou credencial, acione **Reenviar**.
+     - Se **`INCERTO`:** o sistema **nunca reenvia automaticamente** nem realiza failover automático para evitar duplicidade; confirme o recebimento ou consulte os eventos do provedor nos detalhes do envio antes de qualquer novo disparo.
 3. Se o e-mail estava cadastrado incorretamente, corrija primeiro o cadastro ([Cadastro e acesso](cadastro-e-acesso.md)) e reenvie a comunicação.
+
+## 2. Alerta preventivo, bloqueio de IP no SendPulse e webhook
+
+- **Alerta "Processamento temporariamente indisponível" e botões desabilitados:** indica que o banco de dados aguarda uma atualização estrutural pendente do módulo de comunicação. Os disparos ficam bloqueados preventivamente para evitar falhas parciais ou registros presos em processamento (filtros e detalhes permanecem acessíveis). Acione a equipe técnica responsável pela atualização do sistema antes de retomar os envios.
+- **Erro informando que o IP do servidor não está autorizado no SendPulse:** acesse o painel administrativo do provedor SendPulse e inclua o IP de saída do servidor na lista de IPs confiáveis. Enquanto o bloqueio persistir, o circuit breaker interrompe automaticamente novas tentativas para preservar o saldo de tentativas da fila. Após regularizar no provedor, execute um **Teste de Conexão** em [Configurações → Integrações](../../administracao/configuracoes.md) para validar o retorno normal da fila.
+- **Webhook configurado sem eventos recentes:** confira se a URL do webhook e a **Secret Key** cadastradas no painel do SendPulse coincidem exatamente com os dados da aba **Webhook** em Configurações e utilize o botão de teste do provedor para confirmar resposta positiva autenticada.
+- **Eventos de entregabilidade desatualizados:** utilize o botão **Atualizar eventos do provedor** na tela de detalhes do envio (respeitando o intervalo mínimo entre consultas). Observe na linha do tempo a **origem** (*Webhook* ou *Consulta à API*) e o **horário real de ocorrência**.
 
 ### Demonstração interativa
 
@@ -35,7 +42,7 @@
   </div>
 </div>
 
-## 2. Problemas em campanhas, templates e notificações
+## 3. Problemas em campanhas, templates e notificações
 - **Destinatário não aparece na campanha:** se a campanha for do tipo **`INFORMATIVA`**, candidatos que ativaram opt-out são excluídos automaticamente pela regra LGPD. Para avisos obrigatórios do certame (convocações, prazos críticos), utilize campanha **`OPERACIONAL`**.
 - **Campanha bloqueada acima de 5.000 destinatários ou erro `audience_hash`:** segmente por edital/programa/status para ficar dentro do teto de 5.000 e atualize a prévia antes de confirmar o disparo.
 - **Template sem variável esperada:** confira se o marcador utilizado consta na lista fechada (whitelist) daquele template.

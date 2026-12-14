@@ -1,13 +1,19 @@
 # Comunicação, Relatórios e Portal
 
-### E-mails na fila ficaram com status `FALHA` ou `INCERTO`
+### E-mails na fila ficaram com status `FALHA`, `INCERTO` ou aviso de IP não autorizado
 
-- **Status `FALHA`:** o provedor rejeitou ou não completou o envio. Verifique a saúde dos provedores em [Configurações → Integrações](../administracao/configuracoes.md) e, depois de normalizado, use **Reenviar Falhas** na aba **Falhas** de [E-mails e Campanhas](../portal-e-comunicacao/emails-e-campanhas.md).
-- **Status `INCERTO`:** a conexão foi interrompida após a transmissão antes de receber confirmação do provedor. Por segurança contra envio duplicado, o sistema **nunca reenvia `INCERTO` automaticamente** — verifique com o provedor/destinatário se a mensagem chegou antes de reenviar manualmente.
+- **Status `FALHA`:** o provedor rejeitou ou não completou o envio antes do aceite. Confira o motivo resumido nos detalhes, revise os provedores em [Configurações → Integrações](../administracao/configuracoes.md) e, depois de normalizado, use **Reenviar** na aba **Falhas** de [E-mails e Campanhas](../portal-e-comunicacao/emails-e-campanhas.md).
+- **IP do servidor não autorizado no SendPulse:** inclua o IP de saída do servidor na lista de IPs confiáveis do SendPulse e valide com **Testar Conexão** em Configurações. O circuit breaker protege os demais itens da fila enquanto durar o bloqueio.
+- **Status `INCERTO`:** a conexão foi interrompida ou houve falha interna após possível transmissão antes de consolidar a confirmação do provedor. Por segurança contra envio duplicado, o sistema **nunca reenvia `INCERTO` automaticamente** — verifique com o provedor (botão **Atualizar eventos do provedor** nos detalhes) ou com o destinatário antes de qualquer ação manual.
+
+### Alerta "Processamento temporariamente indisponível" e botões desabilitados na fila
+
+- **Causa:** existe uma atualização estrutural pendente no banco de dados do módulo de comunicação.
+- **Comportamento esperado:** os botões **Processar Fila**, **Enviar** individual e **Reprocessar** são bloqueados preventivamente tanto na interface quanto no servidor, enquanto consultas, filtros e visualização de detalhes continuam disponíveis. A normalização ocorre automaticamente assim que a equipe técnica concluir a atualização pendente do sistema.
 
 ### Candidato diz que não recebeu e-mail que aparece como `ACEITO`
 
-- **Esclarecimento:** **`ACEITO`** significa que o provedor de envio recebeu e aceitou a mensagem para entrega, mas não garante entrega na caixa de entrada. Oriente o candidato a verificar **Spam / Lixo Eletrônico / Promoções** e conferir se o e-mail cadastrado na ficha está correto.
+- **Esclarecimento:** **`ACEITO`** significa que o provedor de envio recebeu e aceitou a mensagem para transmissão, mas não garante entrega na caixa de entrada. Consulte os eventos de entregabilidade (aba de detalhes do envio — confirmados via webhook ou consulta manual à API) e oriente o candidato a verificar **Spam / Lixo Eletrônico / Promoções** e conferir se o e-mail cadastrado na ficha está correto.
 
 ### Campanha bloqueada por exceder 5.000 destinatários ou erro de divergência de audiência
 

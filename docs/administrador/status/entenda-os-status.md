@@ -87,6 +87,12 @@ Este glossário reúne os principais status exibidos ao longo do Painel Administ
 | Status | Módulo | Significado |
 |---|---|---|
 | `RASCUNHO` / `EM_REVISAO` / `APROVADO` / `PUBLICADO` / `PAUSADO` / `RETIRADO` | Portal e Publicações | Etapas do fluxo editorial e de divulgação oficial. |
-| `PENDENTE` / `ENVIANDO` / `ACEITO` / `SIMULADO` / `CANCELADO` / `FALHA` / `INCERTO` | Fila de E-mails | Estado de processamento no provedor (`INCERTO` nunca é reenviado automaticamente). |
+| `PENDENTE` | Fila de E-mails (*Aguardando fila*) | Elegível na fila aguardando processamento automático ou manual (**Próximo Processamento:** *Imediato* ou data programada de retentativa). |
+| `ENVIANDO` | Fila de E-mails (*Em processamento*) | Em transmissão ativa por um trabalhador da fila (**Próximo Processamento:** *Em execução*). |
+| `ACEITO` | Fila de E-mails (*Aceito pelo transporte*) | O provedor aceitou a submissão; entrega final e aberturas dependem de confirmação por webhook ou consulta à API. |
+| `SIMULADO` | Fila de E-mails (*Simulado*) | Registro gerado em ambiente não produtivo isolado, sem disparo externo real. |
+| `CANCELADO` | Fila de E-mails (*Cancelado*) | Envio cancelado por regra operacional antes da transmissão (ex.: revogação/substituição). |
+| `FALHA` | Fila de E-mails (*Falha no envio*) | Rejeição definitiva ou esgotamento de tentativas antes do aceite; permite reenvio manual após correção da causa (**Próximo Processamento:** *Não programado*). |
+| `INCERTO` | Fila de E-mails (*Resultado incerto*) | Ocorrência após possível submissão externa antes de consolidar resposta (**Próximo Processamento:** *Aguardando reconciliação*); **nunca** é reenviado automaticamente. |
 | `ABERTO` / `EM_TRIAGEM` / `EM_ATENDIMENTO` / `AGUARDANDO_CANDIDATO` / `RESOLVIDO` / `ENCERRADO` / `REABERTO` | Suporte (Chamados) | Ciclo de vida do protocolo de atendimento (`SUP-000001`). |
 | `NAO_CONFIGURADO` / `CONFIGURADO` / `TESTADO` / `ATIVO` / `PAUSADO` / `ERRO_CONEXAO` | Backup Externo (R2/B2) | Situação operacional da sincronização externa de arquivos e documentos. |
