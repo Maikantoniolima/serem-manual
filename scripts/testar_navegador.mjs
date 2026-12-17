@@ -231,8 +231,9 @@ client.on('Network.requestWillBeSent', (p) => {
 });
 
 client.on('Runtime.exceptionThrown', (p) => {
-  const text = p.exceptionDetails?.exception?.description || p.exceptionDetails?.text || 'Erro JS';
-  pageExceptions.push(text);
+  const desc = p.exceptionDetails?.exception?.description || p.exceptionDetails?.exception?.value || p.exceptionDetails?.text || 'Erro JS';
+  const loc = p.exceptionDetails?.url ? ` (${p.exceptionDetails.url}:${p.exceptionDetails.lineNumber ?? '?'})` : '';
+  pageExceptions.push(`${desc}${loc}`);
 });
 
 client.on('Log.entryAdded', (p) => {
@@ -1538,6 +1539,161 @@ try {
     `Onda 3 na Central de E-mails falhou: ${JSON.stringify(o3)}`
   );
   record('BRW-80', 'REV-003 Onda 3 — Central de E-mails (Avaliadores e Relatores)', 'Atribuição curricular manual e relator de recurso presentes e inativos por padrão; avisos somente internos não aparecem como e-mail', 'APROVADO', `curricular=${o3.categoriaCurricular}, relator=${o3.categoriaRelator}, inativos=${o3.curricularInativo && o3.relatorInativo}, somenteInternosAusentes=${o3.semEventosSomenteInternos}`);
+
+  // 26. Navegação contextual na Área do Candidato (Desktop, Mobile, Teclado, Histórico, Tema e Busca)
+  const awaitNavigation = async (actionFn) => {
+    const loaded = new Promise((resolve) => {
+      client.on('Page.loadEventFired', () => resolve());
+      setTimeout(resolve, 4000);
+    });
+    await actionFn();
+    await loaded;
+    await wait(350);
+  };
+  const extrairNavContextual = async () => evalJs(client, `
+    const tabsLinks = Array.from(document.querySelectorAll('.md-tabs__list .md-tabs__link')).map((a) => ({
+      text: (a.textContent || '').trim(),
+      href: a.getAttribute('href') || '',
+      visible: getComputedStyle(a).display !== 'none' && getComputedStyle(a).visibility !== 'hidden',
+      tabIndex: a.tabIndex
+    }));
+    const topNavLinks = Array.from(document.querySelectorAll('.md-nav--primary > .md-nav__list > .md-nav__item')).map((li) => {
+      const labelEl = li.querySelector(':scope > a.md-nav__link, :scope > label.md-nav__link, :scope > .md-nav__container > a.md-nav__link');
+      return (labelEl?.textContent || '').trim();
+    });
+    const sidebarGroups = Array.from(document.querySelectorAll('.md-nav--primary .md-nav__item--section > nav > ul > li')).map((li) => {
+      const lbl = li.querySelector(':scope > label, :scope > a, :scope > .md-nav__container > a');
+      return (lbl?.textContent || '').trim();
+    });
+    const hasHiddenAreasInDom = ['Administrador', 'Avaliador', 'Novidades'].some((t) =>
+      tabsLinks.some((l) => l.text === t) || topNavLinks.some((l) => l === t)
+    );
+    const hasInicioInDom = tabsLinks.some((l) => l.text === 'Início') || topNavLinks.some((l) => l === 'Início');
+    return { tabsLinks, topNavLinks, sidebarGroups, hasHiddenAreasInDom, hasInicioInDom };
+  `);
+
+  // Acesso direto a /candidato/, recarregamento e página interna profunda do candidato
+  await gotoPage(client, `${baseUrl}/candidato/`, { width: 1440, height: 900 });
+  const candRootCheck = await extrairNavContextual();
+  assert.deepEqual(candRootCheck.tabsLinks.map((t) => t.text), ['Candidato', 'Portal Público'], `Tabs esperadas em /candidato/: ${JSON.stringify(candRootCheck.tabsLinks)}`);
+  assert.equal(candRootCheck.hasHiddenAreasInDom || candRootCheck.hasInicioInDom, false, 'Áreas ocultas não podem permanecer no DOM de /candidato/');
+  assert.equal(
+    ['Primeiros Passos', 'Visão Geral', 'Meus Dados', 'Acompanhamento', 'Minha Conta', 'Serviços Complementares', 'Ajuda'].every((g) => candRootCheck.sidebarGroups.includes(g)),
+    true,
+    `Menu lateral do candidato incompleto: ${JSON.stringify(candRootCheck.sidebarGroups)}`
+  );
+
+  // Recarregamento em /candidato/
+  await awaitNavigation(() => client.send('Page.reload', { ignoreCache: true }));
+  const candReloadCheck = await extrairNavContextual();
+  assert.deepEqual(candReloadCheck.tabsLinks.map((t) => t.text), ['Candidato', 'Portal Público'], 'Reload em /candidato/ deve manter apenas 2 abas');
+
+  // Acesso direto a página descendente profunda + foco de teclado
+  await gotoPage(client, `${baseUrl}/candidato/inscricao/acompanhamento-e-comprovante/`, { width: 1440, height: 900 });
+  const candDeepCheck = await evalJs(client, `
+    const tabs = Array.from(document.querySelectorAll('.md-tabs__link')).map((a) => ({
+      text: (a.textContent || '').trim(),
+      focusable: a.tabIndex >= 0 && a.offsetParent !== null
+    }));
+    const hiddenFocusable = Array.from(document.querySelectorAll('.md-tabs a, .md-nav--primary > .md-nav__list > li > a, .md-nav--primary > .md-nav__list > li > label, .md-nav--primary > .md-nav__list > li > .md-nav__container > a'))
+      .filter((el) => ['Início', 'Administrador', 'Avaliador', 'Novidades'].includes((el.textContent || '').trim()));
+    return { tabs, hiddenFocusableCount: hiddenFocusable.length };
+  `);
+  assert.deepEqual(candDeepCheck.tabs.map((t) => t.text), ['Candidato', 'Portal Público'], 'Subpágina de candidato deve exibir apenas 2 abas');
+  assert.equal(candDeepCheck.tabs.every((t) => t.focusable), true, 'As 2 abas visíveis devem ser focáveis por teclado');
+  assert.equal(candDeepCheck.hiddenFocusableCount, 0, 'Menus ocultos não podem permanecer acessíveis por foco de teclado');
+  record('BRW-81', 'Navegação Contextual — Candidato Direto e Teclado', 'Acesso direto a /candidato/, reload, subpágina profunda, menu lateral e ausência no DOM/teclado', 'APROVADO', `tabs=${candDeepCheck.tabs.map((t) => t.text).join('/')}, sidebarGrupos=${candRootCheck.sidebarGroups.length}, hiddenFocusable=0`);
+
+  // Transições entre áreas e histórico Voltar/Avançar do navegador
+  const todasAbasEsperadas = ['Início', 'Candidato', 'Administrador', 'Avaliador', 'Portal Público', 'Novidades'];
+  await gotoPage(client, `${baseUrl}/`, { width: 1440, height: 900 });
+  const inicioCheck = await extrairNavContextual();
+  assert.deepEqual(inicioCheck.tabsLinks.map((t) => t.text), todasAbasEsperadas, 'Página inicial deve exibir todas as 6 abas');
+
+  await awaitNavigation(() => evalJs(client, `document.querySelector('.md-tabs__link[href*="candidato"]').click();`));
+  const inicioToCandCheck = await extrairNavContextual();
+  assert.deepEqual(inicioToCandCheck.tabsLinks.map((t) => t.text), ['Candidato', 'Portal Público'], 'Início -> Candidato deve reduzir para 2 abas');
+
+  await awaitNavigation(() => evalJs(client, `document.querySelector('.md-tabs__link[href*="portal"]').click();`));
+  const candToPortalCheck = await extrairNavContextual();
+  assert.deepEqual(candToPortalCheck.tabsLinks.map((t) => t.text), todasAbasEsperadas, 'Candidato -> Portal Público deve restaurar todas as 6 abas');
+
+  await gotoPage(client, `${baseUrl}/administrador/`, { width: 1440, height: 900 });
+  const adminCheck = await extrairNavContextual();
+  assert.deepEqual(adminCheck.tabsLinks.map((t) => t.text), todasAbasEsperadas, 'Área Administrador deve exibir todas as 6 abas');
+
+  await awaitNavigation(() => evalJs(client, `document.querySelector('.md-tabs__link[href*="candidato"]').click();`));
+  const adminToCandCheck = await extrairNavContextual();
+  assert.deepEqual(adminToCandCheck.tabsLinks.map((t) => t.text), ['Candidato', 'Portal Público'], 'Administrador -> Candidato deve reduzir para 2 abas');
+
+  // Voltar para Administrador via histórico e Avançar de volta para Candidato
+  await awaitNavigation(() => evalJs(client, `window.history.back();`));
+  const backToAdminCheck = await extrairNavContextual();
+  assert.deepEqual(backToAdminCheck.tabsLinks.map((t) => t.text), todasAbasEsperadas, 'Voltar do navegador para Administrador deve restaurar 6 abas');
+
+  await awaitNavigation(() => evalJs(client, `window.history.forward();`));
+  const fwdToCandCheck = await extrairNavContextual();
+  assert.deepEqual(fwdToCandCheck.tabsLinks.map((t) => t.text), ['Candidato', 'Portal Público'], 'Avançar do navegador para Candidato deve manter 2 abas');
+
+  await gotoPage(client, `${baseUrl}/avaliador/`, { width: 1440, height: 900 });
+  assert.deepEqual((await extrairNavContextual()).tabsLinks.map((t) => t.text), todasAbasEsperadas, 'Área Avaliador deve exibir 6 abas');
+  await gotoPage(client, `${baseUrl}/novidades/`, { width: 1440, height: 900 });
+  assert.deepEqual((await extrairNavContextual()).tabsLinks.map((t) => t.text), todasAbasEsperadas, 'Área Novidades deve exibir 6 abas');
+  await awaitNavigation(() => evalJs(client, `document.querySelector('.md-tabs__link[href*="candidato"]').click();`));
+  assert.deepEqual((await extrairNavContextual()).tabsLinks.map((t) => t.text), ['Candidato', 'Portal Público'], 'Novidades -> Candidato deve reduzir para 2 abas');
+  record('BRW-82', 'Navegação Contextual — Transições e Histórico', 'Início/Admin/Avaliador/Novidades <-> Candidato <-> Portal Público + Voltar/Avançar', 'APROVADO', 'Todas as transições e Back/Forward consistentes (6 <-> 2 abas)');
+
+  // Mobile 390x844, Temas claro/escuro e Busca Global na Área do Candidato
+  await gotoPage(client, `${baseUrl}/candidato/`, { width: 390, height: 844 });
+  const mobileCandCheck = await evalJs(client, `
+    const drawerBtn = document.querySelector('label[for="__drawer"]');
+    if (drawerBtn) drawerBtn.click();
+    await new Promise((r) => setTimeout(r, 200));
+    const areasDrawer = Array.from(document.querySelectorAll('.md-nav--primary > .md-nav__list > .md-nav__item')).map((li) => {
+      const el = li.querySelector(':scope > a, :scope > label, :scope > .md-nav__container > a');
+      return (el?.textContent || '').trim();
+    });
+    const sidebarCandGroups = Array.from(document.querySelectorAll('.md-nav--primary .md-nav__item--section > nav > ul > li')).map((li) => {
+      const el = li.querySelector(':scope > a, :scope > label, :scope > .md-nav__container > a');
+      return (el?.textContent || '').trim();
+    });
+    const overflowX = document.documentElement.scrollWidth > window.innerWidth + 2;
+    return { areasDrawer, sidebarCandGroups, overflowX };
+  `);
+  assert.deepEqual(mobileCandCheck.areasDrawer, ['Candidato', 'Portal Público'], `Menu mobile em /candidato/ deve conter apenas Candidato e Portal Público: ${JSON.stringify(mobileCandCheck.areasDrawer)}`);
+  assert.equal(mobileCandCheck.overflowX, false, 'Não pode haver overflow horizontal em /candidato/ mobile');
+
+  await gotoPage(client, `${baseUrl}/portal/`, { width: 390, height: 844 });
+  const mobilePortalAreas = await evalJs(client, `
+    return Array.from(document.querySelectorAll('.md-nav--primary > .md-nav__list > .md-nav__item')).map((li) => {
+      const el = li.querySelector(':scope > a, :scope > label, :scope > .md-nav__container > a');
+      return (el?.textContent || '').trim();
+    });
+  `);
+  assert.deepEqual(mobilePortalAreas, todasAbasEsperadas, 'Menu mobile no Portal Público deve restaurar todas as 6 áreas');
+
+  // Tema claro/escuro e comportamento da busca global em /candidato/
+  await gotoPage(client, `${baseUrl}/candidato/`, { width: 1440, height: 900 });
+  const candTemaBusca = await evalJs(client, `
+    const schemeAntes = document.body.getAttribute('data-md-color-scheme');
+    const toggle = Array.from(document.querySelectorAll('label[for^="__palette_"]')).find((l) => !l.hidden && getComputedStyle(l).display !== 'none');
+    if (toggle) toggle.click();
+    await new Promise((r) => setTimeout(r, 200));
+    const schemeDepois = document.body.getAttribute('data-md-color-scheme');
+    const tabsNoEscuro = Array.from(document.querySelectorAll('.md-tabs__link')).map((a) => (a.textContent || '').trim());
+    const searchInput = document.querySelector('input.md-search__input');
+    if (searchInput) {
+      searchInput.focus();
+      searchInput.value = 'Configurações';
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    const searchResultsCount = document.querySelectorAll('.md-search-result__item').length;
+    return { schemeAntes, schemeDepois, tabsNoEscuro, searchResultsCount };
+  `);
+  assert.notEqual(candTemaBusca.schemeAntes, candTemaBusca.schemeDepois, 'Alternância de tema em /candidato/ deve funcionar');
+  assert.deepEqual(candTemaBusca.tabsNoEscuro, ['Candidato', 'Portal Público'], 'Alternância de tema não deve alterar a navegação contextual');
+  record('BRW-83', 'Navegação Contextual — Mobile, Temas e Busca', 'Drawer mobile 390x844 (2 áreas no candidato vs 6 no portal), tema claro/escuro e busca global', 'APROVADO', `mobileDrawer=2/${mobilePortalAreas.length}, tema=${candTemaBusca.schemeAntes}->${candTemaBusca.schemeDepois}, searchResults=${candTemaBusca.searchResultsCount}`);
 
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);

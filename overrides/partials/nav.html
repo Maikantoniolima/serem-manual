@@ -1,0 +1,41 @@
+{#-
+  Navegação contextual: na Área do Candidato (/candidato/*), exibir apenas Candidato e Portal Público no menu de áreas.
+-#}
+{% import "partials/nav-item.html" as item with context %}
+{% set is_candidato_area = page is defined and page and page.url is defined and page.url and (page.url == "candidato/" or page.url.startswith("candidato/")) %}
+{% set class = "md-nav md-nav--primary" %}
+{% if "navigation.tabs" in features %}
+  {% set class = class ~ " md-nav--lifted" %}
+{% endif %}
+{% if "toc.integrate" in features %}
+  {% set class = class ~ " md-nav--integrated" %}
+{% endif %}
+<nav class="{{ class }}" aria-label="{{ lang.t('nav') }}" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-nav__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+      {% include "partials/logo.html" %}
+    </a>
+    {{ config.site_name }}
+  </label>
+  {% if config.repo_url %}
+    <div class="md-nav__source">
+      {% include "partials/source.html" %}
+    </div>
+  {% endif %}
+  <ul class="md-nav__list" data-md-scrollfix>
+    {% for nav_item in nav.items %}
+      {% set ns = namespace(url=nav_item.url or "") %}
+      {% if not ns.url and nav_item.children %}
+        {% set first_child = nav_item.children | first %}
+        {% set ns.url = first_child.url or "" %}
+        {% if not ns.url and first_child.children %}
+          {% set ns.url = (first_child.children | first).url or "" %}
+        {% endif %}
+      {% endif %}
+      {% if not is_candidato_area or (ns.url and (ns.url.startswith("candidato/") or ns.url.startswith("portal/"))) %}
+        {% set path = "__nav_" ~ loop.index %}
+        {{ item.render(nav_item, path, 1) }}
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>
