@@ -57,15 +57,31 @@ Centraliza o gerenciamento das integrações externas oficiais do AREMAN diretam
 | Integração | Finalidade operacional |
 |---|---|
 | **PagBank** | Processamento de pagamentos de taxa de inscrição (PIX, Boleto e Cartão), notificações automáticas e conciliação financeira. |
-| **SendPulse** | Provedor principal de envio transacional e de campanhas de e-mail. |
-| **SMTP Padrão** | Provedor secundário (failover) ou alternativo para envio de e-mails. |
-| **Google reCAPTCHA v3** | Proteção invisível contra bots em formulários públicos e de acesso. |
+| **SendPulse** | Provedor de envio transacional e de campanhas de e-mail em modo **API REST OAuth2** ou **SMTP Relay**, com controle de cotas e Reserva Prioritária. |
+| **SMTP Padrão** | Provedor SMTP institucional independente (servidor cPanel/externo), utilizável como principal alternativo ou secundário de contingência (failover). |
+| **Proteção Anti-Bot** | Proteção invisível contra bots em formulários públicos, recuperação de senha e autenticação. |
 
-- Cada integração possui **botão de teste de conexão** (e, no caso dos provedores de e-mail, **e-mail de teste** para validar entregas antes de liberar em produção).
-- **Remoção individual e limites do SendPulse:** é possível **remover credenciais/tokens salvos por tipo** (por exemplo, credencial de API, SMTP ou ambas no SendPulse) sem apagar outras integrações, bem como acionar **Sincronizar limites** para atualizar as cotas de envio registradas no provedor.
-- **Remetente e e-mail de resposta por provedor:** SendPulse e SMTP Padrão operam como provedores **independentes**, podendo utilizar contas, credenciais, transportes (API REST ou SMTP Relay no SendPulse e SMTP próprio no SMTP Padrão), nomes de remetente, e-mails de remetente e **e-mail de resposta (Reply-To)** distintos entre si. Deixar um campo opcional em branco faz o envio recorrer à **identidade institucional de fallback**, e campos ausentes ou não alterados durante o salvamento nunca sobrescrevem credenciais ou configurações já salvas no outro provedor. No failover, a mensagem utiliza exclusivamente a identidade do provedor que efetivamente realiza a transmissão.
-- **Webhook e proteção contra bloqueio de IP (SendPulse):** a configuração do SendPulse inclui a aba **Webhook** (com URL de retorno, token e **Secret Key** para validação criptográfica obrigatória das notificações de entrega, abertura, clique e rejeição, compatível tanto com o formato atual quanto com o formato legado do provedor e com o evento de teste autenticado). Caso o provedor recuse conexões por **IP do servidor não autorizado**, o circuito de proteção interrompe temporariamente novas tentativas para preservar a fila; salvar ajustes apenas de remetente, limites ou webhook não reinicia esse bloqueio automaticamente até que os dados de conexão/autenticação sejam revisados e validados.
-- **Boas práticas de segurança:** nunca compartilhe chaves, tokens, Secret Keys ou credenciais fora do painel administrativo; após trocar credenciais ou revisar a lista de IPs autorizados no provedor, execute o teste de conexão imediatamente.
+### Demonstração guiada — Integrações de E-mail
+
+<div class="areman-tela" data-guia="admin-config-integracoes" data-guia-titulo="Provedores de E-mail, Limites, Reserva e Webhook (Integrações)">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-configuracoes.html?tab=integracoes" data-src="../../../telas/administrador/admin-configuracoes.html?tab=integracoes" title="Aba Integrações de E-mail" style="height: 860px;"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
+- **Modais dedicados e 5 abas no SendPulse:** o modal **Configurar SendPulse** organiza os parâmetros em **Conexão** (papel principal/secundário, modo `api` ou `smtp`, credenciais), **Remetente** (nome, endereço e *Reply-To* exclusivos), **Limites** (cotas manuais, botão *Sincronizar limites* e Reserva Prioritária), **Webhook** (URL canônica, token e assinatura HMAC) e **Testar envio** (*Testar Conexão* sem disparo vs. *Enviar E-mail de Teste* real).
+- **Preservação e remoção seletiva de credenciais:** ao salvar configurações deixando campos de segredo/senha em branco, o sistema **preserva** as credenciais criptografadas já gravadas no banco. Para limpar chaves específicas sem afetar o restante, utilize **Remover credencial** (`API`, `SMTP` ou `Todas`) no SendPulse ou **Remover senha** no SMTP Padrão.
+- **Guias operacionais aprofundados:**
+  - [Provedores de E-mail, Failover e Circuit Breaker](provedores-de-email.md)
+  - [Cotas, Janela Móvel de 60 Min e Reserva Prioritária](cotas-e-reserva-prioritaria.md)
+  - [Webhook e Rastreamento SendPulse](webhook-e-rastreamento.md)
 
 ---
 
@@ -83,7 +99,8 @@ Configura o comportamento global de mensageria e a central unificada de gatilhos
 - **Resultado publicado:** o evento **Resultado Publicado** (categoria *Prova Teórica e Resultados*) nasce **desativado**. Quando ativado, avisa por e-mail os candidatos do edital cujos resultados da prova teórica foram oficialmente publicados, **sem nota, classificação ou situação**. A notificação no sino do candidato é registrada na publicação mesmo com o e-mail desativado. Fechar ou reabrir a apuração e lançar ou retificar notas nunca geram esse aviso.
 - **Notificações internas e fila:** desativar o envio automático de e-mail de um evento impede novos enfileiramentos automáticos, mas **preserva as notificações internas no sino, as pendências documentais e o reenvio manual autorizado**, sem cancelar retroativamente mensagens que já estejam na fila.
 - **Comunicações essenciais de segurança:** verificação de e-mail no cadastro, recuperação de senha e código 2FA administrativo utilizam **Reserva Prioritária** e são controlados pela aba **Segurança e LGPD**, não podendo ser desativados como disparos operacionais comuns.
-- Mapeamento entre eventos do sistema e os templates gerenciados em [E-mails e Campanhas](../portal-e-comunicacao/emails-e-campanhas.md).
+- **Parâmetros globais de lote e retentativas:** os campos globais de tamanho de lote e retentativas salvos nesta aba coexistem com limites operacionais fixos aplicados no agendador automático (`30` itens por minuto), na ação manual (`15` itens por clique) e no teto padrão de tentativas (`3`). Portanto, alterar esses campos globais não altera por si só a cadência fixa do agendador.
+- Consulte todos os **42 eventos, 40 templates centrais, 31 variáveis canônicas e regras de versionamento** em [Catálogo de Eventos e Modelos](../portal-e-comunicacao/catalogo-eventos-e-modelos.md) e o funcionamento da fila em [E-mails e Campanhas](../portal-e-comunicacao/emails-e-campanhas.md).
 
 ---
 
@@ -101,8 +118,8 @@ Define os padrões globais utilizados como base para novos processos seletivos:
 Reúne os controles centrais de acesso e governança:
 
 - **Timeout de sessão:** selecione o tempo máximo de inatividade permitido (**15**, **30**, **60** ou **120 minutos**) antes de exigir novo login.
-- **Autenticação em dois fatores (2FA) por e-mail:** ativa ou desativa a exigência de código temporário por e-mail para login administrativo.
-- **Verificação de e-mail no cadastro do candidato:** quando ativa, exige confirmação de código de **6 dígitos** enviado ao e-mail do candidato antes de liberar o cadastro.
+- **Autenticação em dois fatores (2FA) por e-mail:** ativa ou desativa a exigência de código temporário por e-mail para login administrativo (código válido por **10 minutos**, intervalo mínimo de **60 segundos**, até **5 tentativas** e limites fixos de **5 códigos/hora** e **15/dia** por usuário).
+- **Verificação de e-mail no cadastro do candidato:** quando ativa, exige confirmação de código de **6 dígitos** enviado ao e-mail do candidato antes de liberar o cadastro. Permite parametrizar nesta aba a **validade do código** (`5` a `60` min, padrão `10`), o **intervalo de reenvio** (`30` a `180`s, padrão `60`s), o **limite de reenvios por hora** (`2` a `10`, padrão `3`) e o **máximo de tentativas** (`3` a `10`, padrão `5`), mantendo teto diário fixo de `10` reenvios em 24 horas.
 - **Modo Manutenção:** suspende temporariamente o acesso público e de candidatos exibindo aviso institucional, preservando o acesso administrativo autorizado para manutenções planejadas.
 
 ---
@@ -156,6 +173,10 @@ Oferece uma visão operacional para diagnóstico rápido do ambiente:
 
 ## Veja também
 
+- [Provedores de E-mail e Failover](provedores-de-email.md)
+- [Cotas, Janela de 60 Min e Reserva Prioritária](cotas-e-reserva-prioritaria.md)
+- [Webhook e Rastreamento SendPulse](webhook-e-rastreamento.md)
+- [E-mails e Campanhas](../portal-e-comunicacao/emails-e-campanhas.md)
 - [Acesso e Perfis](../primeiros-passos/acesso-e-perfis.md)
 - [Auditoria](auditoria.md)
 - [Tipos de Documentos](tipos-de-documentos.md)

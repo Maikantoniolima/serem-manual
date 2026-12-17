@@ -884,6 +884,265 @@
       });
     }
 
+    // Operações locais do módulo Configurações -> Integrações (SendPulse e SMTP Padrão)
+    if (strUrl.indexOf('/integracoes/sendpulse/') !== -1 || strUrl.indexOf('/integracoes/smtp/') !== -1) {
+      if (!window.__aremanDemoProvedores) {
+        const init = window.__cermamConfigInit || {};
+        window.__aremanDemoProvedores = {
+          sendpulse: Object.assign({
+            id: 29, provedor: 'SENDPULSE', nome_exibicao: 'SendPulse / SMTP Transacional',
+            ativo: true, papel: 'principal', driver: 'api',
+            client_id: 'demo_client_id_8b67_ficticio', has_client_secret: true, is_client_secret_descriptografavel: true,
+            smtp_host: 'smtp-pulse.com', smtp_port: 587, smtp_encryption: 'tls',
+            smtp_user: 'notificacoes@areman.exemplo.br', has_smtp_password: true, is_smtp_password_descriptografavel: true,
+            remetente_email: 'notificacoes@areman.exemplo.br', remetente_nome: 'AREMAM — Processos Seletivos',
+            email_resposta: 'atendimento@areman.exemplo.br',
+            remetente_email_configurado: 'notificacoes@areman.exemplo.br', remetente_nome_configurado: 'AREMAM — Processos Seletivos',
+            email_resposta_configurado: 'atendimento@areman.exemplo.br',
+            status_verificacao: 'SUCESSO', verificado_em: '16/12/2026 09:30', verificado_em_formatado: '16/12/2026 09:30',
+            mensagem_verificacao: 'Credenciais OAuth2 validadas no ambiente demonstrativo.',
+            is_operacional: true, has_erro_criptografia: false,
+            limite_hora: 50, limite_dia: 800, limite_provedor_hora: 50, limite_provedor_dia: 800,
+            limites_origem: 'API', limites_origem_rotulo: 'Sincronizado via API SendPulse',
+            limites_sincronizados_em_formatado: '16/12/2026 09:15',
+            reserva_prioritaria: 10,
+            has_webhook_secret: true, webhook_secret_origem: 'banco',
+            has_webhook_signing_secret: true, webhook_signing_secret_origem: 'banco',
+            webhook_exigir_assinatura: true, webhook_aceitar_segredo_url: false,
+            webhook_modo_autenticacao: 'X-Webhook-Token + X-Signature (HMAC-SHA256)',
+            webhook_diagnostico: { ultimo_evento_em: '16/12/2026 09:28', ultimo_evento_tipo: 'Entregue', ultima_atualizacao_seguranca_em: '15/12/2026 16:40' },
+            webhook_url: '#demo/webhooks/sendpulse'
+          }, init.sendPulseStatus || {}),
+          smtp: Object.assign({
+            id: 30, provedor: 'SMTP', nome_exibicao: 'SMTP Padrão Institucional',
+            ativo: true, papel: 'secundario', driver: 'smtp',
+            smtp_host: 'mail.areman.exemplo.br', smtp_port: 465, smtp_encryption: 'ssl',
+            smtp_user: 'contingencia@areman.exemplo.br', has_smtp_password: true,
+            remetente_email: 'contingencia@areman.exemplo.br', remetente_nome: 'AREMAM Contingência',
+            email_resposta: 'atendimento@areman.exemplo.br',
+            remetente_email_efetivo: 'contingencia@areman.exemplo.br', remetente_nome_efetivo: 'AREMAM Contingência',
+            email_resposta_efetivo: 'atendimento@areman.exemplo.br',
+            status_verificacao: 'SUCESSO', verificado_em: '16/12/2026 09:32',
+            mensagem_verificacao: 'Handshake SMTP SSL validado no ambiente demonstrativo.',
+            is_operacional: true, has_erro_criptografia: false
+          }, Array.isArray(init.smtpStatus) ? {} : (init.smtpStatus || {}))
+        };
+      }
+
+      const st = window.__aremanDemoProvedores;
+      const reqOpts = arguments[1] || {};
+      const body = reqOpts.body;
+      const readField = function (name, fallback) {
+        if (body && typeof body.get === 'function') {
+          return body.has(name) ? body.get(name) : fallback;
+        }
+        if (typeof body === 'string') {
+          try {
+            const parsed = JSON.parse(body);
+            return Object.prototype.hasOwnProperty.call(parsed, name) ? parsed[name] : fallback;
+          } catch (_e) {}
+        }
+        return fallback;
+      };
+
+      if (strUrl.indexOf('/integracoes/sendpulse/salvar') !== -1) {
+        const ativo = body && typeof body.has === 'function' ? body.has('ativo') : Boolean(readField('ativo', st.sendpulse.ativo));
+        const papel = String(readField('papel', st.sendpulse.papel || 'principal'));
+        const driver = String(readField('driver', st.sendpulse.driver || 'api'));
+        const limH = readField('limite_hora', '') !== '' && readField('limite_hora', null) !== null ? Number(readField('limite_hora')) : null;
+        const limD = readField('limite_dia', '') !== '' && readField('limite_dia', null) !== null ? Number(readField('limite_dia')) : null;
+        const reserva = readField('reserva_prioritaria', '') !== '' && readField('reserva_prioritaria', null) !== null ? Number(readField('reserva_prioritaria')) : 0;
+
+        if (limH !== null && limD !== null && limD < limH) {
+          return Promise.resolve({
+            ok: false, status: 422,
+            json: function () { return Promise.resolve({ sucesso: false, mensagem: 'O limite por dia (UTC) deve ser maior ou igual ao limite por hora.' }); }
+          });
+        }
+        const limRefH = limH !== null ? limH : st.sendpulse.limite_provedor_hora;
+        if (limRefH !== null && reserva > limRefH) {
+          return Promise.resolve({
+            ok: false, status: 422,
+            json: function () { return Promise.resolve({ sucesso: false, mensagem: 'A Reserva Prioritária não pode exceder o limite horário configurado (' + limRefH + '/h).' }); }
+          });
+        }
+
+        st.sendpulse.ativo = ativo;
+        st.sendpulse.papel = papel;
+        st.sendpulse.driver = driver;
+        st.sendpulse.client_id = String(readField('client_id', st.sendpulse.client_id) || '');
+        if (String(readField('client_secret', '') || '').trim() !== '') st.sendpulse.has_client_secret = true;
+        st.sendpulse.smtp_host = String(readField('smtp_host', st.sendpulse.smtp_host) || 'smtp-pulse.com');
+        st.sendpulse.smtp_port = Number(readField('smtp_port', st.sendpulse.smtp_port) || 587);
+        st.sendpulse.smtp_encryption = String(readField('smtp_encryption', st.sendpulse.smtp_encryption) || 'tls');
+        st.sendpulse.smtp_user = String(readField('smtp_user', st.sendpulse.smtp_user) || '');
+        if (String(readField('smtp_password', '') || '').trim() !== '') st.sendpulse.has_smtp_password = true;
+        st.sendpulse.remetente_nome_configurado = String(readField('remetente_nome', st.sendpulse.remetente_nome_configurado) || '');
+        st.sendpulse.remetente_email_configurado = String(readField('remetente_email', st.sendpulse.remetente_email_configurado) || '');
+        st.sendpulse.email_resposta_configurado = String(readField('email_resposta', st.sendpulse.email_resposta_configurado) || '');
+        st.sendpulse.remetente_nome = st.sendpulse.remetente_nome_configurado || 'Sistema de Seleção';
+        st.sendpulse.remetente_email = st.sendpulse.remetente_email_configurado || 'contato@areman.exemplo.br';
+        st.sendpulse.email_resposta = st.sendpulse.email_resposta_configurado || 'contato@areman.exemplo.br';
+        st.sendpulse.limite_hora = limH;
+        st.sendpulse.limite_dia = limD;
+        st.sendpulse.reserva_prioritaria = reserva;
+        st.sendpulse.limites_origem = 'MANUAL';
+        st.sendpulse.limites_origem_rotulo = 'Definido manualmente pela administração';
+        if (String(readField('webhook_secret', '') || '').trim() !== '') st.sendpulse.has_webhook_secret = true;
+        if (body && typeof body.has === 'function' && body.has('remover_webhook_secret')) st.sendpulse.has_webhook_secret = false;
+        if (String(readField('webhook_signing_secret', '') || '').trim() !== '') st.sendpulse.has_webhook_signing_secret = true;
+        if (body && typeof body.has === 'function' && body.has('remover_webhook_signing_secret')) {
+          st.sendpulse.has_webhook_signing_secret = false;
+          st.sendpulse.webhook_exigir_assinatura = false;
+        }
+        st.sendpulse.is_operacional = st.sendpulse.ativo;
+        if (papel === 'principal') st.smtp.papel = 'secundario';
+        else st.smtp.papel = 'principal';
+
+        return makeJsonResponse({
+          sucesso: true,
+          status: Object.assign({}, st.sendpulse),
+          smtp_status: Object.assign({}, st.smtp),
+          mensagem: 'Configurações do SendPulse salvas no ambiente demonstrativo (nenhuma credencial real foi alterada).'
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/sendpulse/sincronizar-limites') !== -1) {
+        st.sendpulse.limite_provedor_hora = 50;
+        st.sendpulse.limite_provedor_dia = 800;
+        if (!st.sendpulse.limite_hora) st.sendpulse.limite_hora = 50;
+        st.sendpulse.limites_origem = 'API';
+        st.sendpulse.limites_origem_rotulo = 'Sincronizado via API SendPulse';
+        st.sendpulse.limites_sincronizados_em_formatado = 'Agora (Demo)';
+        return makeJsonResponse({
+          sucesso: true,
+          status: Object.assign({}, st.sendpulse),
+          mensagem: 'Limites sincronizados no ambiente demonstrativo (exemplo: 50/h e 800/dia).'
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/sendpulse/testar') !== -1) {
+        st.sendpulse.status_verificacao = 'SUCESSO';
+        st.sendpulse.verificado_em = 'Agora (Demo)';
+        st.sendpulse.mensagem_verificacao = 'Conexão SendPulse validada localmente (nenhuma chamada externa executada).';
+        return makeJsonResponse({
+          sucesso: true, status: 'SUCESSO', verificado_em: 'Agora (Demo)',
+          mensagem: 'Conexão SendPulse validada no modo demonstrativo (OAuth2/SMTP sem tráfego externo).'
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/sendpulse/enviar-teste') !== -1) {
+        return makeJsonResponse({
+          sucesso: true,
+          mensagem: 'E-mail de teste simulado com sucesso via SendPulse (nenhuma mensagem real foi enviada).'
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/sendpulse/remover-credencial') !== -1) {
+        const tipo = String(readField('tipo', 'api'));
+        if (tipo === 'api' || tipo === 'tudo') st.sendpulse.has_client_secret = false;
+        if (tipo === 'smtp' || tipo === 'tudo') st.sendpulse.has_smtp_password = false;
+        st.sendpulse.status_verificacao = 'PENDENTE';
+        return makeJsonResponse({
+          sucesso: true,
+          status: Object.assign({}, st.sendpulse),
+          mensagem: 'Credencial (' + tipo.toUpperCase() + ') removida apenas na demonstração local.'
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/smtp/salvar') !== -1) {
+        const ativo = body && typeof body.has === 'function' ? body.has('ativo') : Boolean(readField('ativo', st.smtp.ativo));
+        const papel = String(readField('papel', st.smtp.papel || 'secundario'));
+        st.smtp.ativo = ativo;
+        st.smtp.papel = papel;
+        st.smtp.smtp_host = String(readField('smtp_host', st.smtp.smtp_host) || '');
+        st.smtp.smtp_port = Number(readField('smtp_port', st.smtp.smtp_port) || 465);
+        st.smtp.smtp_encryption = String(readField('smtp_encryption', st.smtp.smtp_encryption) || 'ssl');
+        st.smtp.smtp_user = String(readField('smtp_user', st.smtp.smtp_user) || '');
+        if (String(readField('smtp_password', '') || '').trim() !== '') st.smtp.has_smtp_password = true;
+        st.smtp.remetente_email = String(readField('remetente_email', st.smtp.remetente_email) || '');
+        st.smtp.remetente_nome = String(readField('remetente_nome', st.smtp.remetente_nome) || '');
+        st.smtp.email_resposta = String(readField('email_resposta', st.smtp.email_resposta) || '');
+        st.smtp.is_operacional = st.smtp.ativo;
+        if (papel === 'principal') st.sendpulse.papel = 'secundario';
+        else st.sendpulse.papel = 'principal';
+
+        return makeJsonResponse({
+          sucesso: true,
+          status: Object.assign({}, st.smtp),
+          sendpulse_status: Object.assign({}, st.sendpulse),
+          mensagem: 'Configurações do SMTP Padrão salvas no ambiente demonstrativo.'
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/smtp/testar') !== -1) {
+        st.smtp.status_verificacao = 'SUCESSO';
+        st.smtp.verificado_em = 'Agora (Demo)';
+        st.smtp.mensagem_verificacao = 'Handshake SMTP simulado com sucesso.';
+        return makeJsonResponse({
+          sucesso: true, status: 'SUCESSO', verificado_em: 'Agora (Demo)',
+          mensagem: 'Conexão SMTP Padrão validada no modo demonstrativo (sem conexão de rede).'
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/smtp/enviar-teste') !== -1) {
+        return makeJsonResponse({
+          sucesso: true,
+          mensagem: 'E-mail de teste simulado com sucesso via SMTP Padrão (nenhum envio real realizado).'
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/smtp/remover-senha') !== -1) {
+        st.smtp.has_smtp_password = false;
+        st.smtp.status_verificacao = 'PENDENTE';
+        return makeJsonResponse({
+          sucesso: true,
+          status: Object.assign({}, st.smtp),
+          mensagem: 'Senha SMTP removida apenas na demonstração local.'
+        });
+      }
+    }
+
+    // Operações locais do módulo E-mails e Campanhas
+    if (strUrl.indexOf('/emails-campanhas/') !== -1) {
+      if (strUrl.indexOf('buscar-pessoas') !== -1) {
+        return makeJsonResponse([
+          { id: 101, nome: 'Dra. Mariana Souza Oliveira', cpf_mascarado: '***.456.***-09', email: 'candidata.demo@areman.exemplo.br' },
+          { id: 102, nome: 'Dr. Lucas Henrique Almeida', cpf_mascarado: '***.000.***-00', email: 'lucas.demo@areman.exemplo.br' }
+        ]);
+      }
+      if (strUrl.indexOf('contar-audiencia') !== -1) {
+        const ehOperacional = strUrl.indexOf('OPERACIONAL') !== -1;
+        const temIndividual = strUrl.indexOf('candidato_id=10') !== -1;
+        const total = temIndividual ? 1 : (ehOperacional ? 148 : 132);
+        return makeJsonResponse({
+          total: total,
+          formatado: String(total),
+          excede_limite: false
+        });
+      }
+      if (strUrl.indexOf('teste-previa') !== -1) {
+        return makeJsonResponse({
+          sucesso: true,
+          mensagem: 'Prévia de teste simulada localmente com CPF mascarado (***.456.***-09).'
+        });
+      }
+      if (strUrl.indexOf('atualizar-eventos') !== -1) {
+        return makeJsonResponse({
+          sucesso: true,
+          atualizados: 2,
+          mensagem: 'Consulta simulada concluída: 2 eventos de entrega atualizados no histórico demonstrativo.'
+        });
+      }
+      if (strUrl.indexOf('fila/processar') !== -1) {
+        return makeJsonResponse({
+          sucesso: true,
+          processados: 2,
+          mensagem: 'Lote demonstrativo de até 15 envios processado respeitando a cota horária e a Reserva Prioritária.'
+        });
+      }
+    }
+
     const payload = {
       ok: true,
       sucesso: true,

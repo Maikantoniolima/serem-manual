@@ -2,9 +2,10 @@
 
 ### E-mails na fila ficaram com status `FALHA`, `INCERTO` ou aviso de IP não autorizado
 
-- **Status `FALHA`:** o provedor rejeitou ou não completou o envio antes do aceite. Confira o motivo resumido nos detalhes, revise os provedores em [Configurações → Integrações](../administracao/configuracoes.md) e, depois de normalizado, use **Reenviar** na aba **Falhas** de [E-mails e Campanhas](../portal-e-comunicacao/emails-e-campanhas.md).
-- **IP do servidor não autorizado no SendPulse:** inclua o IP de saída do servidor na lista de IPs confiáveis do SendPulse e valide com **Testar Conexão** em Configurações. O circuit breaker protege os demais itens da fila enquanto durar o bloqueio.
-- **Status `INCERTO`:** a conexão foi interrompida ou houve falha interna após possível transmissão antes de consolidar a confirmação do provedor. Por segurança contra envio duplicado, o sistema **nunca reenvia `INCERTO` automaticamente** — verifique com o provedor (botão **Atualizar eventos do provedor** nos detalhes) ou com o destinatário antes de qualquer ação manual.
+- **Status `FALHA`:** o provedor rejeitou ou não completou o envio antes do aceite. Confira o motivo nos detalhes, revise os provedores em [Configurações → Integrações](../administracao/configuracoes.md) e [Provedores de E-mail e Failover](../administracao/provedores-de-email.md) e, somente depois de corrigir a causa, acione **Retomar** na aba **Falhas e Incertos**.
+- **IP do servidor não autorizado no SendPulse:** bloqueio estrutural com suspensão de **300 segundos** e **bloqueio de failover automático**. Regularize o IP autorizado no painel SendPulse (*SMTP Basic* / *API Restricted access*) e valide em **Testar Conexão** antes de processar a fila.
+- **Status `INCERTO`:** timeout ou interrupção após início da transmissão. Por proteção antiduplicidade, o sistema **bloqueia reenvio automático, failover e o botão Retomar** — utilize **Atualizar eventos do provedor** e consulte o painel SendPulse antes de qualquer nova ação.
+- Confira os **30 cenários completos de diagnóstico e os 8 checklists operacionais** em [Procedimentos — Comunicação](procedimentos/comunicacao.md).
 
 ### Alerta "Processamento temporariamente indisponível" e botões desabilitados na fila
 
@@ -17,8 +18,10 @@
 
 ### Campanha bloqueada por exceder 5.000 destinatários ou erro de divergência de audiência
 
-- **Limite de 5.000:** segmente a campanha por **Edital**, **Programa** ou **Status** para que cada lote fique dentro do limite de 5.000 destinatários.
-- **Divergência (`audience_hash`):** entre a prévia e o disparo, o público ou a campanha mudou. Atualize a prévia da audiência e confirme o disparo novamente.
+- **Limite de 5.000:** segmente a campanha combinando **Processo Seletivo**, **Edital** ou **Status da Inscrição** para que cada lote fique dentro do limite de 5.000 destinatários (campanhas atuais não possuem filtro por Instituição ou Programa isolado).
+- **Divergência (`audience_hash`):** entre a prévia e o disparo, o público ou a campanha mudou. Atualize a prévia da audiência na Etapa 2 e confirme o disparo novamente.
+
+> **Cotas, Reserva Prioritária e Rastreamento:** caso ocorra acúmulo de campanhas enquanto códigos 2FA continuam saindo (ou travamento diário às 20h00 de Manaus / 00h00 UTC), consulte [Cotas e Reserva Prioritária](../administracao/cotas-e-reserva-prioritaria.md), [Webhook e Rastreamento](../administracao/webhook-e-rastreamento.md) e [Procedimentos — Comunicação](procedimentos/comunicacao.md).
 
 ### Relatório em PDF cortou ou recusou exportação / Exportação Consolidada do BI com menos abas / CPF saiu mascarado
 

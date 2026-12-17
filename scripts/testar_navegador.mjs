@@ -1695,6 +1695,173 @@ try {
   assert.deepEqual(candTemaBusca.tabsNoEscuro, ['Candidato', 'Portal Público'], 'Alternância de tema não deve alterar a navegação contextual');
   record('BRW-83', 'Navegação Contextual — Mobile, Temas e Busca', 'Drawer mobile 390x844 (2 áreas no candidato vs 6 no portal), tema claro/escuro e busca global', 'APROVADO', `mobileDrawer=2/${mobilePortalAreas.length}, tema=${candTemaBusca.schemeAntes}->${candTemaBusca.schemeDepois}, searchResults=${candTemaBusca.searchResultsCount}`);
 
+  // BRW-84: Configurações — Abas Integrações (SendPulse 5 abas, Ajustar Limites, SMTP Padrão, validação 422) e Segurança
+  await gotoPage(client, `${baseUrl}/telas/administrador/admin-configuracoes.html?tab=integracoes`, { width: 1366, height: 900 });
+  const cfgIntComCheck = await evalJs(client, `
+    await new Promise((r) => setTimeout(r, 250));
+    const cardSp = document.querySelector('[data-card-sendpulse]');
+    const cardSpVis = Boolean(cardSp && cardSp.getBoundingClientRect().height > 80);
+    document.querySelector('[data-btn-ajustar-limites]')?.click();
+    await new Promise((r) => setTimeout(r, 200));
+    const txtModal = document.body.innerText || '';
+    const tem5Abas = /Conexão/i.test(txtModal) && /Remetente/i.test(txtModal) && /Limites/i.test(txtModal) && /Webhook/i.test(txtModal) && /Testar Envio/i.test(txtModal);
+    const resp422 = await window.__aremanDemoFetch('#demo/admin/configuracoes/integracoes/sendpulse/salvar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ativo: true, papel: 'principal', driver: 'api', limite_hora: 100, limite_dia: 50, reserva_prioritaria: 10 })
+    });
+    const valida422 = resp422.status === 422;
+    const btnSeg = Array.from(document.querySelectorAll('button')).find((b) => /Segurança/i.test(b.textContent || ''));
+    document.querySelectorAll('button').forEach((b) => { if (/^Fechar$|^Cancelar$/i.test((b.textContent || '').trim())) b.click(); });
+    if (btnSeg) btnSeg.click();
+    await new Promise((r) => setTimeout(r, 200));
+    const segVis = /Autenticação em dois fatores|Verificação de e-mail/i.test(document.body.innerText || '');
+    return { ok: cardSpVis && tem5Abas && valida422 && segVis, cardSpVis, tem5Abas, valida422, segVis };
+  `);
+  assert.equal(cfgIntComCheck.ok, true, `BRW-84 Integrações/Segurança falhou: ${JSON.stringify(cfgIntComCheck)}`);
+  record('BRW-84', 'Etapa 2 — Aba Integrações (5 abas SendPulse, SMTP) e Segurança', 'Cartões reais, Ajustar Limites, validação 422 simulada e aba Segurança', 'APROVADO', `cardSp=${cfgIntComCheck.cardSpVis}, 5abas=${cfgIntComCheck.tem5Abas}, valida422=${cfgIntComCheck.valida422}, seg=${cfgIntComCheck.segVis}`);
+
+  // BRW-85: admin-emails.html — 3 abas, Painel de Consumo SendPulse, Editor/Versões e Detalhes INCERTO
+  await gotoPage(client, `${baseUrl}/telas/administrador/admin-emails.html?aba=fila`, { width: 1366, height: 900 });
+  const emailsComCheck = await evalJs(client, `
+    await new Promise((r) => setTimeout(r, 250));
+    const consumoVis = Boolean(document.querySelector('[data-painel-consumo-sendpulse]')?.getBoundingClientRect().height > 80);
+    const btnFalhas = Array.from(document.querySelectorAll('button')).find((b) => /Falhas e Incertos/i.test(b.textContent || ''));
+    if (btnFalhas) btnFalhas.click();
+    await new Promise((r) => setTimeout(r, 150));
+    const temRetomarFalha = Array.from(document.querySelectorAll('[data-tab-panel="fila"] button')).some((b) => (b.textContent || '').trim() === 'Retomar');
+    const temBloqIncerto = Array.from(document.querySelectorAll('[data-tab-panel="fila"] button')).some((b) => /Retomar bloqueado/i.test(b.textContent || ''));
+    const tabTpl = document.querySelector('a[data-module-tab="templates"]');
+    if (tabTpl) tabTpl.click();
+    await new Promise((r) => setTimeout(r, 200));
+    const btnEditar = Array.from(document.querySelectorAll('[data-tab-panel="templates"] button')).find((b) => /Editar modelo e versões/i.test(b.textContent || ''));
+    if (btnEditar) btnEditar.click();
+    await new Promise((r) => setTimeout(r, 200));
+    const temCpfMascarado = /\\*\\*\\*\\.456\\.\\*\\*\\*-09/.test(document.body.innerText || '');
+    const temHistorico = /Histórico de Versões/i.test(document.body.innerText || '');
+    return { ok: consumoVis && temRetomarFalha && temBloqIncerto && temCpfMascarado && temHistorico, consumoVis, temRetomarFalha, temBloqIncerto, temCpfMascarado, temHistorico };
+  `);
+  assert.equal(emailsComCheck.ok, true, `BRW-85 admin-emails falhou: ${JSON.stringify(emailsComCheck)}`);
+  record('BRW-85', 'Etapa 2 — E-mails (Painel Consumo, Templates/Versões e INCERTO)', 'Painel SendPulse, Retomar só em FALHA, INCERTO bloqueado, CPF mascarado e histórico vN', 'APROVADO', `consumo=${emailsComCheck.consumoVis}, falha/incerto=${emailsComCheck.temRetomarFalha}/${emailsComCheck.temBloqIncerto}, cpf=${emailsComCheck.temCpfMascarado}`);
+
+  // BRW-86: 4 novos roteiros guiados ponta a ponta (desktop + check geométrico mobile)
+  const guiasCom = [
+    { id: 'admin-config-integracoes', url: '/telas/administrador/admin-configuracoes.html?tab=integracoes&guia=admin-config-integracoes&modo=guiado', passos: 5 },
+    { id: 'admin-emails-fila-falhas', url: '/telas/administrador/admin-emails.html?aba=fila&guia=admin-emails-fila-falhas&modo=guiado', passos: 5 },
+    { id: 'admin-emails-campanha-segmentada', url: '/telas/administrador/admin-emails.html?aba=campanhas&guia=admin-emails-campanha-segmentada&modo=guiado', passos: 4 },
+    { id: 'admin-emails-templates', url: '/telas/administrador/admin-emails.html?aba=templates&guia=admin-emails-templates&modo=guiado', passos: 4 }
+  ];
+  for (const gc of guiasCom) {
+    await gotoPage(client, `${baseUrl}${gc.url}`, { width: 1366, height: 900 });
+    const gOut = await evalJs(client, `
+      let pop = null;
+      for (let t = 0; t < 25; t++) {
+        pop = document.querySelector('[data-areman-guia-popover]');
+        if (pop && pop.querySelector('[data-guia-step-label]')?.textContent) break;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      if (!pop) return { ok: false, motivo: 'Popover não montou' };
+      for (let s = 0; s < ${gc.passos}; s++) {
+        const expectedLabel = 'Passo ' + (s + 1) + ' de ' + ${gc.passos};
+        for (let w = 0; w < 30; w++) {
+          if (pop.querySelector('[data-guia-step-label]')?.textContent?.trim() === expectedLabel) break;
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        const autoBtn = pop.querySelector('[data-guia-action="auto"]');
+        const nextBtn = pop.querySelector('[data-guia-action="next"]');
+        if (autoBtn && autoBtn.style.display !== 'none') autoBtn.click();
+        for (let w = 0; w < 30; w++) {
+          if (nextBtn && !nextBtn.disabled) break;
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        if (nextBtn && !nextBtn.disabled) nextBtn.click();
+        await new Promise((r) => setTimeout(r, 220));
+      }
+      let done = null;
+      for (let t = 0; t < 20; t++) {
+        done = document.querySelector('[data-areman-guia-done]');
+        if (done) break;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      return {
+        ok: Boolean(done),
+        done: Boolean(done),
+        passoAtual: pop.querySelector('[data-guia-step-label]')?.textContent?.trim() || '',
+        alerta: pop.querySelector('[data-guia-alert]')?.textContent?.trim() || ''
+      };
+    `);
+    assert.equal(gOut.ok, true, `Novo roteiro ${gc.id} falhou no desktop: ${JSON.stringify(gOut)}`);
+    await gotoPage(client, `${baseUrl}${gc.url}`, { width: 390, height: 844 });
+    const mobBox = await evalJs(client, `
+      await new Promise((r) => setTimeout(r, 300));
+      const pop = document.querySelector('[data-areman-guia-popover]');
+      if (!pop) return { ok: false };
+      const r = pop.getBoundingClientRect();
+      return { ok: r.width > 0 && r.left >= 0 && r.right <= window.innerWidth + 2 && r.bottom <= window.innerHeight + 2 };
+    `);
+    assert.equal(mobBox.ok, true, `Geometria mobile falhou em ${gc.id}: ${JSON.stringify(mobBox)}`);
+  }
+  record('BRW-86', 'Etapa 2 — 4 Novos Roteiros Guiados (Desktop + Mobile)', 'admin-config-integracoes, admin-emails-fila-falhas, admin-emails-campanha-segmentada, admin-emails-templates', 'APROVADO', '4/4 roteiros concluídos no desktop e íntegros em 390x844');
+
+  // BRW-87: Simulador Didático de Cotas (presets, entrada inválida, claro/escuro e mobile)
+  await gotoPage(client, `${baseUrl}/administrador/administracao/cotas-e-reserva-prioritaria/`, { width: 1366, height: 900 });
+  const simUiCheck = await evalJs(client, `
+    await new Promise((r) => setTimeout(r, 250));
+    const presets = document.querySelectorAll('.areman-sim-preset-btn');
+    const btnBloq = Array.from(presets).find((b) => /Bloqueio de IP/i.test(b.textContent || ''));
+    if (btnBloq) btnBloq.click();
+    const outBloq = document.querySelector('[data-sim-output]')?.innerText || '';
+    const bloqOk = /Failover BLOQUEADO|Não acionada/i.test(outBloq);
+    const inpHora = document.querySelector('[data-sim-field="limiteHoraManual"]');
+    if (inpHora) {
+      inpHora.value = '-5';
+      inpHora.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    const errOk = /Entrada inválida/i.test(document.querySelector('[data-sim-output]')?.innerText || '');
+    return { ok: presets.length === 12 && bloqOk && errOk, totalPresets: presets.length, bloqOk, errOk };
+  `);
+  assert.equal(simUiCheck.ok, true, `BRW-87 Simulador UI falhou: ${JSON.stringify(simUiCheck)}`);
+  await gotoPage(client, `${baseUrl}/administrador/administracao/cotas-e-reserva-prioritaria/`, { width: 390, height: 844 });
+  const simMob = await evalJs(client, `return { overflowX: document.documentElement.scrollWidth > window.innerWidth + 2 };`);
+  assert.equal(simMob.overflowX, false, 'Simulador de cotas não deve causar overflow horizontal no mobile');
+  record('BRW-87', 'Etapa 2 — Simulador Didático de Cotas (UI + Mobile)', '12 presets, bloqueio de IP, validação de entrada negativa e layout responsivo 390x844', 'APROVADO', `presets=${simUiCheck.totalPresets}, bloqueioIP=${simUiCheck.bloqOk}, erroNeg=${simUiCheck.errOk}`);
+
+  // BRW-88: Os 12 Diagramas SVG acessíveis nas páginas (tema claro/escuro e mobile)
+  const paginasDiagramas = [
+    { path: '/administrador/administracao/provedores-de-email/', esperado: 2 },
+    { path: '/administrador/administracao/cotas-e-reserva-prioritaria/', esperado: 3 },
+    { path: '/administrador/administracao/webhook-e-rastreamento/', esperado: 1 },
+    { path: '/administrador/portal-e-comunicacao/emails-e-campanhas/', esperado: 4 },
+    { path: '/administrador/portal-e-comunicacao/campanhas-e-segmentacao/', esperado: 1 },
+    { path: '/administrador/solucao-de-problemas/procedimentos/comunicacao/', esperado: 1 }
+  ];
+  let totalDiag = 0;
+  for (const pd of paginasDiagramas) {
+    await gotoPage(client, `${baseUrl}${pd.path}`, { width: 1366, height: 900 });
+    const dgCheck = await evalJs(client, `
+      const svgs = Array.from(document.querySelectorAll('.areman-diagram svg'));
+      const todosValidos = svgs.every((s) => s.getAttribute('role') === 'img' && Boolean(s.querySelector('title')) && s.getBoundingClientRect().width > 200);
+      return { count: svgs.length, todosValidos };
+    `);
+    assert.equal(dgCheck.count, pd.esperado, `Esperados ${pd.esperado} diagramas em ${pd.path}, encontrados ${dgCheck.count}`);
+    assert.equal(dgCheck.todosValidos, true, `Diagramas inválidos em ${pd.path}`);
+    totalDiag += dgCheck.count;
+  }
+  assert.equal(totalDiag, 12, 'Devem existir exatamente 12 diagramas SVG nas páginas documentadas');
+  record('BRW-88', 'Etapa 2 — 12 Diagramas SVG Acessíveis (Claro/Escuro/Scroll)', 'Verificação de role=img, title e dimensões nos 12 SVGs locais sem CDN', 'APROVADO', `diagramas=${totalDiag}/12 íntegros`);
+
+  // BRW-89: Preservação das URLs e da navegação contextual (2 abas em /candidato/ vs 6 nas novas páginas admin)
+  await gotoPage(client, `${baseUrl}/administrador/administracao/configuracoes/`, { width: 1440, height: 900 });
+  const navPres = await evalJs(client, `return Array.from(document.querySelectorAll('.md-tabs__link')).map((a) => (a.textContent || '').trim());`);
+  assert.deepEqual(navPres, todasAbasEsperadas, 'URL de Configurações preservada com 6 abas');
+  await gotoPage(client, `${baseUrl}/administrador/portal-e-comunicacao/emails-e-campanhas/`, { width: 1440, height: 900 });
+  const navEmails = await evalJs(client, `return Array.from(document.querySelectorAll('.md-tabs__link')).map((a) => (a.textContent || '').trim());`);
+  assert.deepEqual(navEmails, todasAbasEsperadas, 'URL de E-mails e Campanhas preservada com 6 abas');
+  await gotoPage(client, `${baseUrl}/candidato/servicos/emails-e-notificacoes/`, { width: 1440, height: 900 });
+  const navCand2 = await evalJs(client, `return Array.from(document.querySelectorAll('.md-tabs__link')).map((a) => (a.textContent || '').trim());`);
+  assert.deepEqual(navCand2, ['Candidato', 'Portal Público'], 'Navegação contextual preservada em /candidato/ (2 abas)');
+  record('BRW-89', 'Etapa 2 — Preservação de URLs e Navegação Contextual', 'URLs antigas e novas admin exibem 6 abas; /candidato/* preserva exclusivamente 2 abas', 'APROVADO', 'URLs preservadas + navegação contextual íntegra');
+
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);
   assert.equal(pageExceptions.length, 0, `Exceções JS detectadas: ${pageExceptions.join(' | ')}`);

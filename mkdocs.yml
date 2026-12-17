@@ -65,6 +65,7 @@ extra_css:
 
 extra_javascript:
   - assets/js/tela-embed.js
+  - assets/js/simulador-cotas-comunicacao.js
 
 extra:
   generator: false
@@ -152,10 +153,15 @@ nav:
           - Gestão do Portal: administrador/portal-e-comunicacao/gestao-do-portal.md
           - Publicações Oficiais: administrador/portal-e-comunicacao/publicacoes-oficiais.md
           - E-mails e Campanhas: administrador/portal-e-comunicacao/emails-e-campanhas.md
+          - Catálogo de Eventos e Modelos: administrador/portal-e-comunicacao/catalogo-eventos-e-modelos.md
+          - Campanhas e Segmentação: administrador/portal-e-comunicacao/campanhas-e-segmentacao.md
           - Suporte (Chamados): administrador/portal-e-comunicacao/suporte-chamados.md
       - Administração:
           - Auditoria: administrador/administracao/auditoria.md
           - Configurações: administrador/administracao/configuracoes.md
+          - Provedores de E-mail e Failover: administrador/administracao/provedores-de-email.md
+          - Cotas, Janela de 60 Min e Reserva Prioritária: administrador/administracao/cotas-e-reserva-prioritaria.md
+          - Webhook e Rastreamento SendPulse: administrador/administracao/webhook-e-rastreamento.md
           - Tipos de Documentos: administrador/administracao/tipos-de-documentos.md
       - Ajuda:
           - Solução de Problemas:

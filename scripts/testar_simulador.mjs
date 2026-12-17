@@ -283,7 +283,8 @@ for (const file of htmlFiles) {
     const matches = [...html.matchAll(/<iframe[^>]+src="([^"]+)"/g)];
     for (const m of matches) {
       iframeCount++;
-      const resolved = path.resolve(path.dirname(file), m[1]);
+      const cleanSrc = m[1].split('?')[0].split('#')[0];
+      const resolved = path.resolve(path.dirname(file), cleanSrc);
       assert.ok(fs.existsSync(resolved), `Iframe quebrado em ${file}: ${m[1]} -> ${resolved}`);
     }
   }
@@ -307,9 +308,120 @@ for (const termo of [
   'motor de compensação', 'inteligência gerencial', 'central de relatórios', 'publicações oficiais', 'backup externo', 'tipos de documentos',
   'retirada segura', 'modo de assistência', 'auditoria', 'lock_version', 'bcmath', 'desatualizada',
   'procedimentos administrativos', 'atribuição administrativa de isenção', 'modelos sugeridos de resposta',
-  'faixa de avisos', 'central de ajuda', 'inscrições em breve', 'política de privacidade', 'navegação pelo celular'
+  'faixa de avisos', 'central de ajuda', 'inscrições em breve', 'política de privacidade', 'navegação pelo celular',
+  'reserva prioritária', 'circuit breaker', 'resultado incerto', 'webhook', 'simulador didático'
 ]) {
   assert.ok(allText.includes(termo), `Termo '${termo}' deve estar indexado na pesquisa`);
 }
 
-console.log(`OK — Testes concluídos: ${telasCandidatoFiles.length} telas candidato + ${telasAvaliadorFiles.length} telas avaliador + ${telasAdminFiles.length} telas administrador + ${telasPortalFiles.length} telas portal público sanitizadas, ${iframeCount} iframes resolvidos, ${searchData.docs.length} entradas no índice de busca.`);
+// 4. Testes unitários do Simulador Didático de Cotas (paridade com ProcessadorFilaEmailsService)
+const simCotasCode = fs.readFileSync(path.join(ROOT, 'docs/assets/js/simulador-cotas-comunicacao.js'), 'utf8');
+const simCtx = { console };
+simCtx.window = simCtx;
+vm.runInNewContext(simCotasCode, simCtx);
+const { simularCotasComunicacao, CENARIOS_PRONTOS } = simCtx.AremanSimuladorCotas;
+
+assert.equal(CENARIOS_PRONTOS.length, 12, 'Devem existir exatamente 12 cenários prontos no simulador');
+for (const c of CENARIOS_PRONTOS) {
+  const rc = simularCotasComunicacao(c.entrada);
+  assert.equal(rc.valido, true, `Preset '${c.id}' deve ser válido`);
+}
+
+// T1-T2: Menor limite efetivo entre manual e provedor (nos dois sentidos)
+const rMenManual = simularCotasComunicacao({ limiteHoraManual: 40, limiteHoraProvedor: 60, limiteDiaManual: 900, limiteDiaProvedor: 700, reservaPrioritaria: 10 });
+assert.equal(rMenManual.limiteHoraEfetivo, 40);
+assert.equal(rMenManual.origemLimiteHora, 'manual');
+assert.equal(rMenManual.limiteDiaEfetivo, 700);
+assert.equal(rMenManual.origemLimiteDia, 'provedor');
+
+// T3: Limites ausentes
+const rSemLimites = simularCotasComunicacao({ limiteHoraManual: null, limiteHoraProvedor: null, limiteDiaManual: null, limiteDiaProvedor: null, reservaPrioritaria: 10, consumoComum60m: 5 });
+assert.equal(rSemLimites.controleLocalAtivo, false);
+assert.equal(rSemLimites.capacidadeGeral, null);
+assert.ok(rSemLimites.avisos.some((a) => /inativo/i.test(a)));
+
+// T4: Reserva = 0
+const rResZero = simularCotasComunicacao({ limiteHoraManual: 50, limiteDiaManual: 800, reservaPrioritaria: 0, consumoComum60m: 10, consumoDiarioTotal: 10 });
+assert.equal(rResZero.capacidadeComum, 40);
+assert.equal(rResZero.capacidadeGeral, 40);
+assert.equal(rResZero.vagasReservadas, 0);
+
+// T5: Reserva > limite horário efetivo
+const rResMaior = simularCotasComunicacao({ limiteHoraManual: 20, limiteDiaManual: 100, reservaPrioritaria: 30, consumoComum60m: 0, consumoDiarioTotal: 0 });
+assert.equal(rResMaior.reservaEfetiva, 20);
+assert.equal(rResMaior.capacidadeComum, 0);
+assert.equal(rResMaior.vagasReservadas, 20);
+assert.ok(rResMaior.avisos.some((a) => /supera o limite/i.test(a)));
+
+// T6: Capacidade comum esgotada com reserva restante (sem failover para SMTP)
+const rComumZero = simularCotasComunicacao(CENARIOS_PRONTOS[1].entrada);
+assert.equal(rComumZero.capacidadeComum, 0);
+assert.equal(rComumZero.vagasReservadas, 10);
+assert.equal(rComumZero.decisaoComum.elegivel, false);
+assert.equal(rComumZero.decisaoComum.failover, false);
+assert.equal(rComumZero.decisaoEspecial.elegivel, true);
+
+// T7: Cota horária total esgotada com SMTP secundário ativo
+const rGeralZeroSmtp = simularCotasComunicacao(CENARIOS_PRONTOS[2].entrada);
+assert.equal(rGeralZeroSmtp.capacidadeGeral, 0);
+assert.equal(rGeralZeroSmtp.decisaoComum.failover, true);
+assert.equal(rGeralZeroSmtp.decisaoEspecial.failover, true);
+
+// T8: Cota horária esgotada sem SMTP secundário
+const rGeralZeroSem = simularCotasComunicacao(CENARIOS_PRONTOS[3].entrada);
+assert.equal(rGeralZeroSem.capacidadeGeral, 0);
+assert.equal(rGeralZeroSem.decisaoComum.elegivel, false);
+assert.equal(rGeralZeroSem.decisaoEspecial.elegivel, false);
+assert.equal(rGeralZeroSem.decisaoComum.failover, false);
+
+// T9: Limite diário UTC esgotado trava reserva também
+const rDiaZero = simularCotasComunicacao(CENARIOS_PRONTOS[4].entrada);
+assert.equal(rDiaZero.saldoDia, 0);
+assert.equal(rDiaZero.capacidadeGeral, 0);
+assert.equal(rDiaZero.vagasReservadas, 0);
+assert.equal(rDiaZero.decisaoEspecial.failover, true);
+
+// T10: Mensagens especiais reduzem reserva (40 + 6 de 50 => 4 vagas reservadas)
+const rResRed = simularCotasComunicacao(CENARIOS_PRONTOS[5].entrada);
+assert.equal(rResRed.capacidadeGeral, 4);
+assert.equal(rResRed.vagasReservadas, 4);
+
+// T11: ENVIANDO e INCERTO ocupam cota sem dupla contagem
+const rEnvInc = simularCotasComunicacao(CENARIOS_PRONTOS[6].entrada);
+assert.equal(rEnvInc.consumoHoraTotal, 40);
+assert.equal(rEnvInc.capacidadeComum, 0);
+assert.equal(rEnvInc.vagasReservadas, 10);
+
+// T12: Recuperação janela 11h16 corrigida (3 restantes na janela => 47 geral, 37 comuns, 10 reserva)
+const rRec1116 = simularCotasComunicacao(CENARIOS_PRONTOS[11].entrada);
+assert.equal(rRec1116.consumoHoraTotal, 3);
+assert.equal(rRec1116.capacidadeGeral, 47);
+assert.equal(rRec1116.capacidadeComum, 37);
+assert.equal(rRec1116.vagasReservadas, 10);
+
+// T13: Bloqueio de IP bloqueia failover mesmo com SMTP ativo
+const rBloqIp = simularCotasComunicacao(CENARIOS_PRONTOS[9].entrada);
+assert.equal(rBloqIp.decisaoComum.elegivel, false);
+assert.equal(rBloqIp.decisaoComum.failover, false);
+assert.equal(rBloqIp.decisaoEspecial.elegivel, false);
+assert.equal(rBloqIp.decisaoEspecial.failover, false);
+
+// T14-T15: Circuito aberto conectividade e cota externa permitem failover SMTP
+assert.equal(simularCotasComunicacao(CENARIOS_PRONTOS[8].entrada).decisaoComum.failover, true);
+assert.equal(simularCotasComunicacao(CENARIOS_PRONTOS[7].entrada).decisaoComum.failover, true);
+
+// T16: SMTP principal
+const rSmtpPrin = simularCotasComunicacao(CENARIOS_PRONTOS[10].entrada);
+assert.equal(rSmtpPrin.decisaoComum.elegivel, true);
+assert.match(rSmtpPrin.decisaoComum.provedor, /SMTP/i);
+
+// T17-T18: Entradas negativas/inválidas e consistência sem dupla contagem após 20h00 UTC
+const rInvalido = simularCotasComunicacao({ limiteHoraManual: -5, reservaPrioritaria: -1 });
+assert.equal(rInvalido.valido, false);
+assert.ok(rInvalido.erros.length >= 2);
+const rPos20h = simularCotasComunicacao({ limiteHoraManual: 50, limiteDiaManual: 800, reservaPrioritaria: 10, consumoComum60m: 15, consumoEspecial60m: 0, consumoDiarioTotal: 0 });
+assert.equal(rPos20h.valido, true);
+assert.equal(rPos20h.capacidadeGeral, 35);
+assert.equal(rPos20h.capacidadeComum, 25);
+
+console.log(`OK — Testes concluídos: ${telasCandidatoFiles.length} telas candidato + ${telasAvaliadorFiles.length} telas avaliador + ${telasAdminFiles.length} telas administrador + ${telasPortalFiles.length} telas portal público sanitizadas, ${iframeCount} iframes resolvidos, ${searchData.docs.length} entradas no índice de busca + 18 asserções do Simulador de Cotas.`);

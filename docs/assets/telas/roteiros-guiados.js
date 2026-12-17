@@ -1191,6 +1191,286 @@
         'Você explorou a Central de E-mails e Notificações (9 categorias, filtros de Segurança e busca).',
         'Confirmou a independência entre REENVIO_SOLICITADO e recusa definitiva e inspecionou a prévia institucional com CPF mascarado.'
       ]
+    },
+
+    'admin-config-integracoes': {
+      area: 'administrador',
+      titulo: 'Provedores de E-mail, Limites, Reserva e Webhook (Integrações)',
+      passos: [
+        {
+          id: 'cfg-int-abrir-aba',
+          titulo: 'Acesse a aba Integrações',
+          instrucao: 'Clique na aba "Integrações" no topo das Configurações do Sistema.',
+          porque: 'É nesta aba que você gerencia SendPulse (API REST / SMTP Relay), SMTP Padrão institucional, papéis principal/secundário, cotas e webhook.',
+          resolver: function (doc) {
+            return doc.querySelector('button[\\@click*="integracoes"]') || findButtonByText(doc, /Integrações/i, doc.querySelector('main'));
+          },
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return isVisible(doc.querySelector('#tab-container-integracoes [data-card-sendpulse]'));
+          }
+        },
+        {
+          id: 'cfg-int-testar-sp',
+          titulo: 'Execute Testar Conexão no SendPulse',
+          instrucao: 'No cartão do SendPulse, clique em "Testar Conexão" para verificar credenciais sem enviar e-mail real.',
+          porque: 'O teste valida credenciais e conectividade (ou libera a verificação após bloqueio de IP) sem gerar mensagens para candidatos.',
+          selector: '[data-btn-testar-sendpulse]',
+          tipo: 'click'
+        },
+        {
+          id: 'cfg-int-ajustar-limites',
+          titulo: 'Abra a aba Limites e Reserva Prioritária',
+          instrucao: 'Clique em "Ajustar Limites" no cartão SendPulse para abrir diretamente a aba de cotas e reserva.',
+          porque: 'Definir limites manuais menores ou iguais aos do plano e proteger vagas na Reserva Prioritária evita que campanhas bloqueiem códigos de acesso.',
+          selector: '[data-btn-ajustar-limites]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return /Reserva Prioritária/i.test(doc.body.innerText || '');
+          }
+        },
+        {
+          id: 'cfg-int-aba-webhook',
+          titulo: 'Confira a aba Webhook no modal do SendPulse',
+          instrucao: 'Clique na aba "Webhook" do modal do SendPulse para inspecionar a URL canônica e as credenciais de assinatura.',
+          porque: 'O webhook atualiza automaticamente eventos posteriores ao aceite (delivered, open, click, bounce e spam) com validação de segredo.',
+          resolver: function (doc) {
+            return doc.querySelector('[data-modal-sendpulse] [data-sendpulse-tab="webhook"]') || findButtonByText(doc, /Webhook/i, doc.querySelector('[data-modal-sendpulse]') || doc.body);
+          },
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return /Secret Key do Webhook|Token de Autenticação/i.test(doc.body.innerText || '');
+          }
+        },
+        {
+          id: 'cfg-int-abrir-smtp',
+          titulo: 'Confira o provedor SMTP Padrão e seu papel',
+          instrucao: 'Clique em "Configurar" no cartão SMTP Padrão (ou use "Mostrar para mim") para verificar a contingência secundária.',
+          porque: 'Quando ativo como Secundário, o SMTP Padrão possui sua própria identidade de remetente e assume apenas falhas elegíveis ou cota geral esgotada.',
+          selector: '[data-btn-configurar-smtp]',
+          tipo: 'click',
+          antesDeExibir: function (doc) {
+            const fecharModalSp = doc.querySelector('[data-modal-sendpulse] button[aria-label="Fechar"]');
+            if (fecharModalSp && isVisible(fecharModalSp)) fecharModalSp.click();
+          },
+          verificarAvanco: function (_el, doc) {
+            return isVisible(doc.querySelector('#smtp_padrao_host'));
+          }
+        }
+      ],
+      resumoConclusao: [
+        'Você acessou a aba Integrações e validou a conexão do SendPulse sem disparar envios reais.',
+        'Explorou as abas Limites (com Reserva Prioritária) e Webhook no modal do SendPulse, além da configuração independente do SMTP Padrão.'
+      ]
+    },
+
+    'admin-emails-fila-falhas': {
+      area: 'administrador',
+      titulo: 'Monitoramento da Fila, Painel de Consumo e Resultado Incerto',
+      passos: [
+        {
+          id: 'fila-abrir-aba',
+          titulo: 'Abra a aba Fila, histórico e falhas',
+          instrucao: 'Clique na aba "Fila, histórico e falhas" no topo de E-mails e Campanhas.',
+          porque: 'Esta área concentra o Painel de Consumo SendPulse em tempo real, os envios aguardando processamento, o histórico aceito e as falhas.',
+          selector: 'a[data-module-tab="fila"]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return isVisible(doc.querySelector('[data-painel-consumo-sendpulse]'));
+          }
+        },
+        {
+          id: 'fila-subaba-falhas',
+          titulo: 'Acesse a sub-aba Falhas e Incertos',
+          instrucao: 'Clique no botão "Falhas e Incertos" para isolar mensagens que exigem atenção operacional.',
+          porque: 'É fundamental distinguir FALHA (que permite usar Retomar após corrigir a causa) de INCERTO (bloqueado por risco de duplicidade).',
+          resolver: function (doc) {
+            return findButtonByText(doc, /Falhas e Incertos/i, doc.querySelector('[data-tab-panel="fila"]'));
+          },
+          tipo: 'click'
+        },
+        {
+          id: 'fila-detalhes-incerto',
+          titulo: 'Inspecione um envio com status INCERTO',
+          instrucao: 'Clique em "Detalhes" no registro com status INCERTO para analisar a linha do tempo e o bloqueio de reenvio.',
+          porque: 'Em timeout após início da transmissão, o provedor pode já ter aceitado a mensagem; reenviar automaticamente causaria duplicidade.',
+          resolver: function (doc) {
+            const linhas = Array.from(doc.querySelectorAll('[data-tab-panel="fila"] tbody tr'));
+            const linhaIncerto = linhas.find(tr => /INCERTO/i.test(tr.textContent || ''));
+            return linhaIncerto ? findButtonByText(doc, /Detalhes/i, linhaIncerto) : findButtonByText(doc, /Detalhes/i, doc.querySelector('[data-tab-panel="fila"]'));
+          },
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return /Atenção — Resultado Incerto/i.test(doc.body.innerText || '');
+          }
+        },
+        {
+          id: 'fila-atualizar-eventos',
+          titulo: 'Consulte Atualizar eventos do provedor',
+          instrucao: 'Feche os detalhes ou clique diretamente em "Atualizar eventos do provedor" na barra superior da tabela (ou use "Mostrar para mim").',
+          porque: 'Quando o webhook ainda não recebeu um retorno, a consulta sob demanda busca o status mais recente na API do provedor.',
+          resolver: function (doc) {
+            return findButtonByText(doc, /Atualizar eventos do provedor/i, doc.querySelector('[data-tab-panel="fila"]'));
+          },
+          tipo: 'click',
+          antesDeExibir: function (doc) {
+            const fecharBtn = findButtonByText(doc, /^Fechar$/i, doc.body);
+            if (fecharBtn && isVisible(fecharBtn)) fecharBtn.click();
+          }
+        },
+        {
+          id: 'fila-processar-simulado',
+          titulo: 'Execute Processar Fila manualmente (até 15)',
+          instrucao: 'Volte para a sub-aba "Fila" e clique em "Processar Fila (até 15)" para simular o escoamento respeitando prioridade e cota.',
+          porque: 'O processamento manual atende até 15 registros elegíveis por lote, priorizando mensagens CRITICA e ALTA antes de campanhas.',
+          resolver: function (doc) {
+            return findButtonByText(doc, /Processar Fila/i, doc.querySelector('[data-tab-panel="fila"]'));
+          },
+          tipo: 'click',
+          antesDeExibir: function (doc) {
+            const subFila = findButtonByText(doc, /^Fila\s*\(/i, doc.querySelector('[data-tab-panel="fila"]'));
+            if (subFila) subFila.click();
+          }
+        }
+      ],
+      resumoConclusao: [
+        'Você consultou o Painel de Consumo SendPulse (janela móvel de 60 min, dia UTC e Reserva Prioritária).',
+        'Aprendeu a diferenciar FALHA de INCERTO, consultar a linha do tempo de logs_email e processar um lote manual simulado com segurança.'
+      ]
+    },
+
+    'admin-emails-campanha-segmentada': {
+      area: 'administrador',
+      titulo: 'Criação de Campanha Segmentada e Revisão Obrigatória',
+      passos: [
+        {
+          id: 'camp-abrir-modal',
+          titulo: 'Inicie uma Nova campanha',
+          instrucao: 'Certifique-se de estar na aba "Campanhas" e clique no botão "Nova campanha" no topo.',
+          porque: 'O assistente em 3 etapas separa redação do conteúdo, cálculo de audiência elegível e confirmação consciente antes de enfileirar.',
+          resolver: function (doc) {
+            return findButtonByText(doc, /Nova campanha/i, doc.querySelector('main'));
+          },
+          tipo: 'click',
+          antesDeExibir: function (doc) {
+            const abaCamp = doc.querySelector('a[data-module-tab="campanhas"]');
+            if (abaCamp) abaCamp.click();
+          },
+          verificarAvanco: function (_el, doc) {
+            return isVisible(doc.querySelector('#formNovaCampanha input[name="nome"]'));
+          }
+        },
+        {
+          id: 'camp-preencher-nome',
+          titulo: 'Informe o nome e o conteúdo da campanha',
+          instrucao: 'Preencha o nome da campanha (ex.: "Aviso Simulado — Documentação") e confirme assunto e mensagem (ou use "Mostrar para mim").',
+          porque: 'Definir corretamente a finalidade (INFORMATIVA respeita opt-out; OPERACIONAL aplica-se a comunicações necessárias) orienta a elegibilidade.',
+          resolver: function (doc) {
+            return doc.querySelector('#formNovaCampanha input[name="nome"], #formNovaCampanha input[x-model="form.nome"]');
+          },
+          tipo: 'input',
+          valorDemo: 'Aviso Simulado — Cronograma',
+          antesDeExibir: function (doc) {
+            const assunto = doc.querySelector('#formNovaCampanha input[x-model="form.assunto"]');
+            const corpo = doc.querySelector('#formNovaCampanha textarea[x-model="form.corpo"]');
+            if (assunto && !assunto.value) {
+              assunto.value = '[AREMAM] Atualização de cronograma';
+              assunto.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            if (corpo && !corpo.value) {
+              corpo.value = 'Prezado(a) {{nome}}, confira os novos horários no portal ({{url}}).';
+              corpo.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+          },
+          validar: function (el) {
+            if (!String(el.value || '').trim()) {
+              return { ok: false, mensagem: 'Informe um nome para identificar a campanha.' };
+            }
+            return { ok: true };
+          }
+        },
+        {
+          id: 'camp-ir-etapa2',
+          titulo: 'Avance para Segmentação e Audiência (Etapa 2)',
+          instrucao: 'Clique em "Continuar" para passar aos filtros de público e cálculo em tempo real.',
+          porque: 'Os filtros combinam Processo, Edital, Status da Inscrição ou destinatário individual por interseção, com teto de 5.000 destinatários.',
+          selector: '[data-btn-campanha-etapa1]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return isVisible(doc.querySelector('#formNovaCampanha select[name="processo_id"]'));
+          }
+        },
+        {
+          id: 'camp-ir-etapa3',
+          titulo: 'Avance para Revisão, Agendamento e Confirmação',
+          instrucao: 'Clique em "Continuar para Revisão" após conferir a estimativa de audiência.',
+          porque: 'Na Etapa 3 você pode enviar um e-mail de teste, agendar data/hora UTC ou salvar rascunho antes de autorizar a criação da fila.',
+          selector: '[data-btn-campanha-etapa2]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return isVisible(doc.querySelector('#formNovaCampanha input[x-model="confirmarRevisao"]')) || /Confirmo que revisei/i.test(doc.body.innerText || '');
+          }
+        }
+      ],
+      resumoConclusao: [
+        'Você percorreu o fluxo seguro de criação de campanha: Conteúdo -> Segmentação com teto de 5.000 -> Revisão explícita.',
+        'Campanhas confirmadas são enfileiradas para processamento assíncrono em prioridade BAIXA e nunca consomem a Reserva Prioritária.'
+      ]
+    },
+
+    'admin-emails-templates': {
+      area: 'administrador',
+      titulo: 'Edição de Templates, Variáveis Canônicas e Histórico de Versões',
+      passos: [
+        {
+          id: 'tpl-abrir-aba',
+          titulo: 'Acesse a aba Templates',
+          instrucao: 'Clique na aba "Templates" em E-mails e Campanhas.',
+          porque: 'Aqui ficam os 40 templates centrais de eventos e modelos de campanha, com editor visual, prévia LGPD e versionamento.',
+          selector: 'a[data-module-tab="templates"]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return isVisible(doc.querySelector('[data-tab-panel="templates"]'));
+          }
+        },
+        {
+          id: 'tpl-abrir-editor',
+          titulo: 'Abra o editor de um modelo',
+          instrucao: 'Clique em "Editar modelo e versões" no primeiro cartão exibido.',
+          porque: 'O editor permite ajustar assunto e conteúdo com inserção segura apenas das 31 variáveis canônicas suportadas.',
+          resolver: function (doc) {
+            return findButtonByText(doc, /Editar modelo e versões/i, doc.querySelector('[data-tab-panel="templates"]'));
+          },
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return /Histórico de Versões/i.test(doc.body.innerText || '');
+          }
+        },
+        {
+          id: 'tpl-inserir-variavel',
+          titulo: 'Insira uma variável canônica e confira a prévia',
+          instrucao: 'Clique em um botão de variável (ex.: {{protocolo}}) para inseri-la no corpo e observar a prévia com CPF mascarado logo abaixo.',
+          porque: 'Variáveis desconhecidas bloqueiam o salvamento; variáveis reconhecidas sem valor no contexto ficam vazias e o CPF é automaticamente mascarado.',
+          resolver: function (doc) {
+            return findButtonByText(doc, /\{\{protocolo\}\}/i, doc.body);
+          },
+          tipo: 'click'
+        },
+        {
+          id: 'tpl-salvar-versao',
+          titulo: 'Salve para registrar uma nova versão no histórico',
+          instrucao: 'Clique em "Salvar nova versão" para gravar a edição e incrementar o histórico de versões.',
+          porque: 'O histórico guarda o snapshot anterior para consulta e cópia manual; registros já enfileirados antes da edição mantêm o texto congelado.',
+          resolver: function (doc) {
+            return findButtonByText(doc, /Salvar nova versão/i, doc.body);
+          },
+          tipo: 'click'
+        }
+      ],
+      resumoConclusao: [
+        'Você abriu um modelo central, inseriu variável canônica e verificou a prévia automática com proteção LGPD de CPF.',
+        'Também confirmou como o salvamento gera nova versão histórica preservando versões anteriores para cópia no editor.'
+      ]
     }
   };
 })();

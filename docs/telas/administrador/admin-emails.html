@@ -1621,6 +1621,7 @@
                         <div 
     class="flex flex-col w-full"
     x-data="emailsCampanhasIndexState()"
+    x-init="initModulo()"
 >
     
     <div class="relative flex flex-col gap-4 sm:gap-5 mb-6">
@@ -1676,9 +1677,13 @@
 >
     <a 
         href="#demo/admin/emails-campanhas" 
+        data-no-shell-nav
         data-module-tab="campanhas"
         data-module-skeleton-key="campanhas"
-         aria-current="page"         class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-md text-xs font-bold transition-all shrink-0 bg-institutional-dark text-white shadow-xs"
+        @click.prevent="trocarAbaModulo('campanhas')"
+        :aria-current="abaAtiva === 'campanhas' ? 'page' : 'false'"
+        :class="abaAtiva === 'campanhas' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'"
+        class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-md text-xs font-bold transition-all shrink-0 cursor-pointer"
     >
         <span class="material-symbols-outlined text-[18px]">campaign</span>
         <span>Campanhas</span>
@@ -1686,9 +1691,13 @@
 
     <a 
         href="#demo/admin/emails-campanhas/templates" 
+        data-no-shell-nav
         data-module-tab="templates"
         data-module-skeleton-key="templates"
-                class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-md text-xs font-bold transition-all shrink-0 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low"
+        @click.prevent="trocarAbaModulo('templates')"
+        :aria-current="abaAtiva === 'templates' ? 'page' : 'false'"
+        :class="abaAtiva === 'templates' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'"
+        class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-md text-xs font-bold transition-all shrink-0 cursor-pointer"
     >
         <span class="material-symbols-outlined text-[18px]">drafts</span>
         <span>Templates</span>
@@ -1696,9 +1705,13 @@
 
     <a 
         href="#demo/admin/emails-campanhas/fila" 
+        data-no-shell-nav
         data-module-tab="fila"
         data-module-skeleton-key="fila"
-                class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-md text-xs font-bold transition-all shrink-0 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low"
+        @click.prevent="trocarAbaModulo('fila')"
+        :aria-current="abaAtiva === 'fila' ? 'page' : 'false'"
+        :class="abaAtiva === 'fila' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'"
+        class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-label-md text-xs font-bold transition-all shrink-0 cursor-pointer"
     >
         <span class="material-symbols-outlined text-[18px]">mark_email_unread</span>
         <span>Fila, histórico e falhas</span>
@@ -2452,7 +2465,15 @@
     </div>
 
     <div data-module-body>
-    
+    <div x-show="avisoModulo" x-cloak class="mb-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center justify-between gap-3 text-xs shadow-xs">
+        <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-emerald-700 text-[18px]">check_circle</span>
+            <span class="font-medium" x-text="avisoModulo"></span>
+        </div>
+        <button type="button" @click="avisoModulo = ''" class="text-emerald-800 hover:underline font-bold cursor-pointer">Fechar</button>
+    </div>
+
+    <div x-show="abaAtiva === 'campanhas'" data-tab-panel="campanhas">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <div class="bg-surface-container-lowest rounded-xl p-3.5 border shadow-xs flex flex-col justify-between border-surface-container-high">
         <div class="flex items-center justify-between gap-2">
@@ -2466,7 +2487,8 @@
         <div class="mt-2">
             <span
                 class="text-xl font-bold font-headline-md tracking-tight block leading-none text-institutional-dark"
-                            >0</span>
+                x-text="campanhas.length"
+            >3</span>
                             <span
                     class="text-[10px] text-gray-500 block mt-1 truncate"
                                          title="Campanhas registradas no painel"                 >Campanhas registradas no painel</span>
@@ -2486,7 +2508,8 @@
         <div class="mt-2">
             <span
                 class="text-xl font-bold font-headline-md tracking-tight block leading-none text-amber-700"
-                            >0</span>
+                x-text="campanhas.filter(c => c.status === 'AGENDADA' || c.status === 'PROCESSANDO').length"
+            >1</span>
                             <span
                     class="text-[10px] text-gray-500 block mt-1 truncate"
                                          title="Agendadas ou em disparo"                 >Agendadas ou em disparo</span>
@@ -2506,7 +2529,8 @@
         <div class="mt-2">
             <span
                 class="text-xl font-bold font-headline-md tracking-tight block leading-none text-emerald-700"
-                            >0</span>
+                x-text="campanhas.filter(c => c.status === 'CONCLUIDA').length"
+            >1</span>
                             <span
                     class="text-[10px] text-gray-500 block mt-1 truncate"
                                          title="Disparos finalizados"                 >Disparos finalizados</span>
@@ -2526,7 +2550,8 @@
         <div class="mt-2">
             <span
                 class="text-xl font-bold font-headline-md tracking-tight block leading-none text-sky-700"
-                            >0</span>
+                x-text="campanhas.filter(c => c.status === 'RASCUNHO').length"
+            >0</span>
                             <span
                     class="text-[10px] text-gray-500 block mt-1 truncate"
                                          title="Aguardando confirmação de envio"                 >Aguardando confirmação de envio</span>
@@ -2540,7 +2565,8 @@
     <form
         method="GET"
         action="#demo/admin/emails-campanhas"
-                                 data-partial-form          data-partial-target="[data-partial-container=&quot;campanhas-table&quot;]"                         class="space-y-4"
+        @submit.prevent=""
+        class="space-y-4"
     >
         
         
@@ -2553,7 +2579,7 @@
                     id="camp-busca"
                     type="text"
                     name="busca"
-                    value=""
+                    x-model="filtroCampanhaTexto"
                     placeholder="Buscar pelo nome da campanha ou identificador..."
                     class="w-full px-3 py-2 text-xs rounded-xl border border-surface-container-high bg-surface-container-lowest focus:border-institutional-dark focus:ring-1 focus:ring-institutional-dark text-on-surface pl-9"
                 >
@@ -2840,7 +2866,7 @@
     
     <div class="flex items-center gap-3 flex-wrap justify-between sm:justify-end">
         <span class="text-xs text-on-surface-variant font-medium">
-                            Exibindo <strong class="text-on-surface">0</strong> de <strong class="text-on-surface">0</strong> campanhas
+                            Exibindo <strong class="text-on-surface" x-text="campanhasFiltradas().length">3</strong> de <strong class="text-on-surface" x-text="campanhas.length">3</strong> campanhas
                     </span>
 
                     <div class="flex items-center gap-2">
@@ -2890,35 +2916,539 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-surface-container-high/60 font-medium">
-                                            <tr>
-                            <td colspan="6" class="p-12 text-center">
-                                <div class="max-w-md mx-auto space-y-3">
-                                    <div class="w-14 h-14 rounded-2xl bg-surface-container-low flex items-center justify-center text-on-surface-variant mx-auto">
-                                        <span class="material-symbols-outlined text-[32px]">campaign</span>
-                                    </div>
+                    <template x-if="campanhasFiltradas().length === 0">
+                        <tr>
+                            <td colspan="6" class="p-10 text-center">
+                                <div class="max-w-md mx-auto space-y-2">
                                     <h3 class="text-sm font-bold text-on-surface">Nenhuma campanha encontrada</h3>
-                                    <p class="text-xs text-on-surface-variant leading-relaxed">
-                                        Não foram localizadas campanhas correspondentes aos filtros selecionados ou ainda não há envios programados.
-                                    </p>
-                                    <div class="pt-2 flex items-center justify-center gap-2">
-                                                                                <button 
-                                            type="button" 
-                                            @click="abrirModalNovaCampanha()"
-                                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-institutional-dark hover:bg-primary text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
-                                        >
-                                            <span class="material-symbols-outlined text-[16px]">add</span>
-                                            <span>Criar Primeira Campanha</span>
-                                        </button>
-                                    </div>
+                                    <p class="text-xs text-on-surface-variant">Ajuste a busca ou crie uma nova campanha demonstrativa.</p>
                                 </div>
                             </td>
                         </tr>
-                                    </tbody>
+                    </template>
+                    <template x-for="camp in campanhasFiltradas()" :key="camp.id">
+                        <tr class="hover:bg-surface-container-low/40 transition-colors">
+                            <td class="p-4">
+                                <div class="font-bold text-on-surface" x-text="camp.nome"></div>
+                                <div class="text-[11px] text-on-surface-variant mt-0.5 flex items-center gap-2 flex-wrap">
+                                    <span class="font-mono font-semibold" x-text="'#' + camp.id"></span>
+                                    <span class="px-1.5 py-0.5 rounded bg-surface-container-low border border-surface-container-high text-[10px] font-bold" x-text="camp.finalidade"></span>
+                                    <span x-text="camp.filtroResumo"></span>
+                                </div>
+                            </td>
+                            <td class="p-4">
+                                <span
+                                    class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold"
+                                    :class="{
+                                        'bg-emerald-50 text-emerald-800 border border-emerald-200': camp.status === 'CONCLUIDA',
+                                        'bg-amber-50 text-amber-800 border border-amber-200': camp.status === 'AGENDADA' || camp.status === 'PROCESSANDO',
+                                        'bg-sky-50 text-sky-800 border border-sky-200': camp.status === 'RASCUNHO',
+                                        'bg-rose-50 text-rose-800 border border-rose-200': camp.status === 'CANCELADA'
+                                    }"
+                                    x-text="camp.status"
+                                ></span>
+                            </td>
+                            <td class="p-4">
+                                <div class="font-bold text-on-surface" x-text="camp.enviadas + ' / ' + camp.total + ' enviadas'"></div>
+                                <div class="text-[10px] text-on-surface-variant" x-text="camp.falhas > 0 ? (camp.falhas + ' com falha') : 'Sem falhas registradas'"></div>
+                            </td>
+                            <td class="p-4 text-on-surface-variant" x-text="camp.criadaEm"></td>
+                            <td class="p-4 text-on-surface-variant" x-text="camp.agendadaEm || 'Imediato'"></td>
+                            <td class="p-4 text-right">
+                                <div class="inline-flex items-center gap-1.5">
+                                    <button
+                                        type="button"
+                                        x-show="camp.status === 'AGENDADA' || camp.status === 'PROCESSANDO' || camp.status === 'RASCUNHO'"
+                                        @click="cancelarCampanhaDemo(camp)"
+                                        class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 text-[11px] font-bold cursor-pointer"
+                                    >Cancelar</button>
+                                    <button
+                                        type="button"
+                                        @click="trocarAbaModulo('fila')"
+                                        class="px-2.5 py-1.5 rounded-lg border border-surface-container-high bg-surface-container-lowest hover:bg-surface-container-low text-[11px] font-bold text-institutional-dark cursor-pointer"
+                                    >Ver fila</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
             </table>
         </div>
 
             </div>
     </div>
+    </div><!-- fim tab campanhas -->
+
+    <!-- ABA TEMPLATES -->
+    <div x-show="abaAtiva === 'templates'" x-cloak data-tab-panel="templates" class="space-y-6">
+        <div class="bg-white rounded-2xl p-5 border border-surface-container-high/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h2 class="text-base font-bold text-on-surface">Catálogo de Templates de E-mail</h2>
+                <p class="text-xs text-on-surface-variant mt-0.5">40 modelos centrais vinculados a eventos (além de 2 fluxos dedicados fora do catálogo de templates). Selecione um modelo para personalizar assunto, corpo, variáveis e consultar o histórico de versões.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <input
+                    type="text"
+                    x-model="filtroTemplateTexto"
+                    placeholder="Buscar por nome, evento ou categoria..."
+                    class="px-3 py-2 text-xs rounded-xl border border-surface-container-high bg-surface-container-lowest text-on-surface w-64"
+                >
+            <select
+                x-model="filtroTemplateCategoria"
+                class="px-3 py-2 text-xs rounded-xl border border-surface-container-high bg-surface-container-lowest text-on-surface font-semibold"
+            >
+                <option value="">Todas as categorias (9)</option>
+                <option value="Cadastro e Segurança">Cadastro e Segurança (10)</option>
+                <option value="Inscrições e Homologação">Inscrições e Homologação (6)</option>
+                <option value="Documentos">Documentos (3)</option>
+                <option value="Pagamentos e Isenções">Pagamentos e Isenções (1)</option>
+                <option value="Bonificações">Bonificações (4)</option>
+                <option value="Prova Teórica e Resultados">Prova Teórica e Resultados (2)</option>
+                <option value="Avaliação Curricular">Avaliação Curricular (3)</option>
+                <option value="Recursos">Recursos (8)</option>
+                <option value="Suporte e Administração">Suporte e Administração (5)</option>
+            </select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <template x-for="tpl in templatesFiltrados()" :key="tpl.id">
+                <div class="bg-white rounded-2xl p-5 border border-surface-container-high/80 shadow-xs flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-institutional-dark bg-surface-container-low px-2 py-0.5 rounded" x-text="tpl.categoria"></span>
+                                <h3 class="text-sm font-bold text-on-surface mt-1.5" x-text="tpl.nome"></h3>
+                                <p class="text-[11px] font-mono text-on-surface-variant mt-0.5" x-text="tpl.codigo"></p>
+                            </div>
+                            <span
+                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0"
+                                :class="tpl.ativo ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-100 text-slate-700 border border-slate-200'"
+                                x-text="tpl.ativo ? 'Ativo' : 'Inativo'"
+                            ></span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant"><strong>Assunto:</strong> <span x-text="tpl.assunto"></span></p>
+                        <div class="flex items-center gap-3 text-[11px] text-on-surface-variant pt-1">
+                            <span class="font-semibold" x-text="'Versão v' + tpl.versao"></span>
+                            <span>•</span>
+                            <span x-text="tpl.versoesHistorico.length + ' versões anteriores'"></span>
+                            <span>•</span>
+                            <span x-text="'Atualizado em ' + tpl.atualizadoEm"></span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-3 border-t border-surface-container-high/60">
+                        <button
+                            type="button"
+                            @click="abrirEditorTemplate(tpl)"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-institutional-dark hover:bg-primary text-white text-xs font-bold cursor-pointer"
+                        >
+                            <span class="material-symbols-outlined text-[16px]">edit_note</span>
+                            <span>Editar modelo e versões</span>
+                        </button>
+                        <button
+                            type="button"
+                            @click="tpl.ativo = !tpl.ativo; avisoModulo = 'Modelo ' + tpl.nome + (tpl.ativo ? ' ativado' : ' desativado') + ' nesta simulação (envios já na fila não são alterados retroativamente).'"
+                            class="px-3 py-2 rounded-xl border border-surface-container-high text-xs font-semibold text-on-surface hover:bg-surface-container-low cursor-pointer"
+                            x-text="tpl.ativo ? 'Desativar modelo' : 'Ativar modelo'"
+                        ></button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <!-- ABA FILA, HISTÓRICO E FALHAS -->
+    <div x-show="abaAtiva === 'fila'" x-cloak data-tab-panel="fila" class="space-y-6">
+        <!-- Painel de Consumo SendPulse (fiel à queue.blade.php) -->
+        <section class="bg-white rounded-2xl border border-surface-container-high/80 shadow-xs overflow-hidden" data-painel-consumo-sendpulse>
+            <div class="px-5 py-4 border-b border-surface-container-high/80 bg-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <span class="material-symbols-outlined text-[20px] text-institutional-dark">monitoring</span>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold text-on-surface leading-tight">Painel de Consumo SendPulse</h2>
+                        <p class="text-[11px] text-on-surface-variant">Janela móvel de 60 minutos, cota diária em UTC (zera às 20h00 em Manaus) e Reserva Prioritária.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                        Controle Operacional Ativo
+                    </span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a
+                        href="admin-configuracoes.html?tab=integracoes"
+                        data-no-shell-nav
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-institutional-dark/30 bg-white hover:bg-surface-container-low text-xs font-bold text-institutional-dark transition-colors"
+                    >
+                        <span class="material-symbols-outlined text-[16px]">tune</span>
+                        <span>Ajustar Limites</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-4 rounded-xl bg-surface-container-low/70 border border-surface-container-high space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Últimos 60 minutos</span>
+                        <span class="text-[11px] font-bold text-institutional-dark" x-text="Math.round((consumoPainel.consumoHora / consumoPainel.limiteHora) * 100) + '% utilizado'">76% utilizado</span>
+                    </div>
+                    <div class="text-xl font-bold text-on-surface" x-text="consumoPainel.consumoHora + ' / ' + consumoPainel.limiteHora">38 / 50</div>
+                    <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                        <div class="h-full bg-institutional-dark rounded-full" :style="'width: ' + Math.min(100, Math.round((consumoPainel.consumoHora / consumoPainel.limiteHora) * 100)) + '%'"></div>
+                    </div>
+                    <div class="text-[11px] text-on-surface-variant flex flex-wrap gap-x-3 gap-y-1">
+                        <span><strong x-text="consumoPainel.aceitosHora">35</strong> aceitos</span>
+                        <span>•</span>
+                        <span><strong x-text="consumoPainel.tentativasHora">41</strong> tentativas</span>
+                    </div>
+                    <div class="text-[11px] text-amber-800 font-semibold" x-text="'próx. vaga às ' + consumoPainel.proximaVagaEm">próx. vaga às 14:32 (Manaus)</div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-surface-container-low/70 border border-surface-container-high space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Consumo diário (dia UTC)</span>
+                        <span class="text-[11px] font-bold text-emerald-700" x-text="Math.round((consumoPainel.consumoDia / consumoPainel.limiteDia) * 100) + '% utilizado'">27% utilizado</span>
+                    </div>
+                    <div class="text-xl font-bold text-on-surface" x-text="consumoPainel.consumoDia + ' / ' + consumoPainel.limiteDia">214 / 800</div>
+                    <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                        <div class="h-full bg-emerald-600 rounded-full" :style="'width: ' + Math.min(100, Math.round((consumoPainel.consumoDia / consumoPainel.limiteDia) * 100)) + '%'"></div>
+                    </div>
+                    <div class="text-[11px] text-on-surface-variant flex flex-wrap gap-x-3 gap-y-1">
+                        <span><strong x-text="consumoPainel.aceitosDia">209</strong> aceitos</span>
+                        <span>•</span>
+                        <span><strong x-text="consumoPainel.tentativasDia">226</strong> tentativas</span>
+                    </div>
+                    <div class="text-[11px] text-on-surface-variant font-semibold" x-text="'zera às ' + consumoPainel.zeraAs">zera às 20:00 (00:00 UTC)</div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-surface-container-low/70 border border-surface-container-high space-y-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant block">Capacidade horária estimada</span>
+                    <div class="flex items-baseline justify-between">
+                        <span class="text-xs text-on-surface-variant">Saldo total</span>
+                        <span class="text-lg font-bold text-on-surface" x-text="Math.min(consumoPainel.limiteHora - consumoPainel.consumoHora, consumoPainel.limiteDia - consumoPainel.consumoDia)">12</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+                        <div class="p-2 rounded-lg bg-white border border-surface-container-high">
+                            <span class="text-[10px] text-on-surface-variant block font-bold">Comuns</span>
+                            <span class="text-sm font-bold text-institutional-dark" x-text="Math.max(0, (consumoPainel.limiteHora - consumoPainel.consumoHora) - consumoPainel.reserva)">2</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
+                            <span class="text-[10px] text-emerald-800 block font-bold">Reservadas</span>
+                            <span class="text-sm font-bold text-emerald-900" x-text="consumoPainel.reserva">10</span>
+                        </div>
+                    </div>
+                    <div class="text-[11px] text-on-surface-variant flex justify-between pt-1">
+                        <span>Saldo 60 min: <strong x-text="consumoPainel.limiteHora - consumoPainel.consumoHora">12</strong></span>
+                        <span>Saldo dia UTC: <strong x-text="consumoPainel.limiteDia - consumoPainel.consumoDia">586</strong></span>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-surface-container-low/70 border border-surface-container-high space-y-2 text-xs">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant block">Metadados da Cota</span>
+                    <div class="flex justify-between">
+                        <span class="text-on-surface-variant">Provedor:</span>
+                        <span class="font-bold text-on-surface">SendPulse (API OAuth2)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-on-surface-variant">Origem:</span>
+                        <span class="font-bold text-on-surface">Menor valor (manual vs API)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-on-surface-variant">Secundário:</span>
+                        <span class="font-bold text-emerald-700">SMTP Padrão Ativo</span>
+                    </div>
+                    <div class="p-2 rounded-lg bg-amber-50 border border-amber-200 text-[10px] text-amber-900 leading-snug">
+                        <strong>Nota de Transparência:</strong> O consumo exibido considera registros locais (incluindo ENVIANDO e INCERTO). Envios externos feitos fora do AREMAN não entram neste contador local.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de ações e sub-abas Fila / Histórico / Falhas -->
+        <div class="bg-white rounded-2xl border border-surface-container-high/80 shadow-xs overflow-hidden">
+            <div class="px-5 py-4 border-b border-surface-container-high/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5" role="tablist">
+                    <button
+                        type="button"
+                        @click="subAbaFila = 'fila'"
+                        :class="subAbaFila === 'fila' ? 'bg-institutional-dark text-white' : 'bg-surface-container-low text-on-surface-variant hover:text-on-surface'"
+                        class="px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors"
+                    >
+                        Fila (<span x-text="enviosFila.filter(e => e.status === 'PENDENTE' || e.status === 'ENVIANDO').length"></span>)
+                    </button>
+                    <button
+                        type="button"
+                        @click="subAbaFila = 'historico'"
+                        :class="subAbaFila === 'historico' ? 'bg-institutional-dark text-white' : 'bg-surface-container-low text-on-surface-variant hover:text-on-surface'"
+                        class="px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors"
+                    >
+                        Histórico (<span x-text="enviosFila.filter(e => e.status === 'ACEITO' || e.status === 'SIMULADO' || e.status === 'CANCELADO').length"></span>)
+                    </button>
+                    <button
+                        type="button"
+                        @click="subAbaFila = 'falhas'"
+                        :class="subAbaFila === 'falhas' ? 'bg-rose-700 text-white' : 'bg-rose-50 text-rose-800 hover:bg-rose-100'"
+                        class="px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors"
+                    >
+                        Falhas e Incertos (<span x-text="enviosFila.filter(e => e.status === 'FALHA' || e.status === 'INCERTO').length"></span>)
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <input
+                        type="text"
+                        x-model="filtroFilaTexto"
+                        placeholder="Filtrar destinatário, evento ou status..."
+                        class="px-3 py-2 text-xs rounded-xl border border-surface-container-high bg-surface-container-lowest text-on-surface w-56"
+                    >
+                    <button
+                        type="button"
+                        @click="processarFilaSimulada()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-institutional-dark hover:bg-primary text-white text-xs font-bold cursor-pointer"
+                    >
+                        <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                        <span>Processar Fila (até 15)</span>
+                    </button>
+                    <button
+                        type="button"
+                        @click="atualizarEventosProvedorDemo()"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-surface-container-high bg-white hover:bg-surface-container-low text-xs font-bold text-on-surface cursor-pointer"
+                    >
+                        <span class="material-symbols-outlined text-[16px]">sync</span>
+                        <span>Atualizar eventos do provedor</span>
+                    </button>
+                    <button
+                        type="button"
+                        @click="avisoModulo = 'Exportação CSV simulada gerada com as colunas: ID, Destinatário, Evento, Prioridade, Status, Provedor, Tentativas e Atualização.'"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-surface-container-high bg-white hover:bg-surface-container-low text-xs font-semibold text-on-surface cursor-pointer"
+                    >
+                        <span class="material-symbols-outlined text-[16px]">download</span>
+                        <span>Exportar CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-surface-container-low text-on-surface-variant uppercase tracking-wider font-bold text-[10px] border-b border-surface-container-high/70">
+                        <tr>
+                            <th class="p-4">Envio / Evento</th>
+                            <th class="p-4">Destinatário</th>
+                            <th class="p-4">Prioridade</th>
+                            <th class="p-4">Status</th>
+                            <th class="p-4">Provedor / Tentativas</th>
+                            <th class="p-4">Próximo Processamento / Detalhe</th>
+                            <th class="p-4 text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-surface-container-high/60 font-medium">
+                        <template x-for="env in enviosFiltrados()" :key="env.id">
+                            <tr class="hover:bg-surface-container-low/40 transition-colors">
+                                <td class="p-4">
+                                    <div class="font-bold text-on-surface" x-text="'#' + env.id + ' — ' + env.eventoNome"></div>
+                                    <div class="text-[11px] font-mono text-on-surface-variant" x-text="env.eventoCodigo"></div>
+                                </td>
+                                <td class="p-4 text-on-surface" x-text="env.destinatario"></td>
+                                <td class="p-4">
+                                    <span
+                                        class="px-2 py-0.5 rounded-full text-[10px] font-bold"
+                                        :class="{
+                                            'bg-rose-50 text-rose-800 border border-rose-200': env.prioridade === 'CRITICA',
+                                            'bg-amber-50 text-amber-800 border border-amber-200': env.prioridade === 'ALTA',
+                                            'bg-sky-50 text-sky-800 border border-sky-200': env.prioridade === 'NORMAL',
+                                            'bg-slate-100 text-slate-700 border border-slate-200': env.prioridade === 'BAIXA'
+                                        }"
+                                        x-text="env.prioridade"
+                                    ></span>
+                                </td>
+                                <td class="p-4">
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-full text-[10px] font-bold"
+                                        :class="{
+                                            'bg-amber-50 text-amber-800 border border-amber-200': env.status === 'PENDENTE' || env.status === 'ENVIANDO',
+                                            'bg-emerald-50 text-emerald-800 border border-emerald-200': env.status === 'ACEITO',
+                                            'bg-slate-100 text-slate-700 border border-slate-200': env.status === 'SIMULADO' || env.status === 'CANCELADO',
+                                            'bg-rose-50 text-rose-800 border border-rose-200': env.status === 'FALHA',
+                                            'bg-purple-50 text-purple-800 border border-purple-200': env.status === 'INCERTO'
+                                        }"
+                                        x-text="env.status"
+                                    ></span>
+                                    <span x-show="env.eventoRastreamento" class="block text-[10px] text-emerald-700 font-semibold mt-1" x-text="'Rastreamento: ' + env.eventoRastreamento"></span>
+                                </td>
+                                <td class="p-4">
+                                    <div class="text-on-surface font-semibold" x-text="env.provedor"></div>
+                                    <div class="text-[11px] text-on-surface-variant" x-text="env.tentativas + ' / 3 tentativas'"></div>
+                                </td>
+                                <td class="p-4">
+                                    <div class="text-on-surface" x-text="env.proximoProcessamento || '—'"></div>
+                                    <div class="text-[11px] text-on-surface-variant max-w-xs truncate" x-text="env.resumoErro || env.assunto"></div>
+                                </td>
+                                <td class="p-4 text-right">
+                                    <div class="inline-flex items-center gap-1.5 flex-wrap justify-end">
+                                        <button
+                                            type="button"
+                                            x-show="env.status === 'PENDENTE'"
+                                            @click="enviarAgoraDemo(env)"
+                                            class="px-2.5 py-1.5 rounded-lg bg-institutional-dark text-white text-[11px] font-bold hover:bg-primary cursor-pointer"
+                                        >Enviar agora</button>
+                                        <button
+                                            type="button"
+                                            x-show="env.status === 'FALHA'"
+                                            @click="retomarEnvioDemo(env)"
+                                            class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white text-[11px] font-bold hover:bg-amber-700 cursor-pointer"
+                                        >Retomar</button>
+                                        <button
+                                            type="button"
+                                            x-show="env.status === 'INCERTO'"
+                                            @click="avisoModulo = 'Ação Retomar bloqueada: mensagens INCERTO não podem ser reenviadas automaticamente nem manualmente sem confirmação prévia para evitar duplicidade.'"
+                                            class="px-2.5 py-1.5 rounded-lg bg-purple-100 text-purple-900 border border-purple-200 text-[11px] font-bold cursor-not-allowed"
+                                            title="Retomar bloqueado para INCERTO"
+                                        >Retomar bloqueado</button>
+                                        <button
+                                            type="button"
+                                            @click="abrirDetalhesEnvio(env)"
+                                            class="px-2.5 py-1.5 rounded-lg border border-surface-container-high bg-white hover:bg-surface-container-low text-[11px] font-bold text-institutional-dark cursor-pointer"
+                                        >Detalhes</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EDITOR DE TEMPLATE + HISTÓRICO DE VERSÕES -->
+    <div
+        x-show="modalEditorTemplate"
+        x-cloak
+        @keydown.escape.window="modalEditorTemplate = false"
+        class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs"
+    >
+        <div class="bg-white rounded-2xl border border-surface-container-high shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden" @click.stop>
+            <div class="px-6 py-4 border-b border-surface-container-high/80 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-base font-bold text-on-surface" x-text="'Editar Modelo — ' + (templateEditando ? templateEditando.nome : '')"></h3>
+                    <p class="text-xs text-on-surface-variant" x-text="templateEditando ? (templateEditando.codigo + ' • Versão atual v' + templateEditando.versao) : ''"></p>
+                </div>
+                <button type="button" @click="modalEditorTemplate = false" class="p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-5 text-xs">
+                <div>
+                    <label class="block font-bold text-on-surface mb-1">Assunto do E-mail</label>
+                    <input type="text" x-model="editorTemplateForm.assunto" class="w-full px-3 py-2 rounded-xl border border-surface-container-high text-on-surface">
+                </div>
+                <div>
+                    <label class="block font-bold text-on-surface mb-1.5">Variáveis canônicas disponíveis (clique para inserir)</label>
+                    <div class="flex flex-wrap gap-1.5">
+                        <template x-for="v in variaveisTemplateCatalogo" :key="v">
+                            <button
+                                type="button"
+                                @click="inserirVariavelTemplate(v)"
+                                class="px-2 py-1 rounded-lg bg-surface-container-low hover:bg-institutional-dark hover:text-white border border-surface-container-high font-mono text-[11px] font-semibold cursor-pointer transition-colors"
+                                x-text="'{{' + v + '}}'"
+                            ></button>
+                        </template>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-on-surface mb-1">Conteúdo HTML / Texto</label>
+                    <textarea rows="5" x-model="editorTemplateForm.corpo" class="w-full px-3 py-2 rounded-xl border border-surface-container-high font-mono text-[11px] text-on-surface"></textarea>
+                </div>
+                <div class="p-4 rounded-xl bg-surface-container-low border border-surface-container-high space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-institutional-dark">Prévia com dados simulados (CPF mascarado automaticamente)</span>
+                        <span class="text-[10px] font-semibold text-on-surface-variant">Ex.: ***.456.***-09</span>
+                    </div>
+                    <p class="font-bold text-on-surface" x-text="'Assunto: ' + simularTextoTemplate(editorTemplateForm.assunto)"></p>
+                    <div class="p-3 rounded-lg bg-white border border-surface-container-high text-xs text-on-surface whitespace-pre-line" x-text="simularTextoTemplate(editorTemplateForm.corpo)"></div>
+                </div>
+
+                <!-- Histórico de versões -->
+                <details class="p-4 rounded-xl bg-white border border-surface-container-high" open>
+                    <summary class="font-bold text-on-surface cursor-pointer select-none">
+                        Histórico de Versões (<span x-text="templateEditando ? templateEditando.versoesHistorico.length : 0"></span>)
+                    </summary>
+                    <p class="text-[11px] text-on-surface-variant mt-1 mb-3">Ao salvar alterações, uma nova versão é gravada no histórico. Mensagens já enfileiradas mantêm o conteúdo congelado no enfileiramento. Para reutilizar uma versão antiga, copie-a para o editor e salve novamente.</p>
+                    <div class="space-y-2" x-show="templateEditando">
+                        <template x-for="hist in (templateEditando ? templateEditando.versoesHistorico : [])" :key="hist.versao">
+                            <div class="p-3 rounded-xl bg-surface-container-low border border-surface-container-high flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <span class="font-bold text-on-surface" x-text="'Versão v' + hist.versao"></span>
+                                    <span class="text-on-surface-variant" x-text="' • ' + hist.data + ' • ' + hist.autor"></span>
+                                    <p class="text-[11px] text-on-surface-variant mt-0.5" x-text="'Assunto: ' + hist.assunto"></p>
+                                </div>
+                                <button
+                                    type="button"
+                                    @click="copiarVersaoParaEditor(hist)"
+                                    class="px-3 py-1.5 rounded-lg border border-institutional-dark/30 bg-white hover:bg-institutional-dark hover:text-white text-[11px] font-bold text-institutional-dark cursor-pointer shrink-0"
+                                >Copiar para o editor</button>
+                            </div>
+                        </template>
+                    </div>
+                </details>
+            </div>
+            <div class="px-6 py-4 border-t border-surface-container-high/80 flex items-center justify-end gap-2 bg-surface-container-lowest">
+                <button type="button" @click="modalEditorTemplate = false" class="px-4 py-2 rounded-xl border border-surface-container-high text-xs font-bold text-on-surface-variant cursor-pointer">Fechar</button>
+                <button type="button" @click="salvarTemplateEditado()" class="px-4 py-2 rounded-xl bg-institutional-dark hover:bg-primary text-white text-xs font-bold cursor-pointer">Salvar nova versão</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DETALHES DO ENVIO E LINHA DO TEMPO (logs_email) -->
+    <div
+        x-show="modalDetalhesEnvio"
+        x-cloak
+        @keydown.escape.window="modalDetalhesEnvio = false"
+        class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs"
+    >
+        <div class="bg-white rounded-2xl border border-surface-container-high shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden" @click.stop>
+            <div class="px-6 py-4 border-b border-surface-container-high/80 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-base font-bold text-on-surface" x-text="envioSelecionado ? ('Detalhes do Envio #' + envioSelecionado.id) : 'Detalhes do Envio'"></h3>
+                    <p class="text-xs text-on-surface-variant" x-text="envioSelecionado ? (envioSelecionado.eventoNome + ' • ' + envioSelecionado.destinatario) : ''"></p>
+                </div>
+                <button type="button" @click="modalDetalhesEnvio = false" class="p-1.5 rounded-lg hover:bg-surface-container-low text-on-surface-variant cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-xs" x-show="envioSelecionado">
+                <div x-show="envioSelecionado && envioSelecionado.status === 'INCERTO'" class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 text-purple-900">
+                    <strong>Atenção — Resultado Incerto:</strong> Ocorreu interrupção ou timeout após o início da transmissão. Como o provedor pode já ter aceitado a mensagem, o reenvio automático e a ação Retomar ficam bloqueados para evitar duplicidade. Consulte os eventos do provedor antes de qualquer nova ação.
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-surface-container-low border border-surface-container-high">
+                    <div><span class="text-on-surface-variant">Status:</span> <strong x-text="envioSelecionado?.status"></strong></div>
+                    <div><span class="text-on-surface-variant">Prioridade:</span> <strong x-text="envioSelecionado?.prioridade"></strong></div>
+                    <div><span class="text-on-surface-variant">Provedor:</span> <strong x-text="envioSelecionado?.provedor"></strong></div>
+                    <div><span class="text-on-surface-variant">Tentativas:</span> <strong x-text="(envioSelecionado?.tentativas || 0) + ' / 3'"></strong></div>
+                    <div class="sm:col-span-2"><span class="text-on-surface-variant">Assunto:</span> <strong x-text="envioSelecionado?.assunto"></strong></div>
+                    <div class="sm:col-span-2" x-show="envioSelecionado?.resumoErro"><span class="text-on-surface-variant">Diagnóstico registrado:</span> <strong class="text-rose-700" x-text="envioSelecionado?.resumoErro"></strong></div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-on-surface mb-2">Linha do tempo de eventos e logs</h4>
+                    <div class="space-y-2">
+                        <template x-for="(ev, idx) in (envioSelecionado ? envioSelecionado.logs : [])" :key="idx">
+                            <div class="p-3 rounded-xl bg-white border border-surface-container-high flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-on-surface" x-text="ev.titulo"></div>
+                                    <div class="text-[11px] text-on-surface-variant" x-text="ev.descricao"></div>
+                                </div>
+                                <div class="text-right text-[10px] text-on-surface-variant shrink-0">
+                                    <span class="inline-block px-2 py-0.5 rounded bg-surface-container-low font-bold text-on-surface mb-1" x-text="ev.origem"></span>
+                                    <div x-text="'Ocorrido: ' + ev.ocorridoEm"></div>
+                                    <div x-text="'Recebido: ' + ev.recebidoEm"></div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-surface-container-high/80 flex items-center justify-end gap-2 bg-surface-container-lowest">
+                <button type="button" @click="modalDetalhesEnvio = false" class="px-4 py-2 rounded-xl bg-institutional-dark text-white text-xs font-bold cursor-pointer">Fechar</button>
+            </div>
+        </div>
     </div>
 
     
@@ -3726,6 +4256,7 @@
                 <button 
                     type="button" 
                     x-show="etapa === 1" 
+                    data-btn-campanha-etapa1
                     @click="avancarEtapa1()"
                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-institutional-dark hover:bg-primary text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
                 >
@@ -3737,6 +4268,7 @@
                     type="button" 
                     x-show="etapa === 2" 
                     x-cloak 
+                    data-btn-campanha-etapa2
                     @click="avancarEtapa2()"
                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-institutional-dark hover:bg-primary text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
                 >
@@ -3827,13 +4359,69 @@
 <script>
 function emailsCampanhasIndexState() {
     return {
+        abaAtiva: 'campanhas',
+        subAbaFila: 'fila',
+        avisoModulo: '',
+        filtroCampanhaTexto: '',
+        filtroTemplateTexto: '',
+        filtroTemplateCategoria: '',
+        filtroFilaTexto: '',
+        modalEditorTemplate: false,
+        templateEditando: null,
+        editorTemplateForm: { assunto: '', corpo: '' },
+        modalDetalhesEnvio: false,
+        envioSelecionado: null,
         modalNovaCampanha: false,
         modalConfirmarDescarte: false,
         etapa: 1,
         acaoWizard: 'rascunho',
         confirmarRevisao: false,
         mostrarPreviaEtapa1: false,
-        templates: [],
+        consumoPainel: {
+            consumoHora: 38,
+            limiteHora: 50,
+            aceitosHora: 35,
+            tentativasHora: 41,
+            proximaVagaEm: '14:32 (Manaus)',
+            consumoDia: 214,
+            limiteDia: 800,
+            aceitosDia: 209,
+            tentativasDia: 226,
+            zeraAs: '20:00 (00:00 UTC)',
+            reserva: 10
+        },
+        variaveisTemplateCatalogo: [
+            'nome', 'email', 'protocolo', 'url', 'documento', 'motivo', 'instrucao', 'processo',
+            'edital', 'valor', 'vencimento', 'cpf', 'cpf_anterior', 'cpf_atual', 'perfil', 'ano',
+            'programa', 'bonificacao', 'instituicao', 'data', 'status', 'codigo', 'validade_minutos',
+            'sigla', 'sistema', 'orgao', 'url_portal', 'email_suporte', 'telefone_suporte',
+            'whatsapp_suporte', 'assinatura'
+        ],
+        campanhas: [
+            { id: 101, nome: 'Lembrete de Pagamento — Edital 01/2026', finalidade: 'OPERACIONAL', filtroResumo: 'PSURM 2026 • Aguardando Pagamento', status: 'CONCLUIDA', enviadas: 342, total: 342, falhas: 0, criadaEm: '10/12/2026 09:15', agendadaEm: '' },
+            { id: 102, nome: 'Orientações Gerais — Prova Teórica', finalidade: 'INFORMATIVA', filtroResumo: 'PSURM 2026 • Inscrição Homologada', status: 'AGENDADA', enviadas: 0, total: 1280, falhas: 0, criadaEm: '15/12/2026 14:10', agendadaEm: '18/12/2026 08:00 UTC' },
+            { id: 103, nome: 'Comunicado Extra — Reagendamento de Bancas', finalidade: 'INFORMATIVA', filtroResumo: 'Edital 02/2026 • Todos elegíveis', status: 'CANCELADA', enviadas: 15, total: 210, falhas: 0, criadaEm: '12/12/2026 11:00', agendadaEm: '' }
+        ],
+        templates: [
+            { id: 1, codigo: 'CONTA_CANDIDATO_EMAIL_ALTERADO', categoria: 'Cadastro e Segurança', nome: 'Alerta de alteração de e-mail da conta', ativo: true, versao: 3, atualizadoEm: '14/12/2026', assunto: '[{{sigla}}] Aviso de segurança: e-mail da conta alterado', corpo: 'Olá {{nome}}, o e-mail vinculado ao CPF {{cpf}} foi alterado. Caso não reconheça esta ação, contate {{email_suporte}}.', versoesHistorico: [{ versao: 2, data: '01/12/2026 16:40', autor: 'Coordenação AREMAM', assunto: '[AREMAM] Alteração de e-mail registrada', corpo: 'Olá {{nome}}, houve alteração cadastral em sua conta.' }, { versao: 1, data: '10/11/2026 09:00', autor: 'Sistema', assunto: 'Alteração de e-mail', corpo: 'Seu e-mail de acesso foi atualizado.' }] },
+            { id: 2, codigo: 'INSCRICAO_FINALIZADA', categoria: 'Inscrições e Homologação', nome: 'Confirmação de inscrição finalizada', ativo: true, versao: 2, atualizadoEm: '11/12/2026', assunto: '[{{sigla}}] Inscrição {{protocolo}} finalizada', corpo: 'Prezado(a) {{nome}}, sua inscrição no {{processo}} ({{edital}}) sob o protocolo {{protocolo}} foi finalizada.', versoesHistorico: [{ versao: 1, data: '10/11/2026 09:00', autor: 'Sistema', assunto: 'Inscrição finalizada', corpo: 'Inscrição {{protocolo}} finalizada com sucesso.' }] },
+            { id: 3, codigo: 'DOCUMENTO_PENDENTE', categoria: 'Documentos', nome: 'Notificação de recusa de documento', ativo: true, versao: 2, atualizadoEm: '09/12/2026', assunto: '[{{sigla}}] Há documento pendente — protocolo {{protocolo}}', corpo: 'Olá {{nome}}, confira o motivo para {{documento}} no portal ({{url}}): {{motivo}}.', versoesHistorico: [{ versao: 1, data: '10/11/2026 09:00', autor: 'Sistema', assunto: 'Documento pendente', corpo: 'Verifique seus documentos no portal.' }] },
+            { id: 4, codigo: 'PAGAMENTO_CONFIRMADO', categoria: 'Pagamentos e Isenções', nome: 'Confirmação de compensação de taxa', ativo: true, versao: 1, atualizadoEm: '10/11/2026', assunto: '[{{sigla}}] Pagamento confirmado — {{protocolo}}', corpo: 'Olá {{nome}}, confirmamos o pagamento de {{valor}} para a inscrição {{protocolo}}.', versoesHistorico: [] },
+            { id: 5, codigo: 'BONIFICACAO_DEFERIDA', categoria: 'Bonificações', nome: 'Bonificação deferida', ativo: true, versao: 1, atualizadoEm: '10/11/2026', assunto: '[{{sigla}}] Bonificação deferida — {{protocolo}}', corpo: 'Olá {{nome}}, sua solicitação de {{bonificacao}} foi deferida.', versoesHistorico: [] },
+            { id: 6, codigo: 'RESULTADO_PUBLICADO', categoria: 'Prova Teórica e Resultados', nome: 'Publicação oficial de notas teóricas', ativo: false, versao: 2, atualizadoEm: '13/12/2026', assunto: '[{{sigla}}] Publicação oficial — notas da prova teórica', corpo: 'Olá {{nome}}, o resultado oficial do {{edital}} foi publicado em {{url}}. (Não exibe nota ou classificação.)', versoesHistorico: [{ versao: 1, data: '10/11/2026 09:00', autor: 'Sistema', assunto: 'Notas teóricas publicadas', corpo: 'Consulte o portal oficial.' }] },
+            { id: 7, codigo: 'AVALIACAO_CURRICULAR_ATRIBUIDA', categoria: 'Avaliação Curricular', nome: 'Atribuição manual de avaliação curricular ao avaliador', ativo: false, versao: 1, atualizadoEm: '15/12/2026', assunto: '[{{sigla}}] Nova avaliação curricular atribuída', corpo: 'Olá {{nome}}, há nova inscrição atribuída no módulo do avaliador ({{url}}).', versoesHistorico: [] },
+            { id: 8, codigo: 'RECURSO_DECISAO_PUBLICADA', categoria: 'Recursos', nome: 'Publicação de decisão de recurso', ativo: true, versao: 1, atualizadoEm: '10/11/2026', assunto: '[{{sigla}}] Decisão publicada — recurso {{protocolo}}', corpo: 'Olá {{nome}}, a decisão do recurso {{protocolo}} já está disponível para consulta em {{url}}.', versoesHistorico: [] },
+            { id: 9, codigo: 'SUPORTE_RESPONDIDO', categoria: 'Suporte e Administração', nome: 'Resposta administrativa em chamado', ativo: true, versao: 1, atualizadoEm: '10/11/2026', assunto: '[{{sigla}}] Atualização do chamado {{protocolo}}', corpo: 'Olá {{nome}}, o seu chamado recebeu nova resposta oficial em {{url}}. {{assinatura}}', versoesHistorico: [] }
+        ],
+        enviosFila: [
+            { id: 4801, eventoNome: 'Recuperação de senha', eventoCodigo: 'RECUPERACAO_SENHA_CANDIDATO', destinatario: 'candidato.alfa@exemplo.com.br', prioridade: 'CRITICA', status: 'PENDENTE', provedor: 'SendPulse (Reserva)', tentativas: 0, proximoProcessamento: 'Imediato (Elegível via Reserva)', assunto: 'Redefinição de senha AREMAN', resumoErro: '', eventoRastreamento: '', logs: [{ titulo: 'Enfileirado na fila operacional', descricao: 'Fluxo de recuperação de senha marcado como elegível à Reserva Prioritária.', origem: 'Sistema / Fila', ocorridoEm: '16/12/2026 14:28 UTC', recebidoEm: '16/12/2026 14:28 UTC' }] },
+            { id: 4802, eventoNome: 'Campanha informativa', eventoCodigo: 'CAMPANHA_INFORMATIVA', destinatario: 'candidato.beta@exemplo.com.br', prioridade: 'BAIXA', status: 'PENDENTE', provedor: 'Aguardando cota comum', tentativas: 1, proximoProcessamento: '14:40 (após liberação da janela)', assunto: 'Orientações Gerais — Prova Teórica', resumoErro: 'Capacidade comum horária em 0; reserva protegida.', eventoRastreamento: '', logs: [{ titulo: 'Retido por cota comum esgotada', descricao: 'Campanha (prioridade BAIXA) não utiliza Reserva Prioritária nem aciona SMTP apenas por esgotamento da capacidade comum.', origem: 'Sistema / Cota', ocorridoEm: '16/12/2026 14:25 UTC', recebidoEm: '16/12/2026 14:25 UTC' }] },
+            { id: 4803, eventoNome: 'Confirmação de inscrição finalizada', eventoCodigo: 'INSCRICAO_FINALIZADA', destinatario: 'candidato.gama@exemplo.com.br', prioridade: 'ALTA', status: 'ENVIANDO', provedor: 'SendPulse (API OAuth2)', tentativas: 1, proximoProcessamento: 'Em transmissão', assunto: 'Inscrição INS-2026-091 finalizada', resumoErro: '', eventoRastreamento: '', logs: [{ titulo: 'Reservado para envio', descricao: 'Lote reservado com lock transacional.', origem: 'Sistema / Fila', ocorridoEm: '16/12/2026 14:29 UTC', recebidoEm: '16/12/2026 14:29 UTC' }] },
+            { id: 4795, eventoNome: 'Pagamento confirmado', eventoCodigo: 'PAGAMENTO_CONFIRMADO', destinatario: 'candidato.delta@exemplo.com.br', prioridade: 'ALTA', status: 'ACEITO', provedor: 'SendPulse (API OAuth2)', tentativas: 1, proximoProcessamento: 'Concluído', assunto: 'Pagamento confirmado — INS-2026-044', resumoErro: '', eventoRastreamento: 'Entregue (delivered)', logs: [{ titulo: 'Aceito pelo SendPulse', descricao: 'ID de envio externo registrado após resposta HTTP 200.', origem: 'SendPulse API', ocorridoEm: '16/12/2026 14:10 UTC', recebidoEm: '16/12/2026 14:10 UTC' }, { titulo: 'Entrega confirmada (delivered)', descricao: 'Servidor destinatário confirmou recebimento.', origem: 'Webhook (Confirmação explícita)', ocorridoEm: '16/12/2026 14:11 UTC', recebidoEm: '16/12/2026 14:11 UTC' }] },
+            { id: 4792, eventoNome: 'Teste em ambiente local', eventoCodigo: 'CAMPANHA_INFORMATIVA', destinatario: 'homologacao@areman.exemplo.br', prioridade: 'BAIXA', status: 'SIMULADO', provedor: 'Log Local', tentativas: 1, proximoProcessamento: 'Simulado', assunto: 'Lembrete de Pagamento (Teste)', resumoErro: '', eventoRastreamento: '', logs: [{ titulo: 'Simulação registrada localmente', descricao: 'Nenhum tráfego externo foi enviado ao provedor.', origem: 'Sistema / Simulação', ocorridoEm: '16/12/2026 13:50 UTC', recebidoEm: '16/12/2026 13:50 UTC' }] },
+            { id: 4788, eventoNome: 'Publicação de notas teóricas', eventoCodigo: 'RESULTADO_PUBLICADO', destinatario: 'candidato.zeta@exemplo.com.br', prioridade: 'BAIXA', status: 'FALHA', provedor: 'SendPulse → SMTP Padrão', tentativas: 2, proximoProcessamento: '14:45 (backoff automático)', assunto: 'Publicação oficial — notas da prova teórica', resumoErro: 'Timeout de conexão SMTP antes do aceite do destinatário.', eventoRastreamento: '', logs: [{ titulo: 'Falha transitória antes do aceite', descricao: 'Permitido usar botão Retomar para nova tentativa.', origem: 'Sistema / Falha', ocorridoEm: '16/12/2026 14:05 UTC', recebidoEm: '16/12/2026 14:05 UTC' }] },
+            { id: 4784, eventoNome: 'Alerta cadastral crítico', eventoCodigo: 'CONTA_CANDIDATO_EMAIL_ALTERADO', destinatario: 'antigo.eta@exemplo.com.br', prioridade: 'CRITICA', status: 'INCERTO', provedor: 'SendPulse (API OAuth2)', tentativas: 1, proximoProcessamento: 'Bloqueado (proteção antiduplicidade)', assunto: 'Aviso de segurança: e-mail alterado', resumoErro: 'Timeout após transmissão HTTP sem resposta final confirmada. Retomar desabilitado.', eventoRastreamento: '', logs: [{ titulo: 'Resultado incerto registrado', descricao: 'Possível aceite anterior no provedor. Reenvio automático e failover bloqueados.', origem: 'Sistema / Timeout', ocorridoEm: '16/12/2026 13:58 UTC', recebidoEm: '16/12/2026 13:58 UTC' }] }
+        ],
         editais: JSON.parse('[{\u0022id\u0022:1135,\u0022processo_id\u0022:1083,\u0022nome\u0022:\u0022Edital n\\u00ba 01\\\/2026 \\u2014 Acesso Direto (Exemplo)\u0022,\u0022numero\u0022:\u002201\\\/2026\u0022,\u0022ano\u0022:null}]'),
         emailTeste: 'admin.demo@areman.exemplo.br',
         enviandoTeste: false,
@@ -3862,6 +4450,199 @@ function emailsCampanhasIndexState() {
             agendada_em: '',
         },
         erros: {},
+
+        initModulo() {
+            try {
+                const params = new URLSearchParams(window.location.search || '');
+                const aba = params.get('aba');
+                if (aba === 'campanhas' || aba === 'templates' || aba === 'fila') {
+                    this.abaAtiva = aba;
+                }
+                const sub = params.get('sub');
+                if (sub === 'fila' || sub === 'historico' || sub === 'falhas') {
+                    this.subAbaFila = sub;
+                }
+            } catch (e) {}
+        },
+
+        trocarAbaModulo(aba) {
+            this.abaAtiva = aba;
+            this.avisoModulo = '';
+        },
+
+        campanhasFiltradas() {
+            const termo = (this.filtroCampanhaTexto || '').trim().toLowerCase();
+            return this.campanhas.filter(c => {
+                if (!termo) return true;
+                return c.nome.toLowerCase().includes(termo) || String(c.id).includes(termo) || c.status.toLowerCase().includes(termo);
+            });
+        },
+
+        cancelarCampanhaDemo(camp) {
+            camp.status = 'CANCELADA';
+            this.avisoModulo = 'Campanha #' + camp.id + ' cancelada nesta simulação. Mensagens já aceitas pelo provedor não são canceladas retroativamente.';
+        },
+
+        templatesFiltrados() {
+            const termo = (this.filtroTemplateTexto || '').trim().toLowerCase();
+            const cat = this.filtroTemplateCategoria;
+            return this.templates.filter(t => {
+                if (cat && t.categoria !== cat) return false;
+                if (!termo) return true;
+                return t.nome.toLowerCase().includes(termo) || t.codigo.toLowerCase().includes(termo) || t.assunto.toLowerCase().includes(termo);
+            });
+        },
+
+        abrirEditorTemplate(tpl) {
+            this.templateEditando = tpl;
+            this.editorTemplateForm = { assunto: tpl.assunto, corpo: tpl.corpo };
+            this.modalEditorTemplate = true;
+        },
+
+        inserirVariavelTemplate(v) {
+            const tag = '{{' + v + '}}';
+            const sep = (this.editorTemplateForm.corpo && !this.editorTemplateForm.corpo.endsWith(' ') && !this.editorTemplateForm.corpo.endsWith('\n')) ? ' ' : '';
+            this.editorTemplateForm.corpo += sep + tag;
+        },
+
+        simularTextoTemplate(texto) {
+            if (!texto) return '';
+            const amostra = {
+                nome: 'Dr(a). Candidato(a) Exemplo',
+                email: 'candidato@areman.exemplo.br',
+                cpf: '***.456.***-09',
+                cpf_anterior: '***.111.***-00',
+                cpf_atual: '***.456.***-09',
+                protocolo: 'INS-2026-091',
+                documento: 'Histórico Escolar',
+                instrucao: 'Envie arquivo legível em PDF.',
+                processo: 'PSURM/AREMAM 2026',
+                edital: 'Edital 01/2026',
+                programa: 'Clínica Médica',
+                instituicao: 'Hospital Universitário Exemplo',
+                bonificacao: 'PROVAB 10%',
+                perfil: 'CANDIDATO',
+                ano: '2026',
+                data: '18/12/2026',
+                vencimento: '20/12/2026',
+                status: 'EM_ANALISE',
+                codigo: '000000',
+                validade_minutos: '10',
+                sigla: 'AREMAM',
+                sistema: 'Sistema de Gestão AREMAM',
+                orgao: 'Comissão Estadual de Residência Médica do Amazonas',
+                url: 'https://areman.exemplo.br/candidato',
+                url_portal: 'https://areman.exemplo.br',
+                email_suporte: 'suporte@areman.exemplo.br',
+                telefone_suporte: '(92) 0000-0000',
+                whatsapp_suporte: '(92) 90000-0000',
+                assinatura: 'Comissão Estadual de Residência Médica — AREMAM',
+                motivo: 'Arquivo ilegível — enviar nova cópia em PDF.',
+                valor: 'R$ 350,00'
+            };
+            let out = texto;
+            for (const [k, val] of Object.entries(amostra)) {
+                out = out.replace(new RegExp('\\{\\{\\s*' + k + '\\s*\\}\\}', 'gi'), val);
+            }
+            return out;
+        },
+
+        copiarVersaoParaEditor(hist) {
+            this.editorTemplateForm.assunto = hist.assunto;
+            this.editorTemplateForm.corpo = hist.corpo;
+            this.avisoModulo = 'Conteúdo da versão v' + hist.versao + ' copiado para o editor. Clique em Salvar nova versão para publicá-lo.';
+        },
+
+        salvarTemplateEditado() {
+            if (!this.templateEditando) return;
+            this.templateEditando.versoesHistorico.unshift({
+                versao: this.templateEditando.versao,
+                data: '16/12/2026 14:30',
+                autor: 'Administrador Demo',
+                assunto: this.templateEditando.assunto,
+                corpo: this.templateEditando.corpo
+            });
+            this.templateEditando.versao += 1;
+            this.templateEditando.assunto = this.editorTemplateForm.assunto;
+            this.templateEditando.corpo = this.editorTemplateForm.corpo;
+            this.templateEditando.atualizadoEm = '16/12/2026';
+            this.modalEditorTemplate = false;
+            this.avisoModulo = 'Modelo atualizado para v' + this.templateEditando.versao + '. Versão anterior preservada no histórico; envios já na fila não sofrem alteração retroativa.';
+        },
+
+        enviosFiltrados() {
+            const termo = (this.filtroFilaTexto || '').trim().toLowerCase();
+            return this.enviosFila.filter(e => {
+                if (this.subAbaFila === 'fila' && !(e.status === 'PENDENTE' || e.status === 'ENVIANDO')) return false;
+                if (this.subAbaFila === 'historico' && !(e.status === 'ACEITO' || e.status === 'SIMULADO' || e.status === 'CANCELADO')) return false;
+                if (this.subAbaFila === 'falhas' && !(e.status === 'FALHA' || e.status === 'INCERTO')) return false;
+                if (!termo) return true;
+                return e.destinatario.toLowerCase().includes(termo) || e.eventoNome.toLowerCase().includes(termo) || e.status.toLowerCase().includes(termo) || e.eventoCodigo.toLowerCase().includes(termo);
+            });
+        },
+
+        abrirDetalhesEnvio(env) {
+            this.envioSelecionado = env;
+            this.modalDetalhesEnvio = true;
+        },
+
+        enviarAgoraDemo(env) {
+            env.status = 'ACEITO';
+            env.tentativas += 1;
+            env.proximoProcessamento = 'Concluído';
+            env.eventoRastreamento = 'Aceito na simulação';
+            env.logs.unshift({
+                titulo: 'Envio imediato simulado (ACEITO)',
+                descricao: 'Disparo processado em modo demonstrativo sem conexão externa.',
+                origem: 'Simulador AREMAN',
+                ocorridoEm: '16/12/2026 14:31 UTC',
+                recebidoEm: '16/12/2026 14:31 UTC'
+            });
+            this.avisoModulo = 'Envio #' + env.id + ' movido para Histórico (ACEITO) nesta demonstração.';
+        },
+
+        retomarEnvioDemo(env) {
+            if (env.status !== 'FALHA') return;
+            env.status = 'PENDENTE';
+            env.proximoProcessamento = 'Próximo lote (reagendado)';
+            env.logs.unshift({
+                titulo: 'Envio retomado manualmente',
+                descricao: 'Registro retornado para PENDENTE após validação administrativa.',
+                origem: 'Administrador Demo',
+                ocorridoEm: '16/12/2026 14:31 UTC',
+                recebidoEm: '16/12/2026 14:31 UTC'
+            });
+            this.avisoModulo = 'Envio #' + env.id + ' retomado para a aba Fila (PENDENTE).';
+        },
+
+        async processarFilaSimulada() {
+            try {
+                const res = await window.__aremanDemoFetch('#demo/admin/emails-campanhas/fila/processar', { method: 'POST', headers: { 'Accept': 'application/json' } });
+                const data = res.ok ? await res.json() : {};
+                let movidos = 0;
+                this.enviosFila.forEach(e => {
+                    if (e.status === 'PENDENTE' && e.prioridade === 'CRITICA') {
+                        e.status = 'ACEITO';
+                        e.tentativas += 1;
+                        e.proximoProcessamento = 'Concluído';
+                        movidos++;
+                    }
+                });
+                this.avisoModulo = (data.mensagem || 'Processamento manual executado.') + ' (' + movidos + ' item(ns) críticos avançaram na demonstração).';
+            } catch (e) {
+                this.avisoModulo = 'Processamento manual simulado concluído (limite de até 15 registros por execução).';
+            }
+        },
+
+        async atualizarEventosProvedorDemo() {
+            try {
+                const res = await window.__aremanDemoFetch('#demo/admin/emails-campanhas/atualizar-eventos', { method: 'POST', headers: { 'Accept': 'application/json' } });
+                const data = res.ok ? await res.json() : {};
+                this.avisoModulo = data.mensagem || 'Consulta simulada à API de eventos do provedor concluída sem alterações reais.';
+            } catch (e) {
+                this.avisoModulo = 'Consulta simulada à API de eventos concluída.';
+            }
+        },
 
         abrirModalNovaCampanha() {
             this.modalNovaCampanha = true;
@@ -4134,10 +4915,22 @@ function emailsCampanhasIndexState() {
                 this.etapa = 3;
                 return;
             }
-            const formEl = document.getElementById('formNovaCampanha');
-            if (formEl) {
-                this.$nextTick(() => formEl.submit());
-            }
+            const novoStatus = modo === 'rascunho' ? 'RASCUNHO' : (this.form.agendar ? 'AGENDADA' : 'PROCESSANDO');
+            this.campanhas.unshift({
+                id: Math.floor(104 + this.campanhas.length),
+                nome: this.form.nome.trim(),
+                finalidade: this.form.finalidade || 'INFORMATIVA',
+                filtroResumo: (this.form.edital_id ? 'Edital 01/2026' : 'Todos os editais') + (this.form.status_inscricao ? ' • ' + this.form.status_inscricao : ''),
+                status: novoStatus,
+                enviadas: 0,
+                total: Number(this.contagemAudiencia || 120),
+                falhas: 0,
+                criadaEm: '16/12/2026 14:35',
+                agendadaEm: this.form.agendar && this.form.agendada_em ? this.form.agendada_em : ''
+            });
+            this.modalNovaCampanha = false;
+            this.resetForm();
+            this.avisoModulo = 'Campanha registrada nesta demonstração com situação ' + novoStatus + ' (nenhum e-mail real foi disparado).';
         },
 
         simularTexto(texto) {
