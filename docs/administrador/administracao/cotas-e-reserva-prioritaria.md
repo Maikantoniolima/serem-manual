@@ -248,6 +248,8 @@ Teste abaixo combinações de limites manuais, limites informados pelo provedor,
 
 ## Veja também
 
-- [Provedores de E-mail e Failover](provedores-de-email.md)
-- [E-mails e Campanhas — Fila e Prioridades](../portal-e-comunicacao/emails-e-campanhas.md)
+- [SendPulse — Conexão, Bloqueios e Circuit Breaker](provedores-de-email.md)
+- [Webhook e Rastreamento SendPulse](webhook-e-rastreamento.md)
+- [Regras de E-mail — Prioridades, Status e Contingência](regras-de-email.md)
+- [E-mails e Campanhas — Aba Fila, Histórico e Falhas](../portal-e-comunicacao/emails-e-campanhas.md)
 - [Solução de Problemas — Comunicação](../solucao-de-problemas/procedimentos/comunicacao.md)

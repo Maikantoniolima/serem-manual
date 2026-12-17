@@ -2,7 +2,7 @@
 
 ### E-mails na fila ficaram com status `FALHA`, `INCERTO` ou aviso de IP não autorizado
 
-- **Status `FALHA`:** o provedor rejeitou ou não completou o envio antes do aceite. Confira o motivo nos detalhes, revise os provedores em [Configurações → Integrações](../administracao/configuracoes.md) e [Provedores de E-mail e Failover](../administracao/provedores-de-email.md) e, somente depois de corrigir a causa, acione **Retomar** na aba **Falhas e Incertos**.
+- **Status `FALHA`:** o provedor rejeitou ou não completou o envio antes do aceite. Confira o motivo nos detalhes, revise os provedores em [Configurações → Aba 3 — Integrações](../administracao/integracoes.md) e [SendPulse — Conexão, Bloqueios e Circuit Breaker](../administracao/provedores-de-email.md) (ou [SMTP Padrão](../administracao/smtp-padrao.md)) e, somente depois de corrigir a causa, acione **Retomar** na aba **Falhas e Incertos**.
 - **IP do servidor não autorizado no SendPulse:** bloqueio estrutural com suspensão de **300 segundos** e **bloqueio de failover automático**. Regularize o IP autorizado no painel SendPulse (*SMTP Basic* / *API Restricted access*) e valide em **Testar Conexão** antes de processar a fila.
 - **Status `INCERTO`:** timeout ou interrupção após início da transmissão. Por proteção antiduplicidade, o sistema **bloqueia reenvio automático, failover e o botão Retomar** — utilize **Atualizar eventos do provedor** e consulte o painel SendPulse antes de qualquer nova ação.
 - Confira os **30 cenários completos de diagnóstico e os 8 checklists operacionais** em [Procedimentos — Comunicação](procedimentos/comunicacao.md).

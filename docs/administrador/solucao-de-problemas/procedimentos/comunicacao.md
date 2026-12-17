@@ -444,7 +444,9 @@ Este guia reúne a **árvore visual de diagnóstico**, os **30 cenários operaci
 ## Veja também
 
 - [Solução de problemas — Comunicação, Relatórios e Portal](../comunicacao-relatorios-e-portal.md)
-- [Provedores de E-mail e Failover](../../administracao/provedores-de-email.md)
+- [SendPulse — Conexão, Bloqueios e Circuit Breaker](../../administracao/provedores-de-email.md)
 - [Cotas, Janela de 60 Min e Reserva Prioritária](../../administracao/cotas-e-reserva-prioritaria.md)
 - [Webhook e Rastreamento SendPulse](../../administracao/webhook-e-rastreamento.md)
-- [E-mails e Campanhas](../../portal-e-comunicacao/emails-e-campanhas.md)
+- [SMTP Padrão Institucional](../../administracao/smtp-padrao.md)
+- [Regras de E-mail e Contingência (22 Cenários)](../../administracao/regras-de-email.md)
+- [E-mails e Campanhas — Aba Fila, Histórico e Falhas](../../portal-e-comunicacao/emails-e-campanhas.md)

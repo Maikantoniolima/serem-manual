@@ -1,8 +1,8 @@
-# Catálogo de Eventos, Modelos e Variáveis
+# Aba Templates — Editor, Variáveis e Versionamento
 
-O sistema conta com **42 eventos oficiais de comunicação distribuídos em 9 categorias**. Desse total, **40 eventos possuem modelo editável na Central de Templates**, enquanto **2 fluxos dedicados** (`ADMIN_2FA` e `AVALIADOR_CARGA_DISTRIBUIDA`) utilizam geração estruturada própria. Além dos modelos vinculados a eventos, podem existir modelos livres para campanhas.
+Na aba **Templates** de **E-mails e Campanhas**, o administrador personaliza os **40 modelos centrais de eventos** (integrados ao [Catálogo Oficial dos 42 Eventos em 9 Categorias](../administracao/gatilhos-e-eventos.md)) e acompanha o histórico completo de versões. Os **2 fluxos dedicados** (`ADMIN_2FA` e `AVALIADOR_CARGA_DISTRIBUIDA`) utilizam geração estruturada própria sem editor de template na Central; modelos livres também podem ser utilizados em campanhas.
 
-> **Importante:** A coluna *Estado inicial provisionado* indica apenas o comportamento padrão de fábrica em novas instalações ou restaurações de padrões; em produção, cada instituição escolhe livremente quais eventos opcionais manter ativos em **Configurações → E-mails e Notificações**.
+> **Onde ativar ou desativar o disparo de cada evento?** As chaves de gatilho por evento ficam em [Configurações → Aba 4 — E-mails e Notificações → Gatilhos e Eventos](../administracao/gatilhos-e-eventos.md). Aqui em **E-mails e Campanhas → Templates** você edita texto, HTML, variáveis, prévia e versões.
 
 ## Conhecendo a interface (Templates e Versionamento)
 
@@ -21,91 +21,13 @@ O sistema conta com **42 eventos oficiais de comunicação distribuídos em 9 ca
 
 ---
 
-## 1. Catálogo Completo dos 42 Eventos (9 Categorias)
+## 1. Catálogo de Referência (42 Eventos / 40 Modelos Centrais)
 
-### 1.1. Cadastro e Segurança (10 eventos)
+Para evitar duplicação entre menus, a tabela completa com todos os **42 eventos oficiais distribuídos em 9 categorias** (identificador, operação de origem, destinatário, prioridade, estado inicial provisionado, elegibilidade para Reserva Prioritária e integração com o Sino interno) é mantida em uma única referência principal:
 
-| # | Identificador (`evento`) | Operação de Origem e Destinatário | Prioridade | Controle / Estado Inicial | Reserva? | Sino? |
-|---|---|---|---|---|---|---|
-| 1 | `CADASTRO_REALIZADO` | Autocadastro inicial → **Candidato** | `NORMAL` | Operacional (`Ativo` padrão) | Não | Sim |
-| 2 | `CADASTRO_VERIFICACAO_EMAIL` | Envio de código de 6 dígitos → **Candidato** | `CRITICA` | Essencial (segue **Segurança**) | **Sim** | Sim |
-| 3 | `RECUPERACAO_SENHA_CANDIDATO` | Esqueci minha senha ou botão admin → **Candidato** | `CRITICA` | Essencial (**Sempre ativo**) | **Sim** | Não |
-| 4 | `ADMIN_2FA` *(Fluxo dedicado)* | Código 2FA de login interno → **Admin / Avaliador** | `CRITICA` | Essencial (segue **Segurança**) | **Sim** | Não |
-| 5 | `CONTA_CANDIDATO_BLOQUEADA` | Bloqueio na ficha do candidato → **Candidato** | `ALTA` | Operacional (`Inativo` padrão) | Não | Não |
-| 6 | `CONTA_CANDIDATO_INATIVADA` | Inativação na ficha do candidato → **Candidato** | `ALTA` | Operacional (`Inativo` padrão) | Não | Não |
-| 7 | `CONTA_CANDIDATO_REATIVADA` | Reativação na ficha do candidato → **Candidato** | `ALTA` | Operacional (`Inativo` padrão) | Não | Sim |
-| 8 | `CONTA_CANDIDATO_CPF_ALTERADO` | Correção de CPF (mascarado) → **Candidato** | `ALTA` | Operacional (`Inativo` padrão) | Não | Sim |
-| 9 | `CONTA_CANDIDATO_EMAIL_ALTERADO` | Correção de e-mail → **Novo endereço** | `CRITICA` | Operacional (`Ativo` padrão) | **Não** | Sim |
-| 10 | `CONTA_CANDIDATO_EMAIL_ALTERADO_ALERTA_ANTERIOR` | Correção de e-mail (neutro) → **E-mail anterior** | `CRITICA` | Operacional (`Ativo` padrão) | **Não** | Não |
+- Consulte o catálogo integral em **[Gatilhos e Catálogo dos 42 Eventos](../administracao/gatilhos-e-eventos.md)**.
 
-### 1.2. Inscrições e Homologação (6 eventos)
-
-| # | Identificador (`evento`) | Operação de Origem e Destinatário | Prioridade | Controle / Estado Inicial | Reserva? | Sino? |
-|---|---|---|---|---|---|---|
-| 11 | `INSCRICAO_INICIADA` | Abertura de inscrição rascunho → **Candidato** | `NORMAL` | Operacional (modelo nasce `Inativo`) | Não | Sim |
-| 12 | `INSCRICAO_FINALIZADA` | Confirmação/envio da inscrição → **Candidato** | `ALTA` | Operacional (`Ativo` se modelo ativo) | Não | Sim |
-| 13 | `REESCOLHA_LIBERADA` | Liberação de alteração de escolhas → **Candidato** | `ALTA` | Condicional (modelo nasce `Inativo`) | Não | Sim |
-| 14 | `REESCOLHA_CONFIRMADA` | Retificação confirmada → **Candidato** | `ALTA` | Operacional (modelo nasce `Inativo`) | Não | Sim |
-| 15 | `INSCRICAO_EXCLUIDA_ADMIN` | Exclusão administrativa (sem promessa de estorno) → **Candidato** | `ALTA` | Operacional (`Inativo` padrão) | Não | Sim |
-| 16 | `HOMOLOGACAO_REAVALIADA` | Retorno da homologação para reanálise → **Candidato** | `ALTA` | Operacional (`Inativo` padrão) | Não | Sim |
-
-### 1.3. Documentos (3 eventos) e Pagamentos e Isenções (1 evento)
-
-| # | Identificador (`evento`) | Categoria / Origem / Destinatário | Prioridade | Controle / Estado Inicial | Reserva? | Sino? |
-|---|---|---|---|---|---|---|
-| 17 | `DOCUMENTO_RECEBIDO` | Documentos — envio de documento pelo candidato | `NORMAL` | Operacional (modelo histórico `Inativo`) | Não | Sim |
-| 18 | `REENVIO_SOLICITADO` | Documentos — pedido de reenvio documental (inclui isenção admin) | `ALTA` | Operacional (`Ativo` c/ chave própria) | Não | Sim |
-| 19 | `DOCUMENTO_PENDENTE` | Documentos — recusa de documento pela equipe | `ALTA` | Operacional (`Ativo` padrão) | Não | Sim |
-| 20 | `PAGAMENTO_CONFIRMADO` | Pagamentos e Isenções — baixa/conciliação de taxa | `ALTA` | Operacional (`Ativo` padrão) | Não | Sim |
-
-### 1.4. Bonificações (4 eventos)
-
-| # | Identificador (`evento`) | Operação de Origem e Destinatário | Prioridade | Controle / Estado Inicial | Reserva? | Sino? |
-|---|---|---|---|---|---|---|
-| 21 | `BONIFICACAO_CONCEDIDA_ADMIN` | Vínculo administrativo (conforme caixa marcada) → **Candidato** | `NORMAL` | Condicional na ação | Não | Sim |
-| 22 | `BONIFICACAO_DEFERIDA` | Deferimento de bonificação → **Candidato** | `NORMAL` | Operacional (`Ativo` padrão) | Não | Sim |
-| 23 | `BONIFICACAO_INDEFERIDA` | Indeferimento de bonificação → **Candidato** | `NORMAL` | Operacional (`Ativo` padrão) | Não | Sim |
-| 24 | `BONIFICACAO_REENVIO_SOLICITADO` | Solicitação de comprovação complementar → **Candidato** | `NORMAL` | Operacional (`Ativo` padrão) | Não | Sim |
-
-### 1.5. Prova Teórica e Resultados (2 eventos) e Avaliação Curricular (3 eventos)
-
-| # | Identificador (`evento`) | Categoria / Origem / Destinatário | Prioridade | Controle / Estado Inicial | Reserva? | Sino? |
-|---|---|---|---|---|---|---|
-| 25 | `RESULTADO_PUBLICADO` | Prova Teórica — publicação oficial (sem nota/situação) → **Candidato** | `BAIXA` | Operacional (`Inativo` padrão) | Não | Sim |
-| 26 | `PRAZO_ENCERRADO` | Prova Teórica — modelo existente **sem gatilho automático implementado** | `NORMAL` | `Sem gatilho implementado` | Não | — |
-| 27 | `AVALIACAO_CURRICULAR_COMPROVACAO_SOLICITADA` | Avaliação Curricular — pedido de comprovação complementar → **Candidato** | `ALTA` | Operacional (`Ativo` padrão) | Não | Sim |
-| 28 | `AVALIADOR_CARGA_DISTRIBUIDA` *(Fluxo dedicado)* | Avaliação Curricular — lote pelo Motor de Distribuição → **Avaliador** | `NORMAL` | Fluxo dedicado do Motor | Não | Sim |
-| 29 | `AVALIACAO_CURRICULAR_ATRIBUIDA` | Avaliação Curricular — atribuição manual individual → **Avaliador** | `NORMAL` | Operacional (`Inativo` padrão) | Não | Sim |
-
-### 1.6. Recursos (8 eventos)
-
-| # | Identificador (`evento`) | Operação de Origem e Destinatário | Prioridade | Controle / Estado Inicial | Reserva? | Sino? |
-|---|---|---|---|---|---|---|
-| 30 | `RECURSO_PROTOCOLADO` | Protocolo de recurso → **Candidato** | `NORMAL` | Operacional (`Ativo` padrão) | Não | Sim |
-| 31 | `RECURSO_CONVOCACAO` | Convocação presencial → **Candidato** | `NORMAL` | Operacional (`Ativo` padrão) | Não | Sim |
-| 32 | `RECURSO_CONVOCACAO_REAGENDADA` | Reagendamento de convocação → **Candidato** | `NORMAL` | Operacional (`Ativo` padrão) | Não | Sim |
-| 33 | `RECURSO_CONVOCACAO_CANCELADA` | Cancelamento de convocação → **Candidato** | `NORMAL` | Operacional (`Ativo` padrão) | Não | Sim |
-| 34 | `RECURSO_CADASTRO_SUSPENSO` | Suspensão de novo recurso → **Candidatos afetados** | `NORMAL` | Operacional (modelo nasce `Inativo`) | Não | Sim |
-| 35 | `RECURSO_CADASTRO_RETOMADO` | Retomada de cadastro de recurso → **Candidatos afetados** | `NORMAL` | Operacional (modelo nasce `Inativo`) | Não | Sim |
-| 36 | `RECURSO_DECISAO_PUBLICADA` | Publicação oficial de decisão/parecer → **Candidato** | `NORMAL` | Operacional (`Ativo` padrão) | Não | Sim |
-| 37 | `RECURSO_RELATOR_ATRIBUIDO` | Atribuição como Relator → **Analista de Recursos** | `ALTA` | Operacional (`Inativo` padrão) | Não | Sim |
-
-### 1.7. Suporte e Administração (5 eventos)
-
-| # | Identificador (`evento`) | Operação de Origem e Destinatário | Prioridade | Controle / Estado Inicial | Reserva? | Sino? |
-|---|---|---|---|---|---|---|
-| 38 | `SUPORTE_RESPONDIDO` | Resposta pública em chamado (nunca notas internas) → **Candidato** | `NORMAL` | Operacional (`Ativo` padrão) | Não | Sim |
-| 39 | `CONTA_INTERNA_CRIADA` | Criação de usuário interno (sem senha em claro) → **Usuário interno** | `ALTA` | Operacional (`Inativo` padrão) | Não | Não |
-| 40 | `CONTA_INTERNA_ACESSO_ALTERADO` | Alteração de perfil/acesso → **Usuário interno** | `ALTA` | Operacional (`Inativo` padrão) | Não | Sim |
-| 41 | `CONTA_INTERNA_INATIVADA` | Inativação de usuário interno → **Usuário interno** | `ALTA` | Operacional (`Inativo` padrão) | Não | Não |
-| 42 | `CONTA_INTERNA_SESSOES_REVOGADAS` | Revogação administrativa de sessões ativas → **Usuário interno** | `ALTA` | Operacional (`Inativo` padrão) | Não | Não |
-
-!!! info "Eventos apenas no Sino interno (sem disparo de e-mail)"
-    Revogação de atribuição curricular, redistribuição na origem pelo Motor Curricular, desbloqueio forçado de reserva de ficha, designação de membro não-relator de banca de recursos e encerramento/substituição de atribuição de recurso registram notificação interna no **Sino**, mas não possuem evento de e-mail. Se existir um e-mail `AVALIACAO_CURRICULAR_ATRIBUIDA` ou `RECURSO_RELATOR_ATRIBUIDO` ainda `PENDENTE` na fila quando a atribuição for revogada, o sistema cancela automaticamente esse aviso obsoleto antes da transmissão.
-
----
-
-## 2. Regras Exatas de Ativação e Desativação
+## 2. Regras Exatas de Ativação, Fallback e Efeito na Fila
 
 - **Desativar um modelo cancela envios pendentes?** **Não.** Impede apenas novos enfileiramentos automáticos; mensagens que já estejam `PENDENTE` na fila continuam aguardando processamento.
 - **Desativar um gatilho interrompe o Sino interno?** **Não.** Para eventos aplicáveis, o sino interno é gravado independentemente da política de envio por e-mail. *(Exceções sem sino citadas nas tabelas acima: bloqueio/inativação de conta, alerta ao endereço anterior, recuperação de senha, criação/inativação/revogação de conta interna).*
@@ -146,6 +68,7 @@ Variáveis reconhecidas que não possuam valor no contexto de determinado evento
 
 ## Veja também
 
-- [E-mails e Campanhas — Fila e Status](emails-e-campanhas.md)
-- [Campanhas e Segmentação](campanhas-e-segmentacao.md)
-- [Configurações — Central de E-mails e Notificações](../administracao/configuracoes.md#aba-4-e-mails-e-notificacoes)
+- [Gatilhos e Catálogo dos 42 Eventos (Configurações)](../administracao/gatilhos-e-eventos.md)
+- [E-mails e Campanhas — Aba Fila, Histórico e Falhas](emails-e-campanhas.md)
+- [Aba Campanhas — Campanhas e Segmentação](campanhas-e-segmentacao.md)
+- [Regras de E-mail — Prioridades, Status e Contingência](../administracao/regras-de-email.md)

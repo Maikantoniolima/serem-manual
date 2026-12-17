@@ -152,16 +152,26 @@ nav:
       - Portal e Comunicação:
           - Gestão do Portal: administrador/portal-e-comunicacao/gestao-do-portal.md
           - Publicações Oficiais: administrador/portal-e-comunicacao/publicacoes-oficiais.md
-          - E-mails e Campanhas: administrador/portal-e-comunicacao/emails-e-campanhas.md
-          - Catálogo de Eventos e Modelos: administrador/portal-e-comunicacao/catalogo-eventos-e-modelos.md
-          - Campanhas e Segmentação: administrador/portal-e-comunicacao/campanhas-e-segmentacao.md
+          - E-mails e Campanhas:
+              - Visão Geral e Aba Fila: administrador/portal-e-comunicacao/emails-e-campanhas.md
+              - Aba Campanhas: administrador/portal-e-comunicacao/campanhas-e-segmentacao.md
+              - Aba Templates: administrador/portal-e-comunicacao/catalogo-eventos-e-modelos.md
           - Suporte (Chamados): administrador/portal-e-comunicacao/suporte-chamados.md
       - Administração:
           - Auditoria: administrador/administracao/auditoria.md
-          - Configurações: administrador/administracao/configuracoes.md
-          - Provedores de E-mail e Failover: administrador/administracao/provedores-de-email.md
-          - Cotas, Janela de 60 Min e Reserva Prioritária: administrador/administracao/cotas-e-reserva-prioritaria.md
-          - Webhook e Rastreamento SendPulse: administrador/administracao/webhook-e-rastreamento.md
+          - Configurações:
+              - Visão Geral (9 Abas): administrador/administracao/configuracoes.md
+              - Aba 3 — Integrações:
+                  - Visão Geral, PagBank e reCAPTCHA: administrador/administracao/integracoes.md
+                  - SendPulse:
+                      - Conexão, Bloqueios e Circuit Breaker: administrador/administracao/provedores-de-email.md
+                      - Cotas, Janela de 60 Min e Reserva Prioritária: administrador/administracao/cotas-e-reserva-prioritaria.md
+                      - Webhook e Rastreamento: administrador/administracao/webhook-e-rastreamento.md
+                  - SMTP Padrão: administrador/administracao/smtp-padrao.md
+              - Aba 4 — E-mails e Notificações:
+                  - Regras de E-mail, Fila e Contingência: administrador/administracao/regras-de-email.md
+                  - Gatilhos e Catálogo de 42 Eventos: administrador/administracao/gatilhos-e-eventos.md
+              - Aba 6 — Segurança e LGPD: administrador/administracao/seguranca-e-lgpd.md
           - Tipos de Documentos: administrador/administracao/tipos-de-documentos.md
       - Ajuda:
           - Solução de Problemas:

@@ -136,6 +136,7 @@ O AREMAN implementa regras rígidas para impedir mistura de históricos entre en
 
 ## Veja também
 
-- [Provedores de E-mail e Failover](provedores-de-email.md)
-- [E-mails e Campanhas — Fila e Detalhes](../portal-e-comunicacao/emails-e-campanhas.md)
+- [SendPulse — Conexão, Bloqueios e Circuit Breaker](provedores-de-email.md)
+- [Cotas, Janela de 60 Min e Reserva Prioritária](cotas-e-reserva-prioritaria.md)
+- [E-mails e Campanhas — Aba Fila, Histórico e Falhas](../portal-e-comunicacao/emails-e-campanhas.md)
 - [Solução de Problemas — Webhooks e Entregabilidade](../solucao-de-problemas/procedimentos/comunicacao.md)

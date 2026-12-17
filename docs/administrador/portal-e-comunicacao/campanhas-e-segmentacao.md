@@ -122,6 +122,7 @@ O cálculo de audiência avalia exclusivamente contas de **candidatos** com os *
 
 ## Veja também
 
-- [E-mails e Campanhas — Fila e Status](emails-e-campanhas.md)
-- [Catálogo de Eventos e Modelos](catalogo-eventos-e-modelos.md)
-- [Cotas, Janela de 60 Min e Reserva Prioritária](../administracao/cotas-e-reserva-prioritaria.md)
+- [E-mails e Campanhas — Aba Fila, Histórico e Falhas](emails-e-campanhas.md)
+- [Aba Templates — Editor, Variáveis e Versionamento](catalogo-eventos-e-modelos.md)
+- [Configurações — Cotas, Janela de 60 Min e Reserva Prioritária](../administracao/cotas-e-reserva-prioritaria.md)
+- [Configurações — Regras de E-mail e Prioridades](../administracao/regras-de-email.md)

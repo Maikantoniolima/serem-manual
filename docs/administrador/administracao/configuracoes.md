@@ -1,14 +1,26 @@
-# Configurações
+# Configurações — Visão Geral (9 Abas)
 
 ## Visão geral
 
 O módulo **Configurações** (`/admin/configuracoes`) centraliza os parâmetros institucionais, o controle de usuários e permissões, as integrações externas, os padrões de inscrição e comunicação, as políticas de segurança/LGPD, as automações, o armazenamento com backup externo e o acompanhamento de saúde do sistema.
 
-Ele é organizado em **9 abas fixas**. Alterações em configurações sensíveis exigem perfil autorizado (em especial `ADMIN`) e ficam registradas na [Auditoria](auditoria.md). Cada grupo configurável conta também com a ação **Restaurar padrões**, que repõe imediatamente os valores padrão daquela seção sem alterar as demais abas.
+Ele é organizado em **9 abas fixas** (nesta ordem exata no cabeçalho da tela). Alterações em configurações sensíveis exigem perfil autorizado (em especial `ADMIN`) e ficam registradas na [Auditoria](auditoria.md). Cada grupo configurável conta também com a ação **Restaurar padrões**, que repõe imediatamente os valores padrão daquela seção sem alterar as demais abas.
+
+| # | Aba Real na Interface | Conteúdo Principal | Guia Dedicado no Manual |
+|---|---|---|---|
+| **1** | **Configurações Gerais** | Identidade institucional, logotipo/favicon/banner, fuso horário e remetente fallback | [Aba 1 abaixo](#aba-1-configuracoes-gerais) |
+| **2** | **Usuários e Permissões** | Contas internas (`ADMIN`, `OPERADOR`, `ANALISTA_RECURSOS`, `AVALIADOR`), matriz RBAC e sessões ativas | [Aba 2 abaixo](#aba-2-usuarios-e-permissoes) |
+| **3** | **Integrações** | PagBank / PagSeguro, SendPulse (Conexão, Cotas, Reserva Prioritária, Webhook), SMTP Padrão e Google reCAPTCHA v3 | [Aba 3 — Integrações](integracoes.md) |
+| **4** | **E-mails e Notificações** | Regras gerais da fila, seleção principal/secundário, contingência (22 cenários), remetente fallback e Central de Gatilhos (42 eventos) | [Regras de E-mail](regras-de-email.md) / [Gatilhos e Eventos](gatilhos-e-eventos.md) |
+| **5** | **Parâmetros de Inscrição** | Extensões, tamanhos máximos, CPF obrigatório e aceite LGPD | [Aba 5 abaixo](#aba-5-parametros-de-inscricao) |
+| **6** | **Segurança e LGPD** | Timeout de sessão, 2FA por e-mail, verificação no autocadastro, recuperação de senha e Modo Manutenção | [Aba 6 — Segurança e LGPD](seguranca-e-lgpd.md) |
+| **7** | **Automações e Agendamentos** | Visão das rotinas periódicas do sistema e histórico recente | [Aba 7 abaixo](#aba-7-automacoes-e-agendamentos) |
+| **8** | **Armazenamento e Arquivos** | Documentos locais e Backup Externo (Cloudflare R2 e Backblaze B2) | [Aba 8 abaixo](#aba-8-armazenamento-e-arquivos) |
+| **9** | **Saúde do Sistema** | Versões, banco, fila, relógio oficial (Manaus), conectividade externa (ViaCEP, etc.) e pré-cache | [Aba 9 abaixo](#aba-9-saude-do-sistema) |
 
 ## Como acessar
 
-No menu lateral esquerdo, expanda **Administração → Configurações**.
+No menu lateral esquerdo, expanda **Administração → Configurações** e navegue pelas subpáginas especializadas das abas **Integrações**, **E-mails e Notificações** e **Segurança e LGPD**.
 
 ## Conhecendo a interface
 
@@ -52,55 +64,24 @@ Gerencia todas as contas internas do painel administrativo e da banca avaliadora
 
 ## Aba 3 — Integrações
 
-Centraliza o gerenciamento das integrações externas oficiais do AREMAN diretamente pelo Painel Administrativo, com armazenamento seguro e criptografado das credenciais sensíveis no banco de dados:
+Centraliza o gerenciamento das integrações externas oficiais diretamente pelo Painel Administrativo, com criptografia autenticada no MySQL: **PagBank / PagSeguro**, **SendPulse** (API REST OAuth2 ou SMTP Relay), **SMTP Padrão** e **Google reCAPTCHA v3**.
 
-| Integração | Finalidade operacional |
-|---|---|
-| **PagBank** | Processamento de pagamentos de taxa de inscrição (PIX, Boleto e Cartão), notificações automáticas e conciliação financeira. |
-| **SendPulse** | Provedor de envio transacional e de campanhas de e-mail em modo **API REST OAuth2** ou **SMTP Relay**, com controle de cotas e Reserva Prioritária. |
-| **SMTP Padrão** | Provedor SMTP institucional independente (servidor cPanel/externo), utilizável como principal alternativo ou secundário de contingência (failover). |
-| **Proteção Anti-Bot** | Proteção invisível contra bots em formulários públicos, recuperação de senha e autenticação. |
-
-### Demonstração guiada — Integrações de E-mail
-
-<div class="areman-tela" data-guia="admin-config-integracoes" data-guia-titulo="Provedores de E-mail, Limites, Reserva e Webhook (Integrações)">
-  <div class="areman-tela__frame-wrap">
-    <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-configuracoes.html?tab=integracoes" data-src="../../../telas/administrador/admin-configuracoes.html?tab=integracoes" title="Aba Integrações de E-mail" style="height: 860px;"></iframe>
-  </div>
-  <div class="areman-tela__bar">
-    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios.</p>
-    <div class="areman-tela__actions">
-      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
-      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
-    </div>
-  </div>
-</div>
-
-- **Modais dedicados e 5 abas no SendPulse:** o modal **Configurar SendPulse** organiza os parâmetros em **Conexão** (papel principal/secundário, modo `api` ou `smtp`, credenciais), **Remetente** (nome, endereço e *Reply-To* exclusivos), **Limites** (cotas manuais, botão *Sincronizar limites* e Reserva Prioritária), **Webhook** (URL canônica, token e assinatura HMAC) e **Testar envio** (*Testar Conexão* sem disparo vs. *Enviar E-mail de Teste* real).
-- **Preservação e remoção seletiva de credenciais:** ao salvar configurações deixando campos de segredo/senha em branco, o sistema **preserva** as credenciais criptografadas já gravadas no banco. Para limpar chaves específicas sem afetar o restante, utilize **Remover credencial** (`API`, `SMTP` ou `Todas`) no SendPulse ou **Remover senha** no SMTP Padrão.
-- **Guias operacionais aprofundados:**
-  - [Provedores de E-mail, Failover e Circuit Breaker](provedores-de-email.md)
+- Consulte o guia completo da aba com a demonstração guiada em [Aba 3 — Integrações](integracoes.md).
+- Guias aprofundados de e-mail dentro de **Integrações**:
+  - [SendPulse — Conexão, Bloqueios e Circuit Breaker](provedores-de-email.md)
   - [Cotas, Janela Móvel de 60 Min e Reserva Prioritária](cotas-e-reserva-prioritaria.md)
   - [Webhook e Rastreamento SendPulse](webhook-e-rastreamento.md)
+  - [SMTP Padrão Institucional](smtp-padrao.md)
 
 ---
 
 ## Aba 4 — E-mails e Notificações
 
-Configura o comportamento global de mensageria e a central unificada de gatilhos e templates do sistema:
+Reúne o remetente institucional de fallback, parâmetros globais e a **Central de Gatilhos de Comunicação** com **42 eventos em 9 categorias** (além da integração com o Sino interno e das regras de segurança da REV-003):
 
-- **Identidade institucional de fallback e precedência:** os campos globais de remetente desta aba (nome do remetente, e-mail remetente autorizado e *Reply-To*) atuam exclusivamente como **fallback institucional**, utilizado apenas quando o provedor selecionado não possui identidade própria configurada. A precedência efetiva segue a ordem: *configuração específica do provedor selecionado → identidade institucional de fallback → parâmetros padrão da infraestrutura*. Salvar esta aba nunca sobrescreve a identidade própria configurada individualmente no SendPulse ou no SMTP Padrão.
-- **Organização em 9 categorias recolhíveis** com contador de eventos ativos por categoria: *Cadastro e Segurança*, *Inscrições e Homologação*, *Documentos*, *Pagamentos e Isenções*, *Bonificações*, *Prova Teórica e Resultados*, *Avaliação Curricular*, *Recursos* e *Suporte e Administração*.
-- **Busca e filtros rápidos:** pesquisa instantânea por nome ou código do evento e filtros (*Todos*, *Ativos*, *Inativos*, *Segurança e Autenticação* e *Sem gatilho*).
-- **Indicadores claros de estado efetivo:** cada cartão exibe o estado real de disparo (*Ativo*, *Inativo*, *Condicional*, *Essencial de segurança*, *Inativo em Segurança*, *Fluxo dedicado*, *Modelo suspenso/indisponível* ou *Sem gatilho implementado*).
-- **Controles independentes e preservação operacional:** *Recusa de Documento* (`DOCUMENTO_PENDENTE`) e *Reenvio de Documento Solicitado* (`REENVIO_SOLICITADO`) possuem chaves independentes; os eventos de reescolha (`REESCOLHA_LIBERADA` e `REESCOLHA_CONFIRMADA`) também são gerenciados pela central.
-- **Comunicações administrativas e segurança de contas:** a central contempla também os eventos de bloqueio/inativação/reativação de conta do candidato, correção administrativa de CPF (exibindo exclusivamente CPF mascarado), exclusão administrativa de inscrição (sem promessa de estorno), retorno da homologação para reavaliação e gestão de contas/sessões de usuários internos (sem envio de senhas em texto puro) — todos inicialmente **desativados por padrão** até habilitação consciente pela administração. A exceção de segurança é a **correção administrativa de e-mail**, que envia separadamente um alerta neutro ao endereço anterior (sem revelar o novo e-mail) e um comunicado ao novo endereço.
-- **Avaliadores e relatores:** os eventos **Atribuição Curricular Manual ao Avaliador** (categoria *Avaliação Curricular*) e **Recurso — Relator Atribuído** (categoria *Recursos*) nascem **desativados**. Quando ativados, avisam por e-mail quem recebeu a ficha ou o recurso, sem dados do candidato, fundamentação, anexos ou pareceres. Revogação de atribuição curricular, desbloqueio administrativo de ficha e encerramento ou substituição de relator geram apenas notificação no sino e não aparecem como e-mail na central. Avisos de nova atribuição ainda na fila são cancelados se a atribuição for revogada ou encerrada antes da entrega.
-- **Resultado publicado:** o evento **Resultado Publicado** (categoria *Prova Teórica e Resultados*) nasce **desativado**. Quando ativado, avisa por e-mail os candidatos do edital cujos resultados da prova teórica foram oficialmente publicados, **sem nota, classificação ou situação**. A notificação no sino do candidato é registrada na publicação mesmo com o e-mail desativado. Fechar ou reabrir a apuração e lançar ou retificar notas nunca geram esse aviso.
-- **Notificações internas e fila:** desativar o envio automático de e-mail de um evento impede novos enfileiramentos automáticos, mas **preserva as notificações internas no sino, as pendências documentais e o reenvio manual autorizado**, sem cancelar retroativamente mensagens que já estejam na fila.
-- **Comunicações essenciais de segurança:** verificação de e-mail no cadastro, recuperação de senha e código 2FA administrativo utilizam **Reserva Prioritária** e são controlados pela aba **Segurança e LGPD**, não podendo ser desativados como disparos operacionais comuns.
-- **Parâmetros globais de lote e retentativas:** os campos globais de tamanho de lote e retentativas salvos nesta aba coexistem com limites operacionais fixos aplicados no agendador automático (`30` itens por minuto), na ação manual (`15` itens por clique) e no teto padrão de tentativas (`3`). Portanto, alterar esses campos globais não altera por si só a cadência fixa do agendador.
-- Consulte todos os **42 eventos, 40 templates centrais, 31 variáveis canônicas e regras de versionamento** em [Catálogo de Eventos e Modelos](../portal-e-comunicacao/catalogo-eventos-e-modelos.md) e o funcionamento da fila em [E-mails e Campanhas](../portal-e-comunicacao/emails-e-campanhas.md).
+- **Funcionamento completo da fila, prioridades, status e failover (22 cenários):** [Regras de E-mail](regras-de-email.md).
+- **Catálogo oficial dos 42 eventos, controles de ativação e regras REV-003:** [Gatilhos e Eventos](gatilhos-e-eventos.md).
+- **Edição de modelos, prévia e versões:** [E-mails e Campanhas — Aba Templates](../portal-e-comunicacao/catalogo-eventos-e-modelos.md).
 
 ---
 
@@ -115,12 +96,7 @@ Define os padrões globais utilizados como base para novos processos seletivos:
 
 ## Aba 6 — Segurança e LGPD
 
-Reúne os controles centrais de acesso e governança:
-
-- **Timeout de sessão:** selecione o tempo máximo de inatividade permitido (**15**, **30**, **60** ou **120 minutos**) antes de exigir novo login.
-- **Autenticação em dois fatores (2FA) por e-mail:** ativa ou desativa a exigência de código temporário por e-mail para login administrativo (código válido por **10 minutos**, intervalo mínimo de **60 segundos**, até **5 tentativas** e limites fixos de **5 códigos/hora** e **15/dia** por usuário).
-- **Verificação de e-mail no cadastro do candidato:** quando ativa, exige confirmação de código de **6 dígitos** enviado ao e-mail do candidato antes de liberar o cadastro. Permite parametrizar nesta aba a **validade do código** (`5` a `60` min, padrão `10`), o **intervalo de reenvio** (`30` a `180`s, padrão `60`s), o **limite de reenvios por hora** (`2` a `10`, padrão `3`) e o **máximo de tentativas** (`3` a `10`, padrão `5`), mantendo teto diário fixo de `10` reenvios em 24 horas.
-- **Modo Manutenção:** suspende temporariamente o acesso público e de candidatos exibindo aviso institucional, preservando o acesso administrativo autorizado para manutenções planejadas.
+Reúne os controles centrais de **Timeout de sessão**, **Autenticação em dois fatores (2FA) por e-mail**, **Verificação de e-mail no cadastro do candidato**, **Recuperação de senha** e **Modo Manutenção**. Consulte todos os limites configuráveis e regras de proteção em [Aba 6 — Segurança e LGPD](seguranca-e-lgpd.md).
 
 ---
 
@@ -173,9 +149,14 @@ Oferece uma visão operacional para diagnóstico rápido do ambiente:
 
 ## Veja também
 
-- [Provedores de E-mail e Failover](provedores-de-email.md)
+- [Aba 3 — Integrações](integracoes.md)
+- [SendPulse — Conexão, Bloqueios e Circuit Breaker](provedores-de-email.md)
 - [Cotas, Janela de 60 Min e Reserva Prioritária](cotas-e-reserva-prioritaria.md)
 - [Webhook e Rastreamento SendPulse](webhook-e-rastreamento.md)
+- [SMTP Padrão Institucional](smtp-padrao.md)
+- [Regras de E-mail — Fila, Prioridades, Status e Contingência](regras-de-email.md)
+- [Gatilhos e Catálogo dos 42 Eventos](gatilhos-e-eventos.md)
+- [Aba 6 — Segurança e LGPD](seguranca-e-lgpd.md)
 - [E-mails e Campanhas](../portal-e-comunicacao/emails-e-campanhas.md)
 - [Acesso e Perfis](../primeiros-passos/acesso-e-perfis.md)
 - [Auditoria](auditoria.md)

@@ -1828,10 +1828,10 @@ try {
 
   // BRW-88: Os 12 Diagramas SVG acessíveis nas páginas (tema claro/escuro e mobile)
   const paginasDiagramas = [
-    { path: '/administrador/administracao/provedores-de-email/', esperado: 2 },
+    { path: '/administrador/administracao/regras-de-email/', esperado: 5 },
+    { path: '/administrador/administracao/provedores-de-email/', esperado: 1 },
     { path: '/administrador/administracao/cotas-e-reserva-prioritaria/', esperado: 3 },
     { path: '/administrador/administracao/webhook-e-rastreamento/', esperado: 1 },
-    { path: '/administrador/portal-e-comunicacao/emails-e-campanhas/', esperado: 4 },
     { path: '/administrador/portal-e-comunicacao/campanhas-e-segmentacao/', esperado: 1 },
     { path: '/administrador/solucao-de-problemas/procedimentos/comunicacao/', esperado: 1 }
   ];
@@ -1861,6 +1861,123 @@ try {
   const navCand2 = await evalJs(client, `return Array.from(document.querySelectorAll('.md-tabs__link')).map((a) => (a.textContent || '').trim());`);
   assert.deepEqual(navCand2, ['Candidato', 'Portal Público'], 'Navegação contextual preservada em /candidato/ (2 abas)');
   record('BRW-89', 'Etapa 2 — Preservação de URLs e Navegação Contextual', 'URLs antigas e novas admin exibem 6 abas; /candidato/* preserva exclusivamente 2 abas', 'APROVADO', 'URLs preservadas + navegação contextual íntegra');
+
+  // BRW-90: Nova Hierarquia de Administração → Configurações (3 subitens diretos + expansão ancestral + 5 novas páginas)
+  await gotoPage(client, `${baseUrl}/administrador/administracao/webhook-e-rastreamento/`, { width: 1440, height: 900 });
+  const hierAdmin = await evalJs(client, `
+    const sidebar = document.querySelector('.md-sidebar--primary');
+    const items = Array.from(sidebar?.querySelectorAll('.md-nav__item') || []);
+    const adminItem = items.find((li) => {
+      const lbl = li.querySelector(':scope > label, :scope > .md-nav__link');
+      return (lbl?.textContent || '').trim() === 'Administração';
+    });
+    const filhosAdmin = Array.from(adminItem?.querySelectorAll(':scope > nav > ul > li') || []).map((li) => {
+      const el = li.querySelector(':scope > label, :scope > a, :scope > .md-nav__container > label, :scope > .md-nav__container > a');
+      return (el?.textContent || '').trim();
+    });
+    const activeLink = sidebar?.querySelector('a.md-nav__link--active');
+    const activeVisible = Boolean(activeLink && activeLink.getBoundingClientRect().height > 0);
+    let p = activeLink?.parentElement;
+    let ancestraisAbertos = true;
+    while (p && sidebar?.contains(p)) {
+      if (p.matches('.md-nav__item--nested')) {
+        const tg = p.querySelector(':scope > input.md-nav__toggle');
+        if (tg && !tg.checked && !p.classList.contains('md-nav__item--active')) ancestraisAbertos = false;
+      }
+      p = p.parentElement;
+    }
+    return {
+      filhosAdmin,
+      activeText: (activeLink?.textContent || '').trim(),
+      activeVisible,
+      ancestraisAbertos
+    };
+  `);
+  assert.deepEqual(hierAdmin.filhosAdmin, ['Auditoria', 'Configurações', 'Tipos de Documentos'], `Nível Administração deve conter apenas os 3 itens principais: ${JSON.stringify(hierAdmin)}`);
+  assert.equal(hierAdmin.activeVisible && hierAdmin.ancestraisAbertos, true, `Link ativo de Webhook deve estar expandido e visível: ${JSON.stringify(hierAdmin)}`);
+
+  const novasPaginasAdmin = [
+    '/administrador/administracao/integracoes/',
+    '/administrador/administracao/smtp-padrao/',
+    '/administrador/administracao/regras-de-email/',
+    '/administrador/administracao/gatilhos-e-eventos/',
+    '/administrador/administracao/seguranca-e-lgpd/'
+  ];
+  for (const np of novasPaginasAdmin) {
+    await gotoPage(client, `${baseUrl}${np}`, { width: 1366, height: 900 });
+    const okNp = await evalJs(client, `return { h1: (document.querySelector('h1')?.textContent || '').trim(), active: (document.querySelector('.md-sidebar--primary a.md-nav__link--active')?.textContent || '').trim() };`);
+    assert.ok(okNp.h1.length > 3 && okNp.active.length > 3, `Página hierárquica falhou em ${np}: ${JSON.stringify(okNp)}`);
+  }
+  record('BRW-90', 'Hierarquia — Administração → Configurações (Abas + Expansão)', 'Administração exibe Auditoria, Configurações e Tipos de Documentos; ancestrais de Webhook abrem automaticamente; 5 novas páginas válidas', 'APROVADO', `filhosAdmin=${hierAdmin.filhosAdmin.length}, active=${hierAdmin.activeText}`);
+
+  // BRW-91: Hierarquia de E-mails e Campanhas (3 Abas) e Acesso Direto às 7 URLs Preservadas
+  await gotoPage(client, `${baseUrl}/administrador/portal-e-comunicacao/campanhas-e-segmentacao/`, { width: 1440, height: 900 });
+  const hierEmails = await evalJs(client, `
+    const sidebar = document.querySelector('.md-sidebar--primary');
+    const items = Array.from(sidebar?.querySelectorAll('.md-nav__item') || []);
+    const grpEmails = items.find((li) => {
+      const lbl = li.querySelector(':scope > label, :scope > .md-nav__link');
+      return (lbl?.textContent || '').trim() === 'E-mails e Campanhas';
+    });
+    const filhos = Array.from(grpEmails?.querySelectorAll(':scope > nav > ul > li') || []).map((li) => (li.querySelector('a')?.textContent || '').trim());
+    const activeLink = sidebar?.querySelector('a.md-nav__link--active');
+    return { filhos, activeText: (activeLink?.textContent || '').trim(), activeVisible: Boolean(activeLink && activeLink.getBoundingClientRect().height > 0) };
+  `);
+  assert.equal(hierEmails.filhos.length, 3, `E-mails e Campanhas deve ter 3 subpáginas (abas): ${JSON.stringify(hierEmails)}`);
+  assert.equal(hierEmails.activeVisible, true, `Subitem ativo em Campanhas deve estar visível: ${JSON.stringify(hierEmails)}`);
+
+  const urlsPreservadas = [
+    '/administrador/administracao/configuracoes/',
+    '/administrador/administracao/provedores-de-email/',
+    '/administrador/administracao/cotas-e-reserva-prioritaria/',
+    '/administrador/administracao/webhook-e-rastreamento/',
+    '/administrador/portal-e-comunicacao/emails-e-campanhas/',
+    '/administrador/portal-e-comunicacao/catalogo-eventos-e-modelos/',
+    '/administrador/portal-e-comunicacao/campanhas-e-segmentacao/'
+  ];
+  for (const up of urlsPreservadas) {
+    await gotoPage(client, `${baseUrl}${up}`, { width: 1366, height: 900 });
+    const chk = await evalJs(client, `return { h1: (document.querySelector('h1')?.textContent || '').trim(), active: (document.querySelector('.md-sidebar--primary a.md-nav__link--active')?.textContent || '').trim() };`);
+    assert.ok(chk.h1.length > 3 && chk.active.length > 3, `URL preservada sem título ou destaque ativo em ${up}: ${JSON.stringify(chk)}`);
+  }
+  record('BRW-91', 'Hierarquia — E-mails e Campanhas (3 Abas) e 7 URLs Preservadas', 'Grupo expansível com 3 abas e acesso direto sem quebra às 7 URLs originais com destaque ativo', 'APROVADO', `abasEmails=${hierEmails.filhos.length}, urls=${urlsPreservadas.length}/7`);
+
+  // BRW-92: Mobile, Tema Claro/Escuro, Teclado e Preservação da Navegação Contextual na Nova Hierarquia
+  await gotoPage(client, `${baseUrl}/administrador/administracao/regras-de-email/`, { width: 390, height: 844 });
+  const mobHier = await evalJs(client, `
+    const overflowX = document.documentElement.scrollWidth > window.innerWidth + 2;
+    const btnDrawer = document.querySelector('label[for="__drawer"]');
+    if (btnDrawer) btnDrawer.click();
+    await new Promise((r) => setTimeout(r, 250));
+    const drawerOpen = Boolean(document.querySelector('#__drawer:checked'));
+    if (btnDrawer) btnDrawer.click();
+    await new Promise((r) => setTimeout(r, 150));
+    return { overflowX, drawerOpen };
+  `);
+  assert.equal(mobHier.overflowX, false, 'Nova página hierárquica não deve causar overflow horizontal em 390x844');
+  assert.equal(mobHier.drawerOpen, true, 'Drawer mobile deve abrir normalmente nas novas páginas');
+
+  await gotoPage(client, `${baseUrl}/administrador/administracao/gatilhos-e-eventos/`, { width: 1440, height: 900 });
+  const temaTeclado = await evalJs(client, `
+    const navTabs = Array.from(document.querySelectorAll('.md-tabs__link')).map((a) => (a.textContent || '').trim());
+    const toggle = Array.from(document.querySelectorAll('label.md-header__button[for^="__palette"]')).find((el) => getComputedStyle(el).display !== 'none');
+    const antes = document.body.getAttribute('data-md-color-scheme');
+    if (toggle) toggle.click();
+    await new Promise((r) => setTimeout(r, 200));
+    const depois = document.body.getAttribute('data-md-color-scheme');
+    if (toggle) toggle.click();
+    const expansivel = document.querySelector('.md-sidebar--primary .md-nav__item--nested > .md-nav__container > a, .md-sidebar--primary .md-nav__item--nested > label.md-nav__link');
+    if (expansivel && typeof expansivel.focus === 'function') expansivel.focus();
+    return { navTabs, mudouTema: antes !== depois, focoPossivel: Boolean(expansivel) };
+  `);
+  assert.deepEqual(temaTeclado.navTabs, todasAbasEsperadas, 'Novas páginas admin devem manter 6 abas superiores');
+  assert.equal(temaTeclado.mudouTema, true, 'Alternância de tema claro/escuro deve funcionar nas novas páginas');
+  assert.equal(temaTeclado.focoPossivel, true, 'Itens expansíveis do menu lateral devem aceitar interação/foco');
+
+  await gotoPage(client, `${baseUrl}/candidato/`, { width: 1440, height: 900 });
+  const navCand3 = await evalJs(client, `return Array.from(document.querySelectorAll('.md-tabs__link')).map((a) => (a.textContent || '').trim());`);
+  assert.deepEqual(navCand3, ['Candidato', 'Portal Público'], 'Navegação contextual em /candidato/ deve continuar exibindo apenas Candidato e Portal Público');
+  record('BRW-92', 'Hierarquia — Mobile, Tema, Teclado e Navegação Contextual', 'Drawer mobile 390x844 sem overflow, claro/escuro em Regras/Gatilhos, foco e preservação das 2 abas em /candidato/', 'APROVADO', `mobileDrawer=${mobHier.drawerOpen}, tema=${temaTeclado.mudouTema}, candTabs=2`);
 
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);
