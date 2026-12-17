@@ -2,7 +2,22 @@
 
 A **Aba 6 — Segurança e LGPD** de **Administração → Configurações** reúne as políticas de proteção de acesso do sistema e controla os gatilhos essenciais de autenticação por e-mail protegidos pela **Reserva Prioritária**.
 
-Para visualizar a tela geral de Configurações, acesse [Configurações — Visão Geral](configuracoes.md).
+Para visualizar a visão geral das 9 abas, acesse [Configurações — Visão Geral](configuracoes.md).
+
+## Conhecendo a interface (Aba Segurança e LGPD)
+
+<div class="areman-tela">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-configuracoes.html?tab=seguranca" data-src="../../../telas/administrador/admin-configuracoes.html?tab=seguranca" title="Configurações — Aba 6 — Segurança e LGPD" style="height: 860px;"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
 
 ---
 
@@ -42,4 +57,4 @@ Os três fluxos críticos de acesso operam com prioridade `CRITICA` e elegibilid
 
 - [SendPulse — Cotas e Reserva Prioritária](cotas-e-reserva-prioritaria.md)
 - [Gatilhos e Catálogo de 42 Eventos](gatilhos-e-eventos.md)
-- [Configurações — Visão Geral (9 Abas)](configuracoes.md)
+- [Configurações — Visão Geral](configuracoes.md)

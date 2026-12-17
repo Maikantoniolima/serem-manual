@@ -160,18 +160,26 @@ nav:
       - Administração:
           - Auditoria: administrador/administracao/auditoria.md
           - Configurações:
-              - Visão Geral (9 Abas): administrador/administracao/configuracoes.md
+              - Visão Geral: administrador/administracao/configuracoes.md
+              - Aba 1 — Configurações Gerais: administrador/administracao/configuracoes-gerais.md
+              - Aba 2 — Usuários e Permissões: administrador/administracao/usuarios-e-permissoes.md
               - Aba 3 — Integrações:
-                  - Visão Geral, PagBank e reCAPTCHA: administrador/administracao/integracoes.md
+                  - Visão Geral das Integrações: administrador/administracao/integracoes.md
+                  - PagBank / PagSeguro: administrador/administracao/pagbank.md
                   - SendPulse:
-                      - Conexão, Bloqueios e Circuit Breaker: administrador/administracao/provedores-de-email.md
-                      - Cotas, Janela de 60 Min e Reserva Prioritária: administrador/administracao/cotas-e-reserva-prioritaria.md
+                      - Configuração e Conexão: administrador/administracao/provedores-de-email.md
+                      - Cotas, Janela de 60 Minutos e Reserva Prioritária: administrador/administracao/cotas-e-reserva-prioritaria.md
                       - Webhook e Rastreamento: administrador/administracao/webhook-e-rastreamento.md
                   - SMTP Padrão: administrador/administracao/smtp-padrao.md
+                  - Google reCAPTCHA v3: administrador/administracao/recaptcha.md
               - Aba 4 — E-mails e Notificações:
                   - Regras de E-mail, Fila e Contingência: administrador/administracao/regras-de-email.md
-                  - Gatilhos e Catálogo de 42 Eventos: administrador/administracao/gatilhos-e-eventos.md
+                  - Gatilhos e Catálogo de Eventos: administrador/administracao/gatilhos-e-eventos.md
+              - Aba 5 — Parâmetros de Inscrição: administrador/administracao/parametros-de-inscricao.md
               - Aba 6 — Segurança e LGPD: administrador/administracao/seguranca-e-lgpd.md
+              - Aba 7 — Automações e Agendamentos: administrador/administracao/automacoes-e-agendamentos.md
+              - Aba 8 — Armazenamento e Arquivos: administrador/administracao/armazenamento-e-arquivos.md
+              - Aba 9 — Saúde do Sistema: administrador/administracao/saude-do-sistema.md
           - Tipos de Documentos: administrador/administracao/tipos-de-documentos.md
       - Ajuda:
           - Solução de Problemas:

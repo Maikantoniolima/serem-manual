@@ -1,0 +1,36 @@
+# Aba 7 — Automações e Agendamentos
+
+A **Aba 7 — Automações e Agendamentos** de **Administração → Configurações** oferece uma visão operacional consolidada das rotinas periódicas em segundo plano responsáveis por manter pagamentos, comunicações, indicadores e limpeza de arquivos em dia.
+
+## Como acessar
+
+No menu lateral esquerdo, expanda **Administração → Configurações → Aba 7 — Automações e Agendamentos**. *(A reprodução estática `admin-configuracoes.html` concentra-se atualmente nas abas Gerais, Integrações, E-mails e Segurança; as informações abaixo refletem integralmente a interface real desta aba sem expor comandos internos de infraestrutura).*
+
+---
+
+## 1. Rotinas Periódicas Monitoradas
+
+Nesta aba o administrador acompanha o estado, a última execução registrada e a regularidade das tarefas recorrentes do AREMAN, entre elas:
+
+- **Conciliação financeira automática:** atualização e conferência periódica de cobranças pendentes junto ao gateway configurado.
+- **Processamento da fila de e-mails:** consumo contínuo dos registros `PENDENTE` na fila operacional respeitando prioridades, janela móvel de 60 minutos, cota diária UTC, Reserva Prioritária e contingência ([Regras de E-mail](regras-de-email.md)).
+- **Atualização de snapshots analíticos:** consolidação periódica dos indicadores de desempenho e relatórios gerenciais.
+- **Limpeza de arquivos temporários:** remoção controlada de artefatos transitórios expirados.
+- **Envio de backups externos:** sincronização programada de documentos conforme a política configurada em [Aba 8 — Armazenamento e Arquivos](armazenamento-e-arquivos.md).
+
+---
+
+## 2. Como Interpretar e Agir Diante de Atrasos
+
+1. Verifique a indicação de horário da última execução de cada rotina monitorada.
+2. Caso a fila de e-mails ou a conciliação financeira apresente atraso contínuo em comparação com o relógio oficial do servidor, consulte também a [Aba 9 — Saúde do Sistema](saude-do-sistema.md).
+3. Se alguma rotina aparecer sem execução recente por período prolongado, **acione a equipe de infraestrutura** responsável pelo agendador de tarefas do servidor *(esta aba é de monitoramento operacional e não executa comandos de sistema operacional diretamente pelo navegador)*.
+
+---
+
+## Veja também
+
+- [Configurações — Visão Geral](configuracoes.md)
+- [Aba 4 — Regras de E-mail, Fila e Contingência](regras-de-email.md)
+- [Aba 8 — Armazenamento e Arquivos](armazenamento-e-arquivos.md)
+- [Aba 9 — Saúde do Sistema](saude-do-sistema.md)

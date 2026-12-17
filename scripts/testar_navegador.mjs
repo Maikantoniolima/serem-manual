@@ -1979,6 +1979,167 @@ try {
   assert.deepEqual(navCand3, ['Candidato', 'Portal Público'], 'Navegação contextual em /candidato/ deve continuar exibindo apenas Candidato e Portal Público');
   record('BRW-92', 'Hierarquia — Mobile, Tema, Teclado e Navegação Contextual', 'Drawer mobile 390x844 sem overflow, claro/escuro em Regras/Gatilhos, foco e preservação das 2 abas em /candidato/', 'APROVADO', `mobileDrawer=${mobHier.drawerOpen}, tema=${temaTeclado.mudouTema}, candTabs=2`);
 
+  // BRW-93: Hierarquia Completa das 9 Abas de Configurações e Integrações Individuais
+  await gotoPage(client, `${baseUrl}/administrador/administracao/configuracoes/`, { width: 1440, height: 900 });
+  const hier9Abas = await evalJs(client, `
+    const sidebar = document.querySelector('.md-sidebar--primary');
+    const items = Array.from(sidebar?.querySelectorAll('.md-nav__item') || []);
+    const cfgItem = items.find((li) => {
+      const lbl = li.querySelector(':scope > label, :scope > .md-nav__link, :scope > .md-nav__container > label, :scope > .md-nav__container > a');
+      return (lbl?.textContent || '').trim() === 'Configurações';
+    });
+    return Array.from(cfgItem?.querySelectorAll(':scope > nav > ul > li') || []).map((li) => {
+      const el = li.querySelector(':scope > label, :scope > a, :scope > .md-nav__container > label, :scope > .md-nav__container > a');
+      return (el?.textContent || '').trim();
+    });
+  `);
+  assert.deepEqual(
+    hier9Abas,
+    [
+      'Visão Geral',
+      'Aba 1 — Configurações Gerais',
+      'Aba 2 — Usuários e Permissões',
+      'Aba 3 — Integrações',
+      'Aba 4 — E-mails e Notificações',
+      'Aba 5 — Parâmetros de Inscrição',
+      'Aba 6 — Segurança e LGPD',
+      'Aba 7 — Automações e Agendamentos',
+      'Aba 8 — Armazenamento e Arquivos',
+      'Aba 9 — Saúde do Sistema'
+    ],
+    `Configurações deve listar Visão Geral e todas as 9 abas na ordem real: ${JSON.stringify(hier9Abas)}`
+  );
+
+  await gotoPage(client, `${baseUrl}/administrador/administracao/pagbank/`, { width: 1440, height: 900 });
+  const hierInt = await evalJs(client, `
+    const sidebar = document.querySelector('.md-sidebar--primary');
+    const items = Array.from(sidebar?.querySelectorAll('.md-nav__item') || []);
+    const intItem = items.find((li) => {
+      const lbl = li.querySelector(':scope > label, :scope > .md-nav__link, :scope > .md-nav__container > label, :scope > .md-nav__container > a');
+      return (lbl?.textContent || '').trim() === 'Aba 3 — Integrações';
+    });
+    const filhosInt = Array.from(intItem?.querySelectorAll(':scope > nav > ul > li') || []).map((li) => {
+      const el = li.querySelector(':scope > label, :scope > a, :scope > .md-nav__container > label, :scope > .md-nav__container > a');
+      return (el?.textContent || '').trim();
+    });
+    const activeLink = sidebar?.querySelector('a.md-nav__link--active');
+    return {
+      filhosInt,
+      activeText: (activeLink?.textContent || '').trim(),
+      activeVisible: Boolean(activeLink && activeLink.getBoundingClientRect().height > 0)
+    };
+  `);
+  assert.deepEqual(
+    hierInt.filhosInt,
+    ['Visão Geral das Integrações', 'PagBank / PagSeguro', 'SendPulse', 'SMTP Padrão', 'Google reCAPTCHA v3'],
+    `Aba 3 — Integrações deve listar as integrações na ordem exata: ${JSON.stringify(hierInt)}`
+  );
+  assert.equal(hierInt.activeVisible, true, 'PagBank deve estar visível e destacado na árvore expandida');
+
+  const paginasConfig9 = [
+    '/administrador/administracao/configuracoes-gerais/',
+    '/administrador/administracao/usuarios-e-permissoes/',
+    '/administrador/administracao/pagbank/',
+    '/administrador/administracao/recaptcha/',
+    '/administrador/administracao/parametros-de-inscricao/',
+    '/administrador/administracao/automacoes-e-agendamentos/',
+    '/administrador/administracao/armazenamento-e-arquivos/',
+    '/administrador/administracao/saude-do-sistema/'
+  ];
+  for (const pc of paginasConfig9) {
+    await gotoPage(client, `${baseUrl}${pc}`, { width: 1366, height: 900 });
+    const chkPc = await evalJs(client, `
+      const sidebar = document.querySelector('.md-sidebar--primary');
+      const active = sidebar?.querySelector('a.md-nav__link--active');
+      let p = active?.parentElement;
+      let ancestraisAbertos = true;
+      while (p && sidebar?.contains(p)) {
+        if (p.matches('.md-nav__item--nested')) {
+          const tg = p.querySelector(':scope > input.md-nav__toggle');
+          if (tg && !tg.checked && !p.classList.contains('md-nav__item--active')) ancestraisAbertos = false;
+        }
+        p = p.parentElement;
+      }
+      return {
+        h1: (document.querySelector('h1')?.textContent || '').trim(),
+        active: (active?.textContent || '').trim(),
+        visible: Boolean(active && active.getBoundingClientRect().height > 0),
+        ancestraisAbertos
+      };
+    `);
+    assert.ok(chkPc.h1.length > 3 && chkPc.visible && chkPc.ancestraisAbertos, `Página de aba de Configurações falhou em ${pc}: ${JSON.stringify(chkPc)}`);
+  }
+  record('BRW-93', 'Hierarquia — 9 Abas de Configurações e Integrações Individuais', 'Ordem das 9 abas, PagBank e Google reCAPTCHA v3 individuais, expansão ancestral e 8 novas páginas com destaque ativo', 'APROVADO', `abas=${hier9Abas.length - 1}, integracoes=${hierInt.filhosInt.length}, paginas=8/8`);
+
+  // BRW-94: Abas Pré-selecionadas (?tab=gerais / ?tab=seguranca), Mobile, Tema e Navegação Contextual
+  await gotoPage(client, `${baseUrl}/administrador/administracao/configuracoes-gerais/`, { width: 1366, height: 900 });
+  const tabGeraisOk = await evalJs(client, `
+    const iframe = document.querySelector('.areman-tela__iframe');
+    if (!iframe) return { ok: false, motivo: 'iframe ausente' };
+    for (let t = 0; t < 35; t++) {
+      const doc = iframe.contentDocument;
+      const btn = doc?.querySelector('[data-tab-active="true"]');
+      const pain = doc?.querySelector('#tab-container-gerais [x-show*="gerais"]');
+      if (btn && /Configurações Gerais/i.test(btn.textContent || '') && pain && pain.getBoundingClientRect().height > 60) {
+        return { ok: true, src: iframe.getAttribute('src') || '' };
+      }
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    return { ok: false, src: iframe.getAttribute('src') || '' };
+  `);
+  assert.equal(tabGeraisOk.ok, true, `Iframe ?tab=gerais não abriu Aba 1 corretamente: ${JSON.stringify(tabGeraisOk)}`);
+
+  await gotoPage(client, `${baseUrl}/administrador/administracao/seguranca-e-lgpd/`, { width: 1366, height: 900 });
+  const tabSegOk = await evalJs(client, `
+    const iframe = document.querySelector('.areman-tela__iframe');
+    if (!iframe) return { ok: false, motivo: 'iframe ausente' };
+    for (let t = 0; t < 35; t++) {
+      const doc = iframe.contentDocument;
+      const btn = doc?.querySelector('[data-tab-active="true"]');
+      const pain = doc?.querySelector('#tab-container-seguranca [x-show*="seguranca"]');
+      if (btn && /Segurança e LGPD/i.test(btn.textContent || '') && pain && pain.getBoundingClientRect().height > 60) {
+        return { ok: true, src: iframe.getAttribute('src') || '' };
+      }
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    return { ok: false, src: iframe.getAttribute('src') || '' };
+  `);
+  assert.equal(tabSegOk.ok, true, `Iframe ?tab=seguranca não abriu Aba 6 corretamente: ${JSON.stringify(tabSegOk)}`);
+
+  for (const mobUrl of ['/administrador/administracao/armazenamento-e-arquivos/', '/administrador/administracao/pagbank/']) {
+    await gotoPage(client, `${baseUrl}${mobUrl}`, { width: 390, height: 844 });
+    const mob9 = await evalJs(client, `
+      const overflowX = document.documentElement.scrollWidth > window.innerWidth + 2;
+      const btn = document.querySelector('label[for="__drawer"]');
+      if (btn) btn.click();
+      await new Promise((r) => setTimeout(r, 200));
+      const drawer = Boolean(document.querySelector('#__drawer:checked'));
+      if (btn) btn.click();
+      return { overflowX, drawer };
+    `);
+    assert.equal(mob9.overflowX, false, `Overflow horizontal detectado em mobile 390x844 na rota ${mobUrl}`);
+    assert.equal(mob9.drawer, true, `Drawer mobile falhou em ${mobUrl}`);
+  }
+
+  await gotoPage(client, `${baseUrl}/administrador/administracao/pagbank/`, { width: 1440, height: 900 });
+  const temaCtxPag = await evalJs(client, `
+    const tabs = Array.from(document.querySelectorAll('.md-tabs__link')).map((a) => (a.textContent || '').trim());
+    const toggle = Array.from(document.querySelectorAll('label.md-header__button[for^="__palette"]')).find((el) => getComputedStyle(el).display !== 'none');
+    const antes = document.body.getAttribute('data-md-color-scheme');
+    if (toggle) toggle.click();
+    await new Promise((r) => setTimeout(r, 180));
+    const depois = document.body.getAttribute('data-md-color-scheme');
+    if (toggle) toggle.click();
+    return { tabs, mudouTema: antes !== depois };
+  `);
+  assert.deepEqual(temaCtxPag.tabs, todasAbasEsperadas, 'PagBank deve manter 6 abas superiores');
+  assert.equal(temaCtxPag.mudouTema, true, 'Tema claro/escuro deve alternar normalmente em PagBank');
+
+  await gotoPage(client, `${baseUrl}/candidato/`, { width: 1440, height: 900 });
+  const navCandFinal = await evalJs(client, `return Array.from(document.querySelectorAll('.md-tabs__link')).map((a) => (a.textContent || '').trim());`);
+  assert.deepEqual(navCandFinal, ['Candidato', 'Portal Público'], 'Navegação contextual em /candidato/ deve permanecer com 2 abas');
+  record('BRW-94', 'Hierarquia — Abas Pré-selecionadas, Mobile, Tema e Navegação Contextual', 'Iframes ?tab=gerais e ?tab=seguranca ativos, mobile 390x844 sem overflow, claro/escuro e 2 abas em /candidato/', 'APROVADO', `tabGerais=${tabGeraisOk.ok}, tabSeg=${tabSegOk.ok}, mob=OK, tema=${temaCtxPag.mudouTema}`);
+
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);
   assert.equal(pageExceptions.length, 0, `Exceções JS detectadas: ${pageExceptions.join(' | ')}`);

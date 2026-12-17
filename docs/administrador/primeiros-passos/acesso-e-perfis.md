@@ -62,5 +62,5 @@ O sistema diferencia os usuários internos por tipo e papel (RBAC). Quando um us
 ## Veja também
 
 - [Navegação, notificações, meu perfil e segurança](navegacao-e-seguranca.md)
-- [Configurações — Usuários e Permissões](../administracao/configuracoes.md#aba-2-usuarios-e-permissoes)
+- [Configurações — Aba 2: Usuários e Permissões](../administracao/usuarios-e-permissoes.md)
 - [Manual do Avaliador](../../avaliador/index.md)
