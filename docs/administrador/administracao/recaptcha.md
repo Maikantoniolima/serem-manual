@@ -1,4 +1,4 @@
-# Google reCAPTCHA v3 (Aba 3 — Integrações)
+# Google reCAPTCHA v3
 
 O cartão **Google reCAPTCHA v3** dentro de **Configurações → Aba 3 — Integrações** controla a proteção invisível baseada em pontuação (*score* de confiança entre `0.0` provável bot e `1.0` provável usuário legítimo) contra automações maliciosas no **login** e no **autocadastro de candidatos**, sem interromper o usuário com desafios visuais de seleção de imagens.
 

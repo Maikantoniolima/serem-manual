@@ -1,4 +1,4 @@
-# Aba 8 — Armazenamento e Arquivos
+# Armazenamento e Arquivos
 
 A **Aba 8 — Armazenamento e Arquivos** de **Administração → Configurações** reúne o monitoramento do disco oficial da aplicação no servidor (**Armazenamento no Servidor / cPanel**) e o módulo completo de **Backup Externo de Documentos** com suporte aos provedores **Cloudflare R2** e **Backblaze B2**.
 

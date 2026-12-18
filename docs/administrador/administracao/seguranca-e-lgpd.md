@@ -1,4 +1,4 @@
-# Aba 6 — Segurança e LGPD
+# Segurança e LGPD
 
 A **Aba 6 — Segurança e LGPD** de **Administração → Configurações** reúne as políticas de proteção de acesso do sistema e controla os gatilhos essenciais de autenticação por e-mail protegidos pela **Reserva Prioritária**.
 

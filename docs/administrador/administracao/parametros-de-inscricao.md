@@ -1,4 +1,4 @@
-# Aba 5 — Parâmetros de Inscrição
+# Parâmetros de Inscrição
 
 A **Aba 5 — Parâmetros de Inscrição** de **Administração → Configurações** estabelece os valores padrão globais herdados automaticamente como ponto de partida na criação de novos processos seletivos, além de evidenciar as exigências estruturais obrigatórias de identificação e privacidade.
 

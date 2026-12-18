@@ -1,4 +1,4 @@
-# Aba 2 — Usuários e Permissões
+# Usuários e Permissões
 
 A **Aba 2 — Usuários e Permissões** de **Administração → Configurações** centraliza o cadastro das contas internas da equipe administrativa e das bancas, o controle de permissões granulares (RBAC) e o gerenciamento de sessões ativas.
 

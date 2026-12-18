@@ -1,4 +1,4 @@
-# Aba 9 — Saúde do Sistema
+# Saúde do Sistema
 
 A **Aba 9 — Saúde do Sistema** de **Administração → Configurações** reúne indicadores de diagnóstico rápido do ambiente, monitoramento de conectividade com serviços externos, situação da fila de envios e ferramentas de gerenciamento do **Cache e Desempenho**.
 

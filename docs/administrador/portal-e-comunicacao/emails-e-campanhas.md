@@ -1,4 +1,4 @@
-# E-mails e Campanhas — Visão Geral e Aba Fila, histórico e falhas
+# E-mails e Campanhas — Visão Geral e Fila, Histórico e Falhas
 
 ## Visão geral
 

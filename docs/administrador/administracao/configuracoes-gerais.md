@@ -1,4 +1,4 @@
-# Aba 1 — Configurações Gerais
+# Configurações Gerais
 
 A **Aba 1 — Configurações Gerais** de **Administração → Configurações** centraliza a identidade institucional exibida em todo o ecossistema do AREMAN (Portal Público, Área do Candidato, e-mails transacionais e relatórios gerenciais), os ativos visuais oficiais, a regionalização e a identidade de remetente usada como fallback global.
 

@@ -1,4 +1,4 @@
-# Aba 7 — Automações e Agendamentos
+# Automações e Agendamentos
 
 A **Aba 7 — Automações e Agendamentos** de **Administração → Configurações** oferece uma visão operacional consolidada das rotinas periódicas em segundo plano responsáveis por manter pagamentos, comunicações, indicadores e limpeza de arquivos em dia.
 

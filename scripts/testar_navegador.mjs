@@ -1923,7 +1923,7 @@ try {
     const activeLink = sidebar?.querySelector('a.md-nav__link--active');
     return { filhos, activeText: (activeLink?.textContent || '').trim(), activeVisible: Boolean(activeLink && activeLink.getBoundingClientRect().height > 0) };
   `);
-  assert.equal(hierEmails.filhos.length, 3, `E-mails e Campanhas deve ter 3 subpáginas (abas): ${JSON.stringify(hierEmails)}`);
+  assert.deepEqual(hierEmails.filhos, ['Visão Geral e Fila', 'Campanhas', 'Templates'], `E-mails e Campanhas deve ter 3 subpáginas sem prefixo artificial de aba: ${JSON.stringify(hierEmails)}`);
   assert.equal(hierEmails.activeVisible, true, `Subitem ativo em Campanhas deve estar visível: ${JSON.stringify(hierEmails)}`);
 
   const urlsPreservadas = [
@@ -1997,17 +1997,17 @@ try {
     hier9Abas,
     [
       'Visão Geral',
-      'Aba 1 — Configurações Gerais',
-      'Aba 2 — Usuários e Permissões',
-      'Aba 3 — Integrações',
-      'Aba 4 — E-mails e Notificações',
-      'Aba 5 — Parâmetros de Inscrição',
-      'Aba 6 — Segurança e LGPD',
-      'Aba 7 — Automações e Agendamentos',
-      'Aba 8 — Armazenamento e Arquivos',
-      'Aba 9 — Saúde do Sistema'
+      'Configurações Gerais',
+      'Usuários e Permissões',
+      'Integrações',
+      'E-mails e Notificações',
+      'Parâmetros de Inscrição',
+      'Segurança e LGPD',
+      'Automações e Agendamentos',
+      'Armazenamento e Arquivos',
+      'Saúde do Sistema'
     ],
-    `Configurações deve listar Visão Geral e todas as 9 abas na ordem real: ${JSON.stringify(hier9Abas)}`
+    `Configurações deve listar Visão Geral e todas as 9 funcionalidades na ordem real sem prefixos numéricos: ${JSON.stringify(hier9Abas)}`
   );
 
   await gotoPage(client, `${baseUrl}/administrador/administracao/pagbank/`, { width: 1440, height: 900 });
@@ -2016,7 +2016,7 @@ try {
     const items = Array.from(sidebar?.querySelectorAll('.md-nav__item') || []);
     const intItem = items.find((li) => {
       const lbl = li.querySelector(':scope > label, :scope > .md-nav__link, :scope > .md-nav__container > label, :scope > .md-nav__container > a');
-      return (lbl?.textContent || '').trim() === 'Aba 3 — Integrações';
+      return (lbl?.textContent || '').trim() === 'Integrações';
     });
     const filhosInt = Array.from(intItem?.querySelectorAll(':scope > nav > ul > li') || []).map((li) => {
       const el = li.querySelector(':scope > label, :scope > a, :scope > .md-nav__container > label, :scope > .md-nav__container > a');
@@ -2032,7 +2032,7 @@ try {
   assert.deepEqual(
     hierInt.filhosInt,
     ['Visão Geral das Integrações', 'PagBank / PagSeguro', 'SendPulse', 'SMTP Padrão', 'Google reCAPTCHA v3'],
-    `Aba 3 — Integrações deve listar as integrações na ordem exata: ${JSON.stringify(hierInt)}`
+    `Integrações deve listar as integrações na ordem exata: ${JSON.stringify(hierInt)}`
   );
   assert.equal(hierInt.activeVisible, true, 'PagBank deve estar visível e destacado na árvore expandida');
 

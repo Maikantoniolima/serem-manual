@@ -1,4 +1,4 @@
-# PagBank / PagSeguro (Aba 3 — Integrações)
+# PagBank / PagSeguro
 
 O cartão **PagBank / PagSeguro** dentro de **Configurações → Aba 3 — Integrações** controla o gateway oficial de pagamentos do AREMAN em modo **Checkout Redirecionado (*Hosted Checkout*)**, responsável por processar taxas de inscrição via **PIX dinâmico**, **Boleto** e **Cartão de Crédito**.
 

@@ -1,4 +1,4 @@
-# Aba Templates — Editor, Variáveis e Versionamento
+# Templates — Editor, Variáveis e Versionamento
 
 Na aba **Templates** de **E-mails e Campanhas**, o administrador personaliza os **40 modelos centrais de eventos** (integrados ao [Catálogo Oficial dos 42 Eventos em 9 Categorias](../administracao/gatilhos-e-eventos.md)) e acompanha o histórico completo de versões. Os **2 fluxos dedicados** (`ADMIN_2FA` e `AVALIADOR_CARGA_DISTRIBUIDA`) utilizam geração estruturada própria sem editor de template na Central; modelos livres também podem ser utilizados em campanhas.
 

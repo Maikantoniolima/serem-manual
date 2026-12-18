@@ -1,4 +1,4 @@
-# Aba 3 — Visão Geral das Integrações
+# Visão Geral das Integrações
 
 A **Aba 3 — Integrações** de **Administração → Configurações** centraliza os serviços externos configuráveis pelo Painel Administrativo, gravando todas as credenciais sensíveis (tokens, client secrets, senhas SMTP e chaves privadas) com criptografia autenticada no MySQL.
 

@@ -1,4 +1,4 @@
-# Aba 4 — Gatilhos e Catálogo de 42 Eventos
+# Gatilhos e Catálogo de 42 Eventos
 
 Na **Aba 4 — E-mails e Notificações** de **Administração → Configurações**, o administrador controla **quais eventos automáticos podem disparar e-mail** e qual modelo alternativo utilizar. Já a edição de texto, variáveis e histórico de versões dos modelos ocorre no módulo [E-mails e Campanhas → Aba Templates](../portal-e-comunicacao/catalogo-eventos-e-modelos.md).
 
