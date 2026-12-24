@@ -31,12 +31,12 @@
     <p class="doc-tile__desc">Consulta de cadastros, correção de CPF e e-mail, envio de recuperação de senha, bloqueio/inativação e Modo de Assistência auditado.</p>
   </a>
 
-  <a class="doc-tile" href="etapas-de-selecao/prova-teorica/">
+  <a class="doc-tile" href="etapas-de-selecao/gestao-de-ensalamento/">
     <div class="doc-tile__head">
       <p class="doc-tile__title">Etapas de Seleção</p>
-      <span class="doc-tag doc-tag--ok">4 módulos</span>
+      <span class="doc-tag doc-tag--ok">5 módulos</span>
     </div>
-    <p class="doc-tile__desc">Prova Teórica (CSV/TXT e cartões ZIP), Avaliação Curricular (motor de distribuição e ficha), Recursos (publicação e efeitos) e Apuração de Resultados (fórmulas, bonificações, desempates e fechamento).</p>
+    <p class="doc-tile__desc">Gestão de Ensalamento e Locais de Prova (distribuição, publicação, mapas e planilhas), Prova Teórica (CSV/TXT e cartões ZIP), Avaliação Curricular (motor de distribuição e ficha), Recursos (publicação e efeitos) e Apuração de Resultados (fórmulas, bonificações, desempates e fechamento).</p>
   </a>
 
   <a class="doc-tile" href="gestao-financeira/pagamentos/">

@@ -2,6 +2,13 @@
 
 Registro de atualizações publicadas no Manual AREMAN.
 
+## Atualização — Módulo Gestão de Ensalamento, Locais de Prova e Cartão de Confirmação
+
+- Publicação da documentação completa de [Gestão de Ensalamento](../administrador/etapas-de-selecao/gestao-de-ensalamento.md) no Painel Administrativo, abrangendo o catálogo reutilizável de **Locais de Prova** e o assistente de **Ensalamento** em 5 etapas.
+- Suporte a **abrangência por programas específicos** dentro do mesmo edital e **Modalidade da Prova** configurável por aplicação (permitindo múltiplas provas simultâneas com durações distintas), além de compartilhamento controlado de salas expressamente autorizado para programas menores e atendimento especial operacional com tempo adicional individual.
+- **Mapa de Ocupação das Salas** organizado por local, bloco, andar e sala com **Composição por Programa** (distinguindo estado operacional e versão oficial publicada, em tela e XLSX) e **Planilha Geral de Ensalamento (XLSX — 26 colunas)** com modalidade, horários completos, término individual e opção **Exportar somente convocados oficiais válidos**.
+- Integração do **Cartão de Confirmação de Prova (PDF)** em [Minhas Inscrições](../candidato/inscricao/acompanhamento-e-comprovante.md) e no [Autenticador Público de Documentos](../portal/autenticidade-de-documentos.md).
+
 ## Atualização — Avisos para avaliadores e relatores de recursos
 
 - A central de [E-mails e Notificações](../administrador/administracao/configuracoes.md) ganhou dois eventos, ambos **desativados** até que a coordenação os ative: **Atribuição Curricular Manual ao Avaliador** e **Recurso — Relator Atribuído**. A demonstração passa a exibir **42 eventos**.

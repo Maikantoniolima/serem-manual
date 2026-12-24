@@ -58,10 +58,16 @@ Este glossário reúne os principais status exibidos ao longo do Painel Administ
 
 ---
 
-## 5. Prova Teórica e Avaliação Curricular
+## 5. Gestão de Ensalamento, Prova Teórica e Avaliação Curricular
 
 | Status | Módulo | Significado |
 |---|---|---|
+| `RASCUNHO` | Gestão de Ensalamento | Aplicação em configuração (etapas 1 a 3); invisível aos candidatos. |
+| `DISTRIBUIDO` | Gestão de Ensalamento | Candidatos alocados operacionalmente nas salas, aguardando revisão e publicação oficial. |
+| `PUBLICADO` | Gestão de Ensalamento | Versão oficial publicada vigente; Cartão de Confirmação liberado aos convocados elegíveis. |
+| `RETIFICADO` | Gestão de Ensalamento | Nova versão oficial vigente emitida após ajuste ou correção, preservando histórico imutável. |
+| `SUSPENSO` | Gestão de Ensalamento | Divulgação suspensa cautelarmente; bloqueia emissão de cartões até revalidação e restabelecimento. |
+| `CANCELADO` | Gestão de Ensalamento | Aplicação encerrada definitivamente; impede novas alterações, preservando trilha de auditoria. |
 | `PENDENTE` | Prova Teórica | Nota/situação ainda não consolidada. |
 | `APROVADO` | Prova Teórica | Classificado na prova teórica; habilitado para Avaliação Curricular após publicação. |
 | `REPROVADO` | Prova Teórica | Não atingiu critério de aprovação na etapa teórica. |

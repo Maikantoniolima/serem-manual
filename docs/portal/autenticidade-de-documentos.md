@@ -8,10 +8,11 @@ Ao finalizar uma inscrição ou protocolar um recurso administrativo, o sistema 
 
 ## Quais documentos possuem chave verificável
 
-Apenas **dois tipos de documentos oficiais** possuem chave gravada e consultável no autenticador público:
+**Três tipos de documentos oficiais** possuem chave gravada e consultável no autenticador público:
 
 1. **Comprovante Oficial de Inscrição** (emitido em **Minhas Inscrições → Comprovante** ou na tela de Conclusão);
-2. **Comprovante Oficial de Protocolo de Recurso Administrativo** (emitido em **Recursos → Meus Protocolos → Comprovante**).
+2. **Comprovante Oficial de Protocolo de Recurso Administrativo** (emitido em **Recursos → Meus Protocolos → Comprovante**);
+3. **Cartão de Confirmação de Prova** (emitido em **Minhas Inscrições → Cartão de Confirmação** após publicação oficial do ensalamento).
 
 !!! note "Documentos sem consulta no autenticador público e QR Code"
     - O **Comprovante de Pagamento em PDF** apresenta um código interno de 24 caracteres denominado *Autenticação Eletrônica*, porém esse código **não é consultável** no autenticador público `/autenticidade`.
@@ -21,6 +22,7 @@ Apenas **dois tipos de documentos oficiais** possuem chave gravada e consultáve
 
 - **No Comprovante Oficial de Inscrição (PDF ou impressão):** na caixa tracejada no rodapé do documento, identificada como **Chave de Autenticação Digital (SHA-256)**.
 - **No Comprovante de Protocolo de Recurso:** na caixa tracejada do rodapé do PDF e também na tela web de comprovante (que traz o link direto **Validar autenticidade** com a chave pré-preenchida).
+- **No Cartão de Confirmação de Prova (PDF):** no bloco de autenticidade no rodapé do cartão, vinculado à versão oficial publicada do ensalamento.
 
 ## Como consultar a autenticidade
 
@@ -47,11 +49,12 @@ Apenas **dois tipos de documentos oficiais** possuem chave gravada e consultáve
 
 Exibe cartão verde confirmando a autenticidade com:
 
-- Tipo de documento verificado (**Comprovante Oficial de Inscrição** ou **Comprovante Oficial de Protocolo de Recurso Administrativo**);
+- Tipo de documento verificado (**Comprovante Oficial de Inscrição**, **Comprovante Oficial de Protocolo de Recurso Administrativo** ou **Cartão de Confirmação de Prova**);
 - **Protocolo Oficial**, **Chave SHA-256 Confirmada**, **Processo Seletivo**, **Edital**, **Programa / Especialidade** e **Data e Hora de Registro**;
 - **Situação Registrada:**
   - Para **Inscrição:** `Inscrição Confirmada e Paga`, `Inscrição Confirmada com Isenção Deferida`, `Inscrição Registrada (Isenção em Análise)`, `Inscrição Registrada (Aguardando Pagamento)`, `Inscrição Registrada Regularmente` ou `Inscrição Cancelada`.
   - Para **Recurso:** `Protocolo Recebido`, `Em Triagem`, `Em Análise pela Comissão` (inclusive quando julgado mas ainda não publicado), `Aguardando Comparecimento`, `Decisão Publicada` ou `Encerrado`.
+  - Para **Cartão de Confirmação de Prova:** indica se a convocação está vigente (versão oficial atual, local, sala, data e horários) ou se foi substituída por retificação, suspensa, cancelada ou invalidada por perda de elegibilidade.
 - **Proteção de dados (LGPD):** o nome e o CPF do titular aparecem parcialmente mascarados (por exemplo, `M****** S**** O*******` e `***.456.789-**`). E-mail, telefone, endereço, anexos e o conteúdo integral do recurso nunca são exibidos publicamente.
 
 ### 2. Documento não localizado ou chave inválida

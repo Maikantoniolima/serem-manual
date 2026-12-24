@@ -138,6 +138,7 @@ nav:
       - Gestão de Candidatos:
           - Candidatos: administrador/gestao-de-candidatos/candidatos.md
       - Etapas de Seleção:
+          - Gestão de Ensalamento: administrador/etapas-de-selecao/gestao-de-ensalamento.md
           - Prova Teórica: administrador/etapas-de-selecao/prova-teorica.md
           - Avaliação Curricular: administrador/etapas-de-selecao/avaliacao-curricular.md
           - Recursos: administrador/etapas-de-selecao/recursos.md

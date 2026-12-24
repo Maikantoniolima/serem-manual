@@ -11,6 +11,7 @@ Em **Visão Geral → Minhas Inscrições**, você acompanha todos os seus rascu
    - **Ver Detalhes:** abre a visão completa da inscrição em 5 abas.
    - **Comprovante:** emite o **Comprovante Oficial de Inscrição em PDF** com protocolo e chave SHA-256.
    - **Ir para Pagamento:** exibido quando há taxa pendente dentro do prazo.
+   - **Cartão de Confirmação** <span class="doc-tag doc-tag--cond">Condicional</span>: exibido quando o ensalamento da prova está publicado vigente e sua inscrição permanece elegível e convocada.
    - **Resultado da Prova** <span class="doc-tag doc-tag--cond">Condicional</span>: exibido após publicação oficial pelo edital.
 
 <div class="areman-tela">
@@ -118,7 +119,13 @@ Veja abaixo exemplos reais sanitizados do Comprovante Oficial nos três estados 
   </div>
 </div>
 
-## 4. Alteração de Inscrição (Reescolha Excepcional) <span class="doc-tag doc-tag--cond">Condicional</span>
+## 4. Cartão de Confirmação de Prova (PDF) <span class="doc-tag doc-tag--cond">Condicional</span>
+
+Quando o ensalamento da sua prova for publicado oficialmente pela coordenação e sua inscrição permanecer elegível e convocada, a ação de download do **Cartão de Confirmação de Prova (PDF)** fica disponível diretamente em **Minhas Inscrições**.
+
+O documento informa local, endereço, bloco, andar, sala, ordem, data, horários de abertura/fechamento dos portões, início e término da prova (incluindo o **término individual** quando houver tempo adicional deferido em atendimento especial), além da **Chave de Autenticação Digital (SHA-256)** verificável em [Autenticidade de Documentos](../servicos/autenticidade-de-documentos.md). Em caso de retificação oficial, baixe novamente a versão atualizada; em caso de suspensão cautelar, cancelamento ou perda de elegibilidade, o cartão é bloqueado imediatamente.
+
+## 5. Alteração de Inscrição (Reescolha Excepcional) <span class="doc-tag doc-tag--cond">Condicional</span>
 
 Inscrições finalizadas não podem ser editadas diretamente pelo candidato. Quando a comissão autoriza uma alteração excepcional de escolhas, um aviso em destaque aparece no **Painel**, em **Minhas Inscrições**, em **Pendências** e nos **Detalhes** com o botão **Alterar Minhas Escolhas**. Consulte o guia completo em [Alteração de inscrição](alteracao-de-inscricao.md).
 
