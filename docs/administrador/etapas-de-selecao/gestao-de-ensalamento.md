@@ -54,16 +54,18 @@ Seleciona os locais e salas físicas que participarão da aplicação:
 Define os critérios determinísticos do motor de distribuição e exibe a prévia consolidada de elegíveis × capacidade:
 
 - **Ordenação:** ordem alfabética (com opção de **priorizar o nome social**, quando informado) ou por protocolo.
-- **Agrupamento:** por programa, por edital ou pela primeira preferência de instituição.
-- **Composição das salas:** salas predominantemente exclusivas por programa (dividindo automaticamente programas grandes entre múltiplas salas e respeitando salas com compartilhamento expressamente autorizado) ou distribuição sequencial/mista.
+- **Agrupamento:** sem agrupamento, por programa, por edital ou pela primeira preferência de instituição.
+- **Composição das salas (condicionada ao agrupamento):** o seletor exibe automaticamente apenas as composições compatíveis com o agrupamento escolhido (por exemplo, **Salas exclusivas por Programa** somente quando o agrupamento é **Por Programa**, preservando sempre a opção sequencial/mista e dividindo automaticamente programas grandes entre múltiplas salas).
 
 ### Etapa 4 — Simulação, Distribuição e Conferência
 
 Central operacional para distribuir, conferir e ajustar alocações antes da publicação:
 
-- **Simulação somente leitura:** calcula a distribuição em memória, aponta viabilidade, ocupação prevista e eventuais pendências sem gravar alterações.
+- **Atendimento Especial integrado ao universo da aplicação:** exibe um resumo com solicitações no universo, atendimentos deferidos, incorporados, deferidos ainda não incorporados, incompatibilidades de sala e candidatos com tempo adicional, com o botão **Gerenciar Atendimento Especial** acessível diretamente na Etapa 4. Ao abrir o modal, o sistema consulta automaticamente as solicitações das inscrições abrangidas e os recursos deferidos de atendimento especial (com indicadores, filtros, importação individual, confirmação administrativa fundamentada quando não há parâmetros estruturados e botão **Importar Atendimentos Deferidos** em lote). O cadastro operacional permanece independente de cotas PcD (nunca inferido por cota nem por dados clínicos/CID). Enquanto houver atendimentos deferidos elegíveis ainda não incorporados, simulações preliminares continuam disponíveis com aviso, mas a **execução definitiva e a publicação oficial permanecem bloqueadas**.
+- **Simulação somente leitura e Conferência da Simulação (2 abas):** calcula a distribuição em memória sem gravar alterações e oferece o modal **Conferência da Simulação** dividido em duas abas:
+  - **Resumo por Sala:** local, bloco, andar, sala, capacidade física/operacional, propostos, preservados, vagas disponíveis, percentual de ocupação, composição por programa, quantidade de atendimentos especiais e horário máximo previsto de término. Clicar em uma sala abre diretamente a aba de candidatos filtrada para aquela sala.
+  - **Candidatos:** tabela paginada com busca por nome/protocolo e filtros por programa, local, sala e atendimento especial, exibindo ordem na sala, atendimento operacional, tempo adicional e horário individual de término.
 - **Execução determinística:** suporta **Distribuição Inicial**, **Distribuição Complementar** (para novos elegíveis sem mexer nos já alocados) e **Redistribuição Operacional** (com justificativa). Para volumes maiores, o processamento ocorre automaticamente em segundo plano (fila) com acompanhamento de progresso em tela.
-- **Atendimento Especial (cadastro operacional mínimo):** registra necessidades operacionais deferidas para a aplicação (**Acessibilidade física**, **Mobilidade reduzida**, **Sala individual**, **Lactante**, **Tempo adicional em minutos** e observações operacionais). Não constitui prontuário médico e **nunca** é inferido automaticamente a partir da modalidade de cota (como PcD). O tempo adicional cadastrado altera automaticamente o **Término individual** da prova do candidato.
 - **Conferência e ajustes pontuais:** consulta por sala ou por candidato, pendências, encaixe automático ou manual, transferência entre salas, uso autorizado de vagas reservadas e desalocação controlada.
 
 ### Etapa 5 — Revisão e Publicação

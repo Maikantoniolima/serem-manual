@@ -8,6 +8,7 @@ Registro de atualizações publicadas no Manual AREMAN.
 - Suporte a **abrangência por programas específicos** dentro do mesmo edital e **Modalidade da Prova** configurável por aplicação (permitindo múltiplas provas simultâneas com durações distintas), além de compartilhamento controlado de salas expressamente autorizado para programas menores e atendimento especial operacional com tempo adicional individual.
 - **Mapa de Ocupação das Salas** organizado por local, bloco, andar e sala com **Composição por Programa** (distinguindo estado operacional e versão oficial publicada, em tela e XLSX) e **Planilha Geral de Ensalamento (XLSX — 26 colunas)** com modalidade, horários completos, término individual e opção **Exportar somente convocados oficiais válidos**.
 - Integração do **Cartão de Confirmação de Prova (PDF)** em [Minhas Inscrições](../candidato/inscricao/acompanhamento-e-comprovante.md) e no [Autenticador Público de Documentos](../portal/autenticidade-de-documentos.md).
+- Integração operacional do **Atendimento Especial** com consulta automática por universo da aplicação, importação individual e em lote, acesso direto pela Etapa 4 e bloqueio preventivo da execução/publicação enquanto houver deferidos não incorporados, além da **Conferência da Simulação em 2 abas** (Resumo por Sala e Candidatos com busca/filtros) e **Composição das Salas condicionada ao Agrupamento** na Etapa 3.
 
 ## Atualização — Avisos para avaliadores e relatores de recursos
 
