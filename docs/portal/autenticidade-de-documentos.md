@@ -12,7 +12,7 @@ Ao finalizar uma inscrição ou protocolar um recurso administrativo, o sistema 
 
 1. **Comprovante Oficial de Inscrição** (emitido em **Minhas Inscrições → Comprovante** ou na tela de Conclusão);
 2. **Comprovante Oficial de Protocolo de Recurso Administrativo** (emitido em **Recursos → Meus Protocolos → Comprovante**);
-3. **Cartão de Confirmação de Prova** (emitido em **Minhas Inscrições → Cartão de Confirmação** após publicação oficial do ensalamento).
+3. **Cartão de Confirmação de Prova** (emitido em **Minhas Inscrições → Cartão de Confirmação** após publicação oficial do ensalamento e ativação da disponibilização dos cartões).
 
 !!! note "Documentos sem consulta no autenticador público e QR Code"
     - O **Comprovante de Pagamento em PDF** apresenta um código interno de 24 caracteres denominado *Autenticação Eletrônica*, porém esse código **não é consultável** no autenticador público `/autenticidade`.
@@ -54,7 +54,7 @@ Exibe cartão verde confirmando a autenticidade com:
 - **Situação Registrada:**
   - Para **Inscrição:** `Inscrição Confirmada e Paga`, `Inscrição Confirmada com Isenção Deferida`, `Inscrição Registrada (Isenção em Análise)`, `Inscrição Registrada (Aguardando Pagamento)`, `Inscrição Registrada Regularmente` ou `Inscrição Cancelada`.
   - Para **Recurso:** `Protocolo Recebido`, `Em Triagem`, `Em Análise pela Comissão` (inclusive quando julgado mas ainda não publicado), `Aguardando Comparecimento`, `Decisão Publicada` ou `Encerrado`.
-  - Para **Cartão de Confirmação de Prova:** indica se a convocação está vigente (versão oficial atual, local, sala, data e horários) ou se foi substituída por retificação, suspensa, cancelada ou invalidada por perda de elegibilidade.
+  - Para **Cartão de Confirmação de Prova:** indica se a convocação está **vigente** (exibindo versão oficial atual, local, sala, data e horários — inclusive após o encerramento da janela de download, desde que a convocação continue válida) ou se o cartão foi **substituído por retificação oficial**, **suspenso cautelarmente**, **cancelado oficialmente** ou **invalidado por perda de elegibilidade** da inscrição.
 - **Proteção de dados (LGPD):** o nome e o CPF do titular aparecem parcialmente mascarados (por exemplo, `M****** S**** O*******` e `***.456.789-**`). E-mail, telefone, endereço, anexos e o conteúdo integral do recurso nunca são exibidos publicamente.
 
 ### 2. Documento não localizado ou chave inválida

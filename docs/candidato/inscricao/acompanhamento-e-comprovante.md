@@ -11,7 +11,7 @@ Em **Visão Geral → Minhas Inscrições**, você acompanha todos os seus rascu
    - **Ver Detalhes:** abre a visão completa da inscrição em 5 abas.
    - **Comprovante:** emite o **Comprovante Oficial de Inscrição em PDF** com protocolo e chave SHA-256.
    - **Ir para Pagamento:** exibido quando há taxa pendente dentro do prazo.
-   - **Cartão de Confirmação** <span class="doc-tag doc-tag--cond">Condicional</span>: exibido quando o ensalamento da prova está publicado vigente e sua inscrição permanece elegível e convocada.
+   - **Cartão de Confirmação** <span class="doc-tag doc-tag--cond">Condicional</span>: exibido quando o ensalamento da prova está publicado vigente, a disponibilização dos cartões foi ativada dentro da janela configurada e sua inscrição permanece elegível e convocada.
    - **Resultado da Prova** <span class="doc-tag doc-tag--cond">Condicional</span>: exibido após publicação oficial pelo edital.
 
 <div class="areman-tela">
@@ -121,9 +121,13 @@ Veja abaixo exemplos reais sanitizados do Comprovante Oficial nos três estados 
 
 ## 4. Cartão de Confirmação de Prova (PDF) <span class="doc-tag doc-tag--cond">Condicional</span>
 
-Quando o ensalamento da sua prova for publicado oficialmente pela coordenação e sua inscrição permanecer elegível e convocada, a ação de download do **Cartão de Confirmação de Prova (PDF)** fica disponível diretamente em **Minhas Inscrições**.
+Quando o ensalamento da sua prova for publicado oficialmente pela coordenação, a disponibilização dos cartões estiver ativada dentro da janela configurada (fuso oficial `America/Manaus`) e sua inscrição permanecer elegível e convocada, a ação de download do **Cartão de Confirmação de Prova (PDF)** fica disponível diretamente em **Minhas Inscrições**.
 
-O documento informa local, endereço, bloco, andar, sala, ordem, data, horários de abertura/fechamento dos portões, início e término da prova (incluindo o **término individual** quando houver tempo adicional deferido em atendimento especial), além da **Chave de Autenticação Digital (SHA-256)** verificável em [Autenticidade de Documentos](../servicos/autenticidade-de-documentos.md). Em caso de retificação oficial, baixe novamente a versão atualizada; em caso de suspensão cautelar, cancelamento ou perda de elegibilidade, o cartão é bloqueado imediatamente.
+O documento é gerado sob demanda em PDF e informa nome (respeitando o nome social quando informado), CPF, protocolo, processo seletivo, edital, programa, modalidade da prova, instituição de 1ª preferência, local, endereço, bloco, andar, sala, ordem na sala, data, horários de abertura/fechamento dos portões, início e término da prova (incluindo o **término individual** quando houver tempo adicional deferido em atendimento especial), além da **Chave de Autenticação Digital (SHA-256)** verificável em [Autenticidade de Documentos](../servicos/autenticidade-de-documentos.md).
+
+- **Retificação oficial:** se a coordenação publicar uma versão retificada, a versão anterior passa a constar como substituída — baixe novamente o cartão atualizado.
+- **Suspensão, cancelamento ou perda de elegibilidade:** o download do cartão é bloqueado imediatamente.
+- **Encerramento da janela de download:** caso a coordenação defina uma data de encerramento e esse prazo termine, novos downloads são encerrados, mas o PDF já baixado por um candidato validamente convocado continua autêntico no autenticador público.
 
 ## 5. Alteração de Inscrição (Reescolha Excepcional) <span class="doc-tag doc-tag--cond">Condicional</span>
 

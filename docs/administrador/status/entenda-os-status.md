@@ -64,10 +64,10 @@ Este glossário reúne os principais status exibidos ao longo do Painel Administ
 |---|---|---|
 | `RASCUNHO` | Gestão de Ensalamento | Aplicação em configuração (etapas 1 a 3); invisível aos candidatos. |
 | `DISTRIBUIDO` | Gestão de Ensalamento | Candidatos alocados operacionalmente nas salas, aguardando revisão e publicação oficial. |
-| `PUBLICADO` | Gestão de Ensalamento | Versão oficial publicada vigente; Cartão de Confirmação liberado aos convocados elegíveis. |
-| `RETIFICADO` | Gestão de Ensalamento | Nova versão oficial vigente emitida após ajuste ou correção, preservando histórico imutável. |
-| `SUSPENSO` | Gestão de Ensalamento | Divulgação suspensa cautelarmente; bloqueia emissão de cartões até revalidação e restabelecimento. |
-| `CANCELADO` | Gestão de Ensalamento | Aplicação encerrada definitivamente; impede novas alterações, preservando trilha de auditoria. |
+| `PUBLICADO` | Gestão de Ensalamento | Versão oficial publicada vigente; a disponibilização do Cartão de Confirmação de Prova depende de ativação própria e da janela configurada na Etapa 5 (publicação e disponibilização são operações distintas). |
+| `RETIFICADO` | Gestão de Ensalamento | Nova versão oficial vigente emitida após ajuste ou correção, preservando histórico imutável; cartões da versão anterior são marcados como substituídos. |
+| `SUSPENSO` | Gestão de Ensalamento | Divulgação suspensa cautelarmente; bloqueia imediatamente a emissão de cartões até revalidação e restabelecimento ou retificação oficial. |
+| `CANCELADO` | Gestão de Ensalamento | Aplicação encerrada definitivamente; impede novas alterações e bloqueia definitivamente a emissão de cartões, preservando trilha de auditoria. |
 | `PENDENTE` | Prova Teórica | Nota/situação ainda não consolidada. |
 | `APROVADO` | Prova Teórica | Classificado na prova teórica; habilitado para Avaliação Curricular após publicação. |
 | `REPROVADO` | Prova Teórica | Não atingiu critério de aprovação na etapa teórica. |

@@ -6,7 +6,7 @@ Os documentos oficiais de **Inscrição**, **Protocolo de Recurso Administrativo
 
 1. **Comprovante Oficial de Inscrição:** em [Minhas Inscrições](../inscricao/acompanhamento-e-comprovante.md), clique em **Comprovante**. A chave SHA-256 aparece na caixa tracejada no rodapé do PDF.
 2. **Comprovante de Protocolo de Recurso:** em [Recursos → Meus Protocolos](../etapas/recursos.md), clique em **Comprovante**. Além do PDF, a página web do comprovante traz o atalho direto **Validar autenticidade**.
-3. **Cartão de Confirmação de Prova:** em [Minhas Inscrições](../inscricao/acompanhamento-e-comprovante.md), após a publicação oficial do ensalamento, emita o cartão em PDF e consulte a chave no rodapé do documento.
+3. **Cartão de Confirmação de Prova:** em [Minhas Inscrições](../inscricao/acompanhamento-e-comprovante.md), após a publicação oficial do ensalamento e a ativação da disponibilização dos cartões, emita o cartão em PDF e consulte a chave no rodapé do documento.
 4. **Como validar:** acesse o autenticador público (link **Verificar Autenticidade** no Portal Público ou o endereço indicado no rodapé do documento) e informe a chave e/ou o protocolo.
 
 <div class="areman-tela" data-guia="cand-autenticidade" data-guia-titulo="Validar Autenticidade de Comprovante Oficial">

@@ -138,7 +138,23 @@ nav:
       - Gestão de Candidatos:
           - Candidatos: administrador/gestao-de-candidatos/candidatos.md
       - Etapas de Seleção:
-          - Gestão de Ensalamento: administrador/etapas-de-selecao/gestao-de-ensalamento.md
+          - Gestão de Ensalamento:
+              - administrador/etapas-de-selecao/gestao-de-ensalamento/index.md
+              - Visão geral e conceitos: administrador/etapas-de-selecao/gestao-de-ensalamento/visao-geral-e-conceitos.md
+              - Locais de Prova e Salas: administrador/etapas-de-selecao/gestao-de-ensalamento/locais-de-prova-e-salas.md
+              - Criar um Ensalamento: administrador/etapas-de-selecao/gestao-de-ensalamento/criar-um-ensalamento.md
+              - Etapa 1 — Dados da Aplicação: administrador/etapas-de-selecao/gestao-de-ensalamento/etapa-1-dados-da-aplicacao.md
+              - Etapa 2 — Locais e Salas: administrador/etapas-de-selecao/gestao-de-ensalamento/etapa-2-locais-e-salas.md
+              - Etapa 3 — Regras de Distribuição: administrador/etapas-de-selecao/gestao-de-ensalamento/etapa-3-regras-de-distribuicao.md
+              - Atendimento Especializado: administrador/etapas-de-selecao/gestao-de-ensalamento/atendimento-especializado.md
+              - Etapa 4 — Simulação e Distribuição: administrador/etapas-de-selecao/gestao-de-ensalamento/etapa-4-simulacao-e-distribuicao.md
+              - Etapa 5 — Revisão e Publicação: administrador/etapas-de-selecao/gestao-de-ensalamento/etapa-5-revisao-e-publicacao.md
+              - Cartão de Confirmação de Prova: administrador/etapas-de-selecao/gestao-de-ensalamento/cartao-de-confirmacao-de-prova.md
+              - Relatórios e Exportações: administrador/etapas-de-selecao/gestao-de-ensalamento/relatorios-e-exportacoes.md
+              - Alterações após a publicação: administrador/etapas-de-selecao/gestao-de-ensalamento/alteracoes-apos-a-publicacao.md
+              - Situações, pendências e bloqueios: administrador/etapas-de-selecao/gestao-de-ensalamento/situacoes-pendencias-e-bloqueios.md
+              - Exemplos práticos de ensalamento: administrador/etapas-de-selecao/gestao-de-ensalamento/exemplos-praticos.md
+              - Perguntas frequentes: administrador/etapas-de-selecao/gestao-de-ensalamento/perguntas-frequentes.md
           - Prova Teórica: administrador/etapas-de-selecao/prova-teorica.md
           - Avaliação Curricular: administrador/etapas-de-selecao/avaliacao-curricular.md
           - Recursos: administrador/etapas-de-selecao/recursos.md

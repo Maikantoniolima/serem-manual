@@ -37,8 +37,8 @@ Fonte única de verdade auditada: `C:\xampp-new\htdocs\project\pessoal\serem\nov
 | **Processos Seletivos** | Processos Seletivos | Bonificações | 2.7 | `viewAny Bonificacao` (`bonificacoes.view`) | `administrador/processos-seletivos/bonificacoes.md` | Documentado |
 | **Processos Seletivos** | Processos Seletivos | Inscrições | 2.8 | `viewAny Processo` (`processos.view` / `inscricoes.view`) | `administrador/processos-seletivos/inscricoes.md` | Documentado |
 | **Gestão de Candidatos** | Candidatos | — | 3.1 | `ADMIN` / SuperAdmin / `candidatos.view` / `processos.view` | `administrador/gestao-de-candidatos/candidatos.md` | Documentado |
-| **Etapas de Seleção** | Etapas de Seleção | Gestão de Ensalamento → Ensalamento | 4.1 | `ensalamento.view` | `administrador/etapas-de-selecao/gestao-de-ensalamento.md` | Documentado |
-| **Etapas de Seleção** | Etapas de Seleção | Gestão de Ensalamento → Locais de Prova | 4.2 | `locais_prova.view` | `administrador/etapas-de-selecao/gestao-de-ensalamento.md#1-catalogo-de-locais-de-prova-e-salas` | Documentado |
+| **Etapas de Seleção** | Etapas de Seleção | Gestão de Ensalamento → Ensalamento | 4.1 | `ensalamento.view` | `administrador/etapas-de-selecao/gestao-de-ensalamento/index.md` (+ 15 páginas temáticas) | Documentado |
+| **Etapas de Seleção** | Etapas de Seleção | Gestão de Ensalamento → Locais de Prova | 4.2 | `locais_prova.view` | `administrador/etapas-de-selecao/gestao-de-ensalamento/locais-de-prova-e-salas.md` | Documentado |
 | **Etapas de Seleção** | Etapas de Seleção | Prova Teórica | 4.3 | `avaliacoes.view` / `provas.view` / `apuracoes.view` / `processos.view` | `administrador/etapas-de-selecao/prova-teorica.md` | Documentado |
 | **Etapas de Seleção** | Etapas de Seleção | Avaliação Curricular | 4.4 | `avaliacoes.view` / `provas.view` / `apuracoes.view` / `processos.view` | `administrador/etapas-de-selecao/avaliacao-curricular.md` | Documentado |
 | **Etapas de Seleção** | Etapas de Seleção | Recursos | 4.5 | `avaliacoes.view` / `provas.view` / `apuracoes.view` / `processos.view` (e `recursos.analisar` no modo restrito) | `administrador/etapas-de-selecao/recursos.md` | Documentado |
