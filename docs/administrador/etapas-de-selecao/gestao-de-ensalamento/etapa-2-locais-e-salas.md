@@ -53,6 +53,9 @@ As **vagas reservadas** ficam protegidas contra ocupação pelo motor automátic
 
 - **Exemplo:** uma sala com **Cap. Física = 40**, **Cap. Operacional = 36** e **Vagas Reservadas = 2** terá **Cap. Automática = 34**. O motor alocará no máximo 34 candidatos automaticamente nessa sala, preservando as 2 vagas reservadas para uso manual autorizado.
 
+!!! info "Consulta protegida (somente leitura) em etapas bloqueadas para edição"
+    Após a distribuição ou publicação (ou para usuários somente leitura), a aba **2. Locais e Salas** permanece acessível em modo **Consulta** (somente leitura). O catálogo de adição de novas salas e os botões de reordenação, remoção e verificação de conflitos ficam ocultos, dando espaço ao resumo de **Locais Vinculados**, à pesquisa por local/sala/bloco/andar e à visualização integral de blocos, andares, capacidades física, operacional, reservada e automática e da ordem de preenchimento salva (sinalizando caso alguma sala ou local tenha sido inativado posteriormente no catálogo).
+
 ## Interface demonstrativa — Etapa 2: Locais, Salas e Conflitos {#demonstracao-etapa2}
 
 <div class="areman-tela" data-guia="ens-etapa2" data-guia-titulo="Interface demonstrativa — Etapa 2: Seleção de Salas, Capacidades e Conflitos">

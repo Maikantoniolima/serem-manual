@@ -68,6 +68,9 @@ O sistema valida automaticamente a coerência cronológica:
 - `Abertura dos Portões` ≤ `Fechamento dos Portões` ≤ `Início da Prova` < `Término da Prova`.
 - Sempre que você alterar **Data da Prova**, **Abertura dos Portões**, **Término da Prova** ou **Intervalo de Preparo** em um rascunho que já possui salas selecionadas na Etapa 2, o sistema sinaliza automaticamente que a **verificação de conflitos** precisa ser reexecutada antes de salvar.
 
+!!! info "Consulta protegida (somente leitura) após distribuição ou publicação"
+    Quando a aplicação sai do status **Rascunho** (*Distribuído*, *Publicado*, *Retificado*, *Suspenso* ou *Cancelado*) — ou quando o perfil possui apenas permissão de visualização — a aba **1. Dados da Aplicação** continua clicável com o ícone de visualização e a etiqueta **Consulta**. A tela exibe o aviso **Consulta da configuração salva**, preserva os dados históricos efetivamente salvos (inclusive pesquisa de programas selecionados e indicação de eventual divergência em relação à versão oficial vigente) e bloqueia qualquer alteração no navegador e no servidor.
+
 ## Próximo passo
 
 ## Interface demonstrativa — Etapa 1: Dados da Aplicação {#demonstracao-etapa1}

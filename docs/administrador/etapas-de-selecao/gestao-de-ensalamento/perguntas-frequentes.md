@@ -31,7 +31,7 @@ Compare **Elegíveis no Escopo** com **Alocados**. Se *Elegíveis* for menor que
 
 ### 3. Como conferir programas que ficaram fora da abrangência?
 
-Abra a aplicação (em *Rascunho* na Etapa 1, ou em *Visualizar* / *Ocupação das Salas* após distribuída) e compare a lista de programas selecionados com todos os programas do edital. Quando há mais de uma aplicação para o mesmo edital (ex.: Acesso Direto e Pré-requisito), confira se a soma dos programas das duas aplicações cobre 100% do edital sem omissões nem duplicidades.
+Abra a aplicação — em *Rascunho* ou em modo **Consulta** (somente leitura) diretamente na **Etapa 1 — Dados da Aplicação** mesmo após distribuída ou publicada — e confira a abrangência e a lista de programas selecionados (também é possível cruzar com *Relatórios → Ocupação das Salas*). Quando há mais de uma aplicação para o mesmo edital (ex.: Acesso Direto e Pré-requisito), verifique se a soma dos programas das duas aplicações cobre 100% do edital sem omissões nem duplicidades.
 
 ### 4. O que fazer quando uma oferta de vaga foi retirada por errata?
 
@@ -95,9 +95,9 @@ Somente em situações excepcionais em que seja preciso **recalcular integralmen
 - **Confirmar e Executar (Etapa 4):** grava as alocações internamente (`Distribuído`). Nenhum candidato vê nada ainda.
 - **Publicar Oficialmente (Etapa 5):** congela uma versão oficial imutável (`v1`), habilita as listas oficiais PDF/ZIP e permite ativar o Cartão de Confirmação de Prova.
 
-### 16. Por que as etapas iniciais (1, 2 e 3) ficam bloqueadas após a distribuição?
+### 16. Por que as etapas iniciais (1, 2 e 3) ficam protegidas contra edição após a distribuição? Posso consultá-las?
 
-Para garantir a integridade das alocações já gravadas e evitar alterações silenciosas de escopo, horários ou salas após o ensalamento estar em curso. A partir do status `Distribuído`, os ajustes seguem os fluxos auditados da **Etapa 4** e da **Etapa 5**.
+**Sim, você pode consultá-las integralmente.** Após o status `Distribuído` (bem como em `Publicado`, `Retificado`, `Suspenso` e `Cancelado`), o sistema bloqueia **alterações** nas etapas 1, 2 e 3 para preservar a integridade das alocações e versões oficiais, mas mantém as abas clicáveis em **modo somente leitura** (ícone de visualização + etiqueta **Consulta** e aviso *Consulta da configuração salva*). Assim, você consegue revisar dados da aplicação, locais, salas, capacidades, ordem de preenchimento, regras de distribuição e restrições por sala sem risco de modificar nada; os ajustes operacionais continuam sendo feitos nos fluxos auditados da **Etapa 4** e da **Etapa 5**.
 
 ---
 

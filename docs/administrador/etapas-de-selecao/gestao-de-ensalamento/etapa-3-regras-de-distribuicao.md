@@ -89,6 +89,9 @@ Cada sala conta ainda com:
 | **Restrições em múltiplas categorias** (ex.: Edital 01 **e** Programa *Cirurgia Geral*) | O sistema aplica **interseção (E lógico)**: o candidato precisa atender simultaneamente a todas as categorias restringidas naquela sala. |
 | **Dedicar a Atendimento Especial** marcada | A sala fica reservada prioritariamente/exclusivamente para candidatos com atendimento especializado operacional compatível, evitando ocupação por candidatos regulares. |
 
+!!! info "Consulta protegida (somente leitura) das regras salvas"
+    Em aplicações nos status *Distribuído*, *Publicado*, *Retificado*, *Suspenso* ou *Cancelado* (ou para operadores sem permissão de edição), a aba **3. Regras de Distribuição** permanece clicável em modo **Consulta**. Você pode conferir o resumo de capacidade salva, a ordenação, a priorização de nome social, o agrupamento, a composição das salas e todas as restrições por sala (editais, programas, instituições e atendimento especializado), mantendo a pesquisa ativa e ocultando o botão **Salvar configuração** e demais ações de alteração.
+
 !!! info "Como o motor decide onde colocar cada candidato (sem promessa irreal)"
     O motor não executa uma busca exaustiva infinita de otimização combinatória global. Ele atua de forma **determinística e priorizada**:
     1. Aloca primeiro candidatos com **atendimento especializado** (começando pelos casos mais restritivos, como **Sala Individual**, depois mobilidade/acessibilidade e lactante);
