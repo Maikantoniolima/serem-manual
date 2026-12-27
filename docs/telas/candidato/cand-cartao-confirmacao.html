@@ -1,144 +1,265 @@
 <!DOCTYPE html>
 <html data-areman-tela="cand-cartao-confirmacao.html" lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Minhas Inscrições — Cartão de Confirmação de Prova (Demonstração) | AREMAN</title>
-  <link rel="icon" type="image/x-icon" href="../../assets/sistema/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/sistema/app.css">
-  <style>
-    [x-cloak] { display: none !important; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: #f4f7f8; color: #0f172a; margin: 0; }
-    .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
-    .cand-shell { display: flex; min-height: 760px; }
-    .cand-sidebar { width: 215px; flex-shrink: 0; background: #ffffff; border-right: 1px solid #e2e8f0; padding: 14px 12px; display: flex; flex-direction: column; }
-    .cand-main { flex: 1; padding: 18px 22px 32px; }
-    .cand-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
-    .cand-btn-dark { background: #001f24; color: #fff; border: 1px solid #001f24; border-radius: 10px; padding: 8px 14px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-    .cand-btn-soft { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; border-radius: 10px; padding: 6px 11px; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-    .cand-pdf { position: relative; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px 24px; box-shadow: 0 8px 24px rgba(0,31,36,0.08); overflow: hidden; }
-    .cand-watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; font-size: 26px; font-weight: 800; color: rgba(190, 18, 60, 0.11); transform: rotate(-18deg); text-align: center; letter-spacing: 0.08em; }
-  </style>
-  <script defer src="../../assets/js/vendor/alpine.min.js"></script>
-  <script defer src="../../assets/telas/adaptador-tela.js"></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="candidate_portal" name="shell-type">
+    <title>Minhas Inscrições — Cartão de Confirmação de Prova - AREMAM</title>
+
+    <link rel="icon" type="image/x-icon" href="../../assets/sistema/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+
+    <style>
+        [x-cloak] { display: none !important; }
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            overflow: hidden;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            font-feature-settings: 'liga';
+        }
+        aside.candidato-sidebar:not(.w-20) .candidato-sidebar-scroll nav a,
+        aside.candidato-sidebar:not(.w-20) .candidato-sidebar-footer button {
+            gap: 0.75rem !important;
+            width: 100% !important;
+        }
+        html, body { margin: 0; padding: 0; }
+        body { overscroll-behavior: none; }
+    </style>
+
+    <link rel="stylesheet" href="../../assets/sistema/app.css" />
+    <script src="../../assets/telas/adaptador-tela.js"></script>
+    <script defer src="../../assets/js/vendor/alpine.min.js"></script>
 </head>
-<body>
-<div class="cand-shell" x-data="{
-  situacao: 'VIGENTE',
-  mostrarPdf: false,
-  copiado: false
-}" x-cloak>
-  <aside class="cand-sidebar">
-    <div style="display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;margin-bottom:10px;">
-      <img src="../../assets/imagens/areman-logo.svg" alt="AREMAM" style="width:24px;height:24px;">
-      <span style="font-weight:800;font-size:14px;color:#001f24;">Área do Candidato</span>
-    </div>
-    <div style="font-size:12px;color:#64748b;padding:7px 10px;">Painel</div>
-    <div style="font-size:12px;font-weight:700;color:#fff;background:#001f24;border-radius:9px;padding:7px 10px;display:flex;align-items:center;gap:6px;">
-      <span class="material-symbols-outlined">assignment</span> Minhas Inscrições
-    </div>
-    <div style="font-size:12px;color:#64748b;padding:7px 10px;">Pagamentos</div>
-    <div style="font-size:12px;color:#64748b;padding:7px 10px;">Recursos</div>
-    <div style="margin-top:auto;font-size:11px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;">
-      <strong>Dados Fictícios</strong><br>
-      Ana Clara Monteiro Dias<br>
-      CPF: 123.456.789-09
-    </div>
-  </aside>
+<body class="bg-background font-body-md text-on-surface antialiased min-h-screen" x-data="{
+    sidebarCollapsed: false,
+    estado: 'VIGENTE',
+    mostrarPdf: false,
+    toast: null,
+    notificar(msg) {
+        this.toast = msg;
+        clearTimeout(this._t);
+        this._t = setTimeout(() => { this.toast = null; }, 4000);
+    },
+    get dadosVersao() {
+        if (this.estado === 'RETIFICADO') {
+            return { versao: 'v2 (Retificação Oficial)', sala: 'Sala 104 (Bloco B · Térreo)', codigo: 'DEMO-V2-9A7C-4F10', statusLabel: 'Retificado — nova versão disponível' };
+        }
+        return { versao: 'v1 (Publicação Oficial Inicial)', sala: 'Sala 105 (Apoio) · Bloco B · Térreo', codigo: 'DEMO-V1-8B4E-2D90', statusLabel: 'Vigente e disponível para download' };
+    },
+    get podeBaixar() {
+        return this.estado === 'VIGENTE' || this.estado === 'RETIFICADO';
+    }
+}">
 
-  <main class="cand-main">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-      <div>
-        <h1 style="margin:0;font-size:19px;font-weight:700;color:#001f24;">Minhas Inscrições</h1>
-        <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Acompanhe sua inscrição homologada e emita o Cartão de Confirmação de Prova quando disponibilizado.</p>
-      </div>
-      <!-- Seletor de cenários de disponibilidade -->
-      <div style="display:flex;gap:5px;flex-wrap:wrap;" data-guia-alvo="seletor-estado-cartao">
-        <button type="button" class="cand-btn-soft" :style="situacao==='VIGENTE' ? 'background:#001f24;color:#fff;' : ''" @click="situacao='VIGENTE'">Vigente (v1)</button>
-        <button type="button" class="cand-btn-soft" :style="situacao==='RETIFICADO' ? 'background:#001f24;color:#fff;' : ''" @click="situacao='RETIFICADO';mostrarPdf=true">Retificado (v2)</button>
-        <button type="button" class="cand-btn-soft" :style="situacao==='SUSPENSO' ? 'background:#be123c;color:#fff;' : ''" @click="situacao='SUSPENSO';mostrarPdf=false">Suspenso</button>
-        <button type="button" class="cand-btn-soft" :style="situacao==='INELEGIVEL' ? 'background:#be123c;color:#fff;' : ''" @click="situacao='INELEGIVEL';mostrarPdf=false">Perda de Elegibilidade</button>
-      </div>
+    <!-- Sidebar Oficial da Área do Candidato -->
+    <aside class="candidato-sidebar w-72 fixed left-0 top-0 h-screen bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-hidden transition-all duration-300 ease-in-out border-r border-surface-container-high/60" :class="sidebarCollapsed ? 'w-20' : 'w-72'">
+        <div class="flex flex-col flex-1 min-h-0">
+            <div class="candidato-sidebar-header py-4 px-5 justify-between bg-surface-container-lowest flex items-center border-b border-surface-container-high/40" :class="sidebarCollapsed ? 'px-3 justify-center flex-col gap-2' : 'px-5 justify-between'">
+                <div x-show="!sidebarCollapsed" class="flex items-center gap-3 overflow-hidden flex-1 min-w-0 pr-1">
+                    <div class="h-9 sm:h-10 flex items-center shrink-0 w-full">
+                        <img src="../../assets/sistema/logo-areman.png" alt="AREMAM" class="h-8 sm:h-9 w-auto max-w-[165px] object-contain">
+                    </div>
+                </div>
+                <div x-show="sidebarCollapsed" x-cloak class="flex items-center justify-center">
+                    <div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center p-1.5 shadow-sm border border-surface-container-high">
+                        <img src="../../assets/sistema/favicon.png" alt="AREMAM" class="w-7 h-7 object-contain">
+                    </div>
+                </div>
+                <button @click="sidebarCollapsed = !sidebarCollapsed" type="button" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px]">menu</span>
+                </button>
+            </div>
+
+            <div class="candidato-sidebar-create px-4 pt-3 pb-2">
+                <a href="#" @click.prevent="notificar('Ação demonstrativa: Nova Inscrição.')" class="w-full justify-center gap-2 py-2.5 px-4 flex items-center rounded-xl bg-institutional-dark text-on-primary hover:bg-[#004f63] transition-all shadow-sm font-label-md text-label-md font-semibold">
+                    <span class="material-symbols-outlined text-[20px] shrink-0">add</span>
+                    <span x-show="!sidebarCollapsed" class="whitespace-nowrap">Nova Inscrição</span>
+                </a>
+            </div>
+
+            <div class="candidato-sidebar-scroll px-3 flex-1 overflow-y-auto py-2 space-y-4">
+                <nav class="space-y-4">
+                    <div class="space-y-1">
+                        <div x-show="!sidebarCollapsed" class="px-3 py-1 font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">Visão Geral</div>
+                        <a href="#" @click.prevent="notificar('Painel Principal do Candidato.')" class="w-full gap-3 px-3 py-2 flex items-center rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md"><span class="material-symbols-outlined text-[20px]">space_dashboard</span><span x-show="!sidebarCollapsed">Painel</span></a>
+                        <a href="#" @click.prevent="notificar('Processos Disponíveis.')" class="w-full gap-3 px-3 py-2 flex items-center rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md"><span class="material-symbols-outlined text-[20px]">explore</span><span x-show="!sidebarCollapsed">Processos Disponíveis</span></a>
+                        <a href="#" @click.prevent="" class="w-full gap-3 px-3 py-2 flex items-center rounded-lg bg-secondary-container text-on-secondary-container font-semibold shadow-xs font-label-md text-label-md"><span class="material-symbols-outlined text-[20px]">description</span><span x-show="!sidebarCollapsed">Minhas Inscrições</span></a>
+                    </div>
+                    <div class="space-y-1">
+                        <div x-show="!sidebarCollapsed" class="px-3 py-1 font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">Meus Dados</div>
+                        <a href="#" @click.prevent="notificar('Meu Cadastro.')" class="w-full gap-3 px-3 py-2 flex items-center rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md"><span class="material-symbols-outlined text-[20px]">badge</span><span x-show="!sidebarCollapsed">Meu Cadastro</span></a>
+                        <a href="#" @click.prevent="notificar('Meus Documentos.')" class="w-full gap-3 px-3 py-2 flex items-center rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md"><span class="material-symbols-outlined text-[20px]">folder_shared</span><span x-show="!sidebarCollapsed">Meus Documentos</span></a>
+                    </div>
+                    <div class="space-y-1">
+                        <div x-show="!sidebarCollapsed" class="px-3 py-1 font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">Acompanhamento</div>
+                        <a href="#" @click.prevent="notificar('Pagamentos.')" class="w-full gap-3 px-3 py-2 flex items-center rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md"><span class="material-symbols-outlined text-[20px]">payments</span><span x-show="!sidebarCollapsed">Pagamentos</span></a>
+                        <a href="#" @click.prevent="notificar('Recursos.')" class="w-full gap-3 px-3 py-2 flex items-center rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md"><span class="material-symbols-outlined text-[20px]">gavel</span><span x-show="!sidebarCollapsed">Recursos</span></a>
+                        <a href="#" @click.prevent="notificar('Resultados.')" class="w-full gap-3 px-3 py-2 flex items-center rounded-lg text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md"><span class="material-symbols-outlined text-[20px]">fact_check</span><span x-show="!sidebarCollapsed">Resultados</span></a>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="candidato-sidebar-footer p-3 border-t border-surface-container-high/60 bg-surface-container-lowest">
+                <button type="button" @click="notificar('Sessão demonstrativa local do candidato.')" class="w-full gap-3 px-3 py-2 flex items-center rounded-lg text-rose-600 hover:bg-rose-50 font-label-md text-label-md cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px] text-rose-600">logout</span>
+                    <span x-show="!sidebarCollapsed" class="font-medium">Sair</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Header Superior Oficial do Candidato -->
+    <header class="candidato-topbar left-72 fixed top-0 right-0 h-16 bg-white border-b border-surface-container-high/80 shadow-[0_1px_8px_rgba(0,0,0,0.03)] z-40 flex items-center justify-between px-8 transition-all duration-300" :class="sidebarCollapsed ? 'left-20' : 'left-72'">
+        <div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+            <span class="px-2.5 py-1 rounded-full bg-secondary-container/40 text-institutional-dark font-semibold">Área do Candidato</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <button type="button" @click="notificar('Nenhuma notificação pendente.')" class="w-9 h-9 inline-flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-high cursor-pointer"><span class="material-symbols-outlined text-[20px]">notifications</span></button>
+            <div class="h-8 w-px bg-surface-container-high/80"></div>
+            <div class="flex items-center gap-3">
+                <div class="text-right leading-tight">
+                    <div class="text-sm font-bold text-on-surface">Ana Clara Monteiro Dias</div>
+                    <div class="text-xs text-on-surface-variant">Candidato · CPF ***.110.220-**</div>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-institutional-dark text-white font-bold text-sm flex items-center justify-center">A</div>
+            </div>
+        </div>
+    </header>
+
+    <div x-show="toast" x-cloak class="fixed top-20 right-6 z-50 rounded-2xl border border-emerald-200 bg-white px-4 py-3 shadow-xl text-xs font-semibold text-institutional-dark" x-text="toast"></div>
+
+    <!-- Main Oficial do Candidato -->
+    <div class="candidato-main-wrapper pl-72 transition-all duration-300" :class="sidebarCollapsed ? 'pl-20' : 'pl-72'">
+        <main class="w-full pt-20 sm:pt-24 pb-12 bg-background px-4 sm:px-6 lg:px-8 min-h-screen">
+            <div class="max-w-6xl mx-auto space-y-6">
+                <nav class="flex items-center gap-2 text-xs text-on-surface-variant font-medium">
+                    <span>Área do Candidato</span>
+                    <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                    <span class="text-on-surface font-semibold">Minhas Inscrições</span>
+                </nav>
+
+                <!-- Header Oficial -->
+                <div class="bg-white rounded-2xl p-6 border border-surface-container-high/80 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-institutional-dark text-[26px]">description</span>
+                            <h1 class="text-2xl font-bold font-headline-md tracking-tight text-on-surface">Minhas Inscrições</h1>
+                        </div>
+                        <p class="text-sm text-on-surface-variant mt-1">Acompanhe suas inscrições, consulte pagamentos, resultados e baixe o Cartão de Confirmação de Prova.</p>
+                    </div>
+                    <!-- Seletor de Cenário Demonstrativo -->
+                    <div class="flex flex-wrap items-center gap-1.5" data-guia-alvo="seletor-estado-cartao">
+                        <button type="button" @click="estado = 'VIGENTE'" class="px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer" :class="estado === 'VIGENTE' ? 'bg-institutional-dark text-white border-institutional-dark' : 'bg-white border-surface-container-high text-on-surface'">Vigente (v1)</button>
+                        <button type="button" @click="estado = 'RETIFICADO'" class="px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer" :class="estado === 'RETIFICADO' ? 'bg-institutional-dark text-white border-institutional-dark' : 'bg-white border-surface-container-high text-on-surface'">Retificado (v2)</button>
+                        <button type="button" @click="estado = 'SUSPENSO'; mostrarPdf = false" class="px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer" :class="estado === 'SUSPENSO' ? 'bg-amber-600 text-white border-amber-600' : 'bg-white border-surface-container-high text-on-surface'">Suspenso</button>
+                        <button type="button" @click="estado = 'INELEGIVEL'; mostrarPdf = false" class="px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer" :class="estado === 'INELEGIVEL' ? 'bg-rose-700 text-white border-rose-700' : 'bg-white border-surface-container-high text-on-surface'">Perda de Elegibilidade</button>
+                    </div>
+                </div>
+
+                <!-- Card Oficial de Inscrição -->
+                <div class="bg-white rounded-2xl border border-surface-container-high/80 shadow-xs overflow-hidden" data-guia-alvo="card-minha-inscricao">
+                    <div class="p-6 space-y-4">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-surface-container-low border border-surface-container-high text-institutional-dark">INS-2027-MOD005</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border" :class="estado === 'INELEGIVEL' ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'" x-text="estado === 'INELEGIVEL' ? 'Indeferida' : 'Homologada'"></span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Pagamento Confirmado</span>
+                                </div>
+                                <h2 class="text-base font-bold text-institutional-dark">PSURM Modelo 2027 — Edital 01/2027</h2>
+                                <p class="text-xs text-on-surface-variant mt-0.5">Programa: <strong>Clínica Médica</strong> · Modalidade: <strong>Acesso Direto (4h)</strong></p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button
+                                    type="button"
+                                    data-guia-alvo="btn-baixar-cartao-cand"
+                                    :disabled="!podeBaixar"
+                                    @click="mostrarPdf = true; notificar('Prévia demonstrativa do Cartão de Confirmação carregada.')"
+                                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-institutional-dark text-white text-xs font-semibold hover:bg-primary disabled:opacity-45 transition-all cursor-pointer"
+                                >
+                                    <span class="material-symbols-outlined text-[18px]">badge</span>
+                                    <span>Baixar Cartão de Confirmação de Prova</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div x-show="estado === 'SUSPENSO'" x-cloak class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+                            <strong>Emissão temporariamente suspensa:</strong> a aplicação de prova encontra-se em revisão cautelar pela coordenação. Aguarde nova comunicação oficial.
+                        </div>
+                        <div x-show="estado === 'INELEGIVEL'" x-cloak class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-900">
+                            <strong>Download bloqueado:</strong> a inscrição perdeu elegibilidade ativa. O Cartão de Confirmação não pode mais ser emitido.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prévia Demonstrativa do PDF A4 -->
+                <div x-show="mostrarPdf" x-cloak data-guia-alvo="previa-pdf-cartao" class="bg-white rounded-2xl border-2 border-institutional-dark/20 shadow-lg p-6 sm:p-8 relative overflow-hidden space-y-5">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none opacity-[0.07]">
+                        <span class="text-4xl sm:text-5xl font-extrabold uppercase tracking-widest text-rose-700 -rotate-12 text-center">DOCUMENTO DEMONSTRATIVO<br>SEM VALIDADE OFICIAL</span>
+                    </div>
+
+                    <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b-2 border-institutional-dark pb-4">
+                        <div class="flex items-center gap-3">
+                            <img src="../../assets/sistema/logo-areman.png" alt="AREMAM" class="h-9 w-auto object-contain">
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Cartão de Confirmação de Prova (Demonstração)</div>
+                                <div class="text-sm font-bold text-institutional-dark">PSURM Modelo 2027 — Acesso Direto (4h)</div>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-[11px] font-bold">DOCUMENTO DEMONSTRATIVO — SEM VALIDADE OFICIAL</span>
+                    </div>
+
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="rounded-xl border border-surface-container-high p-3.5 space-y-1">
+                            <span class="text-[10px] font-bold uppercase text-on-surface-variant">Candidato</span>
+                            <div class="font-bold text-institutional-dark text-sm">Ana Clara Monteiro Dias</div>
+                            <div>Protocolo: <strong>INS-2027-MOD005</strong> · CPF: <strong>***.110.220-**</strong></div>
+                            <div>Programa: <strong>Clínica Médica</strong> · Edital 01/2027</div>
+                        </div>
+                        <div class="rounded-xl border border-surface-container-high p-3.5 space-y-1">
+                            <span class="text-[10px] font-bold uppercase text-on-surface-variant">Local e Sala de Prova</span>
+                            <div class="font-bold text-institutional-dark text-sm">Centro Educacional Amazonas Norte (CEAN)</div>
+                            <div>Alameda Treinamento Modelo, 1200 — Praça 14 de Janeiro, Manaus/AM</div>
+                            <div>Sala: <strong class="text-primary" x-text="dadosVersao.sala"></strong></div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                        <div class="rounded-xl bg-surface-container-low/60 border border-surface-container-high p-3"><span class="text-[10px] font-bold uppercase text-on-surface-variant block">Data / Turno</span><strong class="text-institutional-dark">10/01/2027 · Manhã</strong></div>
+                        <div class="rounded-xl bg-surface-container-low/60 border border-surface-container-high p-3"><span class="text-[10px] font-bold uppercase text-on-surface-variant block">Portões</span><strong class="text-institutional-dark">07:00 às 07:45</strong></div>
+                        <div class="rounded-xl bg-surface-container-low/60 border border-surface-container-high p-3"><span class="text-[10px] font-bold uppercase text-on-surface-variant block">Prova Regular</span><strong class="text-institutional-dark">08:00 às 12:00</strong></div>
+                        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3"><span class="text-[10px] font-bold uppercase text-emerald-800 block">Término Individual</span><strong class="text-emerald-900">13:00 (+60 min)</strong></div>
+                    </div>
+
+                    <div class="relative z-10 rounded-xl border border-surface-container-high bg-surface-container-low/40 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div>
+                            <span class="font-bold text-institutional-dark">Versão Oficial:</span> <span x-text="dadosVersao.versao"></span>
+                            · <span class="font-bold text-institutional-dark">Autenticidade (Fictícia):</span> <span class="font-mono" x-text="dadosVersao.codigo"></span>
+                        </div>
+                        <button type="button" @click="mostrarPdf = false" class="text-xs font-semibold text-primary hover:underline cursor-pointer">Fechar prévia</button>
+                    </div>
+                </div>
+            </div>
+        </main>
     </div>
-
-    <!-- Card da Inscrição Homologada -->
-    <div class="cand-card" style="margin-bottom:14px;" data-guia-alvo="card-minha-inscricao">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
-        <div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-            <span style="background:#001f24;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;">INS-2027-MOD005</span>
-            <span style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;" x-text="situacao==='INELEGIVEL' ? 'Indeferida' : 'Homologada'"></span>
-            <span style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;">Pago</span>
-          </div>
-          <h2 style="margin:0;font-size:15px;font-weight:700;color:#001f24;">PSURM Modelo 2027 — Edital 01/2027 · Clínica Médica</h2>
-          <p style="margin:4px 0 0;font-size:12px;color:#475569;">Modalidade da Prova: Acesso Direto (4h) · 1ª Preferência: Hospital Universitário Modelo (HUM)</p>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <button type="button" class="cand-btn-dark"
-            x-show="situacao==='VIGENTE' || situacao==='RETIFICADO'"
-            @click="mostrarPdf=true"
-            data-guia-alvo="btn-baixar-cartao-cand">
-            <span class="material-symbols-outlined">picture_as_pdf</span>
-            Baixar Cartão de Confirmação de Prova
-          </button>
-          <span x-show="situacao==='SUSPENSO'" style="background:#fffbeb;color:#92400e;border:1px solid #fde68a;font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:10px;">
-            Emissão suspensa temporariamente pela coordenação
-          </span>
-          <span x-show="situacao==='INELEGIVEL'" style="background:#fff1f2;color:#9f1239;border:1px solid #fecdd3;font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:10px;">
-            Cartão bloqueado — inscrição sem elegibilidade ativa
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Prévia ilustrativa do Cartão em PDF -->
-    <div x-show="mostrarPdf && (situacao==='VIGENTE' || situacao==='RETIFICADO')" class="cand-pdf" data-guia-alvo="previa-pdf-cartao">
-      <div class="cand-watermark">DOCUMENTO DEMONSTRATIVO<br>SEM VALIDADE OFICIAL</div>
-      <div style="position:relative;z-index:1;">
-        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #001f24;padding-bottom:10px;margin-bottom:12px;">
-          <div>
-            <div style="font-size:11px;font-weight:700;color:#006a6a;text-transform:uppercase;">AREMAM · Documento Demonstrativo (Sem Validade Oficial)</div>
-            <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;color:#001f24;">CARTÃO DE CONFIRMAÇÃO DE PROVA</h3>
-          </div>
-          <span style="background:#ecfeff;color:#155e75;border:1px solid #a5f3fc;font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;" x-text="situacao==='RETIFICADO' ? 'VERSÃO OFICIAL v2 (RETIFICADA)' : 'VERSÃO OFICIAL v1 (VIGENTE)'"></span>
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin-bottom:12px;">
-          <div style="background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #e2e8f0;">
-            <div style="font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;">Identificação do Candidato</div>
-            <div style="font-weight:700;color:#001f24;margin-top:3px;">Ana Clara Monteiro Dias</div>
-            <div>CPF: 123.456.789-09 · Protocolo: INS-2027-MOD005</div>
-            <div>Programa: Clínica Médica · 1ª Pref.: HUM</div>
-          </div>
-          <div style="background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #e2e8f0;">
-            <div style="font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;">Local e Sala de Prova</div>
-            <div style="font-weight:700;color:#001f24;margin-top:3px;">Centro Educacional Amazonas Norte (CEAN)</div>
-            <div>Alameda Treinamento Modelo, 1200 — Praça 14 de Janeiro, Manaus/AM</div>
-            <div><strong x-text="situacao==='RETIFICADO' ? 'Bloco B · Térreo · Sala 105 (Apoio) · Ordem #01' : 'Bloco B · Térreo · Sala 104 · Ordem #01'"></strong></div>
-          </div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px;font-size:12px;">
-          <div style="padding:8px;border-radius:8px;border:1px solid #e2e8f0;"><div style="font-size:10px;color:#64748b;font-weight:700;">DATA</div><strong>10/01/2027</strong></div>
-          <div style="padding:8px;border-radius:8px;border:1px solid #e2e8f0;"><div style="font-size:10px;color:#64748b;font-weight:700;">PORTÕES</div><strong>07:00 – 07:45</strong></div>
-          <div style="padding:8px;border-radius:8px;border:1px solid #e2e8f0;"><div style="font-size:10px;color:#64748b;font-weight:700;">PROVA REGULAR</div><strong>08:00 – 12:00</strong></div>
-          <div style="padding:8px;border-radius:8px;border:1px solid #a5f3fc;background:#ecfeff;"><div style="font-size:10px;color:#155e75;font-weight:700;">TÉRMINO INDIVIDUAL</div><strong style="color:#001f24;">13:00 (+60 min)</strong></div>
-        </div>
-
-        <div style="padding:10px 12px;border:1px dashed #006a6a;border-radius:8px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11.5px;">
-          <div>
-            <strong style="color:#001f24;">Chave de Autenticação Digital Fictícia (Demonstração):</strong>
-            <code style="font-weight:700;color:#006a6a;margin-left:4px;" x-text="situacao==='RETIFICADO' ? 'DEMO-2027-CART-0005-ENS1-V200-TEST' : 'DEMO-2027-CART-0005-ENS1-V100-TEST'"></code>
-          </div>
-          <span style="color:#be123c;font-weight:700;">SEM VALIDADE OFICIAL</span>
-        </div>
-      </div>
-    </div>
-  </main>
-</div>
 </body>
 </html>

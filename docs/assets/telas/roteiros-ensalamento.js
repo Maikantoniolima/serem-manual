@@ -356,7 +356,7 @@
         titulo: 'Confirme e execute a distribuição',
         instrucao: 'Clique em "Confirmar e Executar Distribuição" para gravar as alocações e alterar o status para Distribuído.',
         porque: 'Somente após a confirmação as alocações são gravadas e ficam disponíveis para conferência e para a Etapa 5 (Publicação).',
-        selector: '[data-guia-alvo="modal-conferencia-simulacao"] button.ens-btn-dark',
+        selector: '[data-guia-alvo="btn-modal-confirmar-execucao"]',
         tipo: 'click'
       },
       {

@@ -66,6 +66,16 @@
 
     return {
       tela: initialView,
+      sidebarCollapsed: false,
+      openProcessos: false,
+      openAnalise: true,
+      openEnsalamento: true,
+      openRelatorios: false,
+      openPortal: false,
+      openAdmin: false,
+      locaisMaisFiltros: false,
+      appMaisFiltros: false,
+      appFiltroProcesso: 'TODOS',
       toast: null,
       toastTimer: null,
 
@@ -379,11 +389,47 @@
       cenarioResultado: null,
 
       init: function () {
+        document.body.classList.remove('preload');
         this.recalcularPreviewEtapa3();
         this.executarCenario(this.cenarioAtivo);
         if (this.tela === 'etapa4' || this.tela === 'relatorios') {
           this.prepararBaseEtapa4();
         }
+        const self = this;
+        window.addEventListener('hashchange', function () {
+          const next = resolveInitialView();
+          if (next && next !== self.tela) {
+            self.navegar(next);
+          }
+        });
+      },
+
+      toggleSidebar: function () {
+        this.sidebarCollapsed = !this.sidebarCollapsed;
+        document.documentElement.classList.toggle('sidebar-collapsed-init', this.sidebarCollapsed);
+      },
+
+      navegar: function (novaTela) {
+        this.tela = novaTela;
+        if (novaTela === 'etapa4' || novaTela === 'relatorios') {
+          this.prepararBaseEtapa4();
+        }
+        if (novaTela === 'etapa3') {
+          this.recalcularPreviewEtapa3();
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      },
+
+      limparFiltrosLocais: function () {
+        this.locaisFiltroBusca = '';
+        this.locaisFiltroSituacao = 'TODOS';
+        this.locaisFiltroUf = 'TODOS';
+      },
+
+      limparFiltrosApps: function () {
+        this.appFiltroBusca = '';
+        this.appFiltroStatus = 'TODOS';
+        this.appFiltroProcesso = 'TODOS';
       },
 
       notify: function (msg, tipo) {
