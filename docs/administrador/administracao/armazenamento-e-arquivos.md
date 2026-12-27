@@ -35,6 +35,9 @@ Campos do modal **Configurar Cloudflare R2**:
 - **`Access Key ID`** e **`Secret Access Key`:** geradas em *Cloudflare → R2 → Manage R2 API Tokens* (leitura e gravação no bucket); **deixar o campo secreto em branco preserva a chave já gravada no banco**.
 - **`Utilizar Path-Style Endpoint (Recomendado)`:** envia o bucket no caminho da URL para evitar falhas de certificado HTTPS quando o nome do bucket possui pontos.
 
+!!! note "Cloudflare R2 (Backup) × Cloudflare CDN (Cache)"
+    O **Cloudflare R2** configurado nesta aba cuida exclusivamente do backup externo de documentos e é totalmente independente da integração [Cloudflare CDN / Cache](cloudflare-cdn.md), configurada na Aba 3 (*Integrações*) para invalidação do cache do Portal Público.
+
 ### 2.2. Backblaze B2
 
 Campos do modal **Configurar Backblaze B2**:

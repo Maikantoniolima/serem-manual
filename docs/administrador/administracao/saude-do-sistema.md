@@ -12,13 +12,13 @@ No menu lateral esquerdo, expanda **Administração → Configurações → Aba 
 
 - **Plataforma e banco de dados:** exibe versões do runtime da aplicação, status de conectividade com o banco de dados, latência básica e situação resumida da fila de envios.
 - **Relógio oficial do servidor:** apresenta a data e a hora correntes no fuso horário institucional oficial (**America/Manaus**), útil para conferir abertura/encerramento de prazos de inscrição e janela diária UTC de e-mails (`20h00` em Manaus = `00h00` UTC).
-- **Testes de conectividade externa:** verifica sob demanda a disponibilidade de comunicação do servidor com integrações e APIs públicas essenciais — incluindo **SendPulse**, **PagBank / PagSeguro**, **Google reCAPTCHA v3**, **Cloudflare R2**, **Backblaze B2** e consulta pública de CEP (**ViaCEP**).
+- **Testes de conectividade externa:** verifica sob demanda a disponibilidade de comunicação do servidor com integrações e APIs públicas essenciais — incluindo **SendPulse**, **PagBank / PagSeguro**, **Google reCAPTCHA v3**, **Cloudflare CDN** (último status consolidado salvo), **Cloudflare R2**, **Backblaze B2** e consulta pública de CEP (**ViaCEP**).
 
 ---
 
 ## 2. Monitor de Recursos e Controles de Cache e Desempenho
 
-Para garantir estabilidade em períodos de grande volume de inscrições e publicações, a aba disponibiliza consultas ao **Monitor de Recursos** e ações controladas de pré-cache de processos seletivos:
+Para garantir estabilidade em períodos de grande volume de inscrições e publicações, a aba disponibiliza consultas ao **Monitor de Recursos** e o painel **Cache e Desempenho**, com controles de pré-cache interno e gerenciamento manual do cache externo da Cloudflare:
 
 | Ação Disponível | Quando Utilizar |
 |---|---|
@@ -32,9 +32,23 @@ Para garantir estabilidade em períodos de grande volume de inscrições e publi
 
 ---
 
+## 3. Aba 7 — Cache Cloudflare CDN (Limpeza Manual e Histórico)
+
+Dentro do modal **Cache e Desempenho**, a **Aba 7 — Cache Cloudflare CDN** centraliza a operação manual e a rastreabilidade das invalidações enviadas à Cloudflare, complementando a configuração realizada em [Cloudflare CDN / Cache](cloudflare-cdn.md):
+
+- **Indicadores operacionais (4 cartões):** *Status da Integração* (com hostname autorizado), *Purga Automática* (e data do último diagnóstico), *Operações (Pendentes / Processadas)* e *Operações com Falha* (com último erro sanitizado).
+- **Limpar URL Específica ou Múltiplas URLs:** recebe uma URL pública por linha pertencente ao hostname autorizado e dispara purga seletiva.
+- **Limpar por Prefixo:** invalida endereços sob um caminho público específico (ex.: `/publicacoes` ou `/processos`).
+- **Sincronizar cache:** atualiza o conjunto principal de URLs públicas do Portal Público.
+- **Limpar cache do AREMAN (por hostname):** limpa exclusivamente o cache do hostname autorizado do AREMAN mediante confirmação explícita, sem nunca executar `purge_everything` na zona inteira.
+- **Histórico de Operações Cloudflare CDN:** apresenta data/hora (`America/Manaus`), tipo, origem, prioridade, entidade, responsável, tentativas, status e o botão **Reprocessar** para operações elegíveis com falha.
+
+---
+
 ## Veja também
 
 - [Configurações — Visão Geral](configuracoes.md)
 - [Aba 3 — Visão Geral das Integrações](integracoes.md)
+- [Cloudflare CDN / Cache](cloudflare-cdn.md)
 - [Aba 7 — Automações e Agendamentos](automacoes-e-agendamentos.md)
 - [Solução de problemas — Configurações, Backup e Permissões](../solucao-de-problemas/configuracoes-backup-e-permissoes.md)

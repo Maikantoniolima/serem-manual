@@ -84,6 +84,9 @@ O fechamento da [Apuração de Resultados](../etapas-de-selecao/apuracao-de-resu
 6. **Nova versão ou Retificação (sem apagar o histórico):** se houver necessidade de substituir ou complementar um PDF após publicado, abra **Gerenciar** na publicação e crie uma **nova versão** (`v2`, `v3`, ...). As versões anteriores permanecem preservadas na trilha de auditoria.
 7. **Retirada / Desativação do Portal:** caso um ato precise ser removido do Portal Público, clique em **`Desativar`** na listagem (ou dentro de **Gerenciar**), informe o **motivo administrativo obrigatório** e confirme. O estado muda de **`Publicado`** para **`Desativada` (`RETIRADO`)**, os downloads saem imediatamente do Portal Público e o histórico completo continua preservado na [Auditoria](../administracao/auditoria.md).
 
+!!! info "Atualização e invalidação de cache na Cloudflare CDN"
+    Quando a integração [Cloudflare CDN / Cache](../administracao/cloudflare-cdn.md) está ativa, a publicação ou criação de nova versão invalida automaticamente as páginas e listagens relacionadas. Em caso de **retirada ou revogação**, além de bloquear imediatamente o download na origem, o AREMAN aciona **invalidação prioritária obrigatória** na Cloudflare — preservando integralmente o histórico das versões e os hashes SHA-256 de autenticidade.
+
 !!! tip "Teste na interface demonstrativa acima"
     Na tabela interativa acima, utilize o campo de busca para filtrar os 4 atos cadastrados, abra os PDFs demonstrativos e clique em **`Desativar`** em uma publicação `Publicado` para testar o modal de confirmação, a mudança imediata de estado e a atualização dos cartões de resumo.
 
@@ -93,3 +96,4 @@ O fechamento da [Apuração de Resultados](../etapas-de-selecao/apuracao-de-resu
 - [Gestão de Processos](../processos-seletivos/gestao-de-processos.md)
 - [Editais](../processos-seletivos/editais.md)
 - [Apuração de Resultados](../etapas-de-selecao/apuracao-de-resultados.md)
+- [Cloudflare CDN / Cache](../administracao/cloudflare-cdn.md)

@@ -1195,13 +1195,13 @@
 
     'admin-config-integracoes': {
       area: 'administrador',
-      titulo: 'Provedores de E-mail, Limites, Reserva e Webhook (Integrações)',
+      titulo: 'Configurações do Sistema — Integrações',
       passos: [
         {
           id: 'cfg-int-abrir-aba',
           titulo: 'Acesse a aba Integrações',
           instrucao: 'Clique na aba "Integrações" no topo das Configurações do Sistema.',
-          porque: 'É nesta aba que você gerencia SendPulse (API REST / SMTP Relay), SMTP Padrão institucional, papéis principal/secundário, cotas e webhook.',
+          porque: 'É nesta aba que você gerencia PagBank, SendPulse, SMTP Padrão, Google reCAPTCHA v3 e Cloudflare CDN.',
           resolver: function (doc) {
             return doc.querySelector('button[\\@click*="integracoes"]') || findButtonByText(doc, /Integrações/i, doc.querySelector('main'));
           },
@@ -1261,6 +1261,146 @@
       resumoConclusao: [
         'Você acessou a aba Integrações e validou a conexão do SendPulse sem disparar envios reais.',
         'Explorou as abas Limites (com Reserva Prioritária) e Webhook no modal do SendPulse, além da configuração independente do SMTP Padrão.'
+      ]
+    },
+
+    'admin-config-cloudflare': {
+      area: 'administrador',
+      titulo: 'Configuração Assistida e Diagnóstico — Cloudflare CDN',
+      passos: [
+        {
+          id: 'cf-abrir-modal',
+          titulo: 'Abra o modal da integração Cloudflare CDN',
+          instrucao: 'No cartão "Cloudflare CDN" (aba Integrações), clique em "Configurar".',
+          porque: 'Toda a configuração, políticas de cache, automações, proteções estruturais e diagnósticos da Cloudflare ficam centralizados neste modal de 5 abas.',
+          selector: '[data-btn-configurar-cloudflare]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return isVisible(doc.querySelector('[data-modal-cloudflare]'));
+          }
+        },
+        {
+          id: 'cf-instrucoes-token',
+          titulo: 'Confira como gerar o API Token com escopo mínimo',
+          instrucao: 'Na seção "1. Token de acesso (Bearer)", clique em "Como configurar o API Token" para expandir o guia rápido.',
+          porque: 'O AREMAN usa um API Token personalizado (nunca Global API Key) com Cache Purge obrigatório e Zone:Read recomendado para localização automática.',
+          selector: '[data-cf-toggle-instrucoes-token]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return /Create Custom Token/i.test(doc.querySelector('[data-cf-secao-token]')?.innerText || '');
+          }
+        },
+        {
+          id: 'cf-localizar-zona',
+          titulo: 'Execute a identificação assistida da zona',
+          instrucao: 'Na seção "2. Identificação da zona", clique em "Validar token e localizar zona" para preencher Zone ID, Account ID, plano e status automaticamente.',
+          porque: 'O fluxo assistido evita erros de preenchimento manual e impede confundir Account ID com Zone ID.',
+          selector: '[data-cf-btn-localizar-zona]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return isVisible(doc.querySelector('[data-cf-readonly-zone-id]'));
+          }
+        },
+        {
+          id: 'cf-conferir-resultado',
+          titulo: 'Confira o Zone ID identificado automaticamente',
+          instrucao: 'Observe o painel "Resultado da identificação" com Zone ID somente leitura e botão Copiar, depois clique em "Hostname autorizado" para avançar.',
+          porque: 'Após a busca assistida, o painel expande automaticamente com zona, Zone ID, Account ID, plano, status e link contextual.',
+          selector: '[data-cf-input-hostname]',
+          tipo: 'click'
+        },
+        {
+          id: 'cf-abrir-manual',
+          titulo: 'Conheça a Configuração manual avançada e o guia de Zone ID',
+          instrucao: 'Clique em "Configuração manual avançada" para expandir os campos manuais e o guia visual de diferença entre ID da Zona e ID da conta.',
+          porque: 'Mesmo tokens sem permissão Zone:Read continuam funcionando ao informar o Zone ID manualmente com proteção contra inserção do Account ID.',
+          selector: '[data-cf-toggle-manual]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return isVisible(doc.querySelector('[data-cf-input-zone-id]'));
+          }
+        },
+        {
+          id: 'cf-aba-cache',
+          titulo: 'Consulte a matriz de políticas na aba Cache',
+          instrucao: 'Clique na aba "Cache" no topo do modal.',
+          porque: 'A matriz separa claramente o que é recomendado, o que o AREMAN aplica nos cabeçalhos HTTP e o que precisa de conferência nas Cache Rules da Cloudflare.',
+          selector: '[data-cf-tab="cache"]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return /Editais/i.test(doc.querySelector('[data-modal-cloudflare]')?.innerText || '');
+          }
+        },
+        {
+          id: 'cf-aba-automacao',
+          titulo: 'Revise os eventos de invalidação na aba Automação',
+          instrucao: 'Clique na aba "Automação" para conferir os grupos opcionais e a regra obrigatória de revogação.',
+          porque: 'A revogação ou exclusão de editais, publicações oficiais e mídias sempre bloqueia a origem e dispara purga prioritária obrigatória.',
+          selector: '[data-cf-tab="automacao"]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return /Regra obrigatória de segurança/i.test(doc.querySelector('[data-modal-cloudflare]')?.innerText || '');
+          }
+        },
+        {
+          id: 'cf-aba-seguranca',
+          titulo: 'Confira as 8 proteções permanentes na aba Segurança',
+          instrucao: 'Clique na aba "Segurança".',
+          porque: 'Bloqueio de cache privado, restrição ao hostname, proibição de purge_everything e preservação de SHA-256 são estruturais e permanentes.',
+          selector: '[data-cf-tab="seguranca"]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return /Proibição de purga global/i.test(doc.querySelector('[data-modal-cloudflare]')?.innerText || '');
+          }
+        },
+        {
+          id: 'cf-salvar-config',
+          titulo: 'Salve as alterações antes de diagnosticar',
+          instrucao: 'Clique em "Salvar Configurações" no rodapé do modal para consolidar os dados da simulação.',
+          porque: 'Quando parâmetros de conexão mudam, o AREMAN invalida o diagnóstico anterior e exige nova validação dos parâmetros salvos.',
+          selector: '[data-cf-btn-salvar]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return /salvas no ambiente demonstrativo/i.test(doc.querySelector('[data-cf-feedback]')?.innerText || '');
+          }
+        },
+        {
+          id: 'cf-aba-testar',
+          titulo: 'Abra a aba Testar e execute o diagnóstico sem purga',
+          instrucao: 'Clique na aba "Testar" no topo do modal.',
+          porque: 'A aba Testar separa o diagnóstico seguro (9 verificações independentes sem purga silenciosa) da purga de teste explícita.',
+          selector: '[data-cf-tab="testar"]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return isVisible(doc.querySelector('[data-cf-btn-testar-conexao]'));
+          }
+        },
+        {
+          id: 'cf-executar-diagnostico',
+          titulo: 'Execute Testar Conexão (9 verificações independentes)',
+          instrucao: 'Clique em "Testar Conexão" para validar token, conectividade, zona e cabeçalhos sem disparar purga.',
+          porque: 'O teste exibe cada verificação separadamente e deixa "Autorização de purga" como "Não testado" até o teste explícito.',
+          selector: '[data-cf-btn-testar-conexao]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return /Diagnóstico concluído/i.test(doc.querySelector('[data-cf-feedback]')?.innerText || '');
+          }
+        },
+        {
+          id: 'cf-executar-purga-teste',
+          titulo: 'Comprove a permissão com a Purga de Teste Explícita',
+          instrucao: 'Clique em "Executar purga de teste" para validar a permissão Cache Purge em uma única URL pública (ex.: /sitemap.xml).',
+          porque: 'Somente após essa purga controlada o sistema confirma "Autorização de purga: Autorizado" e promove o status para Operacional.',
+          selector: '[data-cf-btn-purga-teste]',
+          tipo: 'click',
+          verificarAvanco: function (_el, doc) {
+            return /Operacional/i.test(doc.querySelector('[data-cf-modal-status]')?.innerText || '');
+          }
+        }
+      ],
+      resumoConclusao: [
+        'Você percorreu o fluxo completo de configuração assistida, políticas de cache, automação, segurança e diagnóstico da Cloudflare CDN.',
+        'Validou as 9 verificações independentes sem purga silenciosa e comprovou a permissão Cache Purge com a purga de teste controlada.'
       ]
     },
 

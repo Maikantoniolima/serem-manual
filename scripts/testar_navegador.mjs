@@ -2031,7 +2031,7 @@ try {
   `);
   assert.deepEqual(
     hierInt.filhosInt,
-    ['Visão Geral das Integrações', 'PagBank / PagSeguro', 'SendPulse', 'SMTP Padrão', 'Google reCAPTCHA v3'],
+    ['Visão Geral das Integrações', 'PagBank / PagSeguro', 'SendPulse', 'SMTP Padrão', 'Google reCAPTCHA v3', 'Cloudflare CDN / Cache'],
     `Integrações deve listar as integrações na ordem exata: ${JSON.stringify(hierInt)}`
   );
   assert.equal(hierInt.activeVisible, true, 'PagBank deve estar visível e destacado na árvore expandida');
@@ -2041,6 +2041,7 @@ try {
     '/administrador/administracao/usuarios-e-permissoes/',
     '/administrador/administracao/pagbank/',
     '/administrador/administracao/recaptcha/',
+    '/administrador/administracao/cloudflare-cdn/',
     '/administrador/administracao/parametros-de-inscricao/',
     '/administrador/administracao/automacoes-e-agendamentos/',
     '/administrador/administracao/armazenamento-e-arquivos/',
@@ -2139,6 +2140,196 @@ try {
   const navCandFinal = await evalJs(client, `return Array.from(document.querySelectorAll('.md-tabs__link')).map((a) => (a.textContent || '').trim());`);
   assert.deepEqual(navCandFinal, ['Candidato', 'Portal Público'], 'Navegação contextual em /candidato/ deve permanecer com 2 abas');
   record('BRW-94', 'Hierarquia — Abas Pré-selecionadas, Mobile, Tema e Navegação Contextual', 'Iframes ?tab=gerais e ?tab=seguranca ativos, mobile 390x844 sem overflow, claro/escuro e 2 abas em /candidato/', 'APROVADO', `tabGerais=${tabGeraisOk.ok}, tabSeg=${tabSegOk.ok}, mob=OK, tema=${temaCtxPag.mudouTema}`);
+
+  // BRW-95: Cloudflare CDN / Cache — Card 5, Modal 5 Abas, Fluxo Assistido, Modo Manual, 9 Diagnósticos, Purga de Teste e Roteiro Guiado
+  await gotoPage(client, `${baseUrl}/administrador/administracao/integracoes/`, { width: 1440, height: 900 });
+  const intResumoCf = await evalJs(client, `
+    const tituloBarra = (document.querySelector('.areman-tela')?.getAttribute('data-guia-titulo') || '').trim();
+    const iframe = document.querySelector('.areman-tela__iframe');
+    if (!iframe) return { ok: false, motivo: 'iframe ausente em integracoes' };
+    for (let t = 0; t < 35; t++) {
+      const doc = iframe.contentDocument;
+      const cardCf = doc?.querySelector('[data-card-cloudflare]');
+      if (cardCf && cardCf.getBoundingClientRect().height > 80) {
+        return { ok: true, tituloBarra, cardVisivel: true };
+      }
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    return { ok: false, tituloBarra, cardVisivel: false };
+  `);
+  assert.equal(intResumoCf.ok, true, `Card 5 Cloudflare CDN não renderizou em Visão Geral das Integrações: ${JSON.stringify(intResumoCf)}`);
+  assert.equal(intResumoCf.tituloBarra, 'Configurações do Sistema — Integrações', `Título da demonstração em integracoes.md diverge: ${intResumoCf.tituloBarra}`);
+
+  await gotoPage(client, `${baseUrl}/administrador/administracao/cloudflare-cdn/`, { width: 1440, height: 900 });
+  const cfTeste = await evalJs(client, `
+    const h1 = (document.querySelector('h1')?.textContent || '').trim();
+    const host = document.querySelector('.areman-tela[data-guia="admin-config-cloudflare"]');
+    const iframe = host?.querySelector('.areman-tela__iframe');
+    if (!host || !iframe) return { ok: false, motivo: 'host/iframe cloudflare ausente' };
+
+    // Aguardar iframe + Alpine prontos
+    let doc = null;
+    for (let t = 0; t < 40; t++) {
+      doc = iframe.contentDocument;
+      if (doc?.querySelector('[data-btn-configurar-cloudflare]')) break;
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    if (!doc?.querySelector('[data-btn-configurar-cloudflare]')) return { ok: false, motivo: 'botão Configurar Cloudflare ausente' };
+
+    // Conferir controles do motor compartilhado de treinamento guiado
+    const temGuiado = Boolean(host.querySelector('[data-guia-mode="guiado"]'));
+    const temLivre = Boolean(host.querySelector('[data-guia-mode="livre"]'));
+    if (temLivre) host.querySelector('[data-guia-mode="livre"]').click();
+    await new Promise((r) => setTimeout(r, 120));
+
+    // Abrir modal Cloudflare CDN
+    doc.querySelector('[data-btn-configurar-cloudflare]').click();
+    await new Promise((r) => setTimeout(r, 200));
+    const modalVisivel = (doc.querySelector('[data-modal-cloudflare]')?.getBoundingClientRect().height || 0) > 200;
+
+    // Expandir Como configurar o API Token
+    doc.querySelector('[data-cf-toggle-instrucoes-token]')?.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const instrucoesOk = /Create Custom Token/i.test(doc.querySelector('[data-cf-secao-token]')?.innerText || '');
+
+    // Testar localização assistida padrão (exemplo.com.br)
+    doc.querySelector('[data-cf-btn-localizar-zona]')?.click();
+    await new Promise((r) => setTimeout(r, 250));
+    const zoneIdReadonly = doc.querySelector('[data-cf-readonly-zone-id]')?.value || '';
+
+    // Testar cenário sem Zone:Read -> abre Configuração manual avançada automaticamente
+    const inputZona = doc.querySelector('[data-cf-input-zone-name]');
+    if (inputZona) {
+      inputZona.value = 'sem-leitura.exemplo.br';
+      inputZona.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    doc.querySelector('[data-cf-btn-localizar-zona]')?.click();
+    await new Promise((r) => setTimeout(r, 250));
+    const manualAbertoAuto = (doc.querySelector('[data-cf-input-zone-id]')?.getBoundingClientRect().height || 0) > 20;
+
+    // Testar bloqueio de Account ID no campo Zone ID
+    const inputZid = doc.querySelector('[data-cf-input-zone-id]');
+    const inputAcc = doc.querySelector('[data-cf-input-account-id]');
+    if (inputZid && inputAcc) {
+      inputZid.value = inputAcc.value || 'aaaa1111bbbb2222cccc3333dddd4444';
+      inputZid.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    doc.querySelector('[data-cf-btn-salvar]')?.click();
+    await new Promise((r) => setTimeout(r, 200));
+    const bloqueouAccountId = /Account ID/i.test(doc.querySelector('[data-cf-feedback]')?.innerText || '');
+
+    // Restaurar domínio e Zone ID válidos e salvar
+    if (inputZona) {
+      inputZona.value = 'exemplo.com.br';
+      inputZona.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (inputZid) {
+      inputZid.value = '00001111222233334444555566667777';
+      inputZid.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    doc.querySelector('[data-cf-btn-salvar]')?.click();
+    await new Promise((r) => setTimeout(r, 200));
+    const salvouOk = /salvas no ambiente demonstrativo/i.test(doc.querySelector('[data-cf-feedback]')?.innerText || '');
+
+    // Aba 2: Cache (9 políticas)
+    doc.querySelector('[data-cf-tab="cache"]')?.click();
+    await new Promise((r) => setTimeout(r, 220));
+    const politicasQtd = doc.querySelectorAll('[data-modal-cloudflare] tbody tr').length;
+
+    // Aba 3: Automação e Aba 4: Segurança
+    doc.querySelector('[data-cf-tab="automacao"]')?.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const automacaoOk = /Regra obrigatória de segurança/i.test(doc.querySelector('[data-modal-cloudflare]')?.innerText || '');
+
+    doc.querySelector('[data-cf-tab="seguranca"]')?.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const segurancaOk = /Proibição de purga global/i.test(doc.querySelector('[data-modal-cloudflare]')?.innerText || '');
+
+    // Aba 5: Testar -> Testar Conexão (9 verificações) -> Executar purga de teste (Operacional)
+    doc.querySelector('[data-cf-tab="testar"]')?.click();
+    await new Promise((r) => setTimeout(r, 150));
+    doc.querySelector('[data-cf-btn-testar-conexao]')?.click();
+    await new Promise((r) => setTimeout(r, 220));
+    const verificacoesQtd = doc.querySelectorAll('[data-cf-tabela-verificacoes] tbody tr').length;
+
+    doc.querySelector('[data-cf-btn-purga-teste]')?.click();
+    await new Promise((r) => setTimeout(r, 220));
+    const statusFinal = (doc.querySelector('[data-cf-modal-status]')?.textContent || '').trim();
+
+    return {
+      ok: true, h1, temGuiado, temLivre, modalVisivel, instrucoesOk,
+      zoneIdReadonly, manualAbertoAuto, bloqueouAccountId, salvouOk,
+      politicasQtd, automacaoOk, segurancaOk, verificacoesQtd, statusFinal
+    };
+  `);
+  assert.equal(cfTeste.ok, true, `Falha no fluxo interativo Cloudflare CDN: ${JSON.stringify(cfTeste)}`);
+  assert.match(cfTeste.h1, /Cloudflare CDN \/ Cache/, `H1 inesperado: ${cfTeste.h1}`);
+  assert.equal(cfTeste.temGuiado && cfTeste.temLivre, true, 'Controles Guiado/Explorar livre devem existir na página Cloudflare CDN');
+  assert.equal(cfTeste.modalVisivel, true, 'Modal Cloudflare CDN deve abrir corretamente');
+  assert.equal(cfTeste.instrucoesOk, true, 'Guia Como configurar o API Token deve expandir');
+  assert.equal(cfTeste.zoneIdReadonly, '00001111222233334444555566667777', 'Fluxo assistido deve preencher Zone ID fictício');
+  assert.equal(cfTeste.manualAbertoAuto, true, 'Falta de Zone:Read deve abrir Configuração manual avançada');
+  assert.equal(cfTeste.bloqueouAccountId, true, 'Account ID no campo Zone ID deve ser bloqueado');
+  assert.equal(cfTeste.salvouOk, true, 'Salvamento demonstrativo deve confirmar gravação');
+  assert.ok(cfTeste.politicasQtd >= 9, `Aba Cache deve renderizar 9 políticas: ${cfTeste.politicasQtd}`);
+  assert.equal(cfTeste.automacaoOk && cfTeste.segurancaOk, true, 'Abas Automação e Segurança devem renderizar conteúdo completo');
+  assert.equal(cfTeste.verificacoesQtd, 9, `Aba Testar deve exibir 9 verificações independentes: ${cfTeste.verificacoesQtd}`);
+  assert.match(cfTeste.statusFinal, /Operacional/i, `Purga de teste deve promover status para Operacional: ${cfTeste.statusFinal}`);
+
+  await gotoPage(client, `${baseUrl}/administrador/administracao/cloudflare-cdn/`, { width: 390, height: 844 });
+  const cfMob = await evalJs(client, `
+    const overflowX = document.documentElement.scrollWidth > window.innerWidth + 2;
+    const toggle = Array.from(document.querySelectorAll('label.md-header__button[for^="__palette"]')).find((el) => getComputedStyle(el).display !== 'none');
+    const antes = document.body.getAttribute('data-md-color-scheme');
+    if (toggle) toggle.click();
+    await new Promise((r) => setTimeout(r, 150));
+    const depois = document.body.getAttribute('data-md-color-scheme');
+    if (toggle) toggle.click();
+    return { overflowX, mudouTema: antes !== depois };
+  `);
+  assert.equal(cfMob.overflowX, false, 'Página Cloudflare CDN não deve ter overflow horizontal em mobile 390x844');
+  assert.equal(cfMob.mudouTema, true, 'Alternância claro/escuro deve funcionar na página Cloudflare CDN');
+
+  // Validar roteiro guiado admin-config-cloudflare ponta a ponta (12 passos)
+  await gotoPage(client, `${baseUrl}/telas/administrador/admin-configuracoes.html?tab=integracoes&guia=admin-config-cloudflare&modo=guiado`, { width: 1366, height: 900 });
+  const cfGuiaOut = await evalJs(client, `
+    let pop = null;
+    for (let t = 0; t < 30; t++) {
+      pop = document.querySelector('[data-areman-guia-popover]');
+      if (pop && pop.querySelector('[data-guia-step-label]')?.textContent) break;
+      await new Promise((r) => setTimeout(r, 120));
+    }
+    if (!pop) return { ok: false, motivo: 'Popover guia Cloudflare não montou' };
+    for (let s = 0; s < 12; s++) {
+      const expectedLabel = 'Passo ' + (s + 1) + ' de 12';
+      for (let w = 0; w < 30; w++) {
+        if (pop.querySelector('[data-guia-step-label]')?.textContent?.trim() === expectedLabel) break;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      const btnAuto = pop.querySelector('[data-guia-action="auto"]');
+      const btnNext = pop.querySelector('[data-guia-action="next"]');
+      if (btnAuto && btnAuto.style.display !== 'none') btnAuto.click();
+      for (let w = 0; w < 30; w++) {
+        if (btnNext && !btnNext.disabled) break;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      if (!btnNext || btnNext.disabled) {
+        return { ok: false, motivo: 'Botão Próximo desabilitado no passo ' + (s + 1), step: pop.querySelector('[data-guia-step-label]')?.textContent };
+      }
+      btnNext.click();
+      await new Promise((r) => setTimeout(r, 220));
+    }
+    let done = null;
+    for (let t = 0; t < 20; t++) {
+      done = document.querySelector('[data-areman-guia-done]');
+      if (done) break;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    return { ok: Boolean(done), done: Boolean(done), passoAtual: pop.querySelector('[data-guia-step-label]')?.textContent?.trim() || '' };
+  `);
+  assert.equal(cfGuiaOut.ok, true, `Roteiro guiado admin-config-cloudflare falhou: ${JSON.stringify(cfGuiaOut)}`);
+
+  record('BRW-95', 'Cloudflare CDN / Cache — Modal 5 Abas, Fluxo Assistido, Modo Manual, 9 Diagnósticos, Purga e Guia 12 Passos', 'Card 5 em Integrações, modal 5 abas, guia token, busca assistida, bloqueio Account ID, 9 políticas, 9 verificações, purga -> Operacional, roteiro 12 passos, mobile e tema', 'APROVADO', `verificacoes=${cfTeste.verificacoesQtd}, status=${cfTeste.statusFinal}, guia12=OK, mob=OK`);
 
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);

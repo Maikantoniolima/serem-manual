@@ -43,11 +43,19 @@
     if (!baseSrc) return '';
     if (!guiaId) return baseSrc;
     const parts = baseSrc.split('#');
-    const clean = parts[0].split('?')[0];
+    const qIndex = parts[0].indexOf('?');
+    const clean = qIndex >= 0 ? parts[0].slice(0, qIndex) : parts[0];
+    const existingQuery = qIndex >= 0 ? parts[0].slice(qIndex + 1) : '';
     const hash = parts.length > 1 ? '#' + parts.slice(1).join('#') : '';
-    const modeParam = modo === 'livre' ? 'livre' : 'guiado';
-    const instSuffix = instId ? '&inst=' + encodeURIComponent(instId) : '';
-    return clean + '?guia=' + encodeURIComponent(guiaId) + '&modo=' + encodeURIComponent(modeParam) + instSuffix + hash;
+    const params = new URLSearchParams(existingQuery);
+    params.set('guia', guiaId);
+    params.set('modo', modo === 'livre' ? 'livre' : 'guiado');
+    if (instId) {
+      params.set('inst', instId);
+    } else {
+      params.delete('inst');
+    }
+    return clean + '?' + params.toString() + hash;
   }
 
   function getParentHeaderOffset() {

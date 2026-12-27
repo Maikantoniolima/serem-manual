@@ -4,7 +4,7 @@ A **Aba 3 — Integrações** de **Administração → Configurações** central
 
 ## Conhecendo a interface (Aba Integrações)
 
-<div class="areman-tela" data-guia="admin-config-integracoes" data-guia-titulo="Provedores de E-mail, Limites, Reserva e Webhook (Integrações)">
+<div class="areman-tela" data-guia="admin-config-integracoes" data-guia-titulo="Configurações do Sistema — Integrações">
   <div class="areman-tela__frame-wrap">
     <iframe class="areman-tela__iframe" src="../../../telas/administrador/admin-configuracoes.html?tab=integracoes" data-src="../../../telas/administrador/admin-configuracoes.html?tab=integracoes" title="Aba 3 — Integrações" style="height: 860px;"></iframe>
   </div>
@@ -19,9 +19,9 @@ A **Aba 3 — Integrações** de **Administração → Configurações** central
 
 ---
 
-## 1. Os 4 Cartões Configuráveis da Aba Integrações
+## 1. Os 5 Cartões Configuráveis da Aba Integrações
 
-Na interface real de **Configurações → Integrações**, esta aba exibe exatamente **4 cartões principais**, cada um documentado em sua própria página no menu lateral:
+Na interface real de **Configurações → Integrações**, esta aba exibe **5 cartões principais**, cada um documentado em sua própria página no menu lateral:
 
 | Cartão na Aba 3 | Finalidade | Página Dedicada no Manual |
 |---|---|---|
@@ -29,9 +29,10 @@ Na interface real de **Configurações → Integrações**, esta aba exibe exata
 | **SendPulse** | Provedor de envio transacional e campanhas em modo **API REST OAuth2** ou **SMTP Relay**, com cotas, janela móvel, Reserva Prioritária, Circuit Breaker e webhook | [Configuração e Conexão](provedores-de-email.md) · [Cotas e Reserva](cotas-e-reserva-prioritaria.md) · [Webhook](webhook-e-rastreamento.md) |
 | **SMTP Padrão** | Servidor SMTP institucional independente utilizável como principal alternativo ou secundário em failover | [SMTP Padrão](smtp-padrao.md) |
 | **Google reCAPTCHA v3** | Proteção antiautomação invisível baseada em pontuação (*score*) no login e autocadastro | [Google reCAPTCHA v3](recaptcha.md) |
+| **Cloudflare CDN** | Gerenciamento automatizado do cache externo do Portal Público, configuração assistida de zona, diagnóstico em 9 verificações e invalidação seletiva de documentos, editais e publicações oficiais | [Cloudflare CDN / Cache](cloudflare-cdn.md) |
 
 !!! tip "Preservação e remoção segura de credenciais"
-    Ao salvar qualquer cartão ou modal da aba **Integrações**, deixar um campo secreto/senha **em branco preserva a credencial já cadastrada** no banco. Para apagar chaves antigas, utilize explicitamente os botões de remoção (*Remover credencial* no SendPulse, *Remover senha* no SMTP Padrão ou *Remover* nos tokens do PagBank).
+    Ao salvar qualquer cartão ou modal da aba **Integrações**, deixar um campo secreto/senha **em branco preserva a credencial já cadastrada** no banco. Para apagar chaves antigas, utilize explicitamente os botões de remoção (*Remover credencial* no SendPulse, *Remover senha* no SMTP Padrão, *Remover* nos tokens do PagBank ou *Remover* no API Token da Cloudflare CDN).
 
 ---
 
@@ -41,7 +42,7 @@ Serviços externos que pertencem a outra aba de Configurações ou operam como A
 
 | Serviço / Integração | Localização Real no Sistema | Observação |
 |---|---|---|
-| **Cloudflare R2** e **Backblaze B2** | **Aba 8 — Armazenamento e Arquivos** (`Backup Externo de Documentos`) | Configurados com credenciais S3 criptografadas na página dedicada [Aba 8 — Armazenamento e Arquivos](armazenamento-e-arquivos.md) |
+| **Cloudflare R2** e **Backblaze B2** | **Aba 8 — Armazenamento e Arquivos** (`Backup Externo de Documentos`) | Configurados com credenciais S3 criptografadas na página dedicada [Aba 8 — Armazenamento e Arquivos](armazenamento-e-arquivos.md) *(independente da integração Cloudflare CDN / Cache)* |
 | **ViaCEP** | API pública sem configuração administrativa | Utilizada para preenchimento automático de endereço por CEP no autocadastro; disponibilidade verificável na [Aba 9 — Saúde do Sistema](saude-do-sistema.md) |
 | **BrasilAPI** | API pública sem configuração administrativa | Utilizada como consulta pública auxiliar na gestão de instituições *(sem cartão de configuração em Integrações)* |
 
@@ -55,4 +56,5 @@ Serviços externos que pertencem a outra aba de Configurações ou operam como A
 - [SendPulse — Webhook e Rastreamento](webhook-e-rastreamento.md)
 - [SMTP Padrão](smtp-padrao.md)
 - [Google reCAPTCHA v3](recaptcha.md)
+- [Cloudflare CDN / Cache](cloudflare-cdn.md)
 - [Configurações — Visão Geral](configuracoes.md)

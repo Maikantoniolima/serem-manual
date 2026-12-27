@@ -16,6 +16,7 @@ Nesta aba o administrador acompanha o estado, a última execução registrada e 
 - **Processamento da fila de e-mails:** consumo contínuo dos registros `PENDENTE` na fila operacional respeitando prioridades, janela móvel de 60 minutos, cota diária UTC, Reserva Prioritária e contingência ([Regras de E-mail](regras-de-email.md)).
 - **Atualização de snapshots analíticos:** consolidação periódica dos indicadores de desempenho e relatórios gerenciais.
 - **Limpeza de arquivos temporários:** remoção controlada de artefatos transitórios expirados.
+- **Invalidação de cache na Cloudflare CDN:** processamento em segundo plano das purgas automáticas e manuais enfileiradas após confirmação no banco de dados, com retentativas automáticas em falhas transitórias e respeito aos limites do plano configurado ([Cloudflare CDN / Cache](cloudflare-cdn.md)).
 - **Envio de backups externos:** sincronização programada de documentos conforme a política configurada em [Aba 8 — Armazenamento e Arquivos](armazenamento-e-arquivos.md).
 
 ---

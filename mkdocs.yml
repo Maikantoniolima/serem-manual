@@ -189,6 +189,7 @@ nav:
                       - Webhook e Rastreamento: administrador/administracao/webhook-e-rastreamento.md
                   - SMTP Padrão: administrador/administracao/smtp-padrao.md
                   - Google reCAPTCHA v3: administrador/administracao/recaptcha.md
+                  - Cloudflare CDN / Cache: administrador/administracao/cloudflare-cdn.md
               - E-mails e Notificações:
                   - Regras de E-mail, Fila e Contingência: administrador/administracao/regras-de-email.md
                   - Gatilhos e Catálogo de Eventos: administrador/administracao/gatilhos-e-eventos.md

@@ -1103,6 +1103,374 @@
       }
     }
 
+    // Operações locais do módulo Configurações -> Integrações (Cloudflare CDN / Cache)
+    if (strUrl.indexOf('/integracoes/cloudflare/') !== -1) {
+      const cfEventosCatalogo = {
+        editais_publicacao: {
+          rotulo: 'Publicação e alteração de editais',
+          descricao: 'Invalida páginas de processos e endereços públicos de editais publicados ou alterados.',
+          padrao: true
+        },
+        publicacoes_oficiais: {
+          rotulo: 'Publicações oficiais, retificações e resultados',
+          descricao: 'Invalida listagem, detalhe e páginas relacionadas ao publicar ou retificar documentos oficiais.',
+          padrao: true
+        },
+        comunicados_avisos: {
+          rotulo: 'Comunicados e avisos do portal',
+          descricao: 'Invalida Home, listagem e páginas de comunicados ou avisos públicos.',
+          padrao: true
+        },
+        paginas_institucionais: {
+          rotulo: 'Páginas institucionais e FAQs',
+          descricao: 'Invalida páginas institucionais, central de ajuda e sitemap público.',
+          padrao: true
+        },
+        banners_midias: {
+          rotulo: 'Banners e mídias públicas',
+          descricao: 'Invalida a Home e endpoints públicos de mídia ao atualizar ou substituir arquivos públicos.',
+          padrao: true
+        },
+        processos_cronogramas: {
+          rotulo: 'Processos seletivos e cronogramas',
+          descricao: 'Invalida listagem e páginas públicas de processos ao atualizar status, ofertas ou cronogramas.',
+          padrao: true
+        }
+      };
+
+      if (!window.__aremanDemoCloudflare) {
+        const initCf = (window.__cermamConfigInit && window.__cermamConfigInit.cloudflareStatus) || {};
+        window.__aremanDemoCloudflare = Object.assign({
+          ativo: true,
+          zone_name: 'exemplo.com.br',
+          zone_id: '00001111222233334444555566667777',
+          account_id: 'aaaa1111bbbb2222cccc3333dddd4444',
+          hostname: 'inscricao.exemplo.com.br',
+          plano: 'free',
+          has_token: true,
+          has_erro_criptografia: false,
+          token_mascarado: '••••••••••••demo',
+          credenciais_completas: true,
+          auto_purge: true,
+          timeout: 10,
+          max_tentativas: 3,
+          estado: 'VALIDACAO_PARCIAL',
+          estado_rotulo: 'Validação parcial',
+          diagnostico_atualizado: true,
+          purga_autorizada: false,
+          url_painel_zona: 'https://dash.cloudflare.com/aaaa1111bbbb2222cccc3333dddd4444/exemplo.com.br',
+          sugestoes: {
+            zona_sugerida: 'exemplo.com.br',
+            hostname_sugerido: 'inscricao.exemplo.com.br'
+          },
+          links: {
+            api_tokens_template: 'https://dash.cloudflare.com/profile/api-tokens'
+          },
+          eventos: {
+            editais_publicacao: true,
+            publicacoes_oficiais: true,
+            comunicados_avisos: true,
+            paginas_institucionais: true,
+            banners_midias: true,
+            processos_cronogramas: true
+          },
+          eventos_catalogo: cfEventosCatalogo,
+          ultimo_diagnostico: {
+            testado_em: '16/12/2026 09:35',
+            tempo_ms: 142,
+            cf_cache_status: 'DYNAMIC'
+          }
+        }, initCf);
+      }
+
+      const cf = window.__aremanDemoCloudflare;
+      cf.eventos_catalogo = cfEventosCatalogo;
+
+      const montarVerificacoesCf = function () {
+        const rotulos = {
+          NAO_CONFIGURADO: 'Não configurado',
+          NAO_TESTADO: 'Não testado',
+          VALIDADO: 'Validado',
+          AUTORIZADO: 'Autorizado',
+          NAO_AUTORIZADO: 'Não autorizado',
+          NAO_LOCALIZADO: 'Não localizado',
+          INATIVO: 'Inativo',
+          DESATUALIZADO: 'Desatualizado',
+          FALHA_COMUNICACAO: 'Falha de comunicação',
+          ERRO: 'Erro'
+        };
+        const mk = function (rotulo, estado, detalhe) {
+          return { rotulo: rotulo, estado: estado, estado_rotulo: rotulos[estado] || estado, detalhe: detalhe };
+        };
+        const hostOk = cf.hostname && cf.zone_name && (cf.hostname === cf.zone_name || cf.hostname.endsWith('.' + cf.zone_name));
+        if (!cf.has_token) {
+          return {
+            credencial: mk('Credencial configurada', 'NAO_CONFIGURADO', 'Nenhum API Token configurado no ambiente demonstrativo.'),
+            token: mk('Validade do token', 'NAO_TESTADO', 'Informe e salve um API Token antes de executar o diagnóstico.'),
+            conectividade: mk('Conectividade API', 'NAO_TESTADO', 'Comunicação TLS com a API Cloudflare ainda não testada.'),
+            permissao_leitura: mk('Permissão de leitura (Zone:Read)', 'NAO_TESTADO', 'Opcional no modo manual; necessária para localização automática da zona.'),
+            identificacao_zona: mk('Identificação da zona', cf.zone_id ? 'NAO_TESTADO' : 'NAO_CONFIGURADO', cf.zone_id ? 'Aguardando validação.' : 'Zone ID ainda não informado.'),
+            status_zona: mk('Status da zona', 'NAO_TESTADO', 'Estado operacional da zona ainda não consultado.'),
+            autorizacao_purga: mk('Autorização de purga (Cache Purge)', 'NAO_TESTADO', 'Aguardando teste explícito de purga.'),
+            hostname_autorizado: mk('Hostname autorizado', hostOk ? 'VALIDADO' : 'NAO_CONFIGURADO', hostOk ? ('Endereço ' + cf.hostname + ' validado dentro da zona ' + cf.zone_name + ' (restrição aplicada pelo AREMAN).') : 'Hostname autorizado não informado.'),
+            cabecalhos_http: mk('Cabeçalhos HTTP (Portal Público)', 'NAO_TESTADO', 'Inspeção passiva de cabeçalhos HTTP ainda não executada.')
+          };
+        }
+        if (!cf.diagnostico_atualizado) {
+          return {
+            credencial: mk('Credencial configurada', 'VALIDADO', 'API Token criptografado e armazenado no MySQL (simulação).'),
+            token: mk('Validade do token', 'DESATUALIZADO', 'Configuração alterada após o último diagnóstico. Execute nova validação.'),
+            conectividade: mk('Conectividade API', 'DESATUALIZADO', 'Configuração alterada após o último diagnóstico. Execute nova validação.'),
+            permissao_leitura: mk('Permissão de leitura (Zone:Read)', 'DESATUALIZADO', 'Configuração alterada após o último diagnóstico. Execute nova validação.'),
+            identificacao_zona: mk('Identificação da zona', 'DESATUALIZADO', 'Configuração alterada após o último diagnóstico. Execute nova validação.'),
+            status_zona: mk('Status da zona', 'DESATUALIZADO', 'Configuração alterada após o último diagnóstico. Execute nova validação.'),
+            autorizacao_purga: mk('Autorização de purga (Cache Purge)', 'DESATUALIZADO', 'Configuração alterada após o último diagnóstico. Execute nova validação e purga de teste.'),
+            hostname_autorizado: mk('Hostname autorizado', hostOk ? 'VALIDADO' : 'ERRO', hostOk ? ('Endereço ' + cf.hostname + ' validado dentro da zona ' + cf.zone_name + ' (restrição aplicada pelo AREMAN).') : 'Hostname incompatível com a zona.'),
+            cabecalhos_http: mk('Cabeçalhos HTTP (Portal Público)', 'DESATUALIZADO', 'Configuração alterada após o último diagnóstico. Execute nova validação.')
+          };
+        }
+        return {
+          credencial: mk('Credencial configurada', 'VALIDADO', 'API Token criptografado e armazenado no MySQL (ambiente demonstrativo).'),
+          token: mk('Validade do token', 'VALIDADO', 'Token ativo confirmado na simulação local (sem envio de credencial externa).'),
+          conectividade: mk('Conectividade API', 'VALIDADO', 'Comunicação TLS simulada com sucesso em 142 ms.'),
+          permissao_leitura: mk('Permissão de leitura (Zone:Read)', 'VALIDADO', 'Permissão Zone:Read disponível para leitura de metadados da zona.'),
+          identificacao_zona: mk('Identificação da zona', 'VALIDADO', 'Zona ' + cf.zone_name + ' correspondente ao Zone ID ' + cf.zone_id + '.'),
+          status_zona: mk('Status da zona', 'VALIDADO', 'Zona ativa na Cloudflare (plano ' + String(cf.plano || 'free').toUpperCase() + ').'),
+          autorizacao_purga: cf.purga_autorizada
+            ? mk('Autorização de purga (Cache Purge)', 'AUTORIZADO', 'Permissão Cache Purge comprovada por purga de teste seletiva (sem purge_everything).')
+            : mk('Autorização de purga (Cache Purge)', 'NAO_TESTADO', 'Aguardando teste explícito de purga para comprovar a permissão Cache Purge.'),
+          hostname_autorizado: mk('Hostname autorizado', hostOk ? 'VALIDADO' : 'ERRO', hostOk ? ('Endereço ' + cf.hostname + ' validado dentro da zona ' + cf.zone_name + ' (restrição aplicada pelo AREMAN).') : 'Hostname incompatível com a zona.'),
+          cabecalhos_http: mk('Cabeçalhos HTTP (Portal Público)', 'VALIDADO', 'Inspeção passiva demonstrativa concluída (CF-Cache-Status: DYNAMIC; áreas autenticadas com no-store).')
+        };
+      };
+
+      const atualizarEstadoCf = function () {
+        cf.credenciais_completas = Boolean(cf.has_token && cf.zone_name && cf.zone_id && cf.hostname);
+        cf.url_painel_zona = (cf.account_id && cf.zone_name) ? ('https://dash.cloudflare.com/' + cf.account_id + '/' + cf.zone_name) : null;
+        if (!cf.credenciais_completas) {
+          cf.estado = 'NAO_CONFIGURADO';
+          cf.estado_rotulo = 'Não configurado';
+        } else if (!cf.ativo) {
+          cf.estado = 'INATIVO';
+          cf.estado_rotulo = 'Inativo';
+        } else if (!cf.diagnostico_atualizado) {
+          cf.estado = 'AGUARDANDO_VALIDACAO';
+          cf.estado_rotulo = 'Aguardando validação';
+        } else if (cf.purga_autorizada) {
+          cf.estado = 'OPERACIONAL';
+          cf.estado_rotulo = 'Operacional';
+        } else {
+          cf.estado = 'VALIDACAO_PARCIAL';
+          cf.estado_rotulo = 'Validação parcial';
+        }
+        cf.verificacoes = montarVerificacoesCf();
+        return Object.assign({}, cf);
+      };
+
+      const reqOptsCf = arguments[1] || {};
+      let payloadCf = {};
+      if (typeof reqOptsCf.body === 'string') {
+        try { payloadCf = JSON.parse(reqOptsCf.body); } catch (_e) {}
+      }
+
+      if (strUrl.indexOf('/integracoes/cloudflare/localizar-zona') !== -1) {
+        const zName = String(payloadCf.zone_name || '').trim().toLowerCase();
+        const tok = String(payloadCf.api_token || '').trim();
+        if (!zName || !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(zName)) {
+          return Promise.resolve({
+            ok: false, status: 422,
+            json: function () { return Promise.resolve({ sucesso: false, codigo: 'DOMINIO_INVALIDO', mensagem: 'Informe apenas o domínio principal da zona (ex.: exemplo.com.br), sem https:// ou caminhos.' }); }
+          });
+        }
+        if (tok === 'token-invalido') {
+          return Promise.resolve({
+            ok: false, status: 401,
+            json: function () { return Promise.resolve({ sucesso: false, codigo: 'TOKEN_INVALIDO', token_estado: 'NAO_AUTORIZADO', leitura_estado: 'NAO_TESTADO', sugerir_modo_manual: false, mensagem: 'O API Token informado foi rejeitado ou está expirado/revogado. Gere um novo API Token na Cloudflare.' }); }
+          });
+        }
+        if (zName === 'sem-leitura.exemplo.br') {
+          return Promise.resolve({
+            ok: false, status: 403,
+            json: function () { return Promise.resolve({ sucesso: false, codigo: 'SEM_PERMISSAO_LEITURA', token_estado: 'VALIDADO', leitura_estado: 'NAO_AUTORIZADO', sugerir_modo_manual: true, mensagem: 'O token é válido, mas não possui permissão Zone:Read para localizar a zona automaticamente. Informe o Zone ID na seção Configuração manual avançada.' }); }
+          });
+        }
+        if (zName === 'inexistente.exemplo.br') {
+          return Promise.resolve({
+            ok: false, status: 404,
+            json: function () { return Promise.resolve({ sucesso: false, codigo: 'ZONA_NAO_ENCONTRADA', token_estado: 'VALIDADO', leitura_estado: 'VALIDADO', sugerir_modo_manual: true, mensagem: 'Nenhuma zona exata encontrada para "inexistente.exemplo.br" no escopo deste token. Verifique o domínio informado ou o Zone Resources do token.' }); }
+          });
+        }
+        if (zName === 'ambigua.exemplo.br') {
+          return Promise.resolve({
+            ok: false, status: 422,
+            json: function () {
+              return Promise.resolve({
+                sucesso: false,
+                codigo: 'ZONA_AMBIGUA',
+                token_estado: 'VALIDADO',
+                leitura_estado: 'VALIDADO',
+                sugerir_modo_manual: true,
+                zonas_candidatas: [
+                  { zone_id: '00001111222233334444555566667777', account_name: 'Instituição Exemplo — Principal', status: 'active' },
+                  { zone_id: '88889999aaaabbbbccccddddeeeeffff', account_name: 'Instituição Exemplo — Homologação', status: 'pending' }
+                ],
+                mensagem: 'Foram encontradas múltiplas zonas para o mesmo nome. Nenhuma zona foi selecionada automaticamente por segurança.'
+              });
+            }
+          });
+        }
+        const zonaInativa = zName === 'inativa.exemplo.br';
+        return makeJsonResponse({
+          sucesso: true,
+          codigo: zonaInativa ? 'ZONA_INATIVA' : 'ZONA_LOCALIZADA',
+          token_estado: 'VALIDADO',
+          leitura_estado: 'VALIDADO',
+          status_zona_estado: zonaInativa ? 'INATIVO' : 'VALIDADO',
+          zona: {
+            zone_name: zName,
+            zone_id: '00001111222233334444555566667777',
+            account_id: 'aaaa1111bbbb2222cccc3333dddd4444',
+            account_name: 'Instituição Exemplo',
+            plano: 'free',
+            plano_rotulo: 'Free',
+            status_zona_rotulo: zonaInativa ? 'Pendente (aguardando DNS)' : 'Ativa'
+          },
+          mensagem: zonaInativa
+            ? 'Zona localizada no ambiente demonstrativo, porém com status pendente (aguardando ativação de DNS na Cloudflare).'
+            : 'Token validado e zona "' + zName + '" localizada com sucesso no ambiente demonstrativo (nenhuma chamada externa realizada). Revise os dados e salve.'
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/cloudflare/politicas') !== -1) {
+        const cfStatusLabel = (cf.ultimo_diagnostico && cf.ultimo_diagnostico.cf_cache_status)
+          ? ('Verificada (CF-Cache-Status: ' + cf.ultimo_diagnostico.cf_cache_status + ')')
+          : 'Não verificada na Cloudflare';
+        return makeJsonResponse({
+          sucesso: true,
+          status: atualizarEstadoCf(),
+          politicas: [
+            { categoria: 'Assets Vite (CSS/JS com hash)', politica_recomendada: 'Cache longo imutável (public, max-age=31536000, immutable)', ttl: '1 ano (cache busting por hash)', invalidacao: 'Versionamento automático pelo Vite (sem purga a cada deploy)', aplicacao_laravel: 'Aplicada via public/.htaccess (mod_headers em /build/assets)', situacao_cloudflare: 'Não verificada automaticamente (comportamento padrão Cloudflare cacheia CSS/JS)' },
+            { categoria: 'Fontes estáticas (WOFF2/TTF)', politica_recomendada: 'Cache longo imutável (public, max-age=31536000)', ttl: '1 ano', invalidacao: 'Versionamento por nome de arquivo', aplicacao_laravel: 'Aplicada via public/.htaccess', situacao_cloudflare: 'Comportamento padrão Cloudflare (cache estático)' },
+            { categoria: 'Banners e Imagens Públicas (/portal/midias/{id})', politica_recomendada: 'Cache controlado com revalidação (public, max-age=300, must-revalidate + ETag)', ttl: '5 min + ETag', invalidacao: 'Purga seletiva por URL ao alterar/excluir mídia ou banner', aplicacao_laravel: 'Aplicada pelo Laravel (PortalPublicController::stream)', situacao_cloudflare: cfStatusLabel },
+            { categoria: 'Páginas Institucionais, Home e Processos', politica_recomendada: 'Cache interno seletivo versionado no Laravel; bypass de HTML autenticado ou com sessão/CSRF na CDN', ttl: '60s–120s no Laravel (HTML com sessão não cacheado na CDN)', invalidacao: 'PortalPublicoCacheService + purga seletiva Cloudflare', aplicacao_laravel: 'Aplicada pelo Laravel (PortalPublicoCacheService + Vary/no-store para autenticados)', situacao_cloudflare: cfStatusLabel },
+            { categoria: 'Comunicados, Avisos e Cronogramas', politica_recomendada: 'Sem armazenamento compartilhado prolongado; invalidação imediata ao alterar', ttl: 'no-store no detalhe / 60s na listagem interna', invalidacao: 'Invalidação interna + purga seletiva automática por URL', aplicacao_laravel: 'Aplicada pelo Laravel (Cache-Control: no-store no detalhe)', situacao_cloudflare: 'Política recomendada — verificar Cache Rules na Cloudflare' },
+            { categoria: 'Editais (/processos/{id}/editais/{editalId}/download)', politica_recomendada: 'Bypass estrito na CDN e navegador (private, no-store, CDN-Cache-Control: no-store)', ttl: '0s (sem cache compartilhado)', invalidacao: 'Bloqueio imediato no MySQL + purga obrigatória de segurança na revogação', aplicacao_laravel: 'Aplicada pelo Laravel (PortalPublicController::downloadEdital)', situacao_cloudflare: 'Recomendado reforçar Bypass em Cache Rule na Cloudflare' },
+            { categoria: 'Publicações Oficiais e Anexos (/publicacoes/{uuid}/...)', politica_recomendada: 'Bypass estrito (private, no-store, CDN-Cache-Control: no-store)', ttl: '0s (documento oficial revogável)', invalidacao: 'Bloqueio na origem + purga prioritária obrigatória + verificação 404', aplicacao_laravel: 'Aplicada pelo Laravel (PublicacaoPublicaController::show/download)', situacao_cloudflare: 'Recomendado reforçar Bypass em Cache Rule na Cloudflare' },
+            { categoria: 'Arquivos Revogáveis (PDFs em mídias públicas)', politica_recomendada: 'Bypass estrito (private, no-store, CDN-Cache-Control: no-store)', ttl: '0s', invalidacao: 'Bloqueio na origem (publico=false / exclusão) + purga obrigatória', aplicacao_laravel: 'Aplicada pelo Laravel (PortalPublicController::stream)', situacao_cloudflare: 'Não verificada na Cloudflare (exige conferência manual das Cache Rules)' },
+            { categoria: 'Áreas Autenticadas, Login, Pagamentos e Webhooks', politica_recomendada: 'Proibição absoluta de cache compartilhado (private, no-store, max-age=0, CDN-Cache-Control: no-store)', ttl: '0s (nunca cachear)', invalidacao: 'N/A — nunca elegível a cache CDN', aplicacao_laravel: 'Aplicada globalmente pelo Laravel (SecurityHeadersMiddleware)', situacao_cloudflare: 'Obrigatório manter fora de qualquer regra Cache Everything' }
+          ]
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/cloudflare/salvar') !== -1) {
+        const zName = String(payloadCf.zone_name || '').trim().toLowerCase();
+        const zId = String(payloadCf.zone_id || '').trim().toLowerCase();
+        const accId = String(payloadCf.account_id || '').trim().toLowerCase();
+        const host = String(payloadCf.hostname || '').trim().toLowerCase();
+        const newToken = String(payloadCf.api_token || '').trim();
+
+        if (zId && accId && zId === accId) {
+          return Promise.resolve({
+            ok: false, status: 422,
+            json: function () { return Promise.resolve({ sucesso: false, mensagem: 'O valor informado no campo Zone ID corresponde ao Account ID (ID da conta). Informe o ID da Zona (Zone ID) disponível na Visão geral do domínio na Cloudflare.' }); }
+          });
+        }
+        if (zId && !/^[a-f0-9]{32}$/.test(zId)) {
+          return Promise.resolve({
+            ok: false, status: 422,
+            json: function () { return Promise.resolve({ sucesso: false, mensagem: 'Zone ID inválido. Deve conter exatamente 32 caracteres hexadecimais (0-9 e a-f).' }); }
+          });
+        }
+        if (host && zName && host !== zName && !host.endsWith('.' + zName)) {
+          return Promise.resolve({
+            ok: false, status: 422,
+            json: function () { return Promise.resolve({ sucesso: false, mensagem: 'O hostname autorizado deve corresponder à própria zona ou ser um subdomínio válido dela.' }); }
+          });
+        }
+
+        const mudouConexao = zName !== cf.zone_name || zId !== cf.zone_id || accId !== cf.account_id || host !== cf.hostname || newToken !== '';
+        cf.ativo = Boolean(payloadCf.ativo);
+        cf.zone_name = zName;
+        cf.zone_id = zId;
+        cf.account_id = accId;
+        cf.hostname = host;
+        cf.plano = String(payloadCf.plano || 'free');
+        cf.auto_purge = Boolean(payloadCf.auto_purge);
+        cf.timeout = Number(payloadCf.timeout || 10);
+        cf.max_tentativas = Number(payloadCf.max_tentativas || 3);
+        if (payloadCf.eventos && typeof payloadCf.eventos === 'object') {
+          cf.eventos = Object.assign({}, cf.eventos, payloadCf.eventos);
+        }
+        if (newToken !== '') {
+          cf.has_token = true;
+          cf.token_mascarado = '••••••••••••' + newToken.slice(-4);
+        }
+        if (mudouConexao) {
+          cf.diagnostico_atualizado = false;
+          cf.purga_autorizada = false;
+        }
+        const stAtual = atualizarEstadoCf();
+        return makeJsonResponse({
+          sucesso: true,
+          status: stAtual,
+          mensagem: mudouConexao
+            ? 'Configurações da Cloudflare CDN salvas no ambiente demonstrativo. Como parâmetros de conexão foram alterados, execute novamente o diagnóstico na aba Testar.'
+            : 'Configurações da Cloudflare CDN salvas no ambiente demonstrativo (nenhuma credencial real foi alterada).'
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/cloudflare/remover-token') !== -1) {
+        cf.has_token = false;
+        cf.token_mascarado = null;
+        cf.ativo = false;
+        cf.diagnostico_atualizado = false;
+        cf.purga_autorizada = false;
+        return makeJsonResponse({
+          sucesso: true,
+          status: atualizarEstadoCf(),
+          mensagem: 'API Token removido e integração desativada apenas na demonstração local.'
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/cloudflare/testar-purga') !== -1) {
+        if (!cf.has_token || !cf.zone_id || !cf.hostname) {
+          return Promise.resolve({
+            ok: false, status: 422,
+            json: function () { return Promise.resolve({ sucesso: false, status: atualizarEstadoCf(), mensagem: 'Configure e salve o API Token, Zone ID e Hostname autorizado antes de executar a purga de teste.' }); }
+          });
+        }
+        const caminho = String(payloadCf.caminho_teste || '/sitemap.xml').trim() || '/sitemap.xml';
+        cf.diagnostico_atualizado = true;
+        cf.purga_autorizada = true;
+        cf.ultimo_diagnostico = { testado_em: 'Agora (Demo)', tempo_ms: 118, cf_cache_status: 'DYNAMIC' };
+        return makeJsonResponse({
+          sucesso: true,
+          status: atualizarEstadoCf(),
+          mensagem: 'Purga de teste seletiva concluída para https://' + cf.hostname + (caminho.startsWith('/') ? caminho : '/' + caminho) + ' no ambiente demonstrativo (nenhuma purga real executada).'
+        });
+      }
+
+      if (strUrl.indexOf('/integracoes/cloudflare/testar') !== -1) {
+        if (!cf.has_token || !cf.zone_id || !cf.hostname) {
+          return Promise.resolve({
+            ok: false, status: 422,
+            json: function () { return Promise.resolve({ sucesso: false, status: atualizarEstadoCf(), mensagem: 'Preencha e salve API Token, Zone ID e Hostname autorizado antes de diagnosticar.' }); }
+          });
+        }
+        cf.diagnostico_atualizado = true;
+        cf.ultimo_diagnostico = { testado_em: 'Agora (Demo)', tempo_ms: 142, cf_cache_status: 'DYNAMIC' };
+        const stDiag = atualizarEstadoCf();
+        return makeJsonResponse({
+          sucesso: true,
+          diagnostico: { status: stDiag.estado },
+          status: stDiag,
+          mensagem: cf.purga_autorizada
+            ? 'Diagnóstico completo concluído no ambiente demonstrativo: todas as 9 verificações validadas.'
+            : 'Diagnóstico concluído (sem purga): token, zona e cabeçalhos validados localmente. Execute a Purga de Teste Explícita para comprovar a permissão Cache Purge.'
+        });
+      }
+    }
+
     // Operações locais do módulo E-mails e Campanhas
     if (strUrl.indexOf('/emails-campanhas/') !== -1) {
       if (strUrl.indexOf('buscar-pessoas') !== -1) {

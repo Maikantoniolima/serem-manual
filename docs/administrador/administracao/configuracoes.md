@@ -19,13 +19,13 @@ Ele é organizado em **9 abas fixas** (na ordem exata apresentada na barra super
 |---|---|---|---|
 | **1** | **Configurações Gerais** | Identidade institucional, logotipo/favicon/banner, fuso horário e remetente de fallback global | [Configurações Gerais](configuracoes-gerais.md) |
 | **2** | **Usuários e Permissões** | Contas internas (`ADMIN`, `OPERADOR`, `ANALISTA_RECURSOS`, `AVALIADOR`), matriz RBAC, sessões ativas e travas anti-bloqueio | [Usuários e Permissões](usuarios-e-permissoes.md) |
-| **3** | **Integrações** | PagBank / PagSeguro, SendPulse (Conexão, Cotas, Reserva Prioritária e Webhook), SMTP Padrão e Google reCAPTCHA v3 | [Visão Geral das Integrações](integracoes.md) |
+| **3** | **Integrações** | PagBank / PagSeguro, SendPulse (Conexão, Cotas, Reserva Prioritária e Webhook), SMTP Padrão, Google reCAPTCHA v3 e Cloudflare CDN / Cache | [Visão Geral das Integrações](integracoes.md) |
 | **4** | **E-mails e Notificações** | Regras da fila, prioridades, status, contingência (22 cenários) e Central de Gatilhos (42 eventos em 9 categorias) | [Regras de E-mail](regras-de-email.md) / [Gatilhos e Eventos](gatilhos-e-eventos.md) |
 | **5** | **Parâmetros de Inscrição** | Padrões globais para novos editais, extensões/tamanhos e obrigatoriedade fixa de CPF e LGPD | [Parâmetros de Inscrição](parametros-de-inscricao.md) |
 | **6** | **Segurança e LGPD** | Timeout de sessão, 2FA por e-mail, verificação no cadastro, recuperação de senha, Modo Manutenção e proteção LGPD | [Segurança e LGPD](seguranca-e-lgpd.md) |
 | **7** | **Automações e Agendamentos** | Monitoramento operacional das rotinas periódicas do sistema (conciliação, fila de e-mails, snapshots, limpeza e backup) | [Automações e Agendamentos](automacoes-e-agendamentos.md) |
 | **8** | **Armazenamento e Arquivos** | Disco local cPanel (privado/público) e Backup Externo em nuvem (Cloudflare R2 e Backblaze B2) | [Armazenamento e Arquivos](armazenamento-e-arquivos.md) |
-| **9** | **Saúde do Sistema** | Versões, banco de dados, latência, relógio oficial (Manaus), conectividade externa e Cache e Desempenho | [Saúde do Sistema](saude-do-sistema.md) |
+| **9** | **Saúde do Sistema** | Versões, banco de dados, latência, relógio oficial (Manaus), conectividade externa e Cache e Desempenho (incluindo Aba 7 — Cache Cloudflare CDN) | [Saúde do Sistema](saude-do-sistema.md) |
 
 ## Como acessar
 

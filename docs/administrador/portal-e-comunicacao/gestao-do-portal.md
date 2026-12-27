@@ -54,9 +54,11 @@ Os conteúdos editoriais seguem um ciclo de publicação controlado:
 - **Fluxo obrigatório de Comunicados:** comunicados seguem explicitamente a sequência **`Revisar` → `Aprovar` → `Publicar`**.
 - **Avisos segmentados:** ao criar um Aviso, defina corretamente o **Público** (`PUBLICO` aparece no Portal Público; `CANDIDATOS` aparece na Área do Candidato; `INTERNO` aparece apenas no ambiente administrativo) e a **Prioridade** (`NORMAL`, `IMPORTANTE` ou `URGENTE`).
 - **Pré-visualização segura:** o link de **Pré-visualizar** permite conferir o layout final antes de publicar e envia cabeçalhos `noindex, nofollow` para evitar indexação indevida por buscadores.
+- **Invalidação automática de cache (Cloudflare CDN):** ao publicar, atualizar, despublicar ou excluir páginas institucionais, comunicados, avisos, banners, FAQs ou mídias públicas com a integração [Cloudflare CDN / Cache](../administracao/cloudflare-cdn.md) ativa, o sistema solicita automaticamente a limpeza seletiva das URLs afetadas. Para mídias anteriormente públicas que sejam retiradas ou excluídas, o bloqueio na origem é imediato e a invalidação na CDN é prioritária e obrigatória.
 
 ## Veja também
 
 - [Publicações Oficiais](publicacoes-oficiais.md)
 - [E-mails e Campanhas](emails-e-campanhas.md)
+- [Cloudflare CDN / Cache](../administracao/cloudflare-cdn.md)
 - [Manual do Portal Público](../../portal/index.md)

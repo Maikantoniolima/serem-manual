@@ -1597,6 +1597,469 @@ function configuracoesIdentidadeState() {
         };
     }
 
+    function configuracoesCloudflareState() {
+        const statusInicial = window.__cermamConfigInit?.cloudflareStatus || {};
+        const cfRoute = (sufixo) => `${window.__cermamConfigInit?.routes?.configBase || '#demo/admin/configuracoes'}${sufixo}`;
+
+        const criarFormCloudflare = (status = {}) => ({
+            ativo: Boolean(status.ativo),
+            zone_name: String(status.zone_name || ''),
+            zone_id: String(status.zone_id || ''),
+            account_id: String(status.account_id || ''),
+            hostname: String(status.hostname || ''),
+            plano: String(status.plano || 'free'),
+            api_token: '',
+            auto_purge: status.auto_purge !== undefined ? Boolean(status.auto_purge) : true,
+            eventos: Object.assign({}, status.eventos || {}),
+            timeout: Number(status.timeout || 10),
+            max_tentativas: Number(status.max_tentativas || 3),
+        });
+
+        const extrairMensagemErro = (json, fallback) => {
+            if (json && json.errors && typeof json.errors === 'object') {
+                const primeiro = Object.values(json.errors).flat()[0];
+                if (primeiro) return String(primeiro);
+            }
+            if (json && (json.mensagem || json.message)) {
+                return String(json.mensagem || json.message);
+            }
+            return fallback;
+        };
+
+        const confirmarAcaoInstitucional = async (titulo, mensagem, textoConfirmar = 'Confirmar', variante = 'warning') => {
+            if (typeof window.__cermamConfirmDialog === 'function') {
+                return await window.__cermamConfirmDialog({
+                    title: titulo,
+                    message: mensagem,
+                    confirmText: textoConfirmar,
+                    cancelText: 'Cancelar',
+                    variant: variante,
+                });
+            }
+            return true;
+        };
+
+        return {
+            cloudflareStatus: Object.assign({}, statusInicial),
+            cloudflareForm: criarFormCloudflare(statusInicial),
+            modalConfigurarCloudflare: false,
+            cloudflareAba: 'conexao',
+            cloudflareDirty: false,
+            cloudflareSalvando: false,
+            cloudflareLocalizando: false,
+            cloudflareTestando: false,
+            cloudflareTestandoPurga: false,
+            cloudflareRemovendoToken: false,
+            cloudflareSubstituirToken: false,
+            cloudflareMostrarNovoToken: false,
+            cloudflareInstrucoesTokenAbertas: false,
+            cloudflareResultadoAberto: false,
+            cloudflareManualAberto: false,
+            cloudflareResultadoAssistido: null,
+            cloudflareZoneIdCopiado: false,
+            cloudflareCarregandoPoliticas: false,
+            cloudflarePoliticas: [],
+            cloudflarePoliticasCarregadas: false,
+            cloudflareFeedback: null,
+            cloudflareFeedbackTipo: 'success',
+            cloudflareCaminhoTeste: '/sitemap.xml',
+            cloudflarePurgeUrlsTexto: '',
+            cloudflarePurgePrefixo: '',
+            _cfLocalizarSeq: 0,
+            _cfTestarSeq: 0,
+
+            rotuloEstadoVerificacaoCloudflare(estado) {
+                const mapa = {
+                    NAO_CONFIGURADO: 'Não configurado',
+                    NAO_TESTADO: 'Não testado',
+                    VALIDADO: 'Validado',
+                    AUTORIZADO: 'Autorizado',
+                    NAO_AUTORIZADO: 'Não autorizado',
+                    NAO_LOCALIZADO: 'Não localizado',
+                    INATIVO: 'Inativo',
+                    DESATUALIZADO: 'Desatualizado',
+                    FALHA_COMUNICACAO: 'Falha de comunicação',
+                    ERRO: 'Erro',
+                };
+                return mapa[estado] || estado || 'Não testado';
+            },
+
+            classeBadgeVerificacaoCloudflare(estado) {
+                if (estado === 'VALIDADO' || estado === 'AUTORIZADO') {
+                    return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+                }
+                if (estado === 'NAO_AUTORIZADO' || estado === 'NAO_LOCALIZADO' || estado === 'ERRO' || estado === 'FALHA_COMUNICACAO') {
+                    return 'bg-rose-50 text-rose-800 border-rose-200';
+                }
+                if (estado === 'INATIVO' || estado === 'DESATUALIZADO') {
+                    return 'bg-amber-50 text-amber-800 border-amber-200';
+                }
+                return 'bg-surface-container-low text-on-surface-variant border-surface-container-high';
+            },
+
+            obterUrlPainelZonaAtual() {
+                const acc = String(this.cloudflareResultadoAssistido?.zona?.account_id || this.cloudflareForm.account_id || this.cloudflareStatus.account_id || '').trim().toLowerCase();
+                const zona = String(this.cloudflareResultadoAssistido?.zona?.zone_name || this.cloudflareForm.zone_name || this.cloudflareStatus.zone_name || '').trim().toLowerCase();
+                if (/^[a-f0-9]{32}$/.test(acc) && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(zona)) {
+                    return `https://dash.cloudflare.com/${acc}/${zona}`;
+                }
+                return this.cloudflareStatus?.url_painel_zona || null;
+            },
+
+            marcarAlteracaoConexaoCloudflare() {
+                this.cloudflareDirty = true;
+                this._cfLocalizarSeq++;
+                this._cfTestarSeq++;
+            },
+
+            async copiarZoneIdCloudflare() {
+                const valor = String(this.cloudflareForm.zone_id || '').trim();
+                if (!valor) return;
+                try {
+                    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                        await navigator.clipboard.writeText(valor);
+                    }
+                } catch (_) {
+                    // fallback silencioso em iframe demo
+                }
+                this.cloudflareZoneIdCopiado = true;
+                setTimeout(() => { this.cloudflareZoneIdCopiado = false; }, 1800);
+            },
+
+            sincronizarEstadoCloudflare(status) {
+                if (!status || typeof status !== 'object') return;
+                this.cloudflareStatus = Object.assign({}, status);
+                if (!this.cloudflareDirty) {
+                    this.cloudflareForm = criarFormCloudflare(status);
+                }
+            },
+
+            abrirModalCloudflare(aba = 'conexao') {
+                this.cloudflareAba = aba || 'conexao';
+                this.cloudflareFeedback = null;
+                this.cloudflareSubstituirToken = false;
+                this.cloudflareMostrarNovoToken = false;
+                this.cloudflareDirty = false;
+                this.cloudflareResultadoAssistido = null;
+                this.cloudflareResultadoAberto = false;
+                this.cloudflareZoneIdCopiado = false;
+                this.cloudflareForm = criarFormCloudflare(this.cloudflareStatus);
+                this.cloudflareManualAberto = this.cloudflareStatus?.verificacoes?.permissao_leitura?.estado === 'NAO_AUTORIZADO';
+                this.modalConfigurarCloudflare = true;
+                if (this.cloudflareAba === 'cache') {
+                    this.carregarPoliticasCloudflare(false);
+                }
+            },
+
+            async fecharModalCloudflare() {
+                if (this.cloudflareDirty) {
+                    const confirmar = await confirmarAcaoInstitucional(
+                        'Descartar alterações não salvas?',
+                        'Existem alterações pendentes na configuração da Cloudflare CDN que ainda não foram gravadas. Deseja fechar mesmo assim?',
+                        'Descartar e fechar',
+                        'warning'
+                    );
+                    if (!confirmar) return;
+                }
+                this._cfLocalizarSeq++;
+                this._cfTestarSeq++;
+                this.cloudflareDirty = false;
+                this.cloudflareSubstituirToken = false;
+                this.cloudflareMostrarNovoToken = false;
+                this.cloudflareLocalizando = false;
+                this.cloudflareTestando = false;
+                this.cloudflareForm.api_token = '';
+                this.modalConfigurarCloudflare = false;
+            },
+
+            selecionarAbaCloudflare(aba) {
+                this.cloudflareAba = aba;
+                if (aba === 'cache' && !this.cloudflarePoliticasCarregadas) {
+                    this.carregarPoliticasCloudflare(false);
+                }
+            },
+
+            async localizarZonaCloudflare() {
+                if (this.cloudflareLocalizando) return;
+                const url = cfRoute('/integracoes/cloudflare/localizar-zona');
+                const zoneName = String(this.cloudflareForm.zone_name || '').trim();
+                if (!zoneName) {
+                    this.cloudflareFeedbackTipo = 'warning';
+                    this.cloudflareFeedback = 'Informe o nome da zona Cloudflare (ex.: exemplo.com.br) antes de localizar.';
+                    return;
+                }
+
+                const seq = ++this._cfLocalizarSeq;
+                this.cloudflareLocalizando = true;
+                this.cloudflareFeedback = null;
+
+                try {
+                    const res = await window.__aremanDemoFetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-Demo-Mode': '1',
+                        },
+                        body: JSON.stringify({
+                            zone_name: zoneName,
+                            api_token: String(this.cloudflareForm.api_token || '').trim() || null,
+                            account_id: String(this.cloudflareForm.account_id || '').trim() || null,
+                        }),
+                    });
+
+                    const json = await res.json().catch(() => ({}));
+                    if (seq !== this._cfLocalizarSeq) return;
+
+                    this.cloudflareResultadoAssistido = json;
+
+                    if (!res.ok || !json.sucesso) {
+                        if (json.sugerir_modo_manual) {
+                            this.cloudflareManualAberto = true;
+                        }
+                        this.cloudflareFeedbackTipo = json.codigo === 'SEM_PERMISSAO_LEITURA' || json.codigo === 'ZONA_AMBIGUA' ? 'warning' : 'error';
+                        this.cloudflareFeedback = extrairMensagemErro(json, 'Não foi possível localizar a zona na Cloudflare.');
+                        return;
+                    }
+
+                    if (json.zona) {
+                        this.cloudflareForm.zone_name = String(json.zona.zone_name || zoneName);
+                        this.cloudflareForm.zone_id = String(json.zona.zone_id || '');
+                        if (json.zona.account_id) {
+                            this.cloudflareForm.account_id = String(json.zona.account_id);
+                        }
+                        if (json.zona.plano) {
+                            this.cloudflareForm.plano = String(json.zona.plano);
+                        }
+                        this.cloudflareResultadoAberto = true;
+                        this.cloudflareDirty = true;
+                    }
+
+                    this.cloudflareFeedbackTipo = json.codigo === 'ZONA_INATIVA' ? 'warning' : 'success';
+                    this.cloudflareFeedback = json.mensagem || 'Zona localizada com sucesso no ambiente demonstrativo. Revise os dados e salve as configurações.';
+                } catch (err) {
+                    this.cloudflareFeedbackTipo = 'error';
+                    this.cloudflareFeedback = 'Falha ao simular localização de zona.';
+                } finally {
+                    if (seq === this._cfLocalizarSeq) {
+                        this.cloudflareLocalizando = false;
+                    }
+                }
+            },
+
+            async carregarPoliticasCloudflare(forcar = false) {
+                if (!forcar && this.cloudflarePoliticasCarregadas) return;
+                const url = cfRoute('/integracoes/cloudflare/politicas');
+                this.cloudflareCarregandoPoliticas = true;
+
+                try {
+                    const res = await window.__aremanDemoFetch(url, {
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                        },
+                    });
+                    const json = await res.json().catch(() => ({}));
+                    if (!res.ok || !json.sucesso) {
+                        throw new Error(extrairMensagemErro(json, 'Não foi possível carregar a matriz de políticas de cache.'));
+                    }
+                    this.cloudflarePoliticas = Array.isArray(json.politicas) ? json.politicas : [];
+                    this.cloudflarePoliticasCarregadas = true;
+                    if (json.status) {
+                        this.cloudflareStatus = Object.assign({}, json.status);
+                    }
+                } catch (err) {
+                    this.cloudflareFeedbackTipo = 'error';
+                    this.cloudflareFeedback = err.message || 'Falha ao consultar políticas de cache.';
+                } finally {
+                    this.cloudflareCarregandoPoliticas = false;
+                }
+            },
+
+            async salvarConfiguracaoCloudflare() {
+                if (this.cloudflareSalvando) return;
+                const url = cfRoute('/integracoes/cloudflare/salvar');
+                this.cloudflareSalvando = true;
+                this.cloudflareFeedback = null;
+
+                try {
+                    const payload = {
+                        ativo: Boolean(this.cloudflareForm.ativo),
+                        zone_name: String(this.cloudflareForm.zone_name || '').trim(),
+                        zone_id: String(this.cloudflareForm.zone_id || '').trim(),
+                        account_id: String(this.cloudflareForm.account_id || '').trim() || null,
+                        hostname: String(this.cloudflareForm.hostname || '').trim(),
+                        plano: String(this.cloudflareForm.plano || 'free'),
+                        api_token: String(this.cloudflareForm.api_token || '').trim() || null,
+                        auto_purge: Boolean(this.cloudflareForm.auto_purge),
+                        eventos: Object.assign({}, this.cloudflareForm.eventos || {}),
+                        timeout: Number(this.cloudflareForm.timeout || 10),
+                        max_tentativas: Number(this.cloudflareForm.max_tentativas || 3),
+                    };
+
+                    const res = await window.__aremanDemoFetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-Demo-Mode': '1',
+                        },
+                        body: JSON.stringify(payload),
+                    });
+
+                    const json = await res.json().catch(() => ({}));
+                    if (!res.ok || !json.sucesso) {
+                        this.cloudflareFeedbackTipo = 'error';
+                        this.cloudflareFeedback = extrairMensagemErro(json, 'Não foi possível salvar as configurações da Cloudflare CDN.');
+                        return;
+                    }
+
+                    if (json.status) {
+                        this.cloudflareStatus = Object.assign({}, json.status);
+                        this.cloudflareForm = criarFormCloudflare(json.status);
+                    }
+                    this.cloudflareDirty = false;
+                    this.cloudflareSubstituirToken = false;
+                    this.cloudflareMostrarNovoToken = false;
+                    this.cloudflarePoliticasCarregadas = false;
+                    this.cloudflareFeedbackTipo = 'success';
+                    this.cloudflareFeedback = json.mensagem || 'Configurações da Cloudflare CDN salvas no ambiente demonstrativo.';
+                } catch (err) {
+                    this.cloudflareFeedbackTipo = 'error';
+                    this.cloudflareFeedback = 'Falha ao salvar as configurações demonstrativas da Cloudflare CDN.';
+                } finally {
+                    this.cloudflareSalvando = false;
+                }
+            },
+
+            async removerTokenCloudflare() {
+                if (this.cloudflareRemovendoToken) return;
+                const url = cfRoute('/integracoes/cloudflare/remover-token');
+                const confirmar = await confirmarAcaoInstitucional(
+                    'Remover API Token da Cloudflare?',
+                    'A credencial criptografada será removida do banco de dados e a integração Cloudflare CDN será desativada imediatamente. Deseja prosseguir?',
+                    'Remover token',
+                    'danger'
+                );
+                if (!confirmar) return;
+
+                this.cloudflareRemovendoToken = true;
+                this.cloudflareFeedback = null;
+
+                try {
+                    const res = await window.__aremanDemoFetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-Demo-Mode': '1',
+                        },
+                    });
+                    const json = await res.json().catch(() => ({}));
+                    if (!res.ok || !json.sucesso) {
+                        this.cloudflareFeedbackTipo = 'error';
+                        this.cloudflareFeedback = extrairMensagemErro(json, 'Não foi possível remover o API Token da Cloudflare.');
+                        return;
+                    }
+                    if (json.status) {
+                        this.cloudflareStatus = Object.assign({}, json.status);
+                        this.cloudflareForm = criarFormCloudflare(json.status);
+                    }
+                    this.cloudflareDirty = false;
+                    this.cloudflareSubstituirToken = false;
+                    this.cloudflareMostrarNovoToken = false;
+                    this.cloudflareResultadoAssistido = null;
+                    this.cloudflareFeedbackTipo = 'warning';
+                    this.cloudflareFeedback = json.mensagem || 'API Token removido apenas no ambiente demonstrativo.';
+                } catch (err) {
+                    this.cloudflareFeedbackTipo = 'error';
+                    this.cloudflareFeedback = 'Falha ao simular remoção do API Token.';
+                } finally {
+                    this.cloudflareRemovendoToken = false;
+                }
+            },
+
+            async testarConexaoCloudflare() {
+                if (this.cloudflareTestando) return;
+                const url = cfRoute('/integracoes/cloudflare/testar');
+                const seq = ++this._cfTestarSeq;
+                this.cloudflareTestando = true;
+                this.cloudflareFeedback = null;
+
+                try {
+                    const res = await window.__aremanDemoFetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-Demo-Mode': '1',
+                        },
+                    });
+                    const json = await res.json().catch(() => ({}));
+                    if (seq !== this._cfTestarSeq) return;
+                    if (json.status) {
+                        this.cloudflareStatus = Object.assign({}, json.status);
+                    }
+                    this.cloudflarePoliticasCarregadas = false;
+                    this.cloudflareFeedbackTipo = res.ok && json.sucesso
+                        ? (json.diagnostico?.status === 'OPERACIONAL' ? 'success' : 'warning')
+                        : 'error';
+                    this.cloudflareFeedback = extrairMensagemErro(json, res.ok ? 'Diagnóstico demonstrativo concluído.' : 'Falha no diagnóstico demonstrativo da Cloudflare.');
+                } catch (err) {
+                    this.cloudflareFeedbackTipo = 'error';
+                    this.cloudflareFeedback = 'Falha ao simular diagnóstico da Cloudflare.';
+                } finally {
+                    if (seq === this._cfTestarSeq) {
+                        this.cloudflareTestando = false;
+                    }
+                }
+            },
+
+            async executarPurgaTesteCloudflare() {
+                if (this.cloudflareTestandoPurga) return;
+                const url = cfRoute('/integracoes/cloudflare/testar-purga');
+                const caminho = String(this.cloudflareCaminhoTeste || '/sitemap.xml').trim() || '/sitemap.xml';
+                const host = this.cloudflareStatus?.hostname || this.cloudflareForm.hostname || 'hostname autorizado';
+                const confirmar = await confirmarAcaoInstitucional(
+                    'Executar purga de teste controlada?',
+                    `Será enviada uma purga seletiva exclusivamente para https://${host}${caminho.startsWith('/') ? caminho : '/' + caminho} (nunca purge_everything) para comprovar a permissão Cache Purge. Deseja prosseguir?`,
+                    'Executar purga de teste',
+                    'warning'
+                );
+                if (!confirmar) return;
+
+                this.cloudflareTestandoPurga = true;
+                this.cloudflareFeedback = null;
+
+                try {
+                    const res = await window.__aremanDemoFetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-Demo-Mode': '1',
+                        },
+                        body: JSON.stringify({ caminho_teste: caminho }),
+                    });
+                    const json = await res.json().catch(() => ({}));
+                    if (json.status) {
+                        this.cloudflareStatus = Object.assign({}, json.status);
+                    }
+                    this.cloudflareFeedbackTipo = res.ok && json.sucesso ? 'success' : 'error';
+                    this.cloudflareFeedback = extrairMensagemErro(json, res.ok ? 'Purga de teste simulada com sucesso.' : 'Falha na purga de teste.');
+                } catch (err) {
+                    this.cloudflareFeedbackTipo = 'error';
+                    this.cloudflareFeedback = 'Falha ao simular purga de teste.';
+                } finally {
+                    this.cloudflareTestandoPurga = false;
+                }
+            },
+        };
+    }
+
     function configuracoesSistemaState() {
         return Object.assign(
             {
@@ -1669,6 +2132,7 @@ function configuracoesIdentidadeState() {
             configuracoesIdentidadeState(),
             configuracoesUsuariosState(),
             configuracoesIntegracoesState(),
+            configuracoesCloudflareState(),
             configuracoesMonitorRecursosState(),
             configuracoesCacheDesempenhoState()
         );

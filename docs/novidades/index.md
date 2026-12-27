@@ -2,6 +2,12 @@
 
 Registro de atualizações publicadas no Manual AREMAN.
 
+## Atualização — Integração Cloudflare CDN / Cache
+
+- Nova página dedicada [Cloudflare CDN / Cache](../administrador/administracao/cloudflare-cdn.md) em **Administrador → Administração → Configurações → Integrações**, documentando o fluxo assistido de identificação de zona, criação segura de API Token, configuração manual avançada com guia visual do **ID da Zona** (*Zone ID*), matriz de 9 políticas de cache, eventos de invalidação automática, regra obrigatória de revogação, 8 proteções estruturais permanentes, diagnóstico em 9 verificações independentes (sem purga silenciosa), purga de teste explícita e solução de problemas.
+- Atualização da interface demonstrativa compartilhada de **Configurações → Integrações** com o **5º cartão (Cloudflare CDN)** e o modal interativo completo de **5 abas**, acompanhado de treinamento guiado dedicado (`admin-config-cloudflare`) e simulação 100% local com dados fictícios.
+- Atualização das referências cruzadas em [Visão Geral das Integrações](../administrador/administracao/integracoes.md) (incluindo correção do título da interface demonstrativa), [Configurações — Visão Geral](../administrador/administracao/configuracoes.md), [Saúde do Sistema](../administrador/administracao/saude-do-sistema.md) (Aba 7 — *Cache Cloudflare CDN*), [Automações e Agendamentos](../administrador/administracao/automacoes-e-agendamentos.md), [Segurança e LGPD](../administrador/administracao/seguranca-e-lgpd.md), [Publicações Oficiais](../administrador/portal-e-comunicacao/publicacoes-oficiais.md) e [Gestão do Portal](../administrador/portal-e-comunicacao/gestao-do-portal.md).
+
 ## Atualização — Documentação Operacional Completa de Gestão de Ensalamento
 
 - Reorganização integral da seção [Gestão de Ensalamento](../administrador/etapas-de-selecao/gestao-de-ensalamento/index.md) em **15 páginas temáticas dedicadas** (preservando o endereço principal `/administrador/etapas-de-selecao/gestao-de-ensalamento/`), cobrindo do cadastro de **Locais de Prova e Salas** até a **Publicação Oficial**, **Cartão de Confirmação de Prova**, **Relatórios e Exportações**, **Alterações após a Publicação**, **Situações, Pendências e Bloqueios**, **6 Exemplos Práticos completos** e **30 Perguntas Frequentes**.
