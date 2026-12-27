@@ -163,3 +163,7 @@ Na **Etapa 5 — Revisão e Publicação**, role até o bloco **Histórico Ofici
 ### 30. Como suspender, restabelecer ou cancelar uma aplicação?
 
 Todos os controles ficam no topo da **Etapa 5 — Revisão e Publicação** (conforme as permissões do seu perfil), cada um com modal de confirmação e justificativa obrigatória de no mínimo 10 caracteres. Consulte o passo a passo e as consequências de cada ação em [Alterações após a publicação](alteracoes-apos-a-publicacao.md).
+
+### 31. Como registrar atendimentos especializados deferidos fora do sistema após a publicação?
+
+Na **Etapa 4**, acesse **Gerenciar Atendimento Especial → Cadastros Operacionais** (botões **Registrar Atendimento Especial** ou **Registrar Atendimentos em Lote**) ou clique no ícone de atendimento especial na aba **Candidatos**. Informe a origem (*Solicitação recebida por canal externo*, *Decisão administrativa posterior* ou *Decisão judicial*), necessidades e tempo adicional, e escolha se cada candidato permanecerá na sala atual (quando compatível) ou será transferido para uma sala dedicada/compatível. O registro aparece automaticamente na ficha administrativa da inscrição e fica aguardando **uma única Retificação Oficial consolidada** na Etapa 5.

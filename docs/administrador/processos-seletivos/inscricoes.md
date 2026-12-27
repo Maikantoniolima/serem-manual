@@ -42,12 +42,12 @@ A listagem traz 6 indicadores compactos no topo, filtros por processo, edital, s
 
 | Aba | Conteúdo e ações disponíveis |
 |---|---|
-| **1. Resumo** | Cartões de situação geral, alertas de oferta indisponível/retirada (**Liberar Reescolha de Vaga**), alerta de inscrição retificada (**Visualizar Histórico — Antes x Depois**), quadro de programa/cota/instituições de preferência e botão **Liberar Alteração de Escolhas** (ou **Reescolha Ativa** + revogação). |
+| **1. Resumo** | Cartões de situação geral, alertas de oferta indisponível/retirada (**Liberar Reescolha de Vaga**), alerta de inscrição retificada (**Visualizar Histórico — Antes x Depois**), quadro de programa/cota/instituições de preferência, seção **Atendimento Especializado (Ensalamento)** (quando há autorização vinculada, com origem, benefícios, tempo adicional, sala operacional, término individual e situação oficial) e botão **Liberar Alteração de Escolhas** (ou **Reescolha Ativa** + revogação). |
 | **2. Dados Cadastrais** | Dados pessoais, endereço e formação do candidato. Em inscrições finalizadas, exibe o snapshot congelado no momento da finalização. |
 | **3. Documentos** | Contadores resumidos e 4 seções: `1. Documentos Gerais da Inscrição`, `2. Grupos de Documentos Alternativos (Regra "OU")`, `3. Documentos de Modalidade de Concorrência` e `4. Documentos Específicos do Programa`; além do bloco **Bonificações e Pontuação Adicional** e, quando há pedido de isenção, subaba **Solicitação de Isenção e Comprovantes**. |
 | **4. Pagamento** | Consulta somente leitura da situação no PagBank, alerta de pagamento duplicado, atalho **Abrir em Gestão Financeira**, decisão de **Solicitação de Isenção** (`Deferir Isenção` / `Indeferir Isenção`) e botão **Isentar Inscrição** (quando ainda não paga nem isenta). |
 | **5. Homologação** | Checklist automático de **8 verificações obrigatórias** e formulário **Registrar Decisão Administrativa sobre a Inscrição** (`Homologar`, `Indeferir`, `Registrar Pendência` e `Reavaliar`). |
-| **6. Histórico** | Linha do tempo consolidada dos marcos da inscrição, eventos de auditoria e movimentações financeiras. |
+| **6. Histórico** | Linha do tempo consolidada dos marcos da inscrição, eventos de auditoria (incluindo concessões, alterações, transferências de sala e revogações de atendimento especializado no ensalamento) e movimentações financeiras. |
 
 ---
 

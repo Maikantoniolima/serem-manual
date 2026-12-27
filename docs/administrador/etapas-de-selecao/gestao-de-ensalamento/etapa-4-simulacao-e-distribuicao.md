@@ -174,10 +174,12 @@ A partir das abas **Candidatos** e **Pendências**, usuários com permissão de 
 - Exige **justificativa obrigatória**;
 - Se a aplicação já possuir versão oficial publicada, exige **confirmação explícita adicional** lembrando que a liberação de vaga não substitui a retificação oficial na Etapa 5.
 
-### Alteração de Atendimento Especial Pós-Alocação
+### Alteração de Atendimento Especial Pós-Alocação (Individual e em Lote)
 
-- Permite adicionar, editar ou atualizar necessidades especiais (**Acessibilidade física**, **Mobilidade reduzida**, **Sala individual**, **Lactante**, **Tempo adicional** de `0` a `180` min) de um candidato já alocado;
-- Oferece a opção **Transferir automaticamente se incompatível**: se a nova necessidade tornar a sala atual incompatível, o sistema tenta transferir o candidato automaticamente para uma sala compatível; se não houver sala compatível, informa a pendência para tratamento manual.
+- Ao clicar no ícone de atendimento especial na coluna **Ações** da aba **Candidatos** (ou em **Gerenciar Atendimento Especial → Cadastros Operacionais**), abre-se o formulário unificado de Atendimento Especializado (individual ou em lote);
+- Permite registrar autorizações externas, decisões administrativas ou judiciais com **origem**, **data**, **referência**, necessidades operacionais e **tempo adicional (0 a 180 min)** com prévia instantânea do horário individual de término;
+- Para candidatos já alocados, disponibiliza quatro opções mutuamente exclusivas de sala: **Manter na sala atual (padrão)**, **Transferir para sala dedicada ao atendimento especializado** (mesmo se a origem for compatível), **Selecionar outra sala compatível** ou **Transferir automaticamente se incompatível**;
+- Em aplicações já publicadas, registra a alteração operacional sem alterar a versão oficial nem ativar cartões automaticamente, permitindo acumular múltiplos ajustes para uma única **Retificação Oficial consolidada** na Etapa 5.
 
 ### Perda e recuperação de elegibilidade
 

@@ -78,7 +78,7 @@ Obrigatória sempre que houver modificação que impacte candidatos já convocad
 
 ### Passo a passo
 
-1. Realize os ajustes operacionais necessários na **Etapa 4** (ou atualize os dados aplicáveis).
+1. Realize os ajustes operacionais necessários na **Etapa 4** (por exemplo, transferências, liberações de vaga ou registro individual/em lote de atendimentos especializados externos — você pode cadastrar vários atendimentos antes de retificar uma única vez).
 2. Na **Etapa 5**, clique em **Executar Validação Pré-Publicação**.
 3. Clique em **Retificar Publicação Oficial**.
 4. No modal, analise o **Comparativo com a Versão Oficial Vigente** (clicando nos cartões **Adicionados**, **Removidos**, **Transferidos** e **Atend. Especial** para conferir a lista paginada de cada grupo).

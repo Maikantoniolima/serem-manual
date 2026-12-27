@@ -133,15 +133,35 @@ Somente os recursos abaixo existem no cadastro operacional do AREMAN:
 | **Tempo adicional (minutos)** | Valor inteiro de **`0` a `180` minutos**. Soma-se ao término regular da prova para calcular o **horário individual de término** e estende a janela de ocupação da sala para fins de verificação de conflitos. |
 | **Outras necessidades (descrição operacional)** | Campo curto de apoio operacional (ex.: *mesa adaptada*, *prova ampliada*, *fiscal ledor*). Nunca preencher com CID ou diagnóstico médico. |
 
-### Registro manual excepcional
+### Registro administrativo individual (solicitações externas, decisões e pós-alocação)
 
-Utilizado para decisões judiciais ou autorizações administrativas diretas que não passaram pelo formulário da inscrição:
+Utilizado para autorizações recebidas por **canal externo** (fora do formulário da inscrição), **decisões administrativas posteriores**, **decisões judiciais** ou ajustes individuais, inclusive quando o ensalamento já está `Distribuído`, `Publicado` ou `Retificado` (respeitando o bloqueio em `Suspenso` e `Cancelado`):
 
-1. Na aba **Cadastros Operacionais**, clique em **Novo Atendimento**.
-2. Pesquise e selecione a inscrição elegível (por nome ou protocolo).
-3. Marque as necessidades operacionais autorizadas e informe eventual **Tempo adicional (min)**.
-4. Preencha a **Justificativa administrativa obrigatória** (sem dados clínicos).
-5. Salve o registro.
+1. Acesse pela aba **Cadastros Operacionais** → **Registrar Atendimento Especial**, ou diretamente pela **Etapa 4 → aba Candidatos** clicando no ícone de atendimento especial da linha (os dois pontos usam o mesmo formulário e as mesmas validações).
+2. Pesquise e selecione a inscrição abrangida pela aplicação (por nome ou protocolo). O sistema exibe candidato, protocolo, processo, edital, programa, situação da inscrição e sala atual (quando alocado).
+3. Informe a **Origem da Autorização** (*Solicitação recebida por canal externo*, *Solicitação realizada no sistema*, *Decisão administrativa posterior* ou *Decisão judicial*), a **Data da Autorização** e a **Referência administrativa** (ex.: número do comunicado/resultado). *Registros externos nunca criam solicitações fictícias atribuídas ao candidato.*
+4. Marque as necessidades operacionais autorizadas e/ou informe o **Tempo adicional (0–180 min)** — é permitido conceder somente tempo adicional, com prévia instantânea do **Término individual previsto** (validado no servidor, inclusive com travessia de meia-noite).
+5. Em **Definição da Sala de Prova**, escolha explicitamente uma das quatro opções mutuamente exclusivas para candidatos já alocados:
+   - **Opção A — Manter na sala atual (padrão):** preserva a sala original sem transferência silenciosa, desde que compatível com as necessidades, restrições e horário máximo de ocupação; caso incompatível, bloqueia informando o motivo;
+   - **Opção B — Transferir para sala de atendimento especializado:** permite selecionar uma sala dedicada configurada no ensalamento (exibindo local, bloco, andar, capacidades, ocupação, vagas, reservas, compatibilidade e término máximo), mesmo quando a sala de origem também é compatível;
+   - **Opção C — Selecionar outra sala compatível:** permite escolher manualmente outra sala vinculada à aplicação;
+   - **Opção D — Transferir automaticamente se incompatível:** mantém a sala atual quando compatível ou transfere automaticamente priorizando salas dedicadas quando incompatível.
+   *(Para candidatos ainda não alocados, o formulário permite registrar somente o atendimento aguardando distribuição ou realizar encaixe em sala compatível.)*
+6. Preencha a **Justificativa administrativa obrigatória** (sem dados clínicos) e salve. Caso já exista atendimento ativo, o sistema exige confirmação explícita antes de atualizar, evitando sobrescrita silenciosa.
+
+### Cadastro de atendimentos em lote (com prévia obrigatória)
+
+Para registrar diversos beneficiários que receberam a mesma autorização (ex.: comunicado externo com vários candidatos) sem repetir o formulário individual:
+
+1. Na aba **Cadastros Operacionais**, clique em **Registrar Atendimentos em Lote**.
+2. Selecione múltiplos candidatos pela busca e/ou **cole uma lista de protocolos (um por linha)**.
+3. Defina origem, data, referência administrativa, necessidades comuns, tempo adicional comum, justificativa e a **Estratégia de Alocação padrão** (as mesmas quatro opções do cadastro individual).
+4. Clique em **Gerar Prévia Obrigatória**: o sistema identifica protocolos inexistentes, duplicados, fora do escopo ou que já possuem atendimento, calcula a **capacidade coletiva considerando o lote inteiro** (impedindo que vários candidatos disputem a mesma vaga livre) e permite **ajustes individuais de destino na própria prévia** (por exemplo, manter parte na sala original e transferir o restante para uma sala dedicada).
+5. Revise a tabela de ocupação prevista das salas e clique em **Confirmar Lote**. A confirmação é transacional, auditada individualmente e bloqueada caso existam registros impeditivos (permitindo removê-los ou corrigi-los antes de confirmar).
+
+### Consulta na Ficha Administrativa da Inscrição
+
+Todo atendimento registrado fica vinculado à inscrição correspondente e pode ser consultado na **Ficha da Inscrição → Aba 1 (Resumo)** (seção **Atendimento Especializado**) e na **Aba 6 (Histórico)**, apresentando origem, benefícios, tempo adicional, data/referência, responsável, sala operacional, horário individual e situação oficial — sem modificar o snapshot original da inscrição, homologação, pagamentos, cotas ou documentos.
 
 ### Edição e Revogação
 
@@ -177,7 +197,7 @@ Se a comissão quiser concentrar candidatos com tempo adicional ou mobilidade re
 
 - **Em `Rascunho`:** basta incorporar/editar no modal antes de simular.
 - **Após distribuído (`Distribuído`):** utilize o fluxo **Atendimento especial pós-alocação** na **Etapa 4** (que verifica compatibilidade com a sala atual e oferece a opção **Transferir automaticamente se incompatível**), ou gere nova simulação/redistribuição.
-- **Após publicado (`Publicado` ou `Retificado`):** alterar o atendimento especial na Etapa 4 **não altera automaticamente o Cartão de Confirmação já publicado** — para refletir novo horário individual ou troca de sala ao candidato, é obrigatório emitir uma **Retificação Oficial** na **Etapa 5**.
+- **Após publicado (`Publicado` ou `Retificado`):** você pode registrar atendimentos individuais ou em lote diretamente pela Etapa 4 (mantendo ou transferindo salas com segurança). A alteração fica registrada operacionalmente com o aviso de pendência de retificação — permitindo registrar vários atendimentos e emitir **uma única Retificação Oficial consolidada** na **Etapa 5** para atualizar a convocação e o Cartão de Confirmação de Prova, sem modificar a versão anterior nem liberar cartões automaticamente.
 
 ### Como aparece nas consultas e relatórios
 
