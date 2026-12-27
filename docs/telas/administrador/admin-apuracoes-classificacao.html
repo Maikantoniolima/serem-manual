@@ -902,6 +902,31 @@
                             :class="sidebarCollapsed ? 'bg-surface-container-low/80 rounded-xl py-1.5 px-1 space-y-1 border border-surface-container-high/70' : 'space-y-1'"
                         >
                             
+                            <div
+                                data-sidebar-submenu="ensalamento"
+                                x-data="{
+                                    openEnsalamento: false,
+                                    ensalamentoActive: false,
+                                    toggleEnsalamento(){ this.openEnsalamento = !this.openEnsalamento; }
+                                }"
+                                class="space-y-1"
+                            >
+                                <button
+                                    type="button"
+                                    @click="toggleEnsalamento()"
+                                    class="w-full flex items-center justify-between gap-1 pl-3 pr-2 py-2 rounded-lg transition-colors font-label-md text-label-md cursor-pointer"
+                                    :class="[
+                                        ensalamentoActive ? 'bg-secondary-container/45 text-on-secondary-container font-semibold' : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface',
+                                        sidebarCollapsed ? '!justify-center !p-2.5 !mx-auto !w-10 !h-10 !gap-0' : ''
+                                    ]"
+                                    :aria-expanded="openEnsalamento"
+                                    :title="sidebarCollapsed ? 'Gestão de Ensalamento' : ''"
+                                ><span class="flex items-center gap-3 min-w-0"><span class="material-symbols-outlined text-[20px] shrink-0">meeting_room</span><span x-show="!sidebarCollapsed" x-cloak class="text-left leading-snug">Gestão de Ensalamento</span></span><span x-show="!sidebarCollapsed" x-cloak class="material-symbols-outlined text-[16px] shrink-0 transition-transform" :class="openEnsalamento && 'rotate-180'">expand_more</span></button>
+                                <div x-show="openEnsalamento" x-cloak x-transition class="space-y-1" :class="sidebarCollapsed ? 'pl-0' : 'pl-4 border-l border-surface-container-high ml-4'">
+                                    <a href="#demo/admin/ensalamento" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg transition-colors text-xs font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" :class="sidebarCollapsed && '!justify-center !p-2 !mx-auto !w-9 !h-9 !gap-0'" :title="sidebarCollapsed ? 'Ensalamento' : ''"><span class="material-symbols-outlined text-[18px] shrink-0">event_seat</span><span x-show="!sidebarCollapsed" x-cloak class="whitespace-nowrap">Ensalamento</span></a>
+                                    <a href="#demo/admin/locais-prova" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg transition-colors text-xs font-medium text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" :class="sidebarCollapsed && '!justify-center !p-2 !mx-auto !w-9 !h-9 !gap-0'" :title="sidebarCollapsed ? 'Locais de Prova' : ''"><span class="material-symbols-outlined text-[18px] shrink-0">location_city</span><span x-show="!sidebarCollapsed" x-cloak class="whitespace-nowrap">Locais de Prova</span></a>
+                                </div>
+                            </div>
                                                         <a 
                                 href="#demo/admin/prova-teorica" 
                                                                 data-shell-skeleton="admin-prova-teorica"

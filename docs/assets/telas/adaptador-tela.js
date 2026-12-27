@@ -1779,6 +1779,8 @@
       if (p === 'inscricoes') return prefix + 'admin-inscricoes.html';
       if (/^candidatos\/\d+/.test(p)) return prefix + 'admin-candidato-detalhe.html';
       if (p === 'candidatos') return prefix + 'admin-candidatos.html';
+      if (p.indexOf('ensalamento') === 0) return prefix + 'admin-ensalamento-demo.html#listagem';
+      if (p.indexOf('locais-prova') === 0) return prefix + 'admin-ensalamento-demo.html#locais';
       if (p.indexOf('prova-teorica') === 0) return prefix + 'admin-prova-teorica.html';
       if (p === 'avaliacoes/novo') return prefix + 'admin-avaliacao-criar.html';
       if (p.indexOf('avaliacoes') === 0) return prefix + 'admin-avaliacoes.html';
