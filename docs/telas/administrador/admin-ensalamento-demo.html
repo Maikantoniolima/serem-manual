@@ -952,17 +952,20 @@
 
                     <!-- Barra Oficial de 5 Abas (Exata do wizard.blade.php) -->
                     <nav aria-label="Etapas do ensalamento" class="w-full bg-surface-container-lowest rounded-2xl shadow-xs border border-surface-container-high/80 p-1.5 flex flex-wrap items-center gap-1.5">
-                        <button type="button" @click="navegar('etapa1')" class="flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-xs transition-all cursor-pointer" :class="tela === 'etapa1' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-institutional-dark'">
-                            <span class="material-symbols-outlined text-[18px]" :class="tela !== 'etapa1' ? 'text-emerald-600' : ''" x-text="tela !== 'etapa1' ? 'check_circle' : 'event_note'"></span>
+                        <button type="button" @click="navegar('etapa1')" :title="etapa5Status === 'PUBLICADO' ? 'Consulta protegida (somente leitura) — clique para visualizar os dados salvos' : 'Processo, datas e horários'" class="flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-xs transition-all cursor-pointer" :class="tela === 'etapa1' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-institutional-dark'">
+                            <span class="material-symbols-outlined text-[18px]" :class="etapa5Status === 'PUBLICADO' ? (tela === 'etapa1' ? 'text-white' : 'text-sky-700') : (tela !== 'etapa1' ? 'text-emerald-600' : '')" x-text="etapa5Status === 'PUBLICADO' ? 'visibility' : (tela !== 'etapa1' ? 'check_circle' : 'event_note')"></span>
                             <span class="truncate">1. Dados da Aplicação</span>
+                            <span x-show="etapa5Status === 'PUBLICADO'" x-cloak class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md border" :class="tela === 'etapa1' ? 'bg-white/15 border-white/25 text-white' : 'bg-sky-50 border-sky-200 text-sky-800'">Consulta</span>
                         </button>
-                        <button type="button" @click="navegar('etapa2')" class="flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-xs transition-all cursor-pointer" :class="tela === 'etapa2' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-institutional-dark'">
-                            <span class="material-symbols-outlined text-[18px]" :class="['etapa3','etapa4','etapa5'].includes(tela) ? 'text-emerald-600' : ''" x-text="['etapa3','etapa4','etapa5'].includes(tela) ? 'check_circle' : 'location_city'"></span>
+                        <button type="button" @click="navegar('etapa2')" :title="etapa5Status === 'PUBLICADO' ? 'Consulta protegida (somente leitura) — clique para visualizar locais e salas salvos' : 'Capacidades e conflitos'" class="flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-xs transition-all cursor-pointer" :class="tela === 'etapa2' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-institutional-dark'">
+                            <span class="material-symbols-outlined text-[18px]" :class="etapa5Status === 'PUBLICADO' ? (tela === 'etapa2' ? 'text-white' : 'text-sky-700') : (['etapa3','etapa4','etapa5'].includes(tela) ? 'text-emerald-600' : '')" x-text="etapa5Status === 'PUBLICADO' ? 'visibility' : (['etapa3','etapa4','etapa5'].includes(tela) ? 'check_circle' : 'location_city')"></span>
                             <span class="truncate">2. Locais e Salas</span>
+                            <span x-show="etapa5Status === 'PUBLICADO'" x-cloak class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md border" :class="tela === 'etapa2' ? 'bg-white/15 border-white/25 text-white' : 'bg-sky-50 border-sky-200 text-sky-800'">Consulta</span>
                         </button>
-                        <button type="button" @click="navegar('etapa3')" class="flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-xs transition-all cursor-pointer" :class="tela === 'etapa3' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-institutional-dark'">
-                            <span class="material-symbols-outlined text-[18px]" :class="['etapa4','etapa5'].includes(tela) ? 'text-emerald-600' : ''" x-text="['etapa4','etapa5'].includes(tela) ? 'check_circle' : 'tune'"></span>
+                        <button type="button" @click="navegar('etapa3')" :title="etapa5Status === 'PUBLICADO' ? 'Consulta protegida (somente leitura) — clique para visualizar regras e restrições salvas' : 'Agrupamento e prévia'" class="flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-xs transition-all cursor-pointer" :class="tela === 'etapa3' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-institutional-dark'">
+                            <span class="material-symbols-outlined text-[18px]" :class="etapa5Status === 'PUBLICADO' ? (tela === 'etapa3' ? 'text-white' : 'text-sky-700') : (['etapa4','etapa5'].includes(tela) ? 'text-emerald-600' : '')" x-text="etapa5Status === 'PUBLICADO' ? 'visibility' : (['etapa4','etapa5'].includes(tela) ? 'check_circle' : 'tune')"></span>
                             <span class="truncate">3. Regras de Distribuição</span>
+                            <span x-show="etapa5Status === 'PUBLICADO'" x-cloak class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md border" :class="tela === 'etapa3' ? 'bg-white/15 border-white/25 text-white' : 'bg-sky-50 border-sky-200 text-sky-800'">Consulta</span>
                         </button>
                         <button type="button" @click="navegar('etapa4')" class="flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-xs transition-all cursor-pointer" :class="tela === 'etapa4' ? 'bg-institutional-dark text-white shadow-xs' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-institutional-dark'">
                             <span class="material-symbols-outlined text-[18px]" :class="tela === 'etapa5' ? 'text-emerald-600' : ''" x-text="tela === 'etapa5' ? 'check_circle' : 'groups'"></span>
@@ -973,6 +976,15 @@
                             <span class="truncate">5. Revisão e Publicação</span>
                         </button>
                     </nav>
+
+                    <!-- Aviso Institucional de Consulta Protegida (Somente Leitura) quando publicada -->
+                    <div x-show="etapa5Status === 'PUBLICADO' && ['etapa1','etapa2','etapa3'].includes(tela)" x-cloak role="status" class="rounded-2xl border border-sky-200 bg-sky-50/80 px-4 py-3 text-xs text-sky-950 flex items-start gap-2.5">
+                        <span class="material-symbols-outlined text-[18px] text-sky-700 shrink-0 mt-0.5">visibility</span>
+                        <div>
+                            <p class="font-bold text-institutional-dark">Consulta da configuração salva</p>
+                            <p class="text-on-surface-variant mt-0.5 leading-relaxed">Esta configuração está protegida contra alterações para preservar a integridade do ensalamento. Você pode consultar todas as informações cadastradas, mas não poderá modificá-las nesta situação.</p>
+                        </div>
+                    </div>
                 </div>
             </template>
 
