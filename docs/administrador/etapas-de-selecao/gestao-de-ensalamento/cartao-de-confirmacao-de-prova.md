@@ -9,6 +9,37 @@ O **Cartão de Confirmação de Prova** é o documento individual em PDF disponi
 
 ---
 
+## Fluxo de Disponibilização dos Cartões e Condições Impeditivas
+
+<div class="areman-flow" role="region" aria-label="Fluxo de disponibilização e bloqueio do Cartão de Confirmação de Prova">
+  <div class="areman-flow__head">
+    <p class="areman-flow__title"><span class="areman-flow__title-badge">Fluxo dos Cartões</span>5 condições cumulativas para o download pelo candidato</p>
+  </div>
+  <div class="areman-flow__vertical">
+    <div class="areman-flow__track">
+      <div class="areman-flow__node"><div class="areman-flow__node-top"><span class="areman-flow__num">1</span><span class="areman-flow__tag">Etapa 5</span></div><p class="areman-flow__node-title">Versão Oficial Vigente</p><p class="areman-flow__node-desc">Aplicação em status Publicado ou Retificado (nunca Suspenso ou Cancelado).</p></div>
+      <div class="areman-flow__node"><div class="areman-flow__node-top"><span class="areman-flow__num">2</span><span class="areman-flow__tag">Ativação</span></div><p class="areman-flow__node-title">Disponibilização Ativada</p><p class="areman-flow__node-desc">Operação independente da publicação oficial, acionada na Etapa 5.</p></div>
+      <div class="areman-flow__node"><div class="areman-flow__node-top"><span class="areman-flow__num">3</span><span class="areman-flow__tag">America/Manaus</span></div><p class="areman-flow__node-title">Janela Autorizada</p><p class="areman-flow__node-desc">Data/hora atual igual ou posterior ao início e anterior ao encerramento (se houver).</p></div>
+      <div class="areman-flow__node"><div class="areman-flow__node-top"><span class="areman-flow__num">4</span><span class="areman-flow__tag">Tempo real</span></div><p class="areman-flow__node-title">Elegibilidade Ativa</p><p class="areman-flow__node-desc">Inscrição permanece Homologada, financeiramente regular e convocada na versão.</p></div>
+    </div>
+    <div class="areman-flow__connector">Verificação em tempo real no momento do download</div>
+    <div class="areman-flow__branches">
+      <div class="areman-flow__node areman-flow__node--ok">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">5A</span><span class="areman-flow__tag">Liberado</span></div>
+        <p class="areman-flow__node-title">Download na Área do Candidato → Minhas Inscrições</p>
+        <p class="areman-flow__node-desc">Gera PDF sob demanda com sala, término individual e código de autenticidade verificável publicamente.</p>
+      </div>
+      <div class="areman-flow__node areman-flow__node--danger">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">5B</span><span class="areman-flow__tag">Bloqueio imediato</span></div>
+        <p class="areman-flow__node-title">Condições Impeditivas</p>
+        <p class="areman-flow__node-desc">Suspensão cautelar, Cancelamento oficial, perda de elegibilidade ou janela fechada/não ativada impedem o download instantaneamente.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+---
+
 ## 1. O que consta no Cartão de Confirmação de Prova (PDF)
 
 O documento em formato A4 é gerado a partir do registro congelado da **versão oficial vigente** e contém:
@@ -59,6 +90,36 @@ Quando a aplicação possuir versão oficial publicada vigente e você tiver per
 5. Clique em **Ativar disponibilização dos cartões**.
 
 > **Regra de horário:** todas as janelas respeitam o fuso oficial **`America/Manaus`**, com **início inclusivo** (disponível a partir do minuto exato informado) e **término exclusivo** (encerra no minuto exato do término).
+
+### Interface demonstrativa 1 — Gestão Administrativa dos Cartões {#demonstracao-cartao-admin}
+
+<div class="areman-tela" data-guia="ens-cartao-admin" data-guia-titulo="Interface demonstrativa — Cartão de Confirmação de Prova (Gestão Administrativa)">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#cartao-admin" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#cartao-admin" title="Gestão Administrativa do Cartão de Confirmação — Demonstração" style="height: 760px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Ative a disponibilização com janela e justificativa e simule o bloqueio imediato por suspensão cautelar.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
+### Interface demonstrativa 2 — Visão da Área do Candidato e Prévia do PDF {#demonstracao-cartao-candidato}
+
+<div class="areman-tela" data-guia="ens-cartao-candidato" data-guia-titulo="Interface demonstrativa — Área do Candidato: Minhas Inscrições e Prévia do Cartão (PDF)">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/candidato/cand-cartao-confirmacao.html" data-src="../../../../telas/candidato/cand-cartao-confirmacao.html" title="Área do Candidato — Cartão de Confirmação de Prova (Demonstração)" style="height: 820px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Documento ilustrativo sem validade oficial (dados 100% fictícios). Simule emissão vigente (v1), retificada (v2), suspensão e perda de elegibilidade.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
 
 ---
 

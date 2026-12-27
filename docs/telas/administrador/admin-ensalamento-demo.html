@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html data-areman-tela="admin-ensalamento-demo.html" lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Ensalamento — Demonstração Interativa | AREMAN</title>
+  <link rel="icon" type="image/x-icon" href="../../assets/sistema/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/sistema/app.css">
+  <style>
+    [x-cloak] { display: none !important; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f4f7f8; color: #0f172a; margin: 0; }
+    .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
+    .ens-shell { display: flex; min-height: 760px; }
+    .ens-sidebar { width: 224px; flex-shrink: 0; background: #ffffff; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; }
+    .ens-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .ens-topbar { height: 54px; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+    .ens-content { padding: 18px 22px 32px; flex: 1; }
+    .ens-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; }
+    .ens-kpi { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; }
+    .ens-btn-dark { background: #001f24; color: #ffffff; border-radius: 10px; font-weight: 600; font-size: 12px; padding: 8px 13px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid #001f24; }
+    .ens-btn-dark:hover { background: #0a343b; }
+    .ens-btn-teal { background: #006a6a; color: #ffffff; border-radius: 10px; font-weight: 600; font-size: 12px; padding: 8px 13px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid #006a6a; }
+    .ens-btn-teal:hover { background: #005555; }
+    .ens-btn-soft { background: #ffffff; color: #1e293b; border-radius: 10px; font-weight: 600; font-size: 12px; padding: 7px 12px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid #cbd5e1; }
+    .ens-btn-soft:hover { background: #f8fafc; border-color: #006a6a; }
+    .ens-btn-danger { background: #fff1f2; color: #be123c; border-radius: 10px; font-weight: 600; font-size: 12px; padding: 7px 12px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid #fecdd3; }
+    .ens-input { width: 100%; padding: 7px 10px; border-radius: 9px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 12.5px; color: #0f172a; }
+    .ens-input:focus { outline: none; border-color: #006a6a; box-shadow: 0 0 0 2px rgba(0,106,106,0.14); }
+    .ens-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+    .ens-b-ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .ens-b-info { background: #ecfeff; color: #155e75; border-color: #a5f3fc; }
+    .ens-b-warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .ens-b-err { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
+    .ens-b-slate { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .ens-step-tab { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; border: 1px solid transparent; cursor: pointer; }
+    .ens-step-tab.is-active { background: #001f24; color: #ffffff; }
+    .ens-step-tab:not(.is-active) { background: #f1f5f9; color: #475569; }
+    .ens-modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
+    .ens-modal { background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; width: 100%; max-width: 820px; max-height: 86vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 45px rgba(0,31,36,0.22); }
+    .ens-th { padding: 8px 10px; text-align: left; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+    .ens-td { padding: 8px 10px; font-size: 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  </style>
+  <script defer src="../../assets/telas/ensalamento-demo-data.js"></script>
+  <script defer src="../../assets/telas/ensalamento-demo-ui.js"></script>
+  <script defer src="../../assets/js/vendor/alpine.min.js"></script>
+  <script defer src="../../assets/telas/adaptador-tela.js"></script>
+</head>
+<body>
+<div class="ens-shell" x-data="ensalamentoDemoApp()" x-cloak>
+  <!-- Sidebar institucional AREMAN -->
+  <aside class="ens-sidebar" aria-label="Menu Administrativo Demonstrativo">
+    <div style="padding:14px 16px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:8px;">
+      <img src="../../assets/imagens/areman-logo.svg" alt="AREMAM" style="width:26px;height:26px;">
+      <span style="font-weight:800;font-size:15px;color:#001f24;letter-spacing:-0.02em;">AREMAM</span>
+    </div>
+    <div style="padding:12px 12px 6px;">
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#64748b;padding:4px 8px;">Etapas de Seleção</div>
+      <div style="margin-top:4px;display:flex;flex-direction:column;gap:3px;">
+        <div style="padding:7px 10px;border-radius:9px;background:#e6f7f7;color:#004d54;font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px;">
+          <span class="material-symbols-outlined">meeting_room</span>
+          <span>Gestão de Ensalamento</span>
+        </div>
+        <button type="button" @click="tela='listagem'" :style="tela!=='locais' ? 'background:#001f24;color:#fff;' : 'color:#475569;'" style="text-align:left;padding:6px 10px 6px 26px;border-radius:8px;font-size:12px;font-weight:600;border:0;background:transparent;cursor:pointer;">Ensalamento</button>
+        <button type="button" @click="tela='locais'" :style="tela==='locais' ? 'background:#001f24;color:#fff;' : 'color:#475569;'" style="text-align:left;padding:6px 10px 6px 26px;border-radius:8px;font-size:12px;font-weight:600;border:0;background:transparent;cursor:pointer;">Locais de Prova</button>
+        <div style="padding:6px 10px;font-size:12px;color:#94a3b8;">Prova Teórica</div>
+        <div style="padding:6px 10px;font-size:12px;color:#94a3b8;">Avaliação Curricular</div>
+        <div style="padding:6px 10px;font-size:12px;color:#94a3b8;">Recursos</div>
+        <div style="padding:6px 10px;font-size:12px;color:#94a3b8;">Apuração de Resultados</div>
+      </div>
+    </div>
+    <div style="margin-top:auto;padding:12px;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b;background:#f8fafc;">
+      <strong style="color:#001f24;display:block;">Ambiente Demonstrativo</strong>
+      Dados fictícios executados localmente no navegador.
+    </div>
+  </aside>
+
+  <!-- Área principal -->
+  <div class="ens-main">
+    <header class="ens-topbar">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#64748b;">
+        <span>Painel Administrativo</span>
+        <span>/</span>
+        <span>Etapas de Seleção</span>
+        <span>/</span>
+        <strong style="color:#001f24;" x-text="tela==='locais' ? 'Locais de Prova' : 'Gestão de Ensalamento'"></strong>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="ens-badge ens-b-info">Demonstração local</span>
+        <div style="text-align:right;line-height:1.2;">
+          <div style="font-size:12px;font-weight:700;color:#001f24;">Coordenação Modelo</div>
+          <div style="font-size:10.5px;color:#64748b;">Administrador</div>
+        </div>
+        <div style="width:30px;height:30px;border-radius:999px;background:#001f24;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">CM</div>
+      </div>
+    </header>
+
+    <main class="ens-content">
+      <!-- Toast global simulado -->
+      <template x-if="toast">
+        <div :style="toast.tipo==='error' ? 'background:#fff1f2;border-color:#fecdd3;color:#9f1239;' : 'background:#ecfdf5;border-color:#a7f3d0;color:#065f46;'" style="margin-bottom:14px;padding:10px 14px;border-radius:11px;border:1px solid;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px;" role="status" aria-live="polite" data-guia-alvo="toast-feedback">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="material-symbols-outlined" x-text="toast.tipo==='error' ? 'error' : 'check_circle'"></span>
+            <span x-text="toast.msg"></span>
+          </div>
+          <button type="button" @click="toast=null" style="background:transparent;border:0;cursor:pointer;font-weight:700;color:inherit;">×</button>
+        </div>
+      </template>
+
+      <!-- ================================================================ -->
+      <!-- TELA 1: LOCAIS DE PROVA E SALAS                                  -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='locais'">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <div>
+            <h1 style="margin:0;font-size:20px;font-weight:700;color:#001f24;">Locais de Prova</h1>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Catálogo reutilizável de escolas, universidades e salas físicas (máx. 150 salas/operação).</p>
+          </div>
+          <button type="button" class="ens-btn-dark" data-guia-alvo="btn-novo-local" @click="abrirNovoLocal()">
+            <span class="material-symbols-outlined">add_location_alt</span> Novo Local de Prova
+          </button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;" data-guia-alvo="kpis-locais">
+          <div class="ens-kpi"><div style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;">Locais Cadastrados</div><div style="font-size:22px;font-weight:800;color:#001f24;" x-text="kpisLocais.total"></div></div>
+          <div class="ens-kpi"><div style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;">Locais Ativos</div><div style="font-size:22px;font-weight:800;color:#047857;" x-text="kpisLocais.ativos"></div></div>
+          <div class="ens-kpi"><div style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;">Salas Ativas</div><div style="font-size:22px;font-weight:800;color:#006a6a;" x-text="kpisLocais.salasAtivas"></div></div>
+          <div class="ens-kpi"><div style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;">Capacidade Física Total</div><div style="font-size:22px;font-weight:800;color:#001f24;" x-text="kpisLocais.capTotal"></div></div>
+        </div>
+
+        <!-- Filtros Locais -->
+        <div class="ens-card" style="padding:12px 14px;margin-bottom:14px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;" data-guia-alvo="filtros-locais">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Pesquisar local ou município</label>
+            <input type="text" class="ens-input" x-model="locaisFiltroBusca" placeholder="Nome, sigla, bairro ou município...">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Situação</label>
+            <select class="ens-input" x-model="locaisFiltroSituacao">
+              <option value="TODOS">Todas</option>
+              <option value="ATIVO">Ativos</option>
+              <option value="INATIVO">Inativos</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">UF</label>
+            <select class="ens-input" x-model="locaisFiltroUf">
+              <option value="TODOS">Todas</option>
+              <option value="AM">AM</option>
+            </select>
+          </div>
+          <button type="button" class="ens-btn-soft" @click="locaisFiltroBusca='';locaisFiltroSituacao='TODOS';locaisFiltroUf='TODOS'">Limpar</button>
+        </div>
+
+        <!-- Tabela Locais -->
+        <div class="ens-card" style="overflow:hidden;" data-guia-alvo="tabela-locais">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th class="ens-th">Local de Prova</th>
+                <th class="ens-th">Município / UF</th>
+                <th class="ens-th">Salas Ativas</th>
+                <th class="ens-th">Cap. Física</th>
+                <th class="ens-th">Situação</th>
+                <th class="ens-th" style="text-align:right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template x-for="loc in locaisFiltrados" :key="loc.id">
+                <tr>
+                  <td class="ens-td">
+                    <div style="font-weight:700;color:#001f24;" x-text="loc.nome"></div>
+                    <div style="font-size:11px;color:#64748b;" x-text="loc.sigla + ' · ' + loc.bairro + ' · CEP ' + loc.cep"></div>
+                  </td>
+                  <td class="ens-td" x-text="loc.municipio + '/' + loc.uf"></td>
+                  <td class="ens-td" x-text="loc.salas.filter(s=>s.ativo).length + ' sala(s)'"></td>
+                  <td class="ens-td" x-text="loc.salas.filter(s=>s.ativo).reduce((a,s)=>a+Number(s.capacidade_fisica),0) + ' lugares'"></td>
+                  <td class="ens-td">
+                    <span class="ens-badge" :class="loc.ativo ? 'ens-b-ok' : 'ens-b-slate'" x-text="loc.ativo ? 'Ativo' : 'Inativo'"></span>
+                  </td>
+                  <td class="ens-td" style="text-align:right;white-space:nowrap;">
+                    <button type="button" class="ens-btn-soft" style="padding:4px 8px;font-size:11px;" @click="localVisualizando=loc">Visualizar</button>
+                    <button type="button" class="ens-btn-soft" style="padding:4px 8px;font-size:11px;" @click="abrirEditarLocal(loc)">Editar</button>
+                    <button type="button" class="ens-btn-soft" style="padding:4px 8px;font-size:11px;" @click="alternarStatusLocal(loc)" x-text="loc.ativo ? 'Inativar' : 'Reativar'"></button>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Modal Visualizar Local -->
+        <template x-if="localVisualizando">
+          <div class="ens-modal-bg" @click.self="localVisualizando=null">
+            <div class="ens-modal" style="max-width:680px;">
+              <div style="padding:14px 18px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <h2 style="margin:0;font-size:15px;font-weight:700;color:#001f24;" x-text="localVisualizando.nome"></h2>
+                  <div style="font-size:11.5px;color:#64748b;" x-text="localVisualizando.logradouro + ', nº ' + localVisualizando.numero + ' — ' + localVisualizando.bairro + ' · ' + localVisualizando.municipio + '/' + localVisualizando.uf"></div>
+                </div>
+                <button type="button" class="ens-btn-soft" @click="localVisualizando=null">Fechar</button>
+              </div>
+              <div style="padding:14px 18px;overflow:auto;">
+                <p style="font-size:12px;margin:0 0 10px;color:#334155;"><strong>Orientações de acesso:</strong> <span x-text="localVisualizando.orientacoes || '—'"></span></p>
+                <table style="width:100%;border-collapse:collapse;">
+                  <thead><tr><th class="ens-th">Sala</th><th class="ens-th">Bloco / Andar</th><th class="ens-th">Cap. Física</th><th class="ens-th">Atributos</th></tr></thead>
+                  <tbody>
+                    <template x-for="s in localVisualizando.salas" :key="s.id">
+                      <tr>
+                        <td class="ens-td" style="font-weight:600;" x-text="s.nome"></td>
+                        <td class="ens-td" x-text="s.bloco + ' · ' + s.andar"></td>
+                        <td class="ens-td" x-text="s.capacidade_fisica"></td>
+                        <td class="ens-td">
+                          <span x-show="s.acessivel_mobilidade" class="ens-badge ens-b-info">Acessível</span>
+                          <span x-show="s.permite_atendimento_especial" class="ens-badge ens-b-ok">Atend. Especial</span>
+                          <span x-show="!s.acessivel_mobilidade && !s.permite_atendimento_especial" style="color:#94a3b8;">Padrão</span>
+                        </td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- Modal Wizard 3 Etapas de Local de Prova -->
+        <template x-if="localWizardAberto">
+          <div class="ens-modal-bg" @click.self="localWizardAberto=false">
+            <div class="ens-modal" data-guia-alvo="modal-wizard-local">
+              <div style="padding:14px 18px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <h2 style="margin:0;font-size:15px;font-weight:700;color:#001f24;" x-text="localEditandoId ? 'Editar Local de Prova' : 'Novo Local de Prova (Assistente em 3 Etapas)'"></h2>
+                  <div style="display:flex;gap:6px;margin-top:8px;">
+                    <button type="button" class="ens-step-tab" :class="localWizardEtapa===1 && 'is-active'" @click="localWizardEtapa=1">1. Dados e Endereço</button>
+                    <button type="button" class="ens-step-tab" :class="localWizardEtapa===2 && 'is-active'" @click="localWizardEtapa=2" data-guia-alvo="local-tab-salas">2. Salas Físicas</button>
+                    <button type="button" class="ens-step-tab" :class="localWizardEtapa===3 && 'is-active'" @click="localWizardEtapa=3" data-guia-alvo="local-tab-revisao">3. Revisão e Salvar</button>
+                  </div>
+                </div>
+                <button type="button" class="ens-btn-soft" @click="localWizardAberto=false">Fechar</button>
+              </div>
+              <div style="padding:16px 18px;overflow:auto;flex:1;">
+                <!-- Etapa 1 Local -->
+                <div x-show="localWizardEtapa===1" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">
+                  <div style="grid-column:span 2;">
+                    <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Nome Oficial do Estabelecimento *</label>
+                    <input type="text" class="ens-input" x-model="localForm.nome" placeholder="Ex.: Faculdade Modelo Norte" data-guia-alvo="input-local-nome">
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Sigla / Abreviado</label>
+                    <input type="text" class="ens-input" x-model="localForm.sigla" placeholder="Ex.: FMN">
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">CEP (consulta simulada)</label>
+                    <div style="display:flex;gap:6px;">
+                      <input type="text" class="ens-input" x-model="localForm.cep" placeholder="69020-000" data-guia-alvo="input-local-cep">
+                      <button type="button" class="ens-btn-teal" @click="buscarCepDemo()" data-guia-alvo="btn-buscar-cep">Buscar</button>
+                    </div>
+                  </div>
+                  <div style="grid-column:span 2;">
+                    <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Logradouro</label>
+                    <input type="text" class="ens-input" x-model="localForm.logradouro">
+                  </div>
+                  <div><label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Número</label><input type="text" class="ens-input" x-model="localForm.numero" placeholder="100"></div>
+                  <div><label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Bairro</label><input type="text" class="ens-input" x-model="localForm.bairro"></div>
+                  <div><label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Município *</label><input type="text" class="ens-input" x-model="localForm.municipio"></div>
+                  <div x-show="localCepMsg" style="grid-column:span 3;font-size:11.5px;color:#047857;font-weight:600;" x-text="localCepMsg"></div>
+                </div>
+
+                <!-- Etapa 2 Local -->
+                <div x-show="localWizardEtapa===2">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+                    <div class="ens-card" style="padding:12px;" data-guia-alvo="box-salas-lote">
+                      <div style="font-size:12px;font-weight:700;color:#001f24;margin-bottom:8px;">Cadastro de Salas em Lote</div>
+                      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+                        <div><label style="font-size:10.5px;font-weight:600;">Prefixo</label><input class="ens-input" x-model="salaLotePrefixo"></div>
+                        <div><label style="font-size:10.5px;font-weight:600;">Nº inicial</label><input type="number" class="ens-input" x-model="salaLoteInicio"></div>
+                        <div><label style="font-size:10.5px;font-weight:600;">Qtd.</label><input type="number" class="ens-input" x-model="salaLoteQtd"></div>
+                        <div><label style="font-size:10.5px;font-weight:600;">Bloco</label><input class="ens-input" x-model="salaLoteBloco"></div>
+                        <div><label style="font-size:10.5px;font-weight:600;">Andar</label><input class="ens-input" x-model="salaLoteAndar"></div>
+                        <div><label style="font-size:10.5px;font-weight:600;">Cap. Física</label><input type="number" class="ens-input" x-model="salaLoteCap"></div>
+                      </div>
+                      <div style="display:flex;gap:12px;margin:8px 0;font-size:11.5px;">
+                        <label><input type="checkbox" x-model="salaLoteAcessivel"> Acessível (mobilidade reduzida)</label>
+                        <label><input type="checkbox" x-model="salaLoteEspecial"> Permite atendimento especial</label>
+                      </div>
+                      <button type="button" class="ens-btn-teal" @click="gerarSalasEmLote()" data-guia-alvo="btn-gerar-lote">Gerar Salas na Prévia</button>
+                    </div>
+                    <div class="ens-card" style="padding:12px;">
+                      <div style="font-size:12px;font-weight:700;color:#001f24;margin-bottom:8px;">Adicionar Sala Individual</div>
+                      <div style="display:grid;grid-template-columns:2fr 1fr;gap:6px;">
+                        <div><label style="font-size:10.5px;font-weight:600;">Nome da Sala</label><input class="ens-input" x-model="salaIndNome" placeholder="Ex.: Auditório B"></div>
+                        <div><label style="font-size:10.5px;font-weight:600;">Cap. Física</label><input type="number" class="ens-input" x-model="salaIndCap"></div>
+                        <div><label style="font-size:10.5px;font-weight:600;">Bloco</label><input class="ens-input" x-model="salaIndBloco"></div>
+                        <div><label style="font-size:10.5px;font-weight:600;">Andar</label><input class="ens-input" x-model="salaIndAndar"></div>
+                      </div>
+                      <div style="display:flex;gap:12px;margin:8px 0;font-size:11.5px;">
+                        <label><input type="checkbox" x-model="salaIndAcessivel"> Acessível</label>
+                        <label><input type="checkbox" x-model="salaIndEspecial"> Atend. Especial</label>
+                      </div>
+                      <button type="button" class="ens-btn-soft" @click="adicionarSalaIndividual()">+ Adicionar Sala</button>
+                    </div>
+                  </div>
+                  <div class="ens-card" style="max-height:190px;overflow:auto;" data-guia-alvo="previa-salas-local">
+                    <table style="width:100%;border-collapse:collapse;">
+                      <thead style="position:sticky;top:0;"><tr><th class="ens-th">Sala</th><th class="ens-th">Bloco</th><th class="ens-th">Andar</th><th class="ens-th">Cap. Física</th><th class="ens-th">Acessível</th><th class="ens-th">Atend. Esp.</th></tr></thead>
+                      <tbody>
+                        <template x-for="(s, idx) in localSalasDraft" :key="s.id">
+                          <tr>
+                            <td class="ens-td"><input class="ens-input" style="padding:4px 6px;" x-model="s.nome"></td>
+                            <td class="ens-td"><input class="ens-input" style="padding:4px 6px;" x-model="s.bloco"></td>
+                            <td class="ens-td"><input class="ens-input" style="padding:4px 6px;" x-model="s.andar"></td>
+                            <td class="ens-td"><input type="number" class="ens-input" style="padding:4px 6px;width:72px;" x-model.number="s.capacidade_fisica"></td>
+                            <td class="ens-td"><input type="checkbox" x-model="s.acessivel_mobilidade"></td>
+                            <td class="ens-td"><input type="checkbox" x-model="s.permite_atendimento_especial"></td>
+                          </tr>
+                        </template>
+                        <tr x-show="localSalasDraft.length===0"><td colspan="6" class="ens-td" style="text-align:center;color:#94a3b8;">Nenhuma sala adicionada ainda. Use o cadastro em lote ou individual acima.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Etapa 3 Local -->
+                <div x-show="localWizardEtapa===3">
+                  <div class="ens-card" style="padding:14px;background:#f8fafc;">
+                    <div style="font-size:13px;font-weight:700;color:#001f24;margin-bottom:6px;" x-text="localForm.nome || '(Sem nome informado)'"></div>
+                    <div style="font-size:12px;color:#475569;" x-text="(localForm.logradouro || '—') + ', ' + (localForm.numero || 's/n') + ' · ' + (localForm.bairro || '—') + ' · ' + (localForm.municipio || '—') + '/' + localForm.uf"></div>
+                    <div style="margin-top:10px;display:flex;gap:12px;font-size:12px;">
+                      <span class="ens-badge ens-b-info" x-text="localSalasDraft.length + ' sala(s) na prévia'"></span>
+                      <span class="ens-badge ens-b-ok" x-text="'Cap. física total: ' + localSalasDraft.reduce((a,s)=>a+Number(s.capacidade_fisica||0),0) + ' lugares'"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="padding:12px 18px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;">
+                <button type="button" class="ens-btn-soft" x-show="localWizardEtapa>1" @click="localWizardEtapa--">Etapa anterior</button>
+                <div style="margin-left:auto;display:flex;gap:8px;">
+                  <button type="button" class="ens-btn-teal" x-show="localWizardEtapa<3" @click="localWizardEtapa++" data-guia-alvo="btn-local-avancar">Avançar</button>
+                  <button type="button" class="ens-btn-dark" x-show="localWizardEtapa===3" @click="salvarLocalWizard()" data-guia-alvo="btn-salvar-local">Confirmar e Salvar Local</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TELA 2: LISTAGEM DE ENSALAMENTOS                                 -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='listagem'">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <div>
+            <h1 style="margin:0;font-size:20px;font-weight:700;color:#001f24;">Gestão de Ensalamento</h1>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Aplicações de prova configuradas, distribuição por salas, publicação oficial e relatórios.</p>
+          </div>
+          <button type="button" class="ens-btn-dark" data-guia-alvo="btn-novo-ensalamento" @click="tela='etapa1';notify('Assistente de Novo Ensalamento aberto na Etapa 1.')">
+            <span class="material-symbols-outlined">add</span> Novo Ensalamento
+          </button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;" data-guia-alvo="kpis-ensalamento">
+          <div class="ens-kpi"><div style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;">Aplicações Cadastradas</div><div style="font-size:22px;font-weight:800;color:#001f24;" x-text="aplicacoes.length"></div></div>
+          <div class="ens-kpi"><div style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;">Em Configuração</div><div style="font-size:22px;font-weight:800;color:#b45309;" x-text="aplicacoes.filter(a=>a.status==='RASCUNHO').length"></div></div>
+          <div class="ens-kpi"><div style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;">Distribuídas</div><div style="font-size:22px;font-weight:800;color:#0369a1;" x-text="aplicacoes.filter(a=>a.status==='DISTRIBUIDO').length"></div></div>
+          <div class="ens-kpi"><div style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;">Publicadas</div><div style="font-size:22px;font-weight:800;color:#047857;" x-text="aplicacoes.filter(a=>a.status==='PUBLICADO').length"></div></div>
+        </div>
+
+        <div class="ens-card" style="padding:12px 14px;margin-bottom:14px;display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end;" data-guia-alvo="filtros-ensalamento">
+          <div><label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Buscar aplicação ou modalidade</label><input class="ens-input" x-model="appFiltroBusca" placeholder="Nome da aplicação, modalidade ou programa..."></div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Situação</label>
+            <select class="ens-input" x-model="appFiltroStatus">
+              <option value="TODOS">Todas</option>
+              <option value="RASCUNHO">Rascunho</option>
+              <option value="DISTRIBUIDO">Distribuído</option>
+              <option value="PUBLICADO">Publicado</option>
+              <option value="CANCELADO">Cancelado</option>
+            </select>
+          </div>
+          <button type="button" class="ens-btn-soft" @click="appFiltroBusca='';appFiltroStatus='TODOS'">Limpar</button>
+        </div>
+
+        <div class="ens-card" style="overflow:hidden;" data-guia-alvo="tabela-ensalamentos">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th class="ens-th">Aplicação / Modalidade</th>
+                <th class="ens-th">Data e Horários</th>
+                <th class="ens-th">Salas / Alocados</th>
+                <th class="ens-th">Situação</th>
+                <th class="ens-th" style="text-align:right;">Ações Operacionais</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template x-for="app in aplicacoesFiltradas" :key="app.id">
+                <tr>
+                  <td class="ens-td">
+                    <div style="font-weight:700;color:#001f24;" x-text="app.nome"></div>
+                    <div style="font-size:11px;color:#64748b;" x-text="app.modalidade + ' · ' + app.abrangencia"></div>
+                  </td>
+                  <td class="ens-td">
+                    <div style="font-weight:600;" x-text="app.data + ' · ' + app.turno"></div>
+                    <div style="font-size:11px;color:#64748b;" x-text="app.horarios"></div>
+                  </td>
+                  <td class="ens-td">
+                    <div x-text="app.salas_qtd + ' sala(s) · ' + app.alocados + '/' + app.elegiveis"></div>
+                  </td>
+                  <td class="ens-td">
+                    <span class="ens-badge" :class="app.status==='PUBLICADO' ? 'ens-b-ok' : (app.status==='DISTRIBUIDO' ? 'ens-b-info' : (app.status==='RASCUNHO' ? 'ens-b-warn' : 'ens-b-err'))" x-text="app.status + (app.versao_vigente ? ' · ' + app.versao_vigente : '')"></span>
+                  </td>
+                  <td class="ens-td" style="text-align:right;white-space:nowrap;">
+                    <button type="button" class="ens-btn-soft" style="padding:4px 7px;font-size:11px;" @click="appVisualizando=app">Ver</button>
+                    <button type="button" class="ens-btn-soft" style="padding:4px 7px;font-size:11px;" x-show="app.status==='RASCUNHO'" @click="tela='etapa1'">Editar</button>
+                    <button type="button" class="ens-btn-soft" style="padding:4px 7px;font-size:11px;" x-show="app.status!=='CANCELADO'" @click="tela='atendimento'">Atend. Esp.</button>
+                    <button type="button" class="ens-btn-soft" style="padding:4px 7px;font-size:11px;" x-show="app.status!=='CANCELADO'" @click="prepararBaseEtapa4();tela='etapa4'">Distribuição</button>
+                    <button type="button" class="ens-btn-soft" style="padding:4px 7px;font-size:11px;" x-show="app.status==='DISTRIBUIDO' || app.status==='PUBLICADO'" @click="tela='etapa5'">Publicação</button>
+                    <button type="button" class="ens-btn-soft" style="padding:4px 7px;font-size:11px;" @click="prepararBaseEtapa4();tela='relatorios'">Relatórios</button>
+                    <button type="button" class="ens-btn-danger" style="padding:4px 7px;font-size:11px;" x-show="app.status==='RASCUNHO'" @click="cancelarRascunhoLista(app)">Cancelar</button>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+
+        <template x-if="appVisualizando">
+          <div class="ens-modal-bg" @click.self="appVisualizando=null">
+            <div class="ens-modal" style="max-width:560px;padding:16px 18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h2 style="margin:0;font-size:15px;font-weight:700;color:#001f24;" x-text="appVisualizando.nome"></h2>
+                <button type="button" class="ens-btn-soft" @click="appVisualizando=null">Fechar</button>
+              </div>
+              <p style="font-size:12px;margin:4px 0;"><strong>Modalidade:</strong> <span x-text="appVisualizando.modalidade"></span></p>
+              <p style="font-size:12px;margin:4px 0;"><strong>Abrangência:</strong> <span x-text="appVisualizando.abrangencia"></span></p>
+              <p style="font-size:12px;margin:4px 0;"><strong>Horários:</strong> <span x-text="appVisualizando.horarios"></span></p>
+              <p style="font-size:12px;margin:4px 0;"><strong>Situação:</strong> <span x-text="appVisualizando.status"></span> (Edição direta das Etapas 1–3 bloqueada após distribuição.)</p>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TELA 3: ETAPA 1 — DADOS DA APLICAÇÃO                             -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='etapa1'">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h1 style="margin:0;font-size:19px;font-weight:700;color:#001f24;">Assistente de Ensalamento — Etapa 1: Dados da Aplicação</h1>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Defina processo, editais, modalidade, abrangência de programas, cronograma, horários e orientações.</p>
+          </div>
+          <div style="display:flex;gap:6px;" data-guia-alvo="presets-modalidade">
+            <button type="button" class="ens-btn-soft" @click="aplicarPresetModalidade('acesso-direto')">Exemplo: Acesso Direto (4h)</button>
+            <button type="button" class="ens-btn-soft" @click="aplicarPresetModalidade('pre-requisito')" data-guia-alvo="btn-preset-prerequisito">Exemplo: Pré-Requisito (1h)</button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+          <span class="ens-step-tab is-active">1. Dados da Aplicação</span>
+          <span class="ens-step-tab" @click="tela='etapa2'">2. Locais e Salas</span>
+          <span class="ens-step-tab" @click="tela='etapa3'">3. Regras de Distribuição</span>
+          <span class="ens-step-tab" @click="prepararBaseEtapa4();tela='etapa4'">4. Simulação e Distribuição</span>
+          <span class="ens-step-tab" @click="tela='etapa5'">5. Revisão e Publicação</span>
+        </div>
+
+        <div class="ens-card" style="padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;">
+          <div style="grid-column:span 2;">
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Nome da Aplicação *</label>
+            <input class="ens-input" x-model="etapa1.nome" data-guia-alvo="etapa1-nome">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Modalidade da Prova</label>
+            <input class="ens-input" x-model="etapa1.modalidade" placeholder="Ex.: Acesso Direto (4h)" data-guia-alvo="etapa1-modalidade">
+          </div>
+
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Editais Abrangidos *</label>
+            <div style="display:flex;flex-direction:column;gap:5px;font-size:12px;" data-guia-alvo="etapa1-editais">
+              <template x-for="ed in editais" :key="ed.id">
+                <label style="display:flex;align-items:center;gap:6px;">
+                  <input type="checkbox" :checked="etapa1.editais_ids.includes(ed.id)" @change="toggleIdArray(etapa1.editais_ids, ed.id)">
+                  <span x-text="ed.nome"></span>
+                </label>
+              </template>
+            </div>
+          </div>
+
+          <div style="grid-column:span 2;" data-guia-alvo="etapa1-abrangencia">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <label style="font-size:11px;font-weight:700;">Abrangência de Programas</label>
+              <span class="ens-badge ens-b-info" x-text="elegiveisEtapa1 + ' candidatos elegíveis no escopo'"></span>
+            </div>
+            <div style="display:flex;gap:14px;font-size:12px;margin-bottom:6px;">
+              <label><input type="radio" value="TODOS" x-model="etapa1.abrangencia"> Todos os programas dos editais</label>
+              <label><input type="radio" value="PROGRAMAS_SELECIONADOS" x-model="etapa1.abrangencia"> Programas selecionados</label>
+            </div>
+            <div x-show="etapa1.abrangencia==='PROGRAMAS_SELECIONADOS'" style="border:1px solid #e2e8f0;border-radius:10px;padding:8px;background:#f8fafc;">
+              <input class="ens-input" style="margin-bottom:6px;padding:5px 8px;" x-model="etapa1.buscaPrograma" placeholder="Pesquisar programa...">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:110px;overflow:auto;font-size:11.5px;">
+                <template x-for="p in programasFiltradosEtapa1" :key="p.id">
+                  <label style="display:flex;align-items:center;gap:5px;">
+                    <input type="checkbox" :checked="etapa1.programas_ids.includes(p.id)" @change="toggleIdArray(etapa1.programas_ids, p.id)">
+                    <span x-text="p.nome + ' (' + p.elegiveis + ')'"></span>
+                  </label>
+                </template>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Data da Prova (America/Manaus) *</label>
+            <input type="date" class="ens-input" x-model="etapa1.data_prova" data-guia-alvo="etapa1-data">
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Turno</label>
+            <select class="ens-input" x-model="etapa1.turno">
+              <option value="MANHA">Manhã</option>
+              <option value="TARDE">Tarde</option>
+              <option value="NOITE">Noite</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Intervalo de Preparo (min)</label>
+            <input type="number" min="0" max="480" class="ens-input" x-model.number="etapa1.intervalo_preparo">
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" data-guia-alvo="etapa1-horarios">
+            <div><label style="font-size:10.5px;font-weight:700;">Abertura portões</label><input type="time" class="ens-input" x-model="etapa1.abertura_portoes"></div>
+            <div><label style="font-size:10.5px;font-weight:700;">Fechamento portões</label><input type="time" class="ens-input" x-model="etapa1.fechamento_portoes"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div><label style="font-size:10.5px;font-weight:700;">Início da prova</label><input type="time" class="ens-input" x-model="etapa1.inicio_prova"></div>
+            <div><label style="font-size:10.5px;font-weight:700;">Término da prova</label><input type="time" class="ens-input" x-model="etapa1.termino_prova"></div>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Disponibilização prevista do Cartão</label>
+            <input type="datetime-local" class="ens-input" x-model="etapa1.disponibilizacao_prevista">
+          </div>
+
+          <div x-show="cronogramaDivergente" style="grid-column:span 3;padding:10px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;">
+            <label style="display:block;font-size:11px;font-weight:700;color:#92400e;margin-bottom:4px;">Justificativa obrigatória para alteração da data prevista no cronograma (10/01/2027) *</label>
+            <input class="ens-input" x-model="etapa1.justificativa_cronograma" placeholder="Descreva a errata ou decisão administrativa (mínimo 10 caracteres)...">
+          </div>
+
+          <div style="grid-column:span 3;">
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Orientações Oficiais ao Candidato (impressas no Cartão de Confirmação)</label>
+            <textarea rows="2" class="ens-input" x-model="etapa1.orientacoes"></textarea>
+          </div>
+
+          <div x-show="etapa1Erro" style="grid-column:span 3;color:#be123c;font-size:12px;font-weight:600;" x-text="etapa1Erro"></div>
+
+          <div style="grid-column:span 3;display:flex;justify-content:flex-end;gap:8px;">
+            <button type="button" class="ens-btn-dark" @click="salvarEtapa1()" data-guia-alvo="btn-salvar-etapa1">Salvar e Validar Etapa 1</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TELA 4: ETAPA 2 — LOCAIS E SALAS                                 -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='etapa2'">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h1 style="margin:0;font-size:19px;font-weight:700;color:#001f24;">Etapa 2 — Locais e Salas</h1>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Vincule salas do catálogo, configure capacidade operacional, vagas reservadas e verifique conflitos.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#475569;">
+              <input type="checkbox" x-model="etapa2ConflitoSimulado"> Simular conflito de horário
+            </label>
+            <button type="button" class="ens-btn-teal" @click="verificarConflitosEtapa2()" data-guia-alvo="btn-verificar-conflitos">
+              <span class="material-symbols-outlined">event_busy</span> Verificar conflitos
+            </button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;" data-guia-alvo="kpis-etapa2">
+          <div class="ens-kpi"><div style="font-size:10.5px;font-weight:700;color:#64748b;">SALAS SELECIONADAS</div><div style="font-size:20px;font-weight:800;" x-text="totaisEtapa2.salas"></div></div>
+          <div class="ens-kpi"><div style="font-size:10.5px;font-weight:700;color:#64748b;">CAP. FÍSICA TOTAL</div><div style="font-size:20px;font-weight:800;" x-text="totaisEtapa2.fisica"></div></div>
+          <div class="ens-kpi"><div style="font-size:10.5px;font-weight:700;color:#64748b;">CAP. OPERACIONAL / RESERVA</div><div style="font-size:20px;font-weight:800;color:#0369a1;" x-text="totaisEtapa2.operacional + ' / ' + totaisEtapa2.reserva"></div></div>
+          <div class="ens-kpi"><div style="font-size:10.5px;font-weight:700;color:#64748b;">CAP. AUTOMÁTICA</div><div style="font-size:20px;font-weight:800;color:#047857;" x-text="totaisEtapa2.automatica"></div></div>
+        </div>
+
+        <div x-show="etapa2Conflitos.length>0" style="margin-bottom:12px;padding:10px 14px;border-radius:11px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:12px;">
+          <strong>Conflito detectado:</strong>
+          <template x-for="c in etapa2Conflitos" :key="c.sala">
+            <div x-text="c.sala + ' — ' + c.motivo"></div>
+          </template>
+        </div>
+
+        <div style="display:grid;grid-template-columns:5fr 7fr;gap:14px;">
+          <!-- Catálogo -->
+          <div class="ens-card" style="padding:12px;" data-guia-alvo="catalogo-etapa2">
+            <div style="font-size:12.5px;font-weight:700;color:#001f24;margin-bottom:8px;">Catálogo de Locais Ativos</div>
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <template x-for="l in locaisAtivosCatalogo" :key="l.id">
+                <button type="button" class="ens-btn-soft" :style="etapa2LocalAtivoId===l.id ? 'background:#001f24;color:#fff;border-color:#001f24;' : ''" @click="etapa2LocalAtivoId=l.id" x-text="l.sigla"></button>
+              </template>
+              <button type="button" class="ens-btn-teal" style="margin-left:auto;padding:5px 9px;font-size:11px;" @click="adicionarTodasSalasLocal(localAtivoEtapa2)" data-guia-alvo="btn-add-todas-salas">+ Adicionar todas</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <template x-for="s in localAtivoEtapa2.salas.filter(x=>x.ativo)" :key="s.id">
+                <div style="padding:8px 10px;border:1px solid #e2e8f0;border-radius:9px;display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                  <div>
+                    <strong x-text="s.nome"></strong>
+                    <div style="font-size:11px;color:#64748b;" x-text="s.bloco + ' · ' + s.andar + ' · Cap. física: ' + s.capacidade_fisica"></div>
+                  </div>
+                  <button type="button" class="ens-btn-soft" style="padding:4px 9px;font-size:11px;" :disabled="salaJaAdicionada(s.id)" @click="adicionarSalaEtapa2(s, localAtivoEtapa2)" x-text="salaJaAdicionada(s.id) ? 'Vinculada' : '+ Adicionar'"></button>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <!-- Salas selecionadas -->
+          <div class="ens-card" style="padding:12px;" data-guia-alvo="salas-selecionadas-etapa2">
+            <div style="font-size:12.5px;font-weight:700;color:#001f24;margin-bottom:8px;">Salas Selecionadas para a Aplicação</div>
+            <table style="width:100%;border-collapse:collapse;">
+              <thead>
+                <tr><th class="ens-th">Ordem</th><th class="ens-th">Sala</th><th class="ens-th">Física</th><th class="ens-th">Operacional</th><th class="ens-th">Reserva</th><th class="ens-th">Automática</th><th class="ens-th"></th></tr>
+              </thead>
+              <tbody>
+                <template x-for="(s, idx) in etapa2Salas" :key="s.id">
+                  <tr>
+                    <td class="ens-td" style="white-space:nowrap;">
+                      <strong x-text="'#' + s.ordem"></strong>
+                      <button type="button" @click="moverSalaEtapa2(idx,-1)" style="border:0;background:transparent;cursor:pointer;" title="Subir">↑</button>
+                      <button type="button" @click="moverSalaEtapa2(idx,1)" style="border:0;background:transparent;cursor:pointer;" title="Descer">↓</button>
+                    </td>
+                    <td class="ens-td"><strong x-text="s.nome"></strong><div style="font-size:10.5px;color:#64748b;" x-text="s.bloco + ' · ' + s.andar"></div></td>
+                    <td class="ens-td" x-text="s.capacidade_fisica"></td>
+                    <td class="ens-td"><input type="number" class="ens-input" style="width:62px;padding:4px 6px;" x-model.number="s.capacidade_operacional" @change="ajustarLimitesSala(s)"></td>
+                    <td class="ens-td"><input type="number" class="ens-input" style="width:56px;padding:4px 6px;" x-model.number="s.vagas_reservadas" @change="ajustarLimitesSala(s)"></td>
+                    <td class="ens-td"><span class="ens-badge ens-b-ok" x-text="Math.max(0, s.capacidade_operacional - s.vagas_reservadas)"></span></td>
+                    <td class="ens-td"><button type="button" class="ens-btn-danger" style="padding:3px 7px;font-size:11px;" @click="removerSalaEtapa2(idx)">×</button></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TELA 5: ETAPA 3 — REGRAS DE DISTRIBUIÇÃO                         -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='etapa3'">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h1 style="margin:0;font-size:19px;font-weight:700;color:#001f24;">Etapa 3 — Regras de Distribuição e Restrições por Sala</h1>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">A Composição das Salas adapta-se ao Agrupamento escolhido. Teste cenários reais abaixo com resultado imediato.</p>
+          </div>
+        </div>
+
+        <!-- Presets demonstrativos de todos os casos da seção 7.6 -->
+        <div class="ens-card" style="padding:10px 12px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;" data-guia-alvo="presets-etapa3">
+          <span style="font-size:11px;font-weight:700;color:#475569;margin-right:4px;">Cenários rápidos:</span>
+          <button type="button" class="ens-btn-soft" style="padding:4px 9px;font-size:11px;" @click="aplicarPresetEtapa3('exclusiva-programa')">Exclusiva por Programa</button>
+          <button type="button" class="ens-btn-soft" style="padding:4px 9px;font-size:11px;" @click="aplicarPresetEtapa3('compartilhamento-controlado')" data-guia-alvo="btn-preset-compartilhado">Compartilhamento Controlado</button>
+          <button type="button" class="ens-btn-soft" style="padding:4px 9px;font-size:11px;" @click="aplicarPresetEtapa3('sequencial')">Sequencial (Sem Agrup.)</button>
+          <button type="button" class="ens-btn-soft" style="padding:4px 9px;font-size:11px;" @click="aplicarPresetEtapa3('por-instituicao')">Por Instituição</button>
+          <button type="button" class="ens-btn-soft" style="padding:4px 9px;font-size:11px;" @click="aplicarPresetEtapa3('por-edital')">Por Edital</button>
+          <button type="button" class="ens-btn-danger" style="padding:4px 9px;font-size:11px;" @click="aplicarPresetEtapa3('restricao-incompativel')">Restrições Incompatíveis</button>
+          <button type="button" class="ens-btn-danger" style="padding:4px 9px;font-size:11px;" @click="aplicarPresetEtapa3('capacidade-insuficiente')">Capacidade Insuficiente</button>
+        </div>
+
+        <div class="ens-card" style="padding:12px 14px;margin-bottom:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;" data-guia-alvo="controles-regras-etapa3">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Ordenação</label>
+            <select class="ens-input" x-model="etapa3.ordenacao" @change="recalcularPreviewEtapa3()">
+              <option value="ALFABETICA_ASC">Alfabética (A–Z)</option>
+              <option value="ALFABETICA_DESC">Alfabética (Z–A)</option>
+              <option value="INSCRICAO_ASC">Ordem de Inscrição (crescente)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Agrupamento</label>
+            <select class="ens-input" x-model="etapa3.agrupamento" @change="aoMudarAgrupamentoEtapa3()" data-guia-alvo="select-agrupamento">
+              <option value="PROGRAMA">Por Programa</option>
+              <option value="INSTITUICAO">Por Instituição (1ª preferência)</option>
+              <option value="EDITAL">Por Edital</option>
+              <option value="NENHUM">Sem agrupamento (sequencial)</option>
+            </select>
+          </div>
+          <div style="grid-column:span 2;">
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:3px;">Composição das Salas (filtrada pelo Agrupamento)</label>
+            <select class="ens-input" x-model="etapa3.composicao" @change="recalcularPreviewEtapa3()" data-guia-alvo="select-composicao">
+              <template x-for="op in composicoesDisponiveisEtapa3" :key="op.value">
+                <option :value="op.value" x-text="op.label"></option>
+              </template>
+            </select>
+          </div>
+          <div style="grid-column:span 4;display:flex;justify-content:space-between;align-items:center;">
+            <label style="font-size:12px;display:inline-flex;align-items:center;gap:6px;">
+              <input type="checkbox" x-model="etapa3.priorizar_nome_social" @change="recalcularPreviewEtapa3()"> Priorizar Nome Social na ordenação e nas listas
+            </label>
+            <button type="button" class="ens-btn-dark" @click="etapa3Salvo=true;notify('Configuração das regras salva na demonstração.')" data-guia-alvo="btn-salvar-etapa3">Salvar Configuração</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:6fr 6fr;gap:12px;">
+          <!-- Restrições por sala -->
+          <div class="ens-card" style="padding:12px;" data-guia-alvo="restricoes-salas-etapa3">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:12.5px;color:#001f24;">Restrições Específicas por Sala</strong>
+              <input class="ens-input" style="width:180px;padding:4px 8px;" x-model="etapa3.buscaSala" placeholder="Pesquisar sala...">
+            </div>
+            <div style="max-height:270px;overflow:auto;display:flex;flex-direction:column;gap:8px;">
+              <template x-for="s in salasFiltradasEtapa3" :key="s.id">
+                <div style="border:1px solid #e2e8f0;border-radius:10px;padding:9px;font-size:11.5px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong x-text="s.nome + ' (' + s.bloco + ' · Auto: ' + Math.max(0, s.capacidade_operacional - s.vagas_reservadas) + ' · Res: ' + s.vagas_reservadas + ')'"></strong>
+                    <label style="font-size:11px;"><input type="checkbox" x-model="s.dedicada_atendimento_especial" @change="recalcularPreviewEtapa3()"> Dedicar a Atend. Especial</label>
+                  </div>
+                  <div x-show="etapa3.agrupamento==='PROGRAMA' || etapa3.agrupamento==='NENHUM'" style="margin-top:6px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                      <span style="font-size:10.5px;color:#64748b;">Programas permitidos (vazio = qualquer; 2+ = compartilhamento autorizado):</span>
+                      <span>
+                        <button type="button" @click="marcarTodosProgramasSala(s,true)" style="font-size:10.5px;color:#006a6a;border:0;background:transparent;cursor:pointer;font-weight:600;">Marcar todos</button> ·
+                        <button type="button" @click="marcarTodosProgramasSala(s,false)" style="font-size:10.5px;color:#64748b;border:0;background:transparent;cursor:pointer;">Desmarcar</button>
+                      </span>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                      <template x-for="p in programas" :key="p.id">
+                        <label style="display:inline-flex;align-items:center;gap:4px;background:#f8fafc;border:1px solid #e2e8f0;padding:2px 6px;border-radius:6px;">
+                          <input type="checkbox" :checked="s.programas_ids.includes(p.id)" @change="toggleIdArray(s.programas_ids, p.id);recalcularPreviewEtapa3()">
+                          <span x-text="p.nome"></span>
+                        </label>
+                      </template>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <!-- Prévia do Motor em Tempo Real -->
+          <div class="ens-card" style="padding:12px;" data-guia-alvo="previa-motor-etapa3" x-show="etapa3Preview">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:12.5px;color:#001f24;">Resultado Simulado pelo Motor</strong>
+              <span class="ens-badge" :class="etapa3Preview && etapa3Preview.pendencias.length ? 'ens-b-err' : 'ens-b-ok'" x-text="etapa3Preview ? (etapa3Preview.total_alocados + '/' + etapa3Preview.elegiveis + ' alocados · ' + etapa3Preview.pendencias.length + ' pendência(s)') : ''"></span>
+            </div>
+            <div style="max-height:270px;overflow:auto;">
+              <template x-if="etapa3Preview && etapa3Preview.pendencias.length>0">
+                <div style="padding:8px 10px;border-radius:8px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:11.5px;margin-bottom:8px;">
+                  <strong x-text="etapa3Preview.pendencias.length + ' candidato(s) não alocado(s): '"></strong>
+                  <span x-text="etapa3Preview.pendencias[0].motivo"></span>
+                </div>
+              </template>
+              <table style="width:100%;border-collapse:collapse;">
+                <thead><tr><th class="ens-th">Sala</th><th class="ens-th">Aloc. / Auto (Res)</th><th class="ens-th">Composição por Programa</th></tr></thead>
+                <tbody>
+                  <template x-for="rs in (etapa3Preview ? etapa3Preview.resumo_salas : [])" :key="rs.sala_id">
+                    <tr>
+                      <td class="ens-td" style="font-weight:600;" x-text="rs.nome"></td>
+                      <td class="ens-td" x-text="rs.alocados + '/' + rs.capacidade_automatica + ' (' + rs.vagas_reservadas + ' res.)'"></td>
+                      <td class="ens-td">
+                        <template x-for="cp in rs.composicao_programas" :key="cp.programa">
+                          <span class="ens-badge ens-b-slate" style="margin:1px;" x-text="cp.programa + ': ' + cp.qtd"></span>
+                        </template>
+                        <span x-show="rs.composicao_programas.length===0" style="color:#94a3b8;">Livre</span>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TELA 6: ATENDIMENTO ESPECIALIZADO                                -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='atendimento'">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h1 style="margin:0;font-size:19px;font-weight:700;color:#001f24;">Atendimento Especial Operacional</h1>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Integração automática com solicitações das inscrições e recursos — exclusivamente necessidades operacionais (sem CID ou prontuário médico).</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="ens-btn-teal" @click="importarTodosDeferidos()" data-guia-alvo="btn-importar-deferidos">
+              <span class="material-symbols-outlined">download_done</span> Importar Atendimentos Deferidos
+            </button>
+            <button type="button" class="ens-btn-dark" @click="atendModalManual=true" data-guia-alvo="btn-novo-atend-manual">
+              <span class="material-symbols-outlined">add</span> Novo Registro Manual
+            </button>
+          </div>
+        </div>
+
+        <div x-show="kpisAtendimento.deferidasNaoImportadas>0" style="margin-bottom:12px;padding:10px 14px;border-radius:11px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:12px;font-weight:600;" data-guia-alvo="alerta-bloqueio-atendimento">
+          Bloqueio preventivo ativo: existem <span x-text="kpisAtendimento.deferidasNaoImportadas"></span> atendimento(s) deferido(s)/parcialmente deferido(s) ainda não incorporado(s). A execução da distribuição e a publicação ficam bloqueadas até a incorporação.
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px;" data-guia-alvo="kpis-atendimento">
+          <div class="ens-kpi"><div style="font-size:10px;font-weight:700;color:#64748b;">TOTAL</div><div style="font-size:18px;font-weight:800;" x-text="kpisAtendimento.total"></div></div>
+          <div class="ens-kpi"><div style="font-size:10px;font-weight:700;color:#047857;">DEFERIDAS</div><div style="font-size:18px;font-weight:800;color:#047857;" x-text="kpisAtendimento.deferidas"></div></div>
+          <div class="ens-kpi"><div style="font-size:10px;font-weight:700;color:#0369a1;">PARCIAIS</div><div style="font-size:18px;font-weight:800;color:#0369a1;" x-text="kpisAtendimento.parciais"></div></div>
+          <div class="ens-kpi"><div style="font-size:10px;font-weight:700;color:#b45309;">PENDENTES</div><div style="font-size:18px;font-weight:800;color:#b45309;" x-text="kpisAtendimento.pendentes"></div></div>
+          <div class="ens-kpi"><div style="font-size:10px;font-weight:700;color:#be123c;">INDEFERIDAS</div><div style="font-size:18px;font-weight:800;color:#be123c;" x-text="kpisAtendimento.indeferidas"></div></div>
+          <div class="ens-kpi"><div style="font-size:10px;font-weight:700;color:#006a6a;">INCORPORADOS</div><div style="font-size:18px;font-weight:800;color:#006a6a;" x-text="kpisAtendimento.importadas"></div></div>
+        </div>
+
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <button type="button" class="ens-step-tab" :class="atendimentoAba==='solicitacoes' && 'is-active'" @click="atendimentoAba='solicitacoes'">Solicitações das Inscrições</button>
+          <button type="button" class="ens-step-tab" :class="atendimentoAba==='operacionais' && 'is-active'" @click="atendimentoAba='operacionais'" data-guia-alvo="aba-atend-operacionais">Cadastros Operacionais (<span x-text="kpisAtendimento.importadas"></span>)</button>
+        </div>
+
+        <div x-show="atendimentoAba==='solicitacoes'" class="ens-card" style="overflow:hidden;" data-guia-alvo="tabela-solicitacoes-atendimento">
+          <div style="padding:10px 12px;border-bottom:1px solid #e2e8f0;display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;">
+            <input class="ens-input" x-model="atendFiltroBusca" placeholder="Buscar por nome, protocolo ou programa...">
+            <select class="ens-input" x-model="atendFiltroAnalise">
+              <option value="TODOS">Todas as decisões</option>
+              <option value="DEFERIDA">Deferida</option>
+              <option value="PARCIALMENTE_DEFERIDA">Parcialmente Deferida</option>
+              <option value="PENDENTE">Pendente</option>
+              <option value="INDEFERIDA">Indeferida</option>
+            </select>
+            <select class="ens-input" x-model="atendFiltroImportacao">
+              <option value="TODOS">Todos os estados</option>
+              <option value="IMPORTADOS">Já incorporados</option>
+              <option value="PENDENTES_IMPORTACAO">Aguardando incorporação</option>
+            </select>
+          </div>
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr><th class="ens-th">Candidato / Protocolo</th><th class="ens-th">Decisão Vigente</th><th class="ens-th">Necessidades Operacionais</th><th class="ens-th">Status</th><th class="ens-th" style="text-align:right;">Ação</th></tr></thead>
+            <tbody>
+              <template x-for="item in solicitacoesFiltradas" :key="item.id">
+                <tr>
+                  <td class="ens-td"><strong x-text="item.candidato"></strong><div style="font-size:11px;color:#64748b;" x-text="item.protocolo + ' · ' + item.programa"></div></td>
+                  <td class="ens-td">
+                    <span class="ens-badge" :class="item.situacao_analise==='DEFERIDA' ? 'ens-b-ok' : (item.situacao_analise==='PARCIALMENTE_DEFERIDA' ? 'ens-b-info' : (item.situacao_analise==='PENDENTE' ? 'ens-b-warn' : 'ens-b-err'))" x-text="item.situacao_analise.replace('_',' ')"></span>
+                  </td>
+                  <td class="ens-td" style="font-size:11.5px;" x-text="resumirAtend(item.necessidades)"></td>
+                  <td class="ens-td"><span class="ens-badge" :class="item.importado ? 'ens-b-ok' : 'ens-b-slate'" x-text="item.importado ? 'Incorporado' : 'Não incorporado'"></span></td>
+                  <td class="ens-td" style="text-align:right;">
+                    <button type="button" class="ens-btn-teal" style="padding:4px 9px;font-size:11px;" x-show="!item.importado && item.situacao_analise!=='INDEFERIDA'" @click="incorporarAtendimento(item)">Incorporar</button>
+                    <button type="button" class="ens-btn-soft" style="padding:4px 9px;font-size:11px;" x-show="item.importado" @click="revogarAtendimento(item)">Revogar</button>
+                    <span x-show="!item.importado && item.situacao_analise==='INDEFERIDA'" style="font-size:11px;color:#94a3b8;">Bloqueado</span>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+
+        <div x-show="atendimentoAba==='operacionais'" class="ens-card" style="overflow:hidden;">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr><th class="ens-th">Candidato</th><th class="ens-th">Origem</th><th class="ens-th">Necessidades</th><th class="ens-th">Término Individual</th><th class="ens-th" style="text-align:right;">Ação</th></tr></thead>
+            <tbody>
+              <template x-for="item in atendimentos.filter(a=>a.importado)" :key="item.id">
+                <tr>
+                  <td class="ens-td"><strong x-text="item.candidato"></strong><div style="font-size:11px;color:#64748b;" x-text="item.protocolo"></div></td>
+                  <td class="ens-td" x-text="item.origem"></td>
+                  <td class="ens-td" x-text="resumirAtend(item.necessidades)"></td>
+                  <td class="ens-td"><span class="ens-badge ens-b-info" x-text="'12:00 + ' + (item.necessidades.tempo_adicional_minutos||0) + ' min'"></span></td>
+                  <td class="ens-td" style="text-align:right;"><button type="button" class="ens-btn-danger" style="padding:4px 8px;font-size:11px;" @click="revogarAtendimento(item)">Revogar</button></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Modal Registro Manual -->
+        <template x-if="atendModalManual">
+          <div class="ens-modal-bg" @click.self="atendModalManual=false">
+            <div class="ens-modal" style="max-width:560px;padding:16px 18px;">
+              <h2 style="margin:0 0 8px;font-size:15px;font-weight:700;color:#001f24;">Novo Registro Operacional Manual</h2>
+              <p style="font-size:11.5px;color:#64748b;margin:0 0 12px;">Registre apenas necessidades logísticas operacionais (nunca informe CID, laudo ou diagnóstico médico).</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+                <div><label style="font-size:11px;font-weight:700;">Candidato</label><input class="ens-input" x-model="atendManualForm.candidato"></div>
+                <div><label style="font-size:11px;font-weight:700;">Tempo adicional (0–180 min)</label><input type="number" min="0" max="180" class="ens-input" x-model.number="atendManualForm.tempo_adicional_minutos"></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin-bottom:10px;">
+                <label><input type="checkbox" x-model="atendManualForm.acessibilidade_fisica"> Acessibilidade física</label>
+                <label><input type="checkbox" x-model="atendManualForm.mobilidade_reduzida"> Mobilidade reduzida</label>
+                <label><input type="checkbox" x-model="atendManualForm.sala_individual"> Sala individual</label>
+                <label><input type="checkbox" x-model="atendManualForm.lactante"> Lactante</label>
+              </div>
+              <textarea rows="2" class="ens-input" x-model="atendManualForm.outras_necessidades" style="margin-bottom:12px;"></textarea>
+              <div style="display:flex;justify-content:flex-end;gap:8px;">
+                <button type="button" class="ens-btn-soft" @click="atendModalManual=false">Cancelar</button>
+                <button type="button" class="ens-btn-dark" @click="salvarAtendimentoManual()">Salvar Registro Operacional</button>
+              </div>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TELA 7: ETAPA 4 — SIMULAÇÃO, DISTRIBUIÇÃO E CONFERÊNCIA          -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='etapa4'">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h1 style="margin:0;font-size:19px;font-weight:700;color:#001f24;">Etapa 4 — Central de Simulação, Distribuição e Conferência</h1>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Simule em memória sem gravar, confira salas e candidatos, e confirme a execução operacional.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="ens-badge" :class="etapa4StatusApp==='DISTRIBUIDO' ? 'ens-b-ok' : 'ens-b-warn'" x-text="'Situação: ' + etapa4StatusApp" data-guia-alvo="badge-status-etapa4"></span>
+            <button type="button" class="ens-btn-soft" @click="simularHomologacaoTardiaEtapa4()" data-guia-alvo="btn-simular-tardios">+ Simular 2 Homologações Tardias</button>
+          </div>
+        </div>
+
+        <!-- Painel de controle do motor -->
+        <div class="ens-card" style="padding:12px 14px;margin-bottom:12px;" data-guia-alvo="painel-motor-etapa4">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <strong style="font-size:12px;">Modo:</strong>
+              <label style="font-size:12px;"><input type="radio" value="INICIAL" x-model="etapa4Modo"> Distribuição Inicial</label>
+              <label style="font-size:12px;"><input type="radio" value="COMPLEMENTAR" x-model="etapa4Modo"> Distribuição Complementar</label>
+              <label style="font-size:12px;"><input type="radio" value="REDISTRIBUICAO" x-model="etapa4Modo"> Redistribuição</label>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="ens-btn-teal" @click="executarSimulacaoEtapa4()" data-guia-alvo="btn-simular-etapa4">
+                <span class="material-symbols-outlined">science</span> Simular Distribuição
+              </button>
+              <button type="button" class="ens-btn-soft" x-show="etapa4Simulacao" @click="etapa4ModalConferencia=true" data-guia-alvo="btn-conferir-simulacao">
+                <span class="material-symbols-outlined">fact_check</span> Conferir Simulação (2 abas)
+              </button>
+              <button type="button" class="ens-btn-dark" x-show="etapa4Simulacao" @click="confirmarExecucaoEtapa4()" data-guia-alvo="btn-confirmar-execucao">
+                <span class="material-symbols-outlined">check_circle</span> Confirmar e Executar
+              </button>
+            </div>
+          </div>
+          <div x-show="etapa4Modo==='REDISTRIBUICAO'" style="margin-top:8px;">
+            <input class="ens-input" x-model="etapa4JustificativaRedist" placeholder="Justificativa obrigatória para redistribuição operacional (mín. 10 caracteres)...">
+          </div>
+          <!-- Resumo da proposta simulada -->
+          <div x-show="etapa4Simulacao" style="margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;" data-guia-alvo="resumo-simulacao-etapa4">
+            <div style="background:#f8fafc;padding:8px 10px;border-radius:8px;"><div style="font-size:10px;font-weight:700;color:#64748b;">PROPOSTOS A ALOCAR</div><div style="font-size:17px;font-weight:800;color:#006a6a;" x-text="etapa4Simulacao ? etapa4Simulacao.propostos_novos : 0"></div></div>
+            <div style="background:#f8fafc;padding:8px 10px;border-radius:8px;"><div style="font-size:10px;font-weight:700;color:#64748b;">PRESERVADOS</div><div style="font-size:17px;font-weight:800;color:#0369a1;" x-text="etapa4Simulacao ? etapa4Simulacao.preservados : 0"></div></div>
+            <div style="background:#f8fafc;padding:8px 10px;border-radius:8px;"><div style="font-size:10px;font-weight:700;color:#64748b;">PENDÊNCIAS</div><div style="font-size:17px;font-weight:800;color:#be123c;" x-text="etapa4Simulacao ? etapa4Simulacao.pendencias.length : 0"></div></div>
+            <div style="background:#f8fafc;padding:8px 10px;border-radius:8px;"><div style="font-size:10px;font-weight:700;color:#64748b;">VAGAS RESTANTES</div><div style="font-size:17px;font-weight:800;color:#047857;" x-text="etapa4Simulacao ? etapa4Simulacao.vagas_restantes : 0"></div></div>
+          </div>
+        </div>
+
+        <!-- 5 Abas Operacionais -->
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;" data-guia-alvo="abas-etapa4">
+          <button type="button" class="ens-step-tab" :class="etapa4Aba==='visao-geral' && 'is-active'" @click="etapa4Aba='visao-geral'">Visão Geral</button>
+          <button type="button" class="ens-step-tab" :class="etapa4Aba==='salas' && 'is-active'" @click="etapa4Aba='salas'">Salas (<span x-text="etapa4ResumoSalas.length"></span>)</button>
+          <button type="button" class="ens-step-tab" :class="etapa4Aba==='candidatos' && 'is-active'" @click="etapa4Aba='candidatos'">Candidatos (<span x-text="etapa4Alocacoes.length"></span>)</button>
+          <button type="button" class="ens-step-tab" :class="etapa4Aba==='pendencias' && 'is-active'" @click="etapa4Aba='pendencias'">Pendências (<span x-text="etapa4Pendencias.length"></span>)</button>
+          <button type="button" class="ens-step-tab" :class="etapa4Aba==='historico' && 'is-active'" @click="etapa4Aba='historico'">Histórico</button>
+        </div>
+
+        <div class="ens-card" style="padding:12px;">
+          <div x-show="etapa4Aba==='visao-geral'" style="font-size:12.5px;color:#334155;">
+            <p x-show="etapa4Alocacoes.length===0" style="margin:0;color:#64748b;">Nenhuma alocação gravada ainda. Execute <strong>Simular Distribuição</strong>, confira no modal de 2 abas e clique em <strong>Confirmar e Executar</strong>.</p>
+            <div x-show="etapa4Alocacoes.length>0" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">
+              <div class="ens-kpi"><div style="font-size:10.5px;color:#64748b;">ALOCADOS GRAVADOS</div><div style="font-size:20px;font-weight:800;color:#047857;" x-text="etapa4Alocacoes.length"></div></div>
+              <div class="ens-kpi"><div style="font-size:10.5px;color:#64748b;">ATEND. ESPECIAIS ALOCADOS</div><div style="font-size:20px;font-weight:800;color:#0369a1;" x-text="etapa4Alocacoes.filter(a=>a.atendimento_especial).length"></div></div>
+              <div class="ens-kpi"><div style="font-size:10.5px;color:#64748b;">PENDÊNCIAS ATIVAS</div><div style="font-size:20px;font-weight:800;color:#b45309;" x-text="etapa4Pendencias.length"></div></div>
+            </div>
+          </div>
+
+          <div x-show="etapa4Aba==='salas'">
+            <table style="width:100%;border-collapse:collapse;">
+              <thead><tr><th class="ens-th">Sala</th><th class="ens-th">Alocados / Cap. Auto</th><th class="ens-th">Término Efetivo</th><th class="ens-th">Composição por Programa</th></tr></thead>
+              <tbody>
+                <template x-for="rs in etapa4ResumoSalas" :key="rs.sala_id">
+                  <tr>
+                    <td class="ens-td"><strong x-text="rs.nome"></strong> <span x-show="rs.exclusiva_individual" class="ens-badge ens-b-info">Individual</span></td>
+                    <td class="ens-td" x-text="rs.alocados + ' / ' + rs.capacidade_automatica + ' (' + rs.vagas_reservadas + ' res.)'"></td>
+                    <td class="ens-td" x-text="rs.termino_efetivo_sala"></td>
+                    <td class="ens-td"><template x-for="cp in rs.composicao_programas" :key="cp.programa"><span class="ens-badge ens-b-slate" style="margin:1px;" x-text="cp.programa + ': ' + cp.qtd"></span></template></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+
+          <div x-show="etapa4Aba==='candidatos'">
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px;">
+              <input class="ens-input" x-model="etapa4BuscaCand" placeholder="Pesquisar candidato, protocolo ou sala...">
+              <select class="ens-input" x-model="etapa4FiltroSala">
+                <option value="TODOS">Todas as salas</option>
+                <template x-for="rs in etapa4ResumoSalas" :key="rs.sala_id"><option :value="rs.nome" x-text="rs.nome"></option></template>
+              </select>
+            </div>
+            <div style="max-height:220px;overflow:auto;">
+              <table style="width:100%;border-collapse:collapse;">
+                <thead><tr><th class="ens-th">Candidato</th><th class="ens-th">Programa</th><th class="ens-th">Sala / Ordem</th><th class="ens-th">Término</th><th class="ens-th" style="text-align:right;">Ações</th></tr></thead>
+                <tbody>
+                  <template x-for="a in etapa4CandidatosFiltrados" :key="a.inscricao_id">
+                    <tr>
+                      <td class="ens-td"><strong x-text="a.nome_exibicao"></strong><div style="font-size:10.5px;color:#64748b;" x-text="a.protocolo"></div></td>
+                      <td class="ens-td" x-text="a.programa_nome"></td>
+                      <td class="ens-td" x-text="a.sala_nome + ' (#' + a.ordem_sala + ')'"></td>
+                      <td class="ens-td"><span class="ens-badge" :class="a.tempo_adicional_minutos>0 ? 'ens-b-info' : 'ens-b-slate'" x-text="a.termino_individual"></span></td>
+                      <td class="ens-td" style="text-align:right;white-space:nowrap;">
+                        <button type="button" class="ens-btn-soft" style="padding:3px 7px;font-size:11px;" @click="abrirTransferencia(a)">Transferir</button>
+                        <button type="button" class="ens-btn-danger" style="padding:3px 7px;font-size:11px;" @click="desalocarCandidato(a)">Desalocar</button>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div x-show="etapa4Aba==='pendencias'">
+            <p x-show="etapa4Pendencias.length===0" style="font-size:12px;color:#047857;margin:0;">Nenhuma pendência ativa no momento.</p>
+            <table x-show="etapa4Pendencias.length>0" style="width:100%;border-collapse:collapse;">
+              <thead><tr><th class="ens-th">Candidato</th><th class="ens-th">Motivo</th><th class="ens-th" style="text-align:right;">Ação</th></tr></thead>
+              <tbody>
+                <template x-for="(p, idx) in etapa4Pendencias" :key="p.inscricao_id">
+                  <tr>
+                    <td class="ens-td"><strong x-text="p.candidato"></strong> (<span x-text="p.protocolo"></span>)</td>
+                    <td class="ens-td" x-text="p.motivo"></td>
+                    <td class="ens-td" style="text-align:right;"><button type="button" class="ens-btn-teal" style="padding:4px 9px;font-size:11px;" @click="encaixeAutoPendencia(p, idx)">Encaixe Auto</button></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+
+          <div x-show="etapa4Aba==='historico'">
+            <template x-for="h in etapa4Historico" :key="h.data + h.acao">
+              <div style="padding:6px 0;border-bottom:1px solid #f1f5f9;font-size:12px;"><strong x-text="h.data"></strong> — <span x-text="h.acao"></span> <span style="color:#64748b;" x-text="'(' + h.responsavel + ')'"></span></div>
+            </template>
+          </div>
+        </div>
+
+        <!-- Modal Conferência da Simulação (2 abas) -->
+        <template x-if="etapa4ModalConferencia && etapa4Simulacao">
+          <div class="ens-modal-bg" @click.self="etapa4ModalConferencia=false">
+            <div class="ens-modal" data-guia-alvo="modal-conferencia-simulacao">
+              <div style="padding:14px 18px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <h2 style="margin:0;font-size:15px;font-weight:700;color:#001f24;">Conferência da Simulação (Proposta não persistida)</h2>
+                  <div style="display:flex;gap:6px;margin-top:8px;">
+                    <button type="button" class="ens-step-tab" :class="etapa4ModalAba==='salas' && 'is-active'" @click="etapa4ModalAba='salas'">Resumo por Sala</button>
+                    <button type="button" class="ens-step-tab" :class="etapa4ModalAba==='candidatos' && 'is-active'" @click="etapa4ModalAba='candidatos'" data-guia-alvo="aba-modal-candidatos">Candidatos (<span x-text="etapa4Simulacao.total_alocados"></span>)</button>
+                  </div>
+                </div>
+                <button type="button" class="ens-btn-soft" @click="etapa4ModalConferencia=false">Fechar</button>
+              </div>
+              <div style="padding:14px 18px;overflow:auto;flex:1;">
+                <div x-show="etapa4ModalAba==='salas'">
+                  <table style="width:100%;border-collapse:collapse;">
+                    <thead><tr><th class="ens-th">Sala</th><th class="ens-th">Alocados / Cap.</th><th class="ens-th">Término Efetivo</th><th class="ens-th">Composição por Programa</th></tr></thead>
+                    <tbody>
+                      <template x-for="rs in etapa4Simulacao.resumo_salas" :key="rs.sala_id">
+                        <tr>
+                          <td class="ens-td"><strong x-text="rs.nome"></strong> <span x-show="rs.exclusiva_individual" class="ens-badge ens-b-info">Individual</span></td>
+                          <td class="ens-td" x-text="rs.alocados + '/' + rs.capacidade_automatica"></td>
+                          <td class="ens-td" x-text="rs.termino_efetivo_sala"></td>
+                          <td class="ens-td"><template x-for="cp in rs.composicao_programas" :key="cp.programa"><span class="ens-badge ens-b-slate" style="margin:1px;" x-text="cp.programa + ': ' + cp.qtd"></span></template></td>
+                        </tr>
+                      </template>
+                    </tbody>
+                  </table>
+                </div>
+                <div x-show="etapa4ModalAba==='candidatos'">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+                    <select class="ens-input" x-model="etapa4ModalFiltroProg"><option value="TODOS">Todos os programas</option><template x-for="p in programas" :key="p.id"><option :value="p.nome" x-text="p.nome"></option></template></select>
+                    <select class="ens-input" x-model="etapa4ModalFiltroSala"><option value="TODOS">Todas as salas</option><template x-for="rs in etapa4Simulacao.resumo_salas" :key="rs.sala_id"><option :value="rs.nome" x-text="rs.nome"></option></template></select>
+                  </div>
+                  <table style="width:100%;border-collapse:collapse;">
+                    <thead><tr><th class="ens-th">Candidato</th><th class="ens-th">Programa</th><th class="ens-th">Sala</th><th class="ens-th">Atend. Especial</th><th class="ens-th">Término</th></tr></thead>
+                    <tbody>
+                      <template x-for="c in simulacaoCandidatosFiltrados" :key="c.inscricao_id">
+                        <tr>
+                          <td class="ens-td"><strong x-text="c.nome_exibicao"></strong><div style="font-size:10.5px;color:#64748b;" x-text="c.protocolo"></div></td>
+                          <td class="ens-td" x-text="c.programa_nome"></td>
+                          <td class="ens-td" x-text="c.sala_nome + ' (#' + c.ordem_sala + ')'"></td>
+                          <td class="ens-td" x-text="c.atendimento_resumo"></td>
+                          <td class="ens-td" x-text="c.termino_individual"></td>
+                        </tr>
+                      </template>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div style="padding:12px 18px;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;gap:8px;">
+                <button type="button" class="ens-btn-soft" @click="etapa4ModalConferencia=false">Voltar</button>
+                <button type="button" class="ens-btn-dark" @click="confirmarExecucaoEtapa4()">Confirmar e Executar Distribuição</button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- Modal Transferência -->
+        <template x-if="etapa4ModalTransferencia">
+          <div class="ens-modal-bg" @click.self="etapa4ModalTransferencia=null">
+            <div class="ens-modal" style="max-width:460px;padding:16px 18px;">
+              <h2 style="margin:0 0 8px;font-size:15px;font-weight:700;">Transferir Candidato de Sala</h2>
+              <p style="font-size:12px;margin:0 0 10px;" x-text="etapa4ModalTransferencia.nome_exibicao + ' (atual: ' + etapa4ModalTransferencia.sala_nome + ')'"></p>
+              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Sala de destino</label>
+              <select class="ens-input" x-model="etapa4TransferSalaId" style="margin-bottom:10px;">
+                <template x-for="rs in etapa4ResumoSalas" :key="rs.sala_id"><option :value="rs.sala_id" x-text="rs.nome + ' (' + rs.vagas_restantes + ' livres)'"></option></template>
+              </select>
+              <div style="display:flex;justify-content:flex-end;gap:8px;">
+                <button type="button" class="ens-btn-soft" @click="etapa4ModalTransferencia=null">Cancelar</button>
+                <button type="button" class="ens-btn-dark" @click="confirmarTransferencia()">Confirmar Transferência</button>
+              </div>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TELA 8: ETAPA 5 — REVISÃO E PUBLICAÇÃO OFICIAL                   -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='etapa5'">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h1 style="margin:0;font-size:19px;font-weight:700;color:#001f24;">Etapa 5 — Revisão e Publicação Oficial</h1>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">PSURM Modelo 2027 — Acesso Direto (4h) · Controle #<span x-text="etapa5ControleAtual"></span></p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="ens-badge" :class="etapa5Status==='PUBLICADO' ? 'ens-b-ok' : 'ens-b-info'" x-text="etapa5Status + (etapa5VersaoVigente ? ' · ' + etapa5VersaoVigente.numero : '')"></span>
+            <label style="font-size:11.5px;color:#64748b;"><input type="checkbox" x-model="etapa5PendenciaImpeditivaAtiva"> Simular pendência impeditiva</label>
+          </div>
+        </div>
+
+        <div x-show="etapa5PubEmFila" style="margin-bottom:12px;padding:12px 14px;border-radius:11px;background:#ecfeff;border:1px solid #a5f3fc;color:#155e75;font-size:12px;font-weight:600;">
+          Publicação Oficial Inicial — Em fila / processando versão oficial (solicitação aceita — aguarde a conclusão)...
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+          <!-- Card Validação Pré-Publicação -->
+          <div class="ens-card" style="padding:14px;" data-guia-alvo="card-validacao-etapa5">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:14px;color:#001f24;">Validação Pré-Publicação</strong>
+              <span class="ens-badge" :class="etapa5ValidacaoEstado==='PUBLICADA' || etapa5ValidacaoEstado==='APROVADA' ? 'ens-b-ok' : (etapa5ValidacaoEstado==='IMPEDIDA' ? 'ens-b-err' : (etapa5ValidacaoEstado==='DESATUALIZADA' ? 'ens-b-warn' : 'ens-b-slate'))"
+                x-text="etapa5ValidacaoEstado==='NAO_EXECUTADA' ? 'Ainda não realizada' : (etapa5ValidacaoEstado==='PROCESSANDO' ? 'Em processamento...' : (etapa5ValidacaoEstado==='IMPEDIDA' ? 'Pendências impeditivas' : (etapa5ValidacaoEstado==='APROVADA' ? 'Validação aprovada — aguardando publicação' : (etapa5ValidacaoEstado==='DESATUALIZADA' ? 'Validação desatualizada — execute nova validação' : 'Validação aprovada — publicação concluída'))))"></span>
+            </div>
+            <p style="font-size:12px;color:#475569;margin:0 0 12px;">Verifica elegibilidade, capacidade, atendimento especial e conflitos antes de gerar a versão oficial imutável.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="ens-btn-teal" @click="executarValidacaoEtapa5()" data-guia-alvo="btn-executar-validacao">Executar Validação Pré-Publicação</button>
+              <button type="button" class="ens-btn-dark" :disabled="etapa5ValidacaoEstado!=='APROVADA'" :style="etapa5ValidacaoEstado!=='APROVADA' ? 'opacity:0.45;cursor:not-allowed;' : ''" @click="etapa5ModalPublicar=true" data-guia-alvo="btn-publicar-oficialmente">Publicar Oficialmente</button>
+              <button type="button" class="ens-btn-soft" x-show="etapa5ValidacaoEstado==='APROVADA'" @click="simularAlteracaoAposValidacao()">Simular alteração posterior</button>
+            </div>
+          </div>
+
+          <!-- Card Cartão de Confirmação de Prova -->
+          <div class="ens-card" style="padding:14px;" data-guia-alvo="card-cartoes-etapa5">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:14px;color:#001f24;">Cartão de Confirmação de Prova</strong>
+              <span class="ens-badge" :class="etapa5CartoesLiberados ? 'ens-b-ok' : 'ens-b-slate'" x-text="etapa5CartoesLiberados ? 'Disponibilização ativada' : 'Cartões não liberados'"></span>
+            </div>
+            <p style="font-size:11.5px;color:#475569;margin:0 0 8px;">Documento individual em PDF que informa ao candidato o local, bloco, andar, sala, data e horários de realização da prova.</p>
+            <div style="font-size:11px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px;">
+              <div><strong>Início da Disponibilização:</strong> 07/01/2027 08:00 (America/Manaus)</div>
+              <div style="margin-top:3px;">Disponibilizado na <strong>Área do Candidato → Minhas Inscrições</strong>. A publicação oficial e a disponibilização dos cartões são operações distintas.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Histórico Oficial -->
+        <div class="ens-card" style="padding:14px;" data-guia-alvo="historico-oficial-etapa5">
+          <strong style="font-size:13px;color:#001f24;display:block;margin-bottom:8px;">Histórico Oficial de Versões e Eventos</strong>
+          <template x-for="ev in etapa5Eventos" :key="ev.data + ev.evento">
+            <div style="padding:6px 0;border-bottom:1px solid #f1f5f9;font-size:12px;"><strong x-text="ev.data"></strong> — <span x-text="ev.evento"></span></div>
+          </template>
+        </div>
+
+        <!-- Modal Publicação Inicial -->
+        <template x-if="etapa5ModalPublicar">
+          <div class="ens-modal-bg" @click.self="etapa5ModalPublicar=false">
+            <div class="ens-modal" style="max-width:520px;padding:16px 18px;">
+              <h2 style="margin:0 0 8px;font-size:15px;font-weight:700;color:#001f24;">Confirmar Publicação Oficial Inicial</h2>
+              <p style="font-size:12px;color:#475569;margin:0 0 10px;">Será gerada a versão oficial imutável <strong>v1</strong> com 110 candidatos convocados.</p>
+              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Justificativa administrativa *</label>
+              <textarea rows="2" class="ens-input" x-model="etapa5PubJustificativa" placeholder="Ex.: Conferência concluída pela comissão para publicação oficial v1." data-guia-alvo="input-justificativa-pub"></textarea>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin:10px 0;">
+                <input type="checkbox" x-model="etapa5PubAutorizarCartoes"> Ativar disponibilização dos cartões imediatamente após publicar
+              </label>
+              <div style="display:flex;justify-content:flex-end;gap:8px;">
+                <button type="button" class="ens-btn-soft" @click="etapa5ModalPublicar=false">Cancelar</button>
+                <button type="button" class="ens-btn-dark" @click="confirmarPublicacaoEtapa5()" data-guia-alvo="btn-confirmar-pub">Confirmar Publicação</button>
+              </div>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TELA 9: CARTÃO DE CONFIRMAÇÃO (VISÃO ADMINISTRATIVA)             -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='cartao-admin'">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h1 style="margin:0;font-size:19px;font-weight:700;color:#001f24;">Cartão de Confirmação de Prova — Gestão da Disponibilização</h1>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Versão oficial vigente: <strong x-text="cartaoAdminVersao"></strong> · A publicação oficial e a disponibilização dos cartões são operações distintas.</p>
+          </div>
+          <button type="button" class="ens-btn-danger" @click="alternarSuspensaoCartaoAdmin()" data-guia-alvo="btn-suspender-cartao" x-text="cartaoAdminStatusApp==='SUSPENSO' ? 'Restabelecer Aplicação' : 'Simular Suspensão Cautelar'"></button>
+        </div>
+
+        <div class="ens-card" style="padding:16px;margin-bottom:14px;" data-guia-alvo="painel-cartao-admin">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <strong style="font-size:14px;color:#001f24;">Cartão de Confirmação de Prova</strong>
+              <div style="font-size:11.5px;color:#64748b;">Disponibilizado na Área do Candidato → Minhas Inscrições (fuso America/Manaus).</div>
+            </div>
+            <span class="ens-badge" :class="cartaoAdminStatusApp==='SUSPENSO' ? 'ens-b-err' : (cartaoAdminLiberado ? 'ens-b-ok' : 'ens-b-slate')"
+              x-text="cartaoAdminStatusApp==='SUSPENSO' ? 'Bloqueado (Aplicação Suspensa)' : (cartaoAdminLiberado ? 'Disponibilização Ativada' : 'Cartões não liberados')"></span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px;margin-bottom:12px;">
+            <div><label style="font-size:11px;font-weight:700;">Início da Disponibilização</label><input type="datetime-local" class="ens-input" x-model="cartaoAdminInicio" data-guia-alvo="input-inicio-cartao"></div>
+            <div><label style="font-size:11px;font-weight:700;">Encerramento (opcional)</label><input type="datetime-local" class="ens-input" x-model="cartaoAdminFim"></div>
+            <div><label style="font-size:11px;font-weight:700;">Justificativa administrativa *</label><input class="ens-input" x-model="cartaoAdminJustificativa" placeholder="Ex.: Liberação conforme calendário oficial do edital." data-guia-alvo="input-justificativa-cartao"></div>
+          </div>
+          <button type="button" class="ens-btn-dark" @click="ativarDisponibilizacaoCartoes()" data-guia-alvo="btn-ativar-cartoes">Ativar disponibilização dos cartões</button>
+        </div>
+
+        <div class="ens-card" style="padding:14px;">
+          <strong style="font-size:12.5px;display:block;margin-bottom:6px;">Registro de Disponibilização e Bloqueios</strong>
+          <template x-for="h in cartaoAdminHistorico" :key="h.data + h.evento">
+            <div style="padding:5px 0;border-bottom:1px solid #f1f5f9;font-size:12px;"><strong x-text="h.data"></strong> — <span x-text="h.evento"></span></div>
+          </template>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TELA 10: RELATÓRIOS OPERACIONAIS E EXPORTAÇÕES (ENS-UX-005/006)  -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='relatorios'">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h1 style="margin:0;font-size:19px;font-weight:700;color:#001f24;">Relatórios Operacionais de Ensalamento</h1>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">PSURM Modelo 2027 — Acesso Direto (4h) · Versão Oficial Vigente: v1</p>
+          </div>
+        </div>
+
+        <!-- Barra de andamento assíncrono identificada (ENS-UX-005) -->
+        <template x-if="relOpAtiva">
+          <div style="margin-bottom:12px;padding:12px 14px;border-radius:12px;background:#ecfeff;border:1px solid #a5f3fc;" data-guia-alvo="banner-exportacao-ativa">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <strong style="font-size:13px;color:#001f24;" x-text="relOpAtiva.nome + ' (' + relOpAtiva.formato + ')'"></strong>
+                <span class="ens-badge ens-b-info" style="margin-left:6px;" x-text="relOpAtiva.fonte"></span>
+                <div style="font-size:11.5px;color:#155e75;margin-top:2px;" x-text="relOpAtiva.etapa"></div>
+              </div>
+              <button type="button" class="ens-btn-dark" x-show="relOpAtiva.status==='CONCLUIDO'" @click="baixarArquivoDemo({nome:relOpAtiva.nome,formato:relOpAtiva.formato,expirado:false})" data-guia-alvo="btn-baixar-notificacao">
+                <span class="material-symbols-outlined">download</span> Baixar arquivo
+              </button>
+            </div>
+            <div style="height:6px;background:#cffafe;border-radius:999px;margin-top:8px;overflow:hidden;">
+              <div style="height:100%;background:#006a6a;transition:width .3s;" :style="'width:' + relOpAtiva.progresso + '%'"></div>
+            </div>
+          </div>
+        </template>
+
+        <!-- 5 KPIs -->
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px;">
+          <div class="ens-kpi"><div style="font-size:10px;font-weight:700;color:#64748b;">LOCAIS / SALAS</div><div style="font-size:18px;font-weight:800;">1 / 5</div></div>
+          <div class="ens-kpi"><div style="font-size:10px;font-weight:700;color:#64748b;">ALOCADOS OPERACIONAIS</div><div style="font-size:18px;font-weight:800;">110</div></div>
+          <div class="ens-kpi"><div style="font-size:10px;font-weight:700;color:#047857;">CONVOCADOS OFICIAIS</div><div style="font-size:18px;font-weight:800;color:#047857;">110</div></div>
+          <div class="ens-kpi"><div style="font-size:10px;font-weight:700;color:#64748b;">ELEGÍVEIS NÃO ALOCADOS</div><div style="font-size:18px;font-weight:800;">0</div></div>
+          <div class="ens-kpi"><div style="font-size:10px;font-weight:700;color:#64748b;">DISTRIBUIÇÃO × PUBLICAÇÃO</div><div style="font-size:18px;font-weight:800;color:#047857;">0</div></div>
+        </div>
+
+        <!-- 4 Abas -->
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;" data-guia-alvo="abas-relatorios">
+          <button type="button" class="ens-step-tab" :class="relAba==='documentos' && 'is-active'" @click="relAba='documentos'">Documentos e Exportações</button>
+          <button type="button" class="ens-step-tab" :class="relAba==='ocupacao' && 'is-active'" @click="relAba='ocupacao'" data-guia-alvo="aba-rel-ocupacao">Ocupação das Salas</button>
+          <button type="button" class="ens-step-tab" :class="relAba==='nao-alocados' && 'is-active'" @click="relAba='nao-alocados'">Elegíveis Não Alocados</button>
+          <button type="button" class="ens-step-tab" :class="relAba==='exportacoes' && 'is-active'" @click="relAba='exportacoes'" data-guia-alvo="aba-rel-exportacoes">Exportações Recentes (<span x-text="relExportacoes.length"></span>)</button>
+        </div>
+
+        <!-- Aba 1: Documentos e Exportações (nomenclatura ENS-UX-006) -->
+        <div x-show="relAba==='documentos'" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;" data-guia-alvo="cards-documentos-relatorios">
+          <div class="ens-card" style="padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:13.5px;color:#001f24;">Lista de Presença por Sala</strong>
+              <span class="ens-badge ens-b-ok">VERSÃO OFICIAL VIGENTE</span>
+            </div>
+            <p style="font-size:11.5px;color:#475569;margin:0 0 8px;">Lista oficial dos candidatos de cada sala, destinada à assinatura e ao controle de presença no dia da prova.</p>
+            <label style="display:block;font-size:11.5px;margin-bottom:8px;"><input type="checkbox" x-model="relPresencaCpfMascarado"> Exibir CPF mascarado (proteção LGPD)</label>
+            <button type="button" class="ens-btn-dark" @click="solicitarExportacaoRelatorio('Lista de Presença por Sala', 'ZIP', 'Versão oficial vigente (v1)')" data-guia-alvo="btn-gerar-presenca">Gerar Lista de Presença (ZIP)</button>
+          </div>
+          <div class="ens-card" style="padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:13.5px;color:#001f24;">Lista de Porta por Sala</strong>
+              <span class="ens-badge ens-b-info">DOCUMENTO OFICIAL</span>
+            </div>
+            <p style="font-size:11.5px;color:#475569;margin:0 0 12px;">Relação nominal dos candidatos destinada à afixação na porta de cada sala, sem exposição de CPF, contatos ou atendimentos especializados.</p>
+            <button type="button" class="ens-btn-teal" @click="solicitarExportacaoRelatorio('Lista de Porta por Sala', 'ZIP', 'Versão oficial vigente (v1)')">Gerar Lista de Porta (ZIP)</button>
+          </div>
+          <div class="ens-card" style="padding:14px;grid-column:span 2;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:13.5px;color:#001f24;">Planilha Geral de Ensalamento (26 colunas)</strong>
+              <span class="ens-badge ens-b-slate">PLANILHA EXCEL</span>
+            </div>
+            <p style="font-size:11.5px;color:#475569;margin:0 0 8px;">Planilha Excel completa com distribuição dos candidatos, programas, locais, salas, modalidades, horários e tempos adicionais autorizados.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <select class="ens-input" style="width:240px;" x-model="relPlanilhaFonte">
+                <option value="OFICIAL_PUBLICADA">Versão oficial vigente (v1)</option>
+                <option value="OPERACIONAL_ATUAL">Distribuição operacional atual</option>
+              </select>
+              <label style="font-size:11.5px;"><input type="checkbox" x-model="relPlanilhaSomenteValidos"> Somente candidatos com convocação oficial válida</label>
+              <button type="button" class="ens-btn-dark" @click="solicitarExportacaoRelatorio('Planilha Geral de Ensalamento', 'XLSX', relPlanilhaFonte==='OFICIAL_PUBLICADA' ? 'Versão oficial vigente (v1)' : 'Distribuição operacional atual')" data-guia-alvo="btn-gerar-planilha">Gerar Planilha Excel (XLSX)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba 2: Ocupação das Salas -->
+        <div x-show="relAba==='ocupacao'" class="ens-card" style="overflow:hidden;">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr><th class="ens-th">Local / Bloco / Andar / Sala</th><th class="ens-th">Física / Op. / Res.</th><th class="ens-th">Alocados</th><th class="ens-th">Composição por Programa</th></tr></thead>
+            <tbody>
+              <template x-for="rs in etapa4ResumoSalas" :key="rs.sala_id">
+                <tr>
+                  <td class="ens-td"><strong x-text="rs.nome"></strong><div style="font-size:11px;color:#64748b;" x-text="rs.local_nome + ' · ' + rs.bloco + ' · ' + rs.andar"></div></td>
+                  <td class="ens-td" x-text="rs.capacidade_fisica + ' / ' + rs.capacidade_operacional + ' / ' + rs.vagas_reservadas"></td>
+                  <td class="ens-td"><span class="ens-badge ens-b-ok" x-text="rs.alocados + ' (' + rs.ocupacao_pct + '%)'"></span></td>
+                  <td class="ens-td"><template x-for="cp in rs.composicao_programas" :key="cp.programa"><span class="ens-badge ens-b-slate" style="margin:1px;" x-text="cp.programa + ': ' + cp.qtd"></span></template></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Aba 3: Não alocados -->
+        <div x-show="relAba==='nao-alocados'" class="ens-card" style="padding:16px;font-size:12.5px;color:#047857;">
+          <strong>INSCRIÇÕES ELEGÍVEIS:</strong> Todos os 110 candidatos elegíveis estão alocados e alinhados com a versão oficial vigente (v1).
+        </div>
+
+        <!-- Aba 4: Exportações Recentes -->
+        <div x-show="relAba==='exportacoes'" class="ens-card" style="overflow:hidden;">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr><th class="ens-th">Relatório / Fonte</th><th class="ens-th">Formato</th><th class="ens-th">Situação</th><th class="ens-th">Validade (24h)</th><th class="ens-th" style="text-align:right;">Download</th></tr></thead>
+            <tbody>
+              <template x-for="exp in relExportacoes" :key="exp.id">
+                <tr>
+                  <td class="ens-td"><strong x-text="exp.nome"></strong><div style="font-size:11px;color:#64748b;" x-text="exp.fonte"></div></td>
+                  <td class="ens-td"><span class="ens-badge ens-b-slate" x-text="exp.formato"></span></td>
+                  <td class="ens-td"><span class="ens-badge" :class="exp.expirado ? 'ens-b-warn' : 'ens-b-ok'" x-text="exp.expirado ? 'Expirado' : 'Concluído'"></span></td>
+                  <td class="ens-td" style="font-size:11px;" x-text="exp.validade"></td>
+                  <td class="ens-td" style="text-align:right;"><button type="button" class="ens-btn-dark" style="padding:4px 9px;font-size:11px;" :style="exp.expirado ? 'opacity:0.45;' : ''" @click="baixarArquivoDemo(exp)">Baixar</button></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TELA 11: ALTERAÇÕES APÓS A PUBLICAÇÃO                            -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='pos-publicacao'">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h1 style="margin:0;font-size:19px;font-weight:700;color:#001f24;">Gestão Pós-Publicação e Versionamento Oficial</h1>
+            <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Teste cada operação pós-publicação e observe o efeito imediato sobre versões e Cartões de Confirmação.</p>
+          </div>
+          <div style="display:flex;gap:8px;" data-guia-alvo="badges-pos-publicacao">
+            <span class="ens-badge" :class="posStatus==='PUBLICADO' || posStatus==='RETIFICADO' ? 'ens-b-ok' : (posStatus==='SUSPENSO' ? 'ens-b-warn' : 'ens-b-err')" x-text="'Status: ' + posStatus + ' · v' + posVersao"></span>
+            <span class="ens-badge" :class="posCartoesAtivos ? 'ens-b-info' : 'ens-b-err'" x-text="posCartoesAtivos ? 'Cartões liberados' : 'Cartões bloqueados'"></span>
+          </div>
+        </div>
+
+        <div class="ens-card" style="padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;" data-guia-alvo="acoes-pos-publicacao">
+          <button type="button" class="ens-btn-teal" :disabled="posStatus==='CANCELADO'" @click="abrirModalPos('COMPLEMENTAR')" data-guia-alvo="btn-pos-complementar">Publicação Complementar</button>
+          <button type="button" class="ens-btn-dark" :disabled="posStatus==='CANCELADO'" @click="abrirModalPos('RETIFICAR')" data-guia-alvo="btn-pos-retificar">Retificação Oficial</button>
+          <button type="button" class="ens-btn-soft" x-show="posStatus!=='SUSPENSO' && posStatus!=='CANCELADO'" @click="abrirModalPos('SUSPENDER')" data-guia-alvo="btn-pos-suspender">Suspender Aplicação</button>
+          <button type="button" class="ens-btn-teal" x-show="posStatus==='SUSPENSO'" @click="abrirModalPos('RESTABELECER')" data-guia-alvo="btn-pos-restabelecer">Restabelecer Aplicação</button>
+          <button type="button" class="ens-btn-danger" :disabled="posStatus==='CANCELADO'" @click="abrirModalPos('CANCELAR')">Cancelar Oficialmente</button>
+        </div>
+
+        <div class="ens-card" style="overflow:hidden;" data-guia-alvo="tabela-versoes-pos">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr><th class="ens-th">Versão</th><th class="ens-th">Operação</th><th class="ens-th">Situação</th><th class="ens-th">Convocados</th><th class="ens-th">Justificativa / Resumo</th></tr></thead>
+            <tbody>
+              <template x-for="h in posHistorico" :key="h.versao + h.tipo + h.data">
+                <tr>
+                  <td class="ens-td" style="font-weight:700;" x-text="h.versao"></td>
+                  <td class="ens-td" x-text="h.tipo"></td>
+                  <td class="ens-td"><span class="ens-badge" :class="h.status==='VIGENTE' ? 'ens-b-ok' : (h.status==='SUBSTITUIDA' || h.status==='SUSPENSO' ? 'ens-b-warn' : 'ens-b-err')" x-text="h.status"></span></td>
+                  <td class="ens-td" x-text="h.convocados"></td>
+                  <td class="ens-td" style="font-size:11.5px;" x-text="h.resumo"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+
+        <template x-if="posModalAcao">
+          <div class="ens-modal-bg" @click.self="posModalAcao=null">
+            <div class="ens-modal" style="max-width:500px;padding:16px 18px;">
+              <h2 style="margin:0 0 8px;font-size:15px;font-weight:700;color:#001f24;" x-text="'Confirmar: ' + posModalAcao"></h2>
+              <p style="font-size:12px;color:#475569;margin:0 0 10px;" x-text="posModalAcao==='CANCELAR' ? 'ATENÇÃO: o cancelamento oficial é IRREVERSÍVEL e encerra definitivamente a aplicação.' : (posModalAcao==='SUSPENDER' ? 'Bloqueia imediatamente o download dos cartões até revalidação e restabelecimento.' : 'Gera novo registro imutável preservando toda a trilha de auditoria.')"></p>
+              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Justificativa obrigatória *</label>
+              <textarea rows="2" class="ens-input" x-model="posJustificativa" placeholder="Descreva o motivo administrativo (mín. 10 caracteres)..." data-guia-alvo="input-justificativa-pos"></textarea>
+              <div x-show="posModalAcao==='CANCELAR'" style="margin-top:8px;">
+                <label style="display:block;font-size:11px;font-weight:700;color:#be123c;margin-bottom:3px;">Digite CANCELAR para confirmar</label>
+                <input class="ens-input" x-model="posConfirmacaoTexto" placeholder="CANCELAR">
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+                <button type="button" class="ens-btn-soft" @click="posModalAcao=null">Fechar</button>
+                <button type="button" class="ens-btn-dark" @click="confirmarAcaoPos()" data-guia-alvo="btn-confirmar-pos">Confirmar Operação</button>
+              </div>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TELA 12: SITUAÇÕES, PENDÊNCIAS E BLOQUEIOS (9 CENÁRIOS)          -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='pendencias'">
+        <div style="margin-bottom:12px;">
+          <h1 style="margin:0;font-size:19px;font-weight:700;color:#001f24;">Laboratório de Situações, Pendências e Bloqueios</h1>
+          <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Selecione um bloqueio operacional à esquerda para inspecionar a causa real e simular a ação corretiva.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:5fr 7fr;gap:14px;">
+          <div class="ens-card" style="padding:10px;display:flex;flex-direction:column;gap:5px;" data-guia-alvo="lista-cenarios-pendencia">
+            <template x-for="c in cenariosPendencia" :key="c.id">
+              <button type="button" @click="pendenciaSelecionadaId=c.id"
+                :style="pendenciaSelecionadaId===c.id ? 'background:#001f24;color:#fff;border-color:#001f24;' : 'background:#fff;color:#1e293b;border-color:#e2e8f0;'"
+                style="text-align:left;padding:8px 10px;border-radius:9px;border:1px solid;font-size:12px;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer;">
+                <span x-text="c.titulo"></span>
+                <span class="ens-badge" :class="pendenciasResolvidas[c.id] ? 'ens-b-ok' : (c.severidade==='rose' ? 'ens-b-err' : 'ens-b-warn')" x-text="pendenciasResolvidas[c.id] ? 'Resolvido' : 'Bloqueio'"></span>
+              </button>
+            </template>
+          </div>
+          <div class="ens-card" style="padding:16px;" data-guia-alvo="detalhe-pendencia">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h2 style="margin:0;font-size:15px;font-weight:700;color:#001f24;" x-text="pendenciaAtual.titulo"></h2>
+              <span class="ens-badge ens-b-slate" x-text="pendenciaAtual.telaOrigem"></span>
+            </div>
+            <div :style="pendenciasResolvidas[pendenciaAtual.id] ? 'background:#ecfdf5;border-color:#a7f3d0;color:#065f46;' : 'background:#fff1f2;border-color:#fecdd3;color:#9f1239;'" style="padding:12px;border-radius:10px;border:1px solid;font-size:12.5px;margin-bottom:12px;">
+              <strong x-text="pendenciasResolvidas[pendenciaAtual.id] ? 'Situação regularizada: ' : 'Alerta do sistema: '"></strong>
+              <span x-text="pendenciasResolvidas[pendenciaAtual.id] ? pendenciaAtual.resultado : pendenciaAtual.mensagem"></span>
+            </div>
+            <p style="font-size:12px;color:#475569;margin:0 0 14px;"><strong>Causa técnica/operacional:</strong> <span x-text="pendenciaAtual.causa"></span></p>
+            <button type="button" class="ens-btn-teal" x-show="!pendenciasResolvidas[pendenciaAtual.id]" @click="resolverPendenciaDemo(pendenciaAtual.id)" data-guia-alvo="btn-resolver-pendencia" x-text="pendenciaAtual.acaoLabel"></button>
+            <button type="button" class="ens-btn-soft" x-show="pendenciasResolvidas[pendenciaAtual.id]" @click="pendenciasResolvidas[pendenciaAtual.id]=false">Simular novamente este bloqueio</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- TELA 13: EXEMPLOS PRÁTICOS INTERATIVOS (CENÁRIOS A–F)            -->
+      <!-- ================================================================ -->
+      <section x-show="tela==='cenarios'">
+        <div style="margin-bottom:12px;">
+          <h1 style="margin:0;font-size:19px;font-weight:700;color:#001f24;">Simulador dos 6 Cenários Práticos de Ensalamento (A–F)</h1>
+          <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Alterne entre os 6 cenários operacionais ponta a ponta executados pelo motor local de distribuição.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;" data-guia-alvo="seletor-cenarios">
+          <button type="button" class="ens-step-tab" :class="cenarioAtivo==='A' && 'is-active'" @click="executarCenario('A')">A · Aplicação Única</button>
+          <button type="button" class="ens-step-tab" :class="cenarioAtivo==='B' && 'is-active'" @click="executarCenario('B')" data-guia-alvo="btn-cenario-b">B · Duas Modalidades (4h e 1h)</button>
+          <button type="button" class="ens-step-tab" :class="cenarioAtivo==='C' && 'is-active'" @click="executarCenario('C')" data-guia-alvo="btn-cenario-c">C · Compartilhamento Controlado</button>
+          <button type="button" class="ens-step-tab" :class="cenarioAtivo==='D' && 'is-active'" @click="executarCenario('D')" data-guia-alvo="btn-cenario-d">D · Atendimento Especial (+60 min)</button>
+          <button type="button" class="ens-step-tab" :class="cenarioAtivo==='E' && 'is-active'" @click="executarCenario('E')">E · Homologação Tardia</button>
+          <button type="button" class="ens-step-tab" :class="cenarioAtivo==='F' && 'is-active'" @click="executarCenario('F')">F · Retificação Pós-Publicação</button>
+        </div>
+
+        <div class="ens-card" style="padding:14px;" x-show="cenarioResultado" data-guia-alvo="resultado-cenario">
+          <strong style="font-size:14px;color:#001f24;display:block;margin-bottom:4px;" x-text="cenarioResultado ? cenarioResultado.titulo : ''"></strong>
+          <p style="font-size:12px;color:#475569;margin:0 0 12px;" x-text="cenarioResultado ? cenarioResultado.resumo : ''"></p>
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr><th class="ens-th">Sala</th><th class="ens-th">Alocados / Cap. Auto</th><th class="ens-th">Término Efetivo</th><th class="ens-th">Composição por Programa</th></tr></thead>
+            <tbody>
+              <template x-for="rs in (cenarioResultado ? cenarioResultado.sim.resumo_salas : [])" :key="rs.sala_id">
+                <tr>
+                  <td class="ens-td"><strong x-text="rs.nome"></strong> <span x-show="rs.exclusiva_individual" class="ens-badge ens-b-info">Individual</span></td>
+                  <td class="ens-td" x-text="rs.alocados + '/' + rs.capacidade_automatica"></td>
+                  <td class="ens-td" x-text="rs.termino_efetivo_sala"></td>
+                  <td class="ens-td"><template x-for="cp in rs.composicao_programas" :key="cp.programa"><span class="ens-badge ens-b-slate" style="margin:1px;" x-text="cp.programa + ': ' + cp.qtd"></span></template></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+          <template x-if="cenarioResultado && cenarioResultado.simExtra">
+            <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1;">
+              <strong style="font-size:12px;color:#006a6a;display:block;margin-bottom:6px;">2ª Aplicação Simultânea — Pré-Requisito e Ano Adicional (08:00–09:00):</strong>
+              <template x-for="rs in cenarioResultado.simExtra.resumo_salas" :key="rs.sala_id">
+                <div style="font-size:12px;" x-text="rs.nome + ' — ' + rs.alocados + '/' + rs.capacidade_automatica + ' · Término: ' + rs.termino_efetivo_sala"></div>
+              </template>
+            </div>
+          </template>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

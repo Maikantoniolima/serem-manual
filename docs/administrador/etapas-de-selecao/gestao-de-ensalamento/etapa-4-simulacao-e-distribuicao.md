@@ -7,6 +7,51 @@ A **Etapa 4** é a **Central de Distribuição e Conferência**. Nela você simu
 
 ---
 
+## Fluxo da Distribuição e Interface Demonstrativa {#demonstracao-etapa4}
+
+<div class="areman-flow" role="region" aria-label="Fluxo de distribuição da Etapa 4">
+  <div class="areman-flow__head">
+    <p class="areman-flow__title"><span class="areman-flow__title-badge">Fluxo de Distribuição</span>Simulação segura antes de gravar alocações</p>
+  </div>
+  <div class="areman-flow__vertical">
+    <div class="areman-flow__track">
+      <div class="areman-flow__node"><div class="areman-flow__node-top"><span class="areman-flow__num">1</span><span class="areman-flow__tag">Modo</span></div><p class="areman-flow__node-title">Selecionar Modo</p><p class="areman-flow__node-desc">Inicial, Complementar (preserva alocados) ou Redistribuição (com justificativa).</p></div>
+      <div class="areman-flow__node"><div class="areman-flow__node-top"><span class="areman-flow__num">2</span><span class="areman-flow__tag">Somente leitura</span></div><p class="areman-flow__node-title">Simular Distribuição</p><p class="areman-flow__node-desc">Calcula proposta determinística em memória (válida por 30 minutos).</p></div>
+      <div class="areman-flow__node areman-flow__node--warn"><div class="areman-flow__node-top"><span class="areman-flow__num">3</span><span class="areman-flow__tag">2 abas</span></div><p class="areman-flow__node-title">Conferir Resultados e Pendências</p><p class="areman-flow__node-desc">Inspecione Resumo por Sala, Candidatos, atendimentos especiais e pendências.</p></div>
+    </div>
+    <div class="areman-flow__connector">Ponto de decisão após conferência</div>
+    <div class="areman-flow__branches">
+      <a class="areman-flow__node areman-flow__node--warn" href="../etapa-3-regras-de-distribuicao/">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">4A</span><span class="areman-flow__tag">Há ajustes</span></div>
+        <p class="areman-flow__node-title">Corrigir Salas, Regras ou Atendimento</p>
+        <p class="areman-flow__node-desc">Volte às Etapas 2/3 ou incorpore atendimentos deferidos e execute nova simulação.</p>
+        <span class="areman-flow__node-link">Revisar Etapa 3 →</span>
+      </a>
+      <a class="areman-flow__node areman-flow__node--ok" href="../etapa-5-revisao-e-publicacao/">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">4B</span><span class="areman-flow__tag">Aprovado</span></div>
+        <p class="areman-flow__node-title">Confirmar e Executar → Etapa 5</p>
+        <p class="areman-flow__node-desc">Grava alocações (status Distribuído), libera conferência/ajustes e segue para Validação e Publicação.</p>
+        <span class="areman-flow__node-link">Seguir para Etapa 5 →</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="areman-tela" data-guia="ens-etapa4" data-guia-titulo="Interface demonstrativa — Etapa 4: Simulação, Conferência em 2 Abas e Central de Distribuição">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#etapa4" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#etapa4" title="Etapa 4 — Simulação e Distribuição (Demonstração Interativa)" style="height: 880px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Simule nos 3 modos, confira o modal de 2 abas, confirme a execução e teste homologações tardias, encaixes e transferências.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
+---
+
 ## 1. Modos de Distribuição
 
 No seletor **Modo de Distribuição**, escolha a operação adequada ao momento do certame:

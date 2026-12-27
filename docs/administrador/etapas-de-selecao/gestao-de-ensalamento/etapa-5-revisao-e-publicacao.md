@@ -4,6 +4,65 @@ A **Etapa 5** governa a divulgação oficial do ensalamento. É nesta etapa que 
 
 ---
 
+## Fluxo da Publicação Oficial e Interface Demonstrativa {#demonstracao-etapa5}
+
+<div class="areman-flow" role="region" aria-label="Fluxo de publicação oficial da Etapa 5">
+  <div class="areman-flow__head">
+    <p class="areman-flow__title"><span class="areman-flow__title-badge">Fluxo de Publicação</span>Da validação pré-publicação à versão vigente e cartões</p>
+  </div>
+  <div class="areman-flow__vertical">
+    <div class="areman-flow__node areman-flow__node--decision">
+      <div class="areman-flow__node-top"><span class="areman-flow__num">1</span><span class="areman-flow__tag">Verificação</span></div>
+      <p class="areman-flow__node-title">Executar Validação Pré-Publicação</p>
+      <p class="areman-flow__node-desc">Processada em segundo plano; checa elegibilidade, capacidades, atendimento especial e conflitos.</p>
+    </div>
+    <div class="areman-flow__connector">Resultado da validação</div>
+    <div class="areman-flow__branches">
+      <a class="areman-flow__node areman-flow__node--danger" href="../situacoes-pendencias-e-bloqueios/">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">2A</span><span class="areman-flow__tag">Impedida</span></div>
+        <p class="areman-flow__node-title">Pendências Impeditivas → Corrigir</p>
+        <p class="areman-flow__node-desc">Resolva bloqueios na Etapa 4 ou no Atendimento Especial e execute nova validação.</p>
+        <span class="areman-flow__node-link">Ver guia de bloqueios →</span>
+      </a>
+      <div class="areman-flow__node areman-flow__node--ok">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">2B</span><span class="areman-flow__tag">Aprovada</span></div>
+        <p class="areman-flow__node-title">Validação Aprovada → Publicação Oficial</p>
+        <p class="areman-flow__node-desc">Confirmação com justificativa e processamento em fila até gerar a versão oficial imutável (v1).</p>
+      </div>
+    </div>
+    <div class="areman-flow__connector">Após conclusão da versão oficial vigente</div>
+    <div class="areman-flow__branches">
+      <a class="areman-flow__node areman-flow__node--ok" href="../cartao-de-confirmacao-de-prova/">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">3A</span><span class="areman-flow__tag">Operação distinta</span></div>
+        <p class="areman-flow__node-title">Disponibilização dos Cartões (quando autorizada)</p>
+        <p class="areman-flow__node-desc">Ative imediatamente ou agende a janela em America/Manaus para a Área do Candidato.</p>
+        <span class="areman-flow__node-link">Configurar Cartões →</span>
+      </a>
+      <a class="areman-flow__node areman-flow__node--ok" href="../relatorios-e-exportacoes/">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">3B</span><span class="areman-flow__tag">Documentos</span></div>
+        <p class="areman-flow__node-title">Listas Oficiais e Planilhas</p>
+        <p class="areman-flow__node-desc">Gere Listas de Presença, Listas de Porta e Planilha Geral sobre a versão oficial vigente.</p>
+        <span class="areman-flow__node-link">Abrir Relatórios →</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="areman-tela" data-guia="ens-etapa5" data-guia-titulo="Interface demonstrativa — Etapa 5: Validação Pré-Publicação e Publicação Oficial">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#etapa5" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#etapa5" title="Etapa 5 — Revisão e Publicação (Demonstração Interativa)" style="height: 840px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Teste Validação Pré-Publicação, bloqueio impeditivo, validação desatualizada, fila de publicação e versão vigente v1.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
+---
+
 ## 1. Painel de Resumo e Indicadores
 
 No topo da Etapa 5, você visualiza:

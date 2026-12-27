@@ -2012,11 +2012,13 @@
       }
 
       const guiaParam = (sp.get('guia') || '').trim();
-      const roteirosFile = guiaParam.indexOf('cand-') === 0
-        ? 'roteiros-candidato.js'
-        : (guiaParam.indexOf('aval-') === 0
-          ? 'roteiros-avaliador.js'
-          : (guiaParam.indexOf('portal-') === 0 ? 'roteiros-portal.js' : 'roteiros-guiados.js'));
+      const roteirosFile = guiaParam.indexOf('ens-') === 0
+        ? 'roteiros-ensalamento.js'
+        : (guiaParam.indexOf('cand-') === 0
+          ? 'roteiros-candidato.js'
+          : (guiaParam.indexOf('aval-') === 0
+            ? 'roteiros-avaliador.js'
+            : (guiaParam.indexOf('portal-') === 0 ? 'roteiros-portal.js' : 'roteiros-guiados.js')));
 
       const s1 = document.createElement('script');
       s1.src = basePath + roteirosFile;

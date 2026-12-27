@@ -4,6 +4,23 @@ Os seis cenários abaixo demonstram, passo a passo e com dados **100% fictícios
 
 ---
 
+## Interface demonstrativa — Simulador dos 6 Cenários Práticos (A–F) {#demonstracao-cenarios}
+
+<div class="areman-tela" data-guia="ens-cenarios" data-guia-titulo="Interface demonstrativa — Simulador Interativo dos Cenários Práticos (A a F)">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#cenarios" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#cenarios" title="Exemplos Práticos de Ensalamento — Demonstração Interativa" style="height: 800px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios reutilizando o motor local. Alterne entre os cenários A a F para visualizar salas, composição por programa e horários.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
+---
+
 ## Cenário A — Processo com aplicação única (do zero até os cartões)
 
 **Contexto:** *Processo Seletivo Modelo 2027*, Edital `01/2027`, 120 candidatos elegíveis, prova única no domingo `10/01/2027`, das `08:00` às `12:00`, em um único estabelecimento (*Centro Educacional Amazonas Norte*).

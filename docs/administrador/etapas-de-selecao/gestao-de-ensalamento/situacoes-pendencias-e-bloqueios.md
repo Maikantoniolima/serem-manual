@@ -55,23 +55,58 @@ Uma inscrição pode constar como **Homologada** na listagem geral de Inscriçõ
 
 ### Diagrama de transições permitidas
 
-```text
-  [Rascunho] --(Cancelar rascunho)--> [Cancelado]
-      |
-  (Distribuição Inicial)
-      v
-  [Distribuído] --(Publicação Oficial Inicial)--> [Publicado]
-                                                   |    ^   |
-                         (Retificação Oficial) <---+    |   +--(Suspender)--> [Suspenso]
-                                |                       |                         |
-                                v                       +----(Restabelecer)-------+
-                           [Retificado]                                           |
-                                |                                                 |
-                                +-------------(Cancelar Oficialmente)-------------+
-                                                        |
-                                                        v
-                                                   [Cancelado] (terminal)
-```
+<div class="areman-flow" role="region" aria-label="Diagrama de transições de status do ensalamento">
+  <div class="areman-flow__head">
+    <p class="areman-flow__title"><span class="areman-flow__title-badge">Ciclo de Status</span>Transições oficiais permitidas na Gestão de Ensalamento</p>
+  </div>
+  <div class="areman-flow__vertical">
+    <div class="areman-flow__branches">
+      <div class="areman-flow__node">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">1</span><span class="areman-flow__tag">Inicial</span></div>
+        <p class="areman-flow__node-title">Rascunho</p>
+        <p class="areman-flow__node-desc">Editável nas Etapas 1–3. Pode avançar por <strong>Distribuição Inicial</strong> ou encerrar via <strong>Cancelar rascunho</strong>.</p>
+      </div>
+      <div class="areman-flow__node areman-flow__node--decision">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">2</span><span class="areman-flow__tag">Interno</span></div>
+        <p class="areman-flow__node-title">Distribuído</p>
+        <p class="areman-flow__node-desc">Alocações gravadas internamente. Avança via <strong>Publicação Oficial Inicial</strong> na Etapa 5.</p>
+      </div>
+    </div>
+    <div class="areman-flow__connector">Após Publicação Oficial Inicial (v1)</div>
+    <div class="areman-flow__branches">
+      <div class="areman-flow__node areman-flow__node--ok">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">3A</span><span class="areman-flow__tag">Vigente</span></div>
+        <p class="areman-flow__node-title">Publicado / Retificado</p>
+        <p class="areman-flow__node-desc">Aceita Publicação Complementar, Retificação Oficial (<code>v2+</code>), Suspensão Cautelar ou Cancelamento Oficial.</p>
+      </div>
+      <div class="areman-flow__node areman-flow__node--warn">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">3B</span><span class="areman-flow__tag">Cautelar</span></div>
+        <p class="areman-flow__node-title">Suspenso</p>
+        <p class="areman-flow__node-desc">Bloqueia cartões e listas presenciais. Pode voltar via <strong>Restabelecer</strong> (após revalidação), receber Retificação ou ser Cancelado.</p>
+      </div>
+      <div class="areman-flow__node areman-flow__node--danger">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">4</span><span class="areman-flow__tag">Terminal irreversível</span></div>
+        <p class="areman-flow__node-title">Cancelado</p>
+        <p class="areman-flow__node-desc">Encerramento definitivo com histórico somente leitura; bloqueia todas as mutações e emissão de cartões.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+### Interface demonstrativa — Laboratório de Pendências e Bloqueios (9 Cenários) {#demonstracao-pendencias}
+
+<div class="areman-tela" data-guia="ens-pendencias" data-guia-titulo="Interface demonstrativa — Diagnóstico e Resolução de Pendências e Bloqueios">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#pendencias" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#pendencias" title="Situações, Pendências e Bloqueios — Demonstração Interativa" style="height: 820px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Selecione cada um dos 9 bloqueios reais para inspecionar a causa e simular a correção.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
 
 ---
 

@@ -38,6 +38,21 @@ Para cada aplicação listada, você visualiza:
 - **Situação:** badge com o status oficial da aplicação;
 - **Ações:** botões contextuais descritos abaixo.
 
+### Interface demonstrativa — Listagem Administrativa de Ensalamentos {#demonstracao-listagem}
+
+<div class="areman-tela" data-guia="ens-listagem" data-guia-titulo="Interface demonstrativa — Listagem de Ensalamentos e Ações por Situação">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#listagem" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#listagem" title="Listagem de Ensalamentos — Demonstração Interativa" style="height: 820px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Explore indicadores, filtros, ações permitidas conforme o status e criação de novo ensalamento.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
 ---
 
 ## 2. Ações disponíveis em cada aplicação

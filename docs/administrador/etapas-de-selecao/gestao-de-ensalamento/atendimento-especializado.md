@@ -18,6 +18,61 @@ O recurso **Atendimento Especial Operacional** garante que todos os candidatos c
 
 ---
 
+## Fluxo do Atendimento Especializado e Interface Demonstrativa {#demonstracao-atendimento}
+
+<div class="areman-flow" role="region" aria-label="Fluxo do Atendimento Especializado">
+  <div class="areman-flow__head">
+    <p class="areman-flow__title"><span class="areman-flow__title-badge">Fluxo Operacional</span>Do pedido na inscrição à conferência do término individual</p>
+  </div>
+  <div class="areman-flow__vertical">
+    <div class="areman-flow__node">
+      <div class="areman-flow__node-top"><span class="areman-flow__num">1</span><span class="areman-flow__tag">Origem</span></div>
+      <p class="areman-flow__node-title">Solicitação na Inscrição ou Recurso → Análise da Comissão → Decisão Vigente</p>
+      <p class="areman-flow__node-desc">O ensalamento consulta automaticamente todas as solicitações no universo da aplicação.</p>
+    </div>
+    <div class="areman-flow__connector">Decisão vigente da comissão</div>
+    <div class="areman-flow__branches">
+      <div class="areman-flow__node areman-flow__node--ok">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">2A</span><span class="areman-flow__tag">Incorporável</span></div>
+        <p class="areman-flow__node-title">Deferida ou Parcialmente Deferida</p>
+        <p class="areman-flow__node-desc">Deve ser incorporada ao cadastro operacional (individual ou em lote). Enquanto não incorporada, bloqueia execução e publicação.</p>
+      </div>
+      <div class="areman-flow__node areman-flow__node--warn">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">2B</span><span class="areman-flow__tag">Aguardando</span></div>
+        <p class="areman-flow__node-title">Pendente de Análise</p>
+        <p class="areman-flow__node-desc">Permanece em acompanhamento; conclua o parecer na análise da inscrição/recurso antes de publicar.</p>
+      </div>
+      <div class="areman-flow__node areman-flow__node--danger">
+        <div class="areman-flow__node-top"><span class="areman-flow__num">2C</span><span class="areman-flow__tag">Não entra</span></div>
+        <p class="areman-flow__node-title">Indeferida</p>
+        <p class="areman-flow__node-desc">Não gera benefício operacional nem é importada automaticamente.</p>
+      </div>
+    </div>
+    <div class="areman-flow__connector">Somente benefícios deferidos / parciais incorporados</div>
+    <div class="areman-flow__track">
+      <div class="areman-flow__node"><div class="areman-flow__node-top"><span class="areman-flow__num">3</span><span class="areman-flow__tag">Cadastro mínimo</span></div><p class="areman-flow__node-title">Incorporação Operacional</p><p class="areman-flow__node-desc">Flags de sala + tempo adicional (0–180 min), sem CID ou dados clínicos.</p></div>
+      <div class="areman-flow__node"><div class="areman-flow__node-top"><span class="areman-flow__num">4</span><span class="areman-flow__tag">Sala compatível</span></div><p class="areman-flow__node-title">Verificação de Compatibilidade</p><p class="areman-flow__node-desc">Checa acessibilidade, permissão de atendimento especial e exclusividade de sala individual.</p></div>
+      <div class="areman-flow__node"><div class="areman-flow__node-top"><span class="areman-flow__num">5</span><span class="areman-flow__tag">Motor</span></div><p class="areman-flow__node-title">Distribuição e Tempo Adicional</p><p class="areman-flow__node-desc">Alocação priorizada e cálculo do término individual e impacto em conflitos.</p></div>
+      <a class="areman-flow__node areman-flow__node--ok" href="../etapa-4-simulacao-e-distribuicao/"><div class="areman-flow__node-top"><span class="areman-flow__num">6</span><span class="areman-flow__tag">Etapa 4</span></div><p class="areman-flow__node-title">Conferência na Simulação</p><p class="areman-flow__node-desc">Revisão de salas dedicadas, individuais e horários antes de publicar.</p><span class="areman-flow__node-link">Ir para Etapa 4 →</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="areman-tela" data-guia="ens-atendimento" data-guia-titulo="Interface demonstrativa — Atendimento Especial Operacional (Solicitações e Cadastros)">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#atendimento" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#atendimento" title="Atendimento Especializado — Demonstração Interativa" style="height: 820px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios (sem diagnósticos ou dados clínicos). Teste filtros, importação em lote/individual, bloqueio preventivo e registro manual.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
+---
+
 ## 2. Como abrir o modal de Atendimento Especializado
 
 Você pode abrir o modal **Atendimento Especial Operacional** por dois caminhos:
@@ -99,9 +154,13 @@ Utilizado para decisões judiciais ou autorizações administrativas diretas que
 
 ### Cálculo do horário individual de término
 
-```text
-Horário individual de término = Término regular da prova + Tempo adicional autorizado (min)
-```
+<div class="areman-formula" role="region" aria-label="Fórmula do horário individual de término">
+  <span class="areman-formula__chip areman-formula__chip--result">Término Individual</span>
+  <span class="areman-formula__op">=</span>
+  <span class="areman-formula__chip">Término Regular da Prova</span>
+  <span class="areman-formula__op">+</span>
+  <span class="areman-formula__chip">Tempo Adicional Autorizado (0–180 min)</span>
+</div>
 
 - **Exemplo:** prova com término regular às `12:00` e candidato com `+60 min` de tempo adicional → término individual às **`13:00`**.
 - **Impacto na sala:** para fins de conflito com uma prova no turno da tarde na mesma sala, o sistema usa o **maior tempo adicional** entre todos os candidatos alocados naquela sala, somado ao **intervalo de preparo**.

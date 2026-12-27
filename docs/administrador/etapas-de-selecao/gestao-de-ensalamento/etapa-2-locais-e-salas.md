@@ -39,15 +39,34 @@ Na coluna direita (**Salas Selecionadas para a Aplicação**), cada sala adicion
 - **Vagas Reservadas:** quantidade de lugares guardados como **reserva operacional** dentro da capacidade operacional (de `0` até o valor da Cap. Operacional).
 - **Cap. Automática:** calculada automaticamente pelo sistema:
 
-```text
-Capacidade automática = Capacidade operacional − Vagas reservadas
-```
+<div class="areman-formula" role="region" aria-label="Fórmula da Capacidade Automática">
+  <span class="areman-formula__chip areman-formula__chip--result">Capacidade Automática</span>
+  <span class="areman-formula__op">=</span>
+  <span class="areman-formula__chip">Capacidade Operacional (≤ Física)</span>
+  <span class="areman-formula__op">−</span>
+  <span class="areman-formula__chip">Vagas Reservadas</span>
+</div>
 
 ### Quando utilizar a Reserva Operacional
 
 As **vagas reservadas** ficam protegidas contra ocupação pelo motor automático durante a simulação e a distribuição em lote, ficando disponíveis para **uso administrativo expresso** na Etapa 4 (por exemplo, para encaixe manual de última hora, decisão judicial ou necessidade emergencial de realocação de candidato com atendimento especial).
 
 - **Exemplo:** uma sala com **Cap. Física = 40**, **Cap. Operacional = 36** e **Vagas Reservadas = 2** terá **Cap. Automática = 34**. O motor alocará no máximo 34 candidatos automaticamente nessa sala, preservando as 2 vagas reservadas para uso manual autorizado.
+
+## Interface demonstrativa — Etapa 2: Locais, Salas e Conflitos {#demonstracao-etapa2}
+
+<div class="areman-tela" data-guia="ens-etapa2" data-guia-titulo="Interface demonstrativa — Etapa 2: Seleção de Salas, Capacidades e Conflitos">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#etapa2" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#etapa2" title="Etapa 2 — Locais e Salas (Demonstração Interativa)" style="height: 840px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Adicione ou remova salas, ajuste ordem, capacidade operacional, reservas e teste o detector de conflitos.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
 
 ---
 

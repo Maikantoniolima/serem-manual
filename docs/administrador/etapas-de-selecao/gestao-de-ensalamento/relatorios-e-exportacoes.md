@@ -31,6 +31,21 @@ Todos os cinco filtros abaixo aplicam-se tanto às consultas em tela (abas *Ocup
 
 Clique em **Limpar filtros** para voltar a considerar toda a aplicação.
 
+### Interface demonstrativa — Relatórios Operacionais e Exportações {#demonstracao-relatorios}
+
+<div class="areman-tela" data-guia="ens-relatorios" data-guia-titulo="Interface demonstrativa — Relatórios Operacionais de Ensalamento (4 Abas e Exportação)">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#relatorios" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#relatorios" title="Relatórios Operacionais de Ensalamento — Demonstração Interativa" style="height: 860px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Solicite Lista de Presença, Lista de Porta e Planilha Geral, consulte Ocupação das Salas e Exportações Recentes.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
 ---
 
 ## 2. Lista de Presença por Sala (`VERSÃO OFICIAL VIGENTE` — PDF / ZIP)

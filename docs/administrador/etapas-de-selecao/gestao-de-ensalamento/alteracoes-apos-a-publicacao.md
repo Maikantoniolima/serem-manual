@@ -4,6 +4,47 @@ Depois que a **Versão Oficial `v1`** foi publicada na Etapa 5, o ensalamento en
 
 ---
 
+## Fluxos Pós-Publicação e Interface Demonstrativa {#demonstracao-pos-publicacao}
+
+<div class="areman-flow" role="region" aria-label="Fluxo de homologações tardias">
+  <div class="areman-flow__head">
+    <p class="areman-flow__title"><span class="areman-flow__title-badge">Homologações Tardias</span>Inclusão de novos elegíveis sem mover convocados existentes</p>
+  </div>
+  <div class="areman-flow__track">
+    <div class="areman-flow__node"><div class="areman-flow__node-top"><span class="areman-flow__num">1</span><span class="areman-flow__tag">Novo elegível</span></div><p class="areman-flow__node-title">Novo Candidato Elegível</p><p class="areman-flow__node-desc">Recurso deferido ou pagamento compensado após a distribuição/publicação.</p></div>
+    <a class="areman-flow__node" href="../etapa-4-simulacao-e-distribuicao/"><div class="areman-flow__node-top"><span class="areman-flow__num">2</span><span class="areman-flow__tag">Etapa 4</span></div><p class="areman-flow__node-title">Distribuição Complementar</p><p class="areman-flow__node-desc">Encaixa apenas os novos elegíveis preservando todas as salas anteriores.</p><span class="areman-flow__node-link">Ir para Etapa 4 →</span></a>
+    <div class="areman-flow__node areman-flow__node--warn"><div class="areman-flow__node-top"><span class="areman-flow__num">3</span><span class="areman-flow__tag">Conferência</span></div><p class="areman-flow__node-title">Conferência e Validação</p><p class="areman-flow__node-desc">Confirme o encaixe na Etapa 4 e execute Validação Pré-Publicação na Etapa 5.</p></div>
+    <div class="areman-flow__node areman-flow__node--ok"><div class="areman-flow__node-top"><span class="areman-flow__num">4</span><span class="areman-flow__tag">Versão oficial</span></div><p class="areman-flow__node-title">Publicação Complementar</p><p class="areman-flow__node-desc">Quando houver versão oficial, emite nova versão incluindo apenas os novos convocados.</p></div>
+  </div>
+</div>
+
+<div class="areman-flow" role="region" aria-label="Fluxo de alterações posteriores após a publicação">
+  <div class="areman-flow__head">
+    <p class="areman-flow__title"><span class="areman-flow__title-badge">Alterações Posteriores</span>Governança de retificações e atualização de documentos</p>
+  </div>
+  <div class="areman-flow__track">
+    <div class="areman-flow__node"><div class="areman-flow__node-top"><span class="areman-flow__num">1</span><span class="areman-flow__tag">Etapa 4</span></div><p class="areman-flow__node-title">Alteração Autorizada</p><p class="areman-flow__node-desc">Transferência, desalocação, atendimento especial posterior ou ajuste de horários.</p></div>
+    <div class="areman-flow__node areman-flow__node--warn"><div class="areman-flow__node-top"><span class="areman-flow__num">2</span><span class="areman-flow__tag">Revisão</span></div><p class="areman-flow__node-title">Conferência e Validação</p><p class="areman-flow__node-desc">Revise divergências (Distribuição × Publicação) e execute nova validação.</p></div>
+    <div class="areman-flow__node areman-flow__node--decision"><div class="areman-flow__node-top"><span class="areman-flow__num">3</span><span class="areman-flow__tag">Etapa 5</span></div><p class="areman-flow__node-title">Retificação ou Complementar</p><p class="areman-flow__node-desc">Use Complementar só para inclusões puras; use Retificação Oficial para qualquer alteração em convocados.</p></div>
+    <a class="areman-flow__node areman-flow__node--ok" href="../relatorios-e-exportacoes/"><div class="areman-flow__node-top"><span class="areman-flow__num">4</span><span class="areman-flow__tag">Nova versão</span></div><p class="areman-flow__node-title">Nova Versão e Documentos</p><p class="areman-flow__node-desc">Nova versão vigente substitui a anterior; reemita Listas de Presença/Porta e oriente os candidatos a baixar o cartão atualizado.</p><span class="areman-flow__node-link">Abrir Relatórios →</span></a>
+  </div>
+</div>
+
+<div class="areman-tela" data-guia="ens-pos-publicacao" data-guia-titulo="Interface demonstrativa — Alterações Pós-Publicação (Complementar, Retificação, Suspensão e Cancelamento)">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#pos-publicacao" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#pos-publicacao" title="Alterações Pós-Publicação — Demonstração Interativa" style="height: 780px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Simule Publicação Complementar, Retificação Oficial (v1 → v2), Suspensão, Restabelecimento e Cancelamento Oficial.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
+---
+
 ## 1. Qual operação escolher?
 
 | Situação ocorrida após a publicação | Operação correta | Efeito na versão e nos cartões |

@@ -70,4 +70,19 @@ O sistema valida automaticamente a coerência cronológica:
 
 ## Próximo passo
 
+## Interface demonstrativa — Etapa 1: Dados da Aplicação {#demonstracao-etapa1}
+
+<div class="areman-tela" data-guia="ens-etapa1" data-guia-titulo="Interface demonstrativa — Etapa 1: Dados da Aplicação e Modalidades (4h × 1h)">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#etapa1" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#etapa1" title="Etapa 1 — Dados da Aplicação (Demonstração Interativa)" style="height: 860px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Compare Acesso Direto (4h) e Pré-Requisito (1h), abrangência de programas, divergência de cronograma e horários.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
 Clique em **Avançar** (ou na aba **2. Locais e Salas**) e siga para [Etapa 2 — Locais e Salas](etapa-2-locais-e-salas.md).

@@ -37,6 +37,21 @@ Para cada local, a tabela apresenta **Local de Prova** (nome oficial e abreviado
 - **Editar local e gerenciar salas** (ícone de lápis — exige permissão de gestão de locais): abre o assistente de edição em 3 etapas.
 - **Inativar / Reativar local de prova** (ícone de bloqueio / confirmação — exige permissão de gestão de locais): altera a disponibilidade do local para novas aplicações, preservando integralmente históricos anteriores.
 
+### Interface demonstrativa — Locais de Prova e Cadastro em 3 Etapas {#demonstracao-locais}
+
+<div class="areman-tela" data-guia="ens-locais" data-guia-titulo="Interface demonstrativa — Locais de Prova e Salas (Catálogo e Wizard em 3 Etapas)">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#locais" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#locais" title="Locais de Prova e Salas — Demonstração Interativa" style="height: 820px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Teste filtros, visualização, cadastro em 3 etapas com CEP simulado, lote/individual e inativação.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
 ---
 
 ## 2. Como cadastrar um novo Local de Prova

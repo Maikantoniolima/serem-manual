@@ -95,6 +95,21 @@ Cada sala conta ainda com:
     2. Em seguida, processa os grupos e candidatos na ordem configurada, priorizando salas com restrições compatíveis mais específicas antes de salas genéricas e tentando realocações controladas limitadas quando uma sala enche;
     3. Caso alguma restrição impeça o encaixe dentro dessas regras, o candidato é listado claramente em **Pendências** com o motivo exato, para ajuste de regras ou encaixe manual na Etapa 4.
 
+## Interface demonstrativa — Etapa 3: Regras de Distribuição e Restrições {#demonstracao-etapa3}
+
+<div class="areman-tela" data-guia="ens-etapa3" data-guia-titulo="Interface demonstrativa — Etapa 3: Regras de Distribuição, Composição e Restrições por Sala">
+  <div class="areman-tela__frame-wrap">
+    <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#etapa3" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#etapa3" title="Etapa 3 — Regras de Distribuição (Demonstração Interativa)" style="height: 880px;" loading="lazy"></iframe>
+  </div>
+  <div class="areman-tela__bar">
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios executando o motor local. Teste agrupamentos, composição condicionada, compartilhamento controlado e bloqueios.</p>
+    <div class="areman-tela__actions">
+      <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
+      <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
+    </div>
+  </div>
+</div>
+
 ---
 
 ## 5. Dez exemplos práticos de configuração (dados fictícios)

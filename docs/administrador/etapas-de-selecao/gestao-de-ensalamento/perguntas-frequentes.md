@@ -2,6 +2,21 @@
 
 Reunimos abaixo as 30 dúvidas operacionais mais comuns na gestão do ensalamento, com orientações práticas para diagnosticar e resolver cada situação.
 
+!!! tip "Pratique diretamente nas interfaces demonstrativas interativas"
+    Você pode testar os fluxos mencionados nas respostas abaixo em ambiente com dados fictícios (Modo Guiado ou Explorar livre):
+    [Locais de Prova e Salas](locais-de-prova-e-salas.md#demonstracao-locais) ·
+    [Dados e Modalidades (Etapa 1)](etapa-1-dados-da-aplicacao.md#demonstracao-etapa1) ·
+    [Salas e Conflitos (Etapa 2)](etapa-2-locais-e-salas.md#demonstracao-etapa2) ·
+    [Regras e Compartilhamento (Etapa 3)](etapa-3-regras-de-distribuicao.md#demonstracao-etapa3) ·
+    [Atendimento Especial](atendimento-especializado.md#demonstracao-atendimento) ·
+    [Simulação e Distribuição (Etapa 4)](etapa-4-simulacao-e-distribuicao.md#demonstracao-etapa4) ·
+    [Validação e Publicação (Etapa 5)](etapa-5-revisao-e-publicacao.md#demonstracao-etapa5) ·
+    [Cartão de Confirmação](cartao-de-confirmacao-de-prova.md#demonstracao-cartao-admin) ·
+    [Relatórios](relatorios-e-exportacoes.md#demonstracao-relatorios) ·
+    [Pós-Publicação](alteracoes-apos-a-publicacao.md#demonstracao-pos-publicacao) ·
+    [Pendências e Bloqueios](situacoes-pendencias-e-bloqueios.md#demonstracao-pendencias) ·
+    [Cenários Práticos A–F](exemplos-praticos.md#demonstracao-cenarios).
+
 ---
 
 ## Elegibilidade, conciliação e abrangência

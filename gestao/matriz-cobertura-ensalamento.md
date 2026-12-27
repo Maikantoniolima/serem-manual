@@ -20,7 +20,12 @@ Documento interno de controle (fora de `docs/`), confrontando o código-fonte re
 | Elegibilidade, Situações, Pendências e Bloqueios | Transversal (Etapas 1–5 e Relatórios) | Critérios de elegibilidade, status do ensalamento (`RASCUNHO` a `CANCELADO`), códigos de pendência e bloqueios operacionais | Conforme perfil | Verificação real de finalização, homologação, situação financeira, ausência de cancelamento efetivado, escopo de edital/programa e conflitos; transparência de que oferta retirada exige indeferimento/cancelamento/reescolha explícitos | `situacoes-pendencias-e-bloqueios.md` |
 | Exemplos Práticos e Perguntas Frequentes | Transversal | 6 cenários operacionais completos (A–F) + 30 perguntas frequentes com resolução prática | Todos os perfis administrativos | Dados 100% fictícios (zero dados reais de candidatos ou certames) | `exemplos-praticos.md` e `perguntas-frequentes.md` |
 
-## 2. Itens Explicitamente Fora do Escopo Atual (Não Documentados como Implementados)
+## 2. Evolução Visual e Interativa (Fluxogramas + Interfaces Demonstrativas)
+
+- **Fluxogramas gráficos institucionais (`.areman-flow` / `.areman-formula`, temas claro e escuro, responsivos, zero ASCII):** Fluxo geral navegável + 3 pilares (`visao-geral-e-conceitos.md`), Fórmula de capacidade (`etapa-2-locais-e-salas.md`), Fluxo de atendimento especializado + fórmula de término individual (`atendimento-especializado.md`), Fluxo de distribuição (`etapa-4-simulacao-e-distribuicao.md`), Fluxo de publicação (`etapa-5-revisao-e-publicacao.md`), Fluxo de disponibilização dos cartões (`cartao-de-confirmacao-de-prova.md`), Fluxos de homologações tardias e alterações posteriores (`alteracoes-apos-a-publicacao.md`) e Ciclo de status (`situacoes-pendencias-e-bloqueios.md`).
+- **Interfaces demonstrativas interativas reutilizando `tela-embed.js` + `treinamento-guiado.js` + `adaptador-tela.js`:** 14 roteiros declarativos em `docs/assets/telas/roteiros-ensalamento.js`, base fictícia compartilhada e motor determinístico local em `docs/assets/telas/ensalamento-demo-data.js`, controlador compartilhado em `docs/assets/telas/ensalamento-demo-ui.js` e 2 shells leves (`docs/telas/administrador/admin-ensalamento-demo.html` e `docs/telas/candidato/cand-cartao-confirmacao.html`).
+
+## 3. Itens Explicitamente Fora do Escopo Atual (Não Documentados como Implementados)
 
 - Geração de cartão-resposta (folha de respostas óptica).
 - Cadastro, gestão ou distribuição de fiscais de sala.

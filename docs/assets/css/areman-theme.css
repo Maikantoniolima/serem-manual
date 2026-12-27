@@ -180,8 +180,7 @@
   margin-top: 0.42em;
 }
 
-.md-nav--primary .md-nav__item--nested > .md-nav__link,
-.md-nav--primary .md-nav__item--nested > .md-nav__container > .md-nav__link {
+.md-nav--primary .md-nav__item--nested > .md-nav__link {
   font-size: 13px;
   font-weight: 600;
   color: var(--areman-text);
@@ -190,6 +189,7 @@
 
 .md-nav--primary .md-nav__item--nested > .md-nav__container {
   align-items: center;
+  padding: 0.22rem 0;
 }
 
 .md-nav--primary .md-nav__item--nested > .md-nav > .md-nav__list {
@@ -202,6 +202,20 @@
 .md-nav--primary .md-nav__item--nested > .md-nav .md-nav__link {
   font-size: 12.8px;
   font-weight: 400;
+}
+
+.md-nav--primary .md-nav__item--nested > .md-nav .md-nav__item--nested > .md-nav__link,
+.md-nav--primary .md-nav__item--nested > .md-nav .md-nav__item--nested > .md-nav__container {
+  font-size: 12.8px;
+  font-weight: 500;
+  padding: 0;
+}
+
+.md-nav--primary .md-nav__item--nested > .md-nav__container > .md-nav__link {
+  margin-top: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 .md-nav--primary .md-nav__item--nested > .md-nav .md-nav__link--active {
@@ -1141,4 +1155,336 @@
   background: #29200F;
   border-color: #FBBF24;
   color: #FDE68A;
+}
+
+/* ==========================================================================
+   Fluxogramas Gráficos Institucionais (Gestão de Ensalamento e fluxos AREMAN)
+   Acessíveis, clicáveis, adaptados aos temas claro e escuro e dispositivos móveis
+   ========================================================================== */
+.areman-flow {
+  margin: 1.35rem 0;
+  padding: 1.1rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--areman-border);
+  background: var(--areman-surface-subtle);
+}
+
+.areman-flow__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--areman-border);
+}
+
+.areman-flow__title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--areman-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.areman-flow__title-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: rgba(0, 106, 106, 0.11);
+  color: var(--areman-teal);
+  border: 1px solid rgba(0, 106, 106, 0.24);
+}
+
+.areman-flow__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 11px;
+  color: var(--areman-text-caption);
+}
+
+.areman-flow__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.areman-flow__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.areman-flow__dot--step { background: #006A6A; }
+.areman-flow__dot--ok { background: #059669; }
+.areman-flow__dot--warn { background: #D97706; }
+.areman-flow__dot--danger { background: #E11D48; }
+
+.areman-flow__track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.areman-flow__vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.areman-flow__node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.78rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--areman-border);
+  border-left: 3.5px solid #006A6A;
+  background: var(--areman-surface);
+  color: var(--areman-text);
+  text-decoration: none !important;
+  transition: border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+a.areman-flow__node:hover {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 3px 10px rgba(13, 35, 46, 0.08);
+  transform: translateY(-1px);
+}
+
+.areman-flow__node--ok {
+  border-left-color: #059669;
+  background: #F4FBF8;
+}
+
+.areman-flow__node--warn {
+  border-left-color: #D97706;
+  background: #FFFDF5;
+}
+
+.areman-flow__node--danger {
+  border-left-color: #E11D48;
+  background: #FFF7F8;
+}
+
+.areman-flow__node--decision {
+  border-left-color: #0284C7;
+  border-style: dashed;
+  border-left-style: solid;
+  background: #F4FAFF;
+}
+
+.areman-flow__node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.areman-flow__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45rem;
+  height: 1.45rem;
+  padding: 0 0.35rem;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #001F24;
+  color: #FFFFFF;
+}
+
+.areman-flow__node--ok .areman-flow__num { background: #047857; }
+.areman-flow__node--warn .areman-flow__num { background: #B45309; }
+.areman-flow__node--danger .areman-flow__num { background: #BE123C; }
+.areman-flow__node--decision .areman-flow__num { background: #0369A1; }
+
+.areman-flow__tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  background: var(--areman-surface-subtle);
+  color: var(--areman-text-muted);
+  border: 1px solid var(--areman-border);
+  white-space: nowrap;
+}
+
+.areman-flow__node-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--areman-text);
+  margin: 0.1rem 0 0 0;
+}
+
+.areman-flow__node-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--areman-text-muted);
+  margin: 0;
+}
+
+.areman-flow__node-link {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--md-typeset-a-color);
+}
+
+.areman-flow__connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--areman-text-caption);
+  padding: 0.1rem 0;
+}
+
+.areman-flow__connector::before {
+  content: "↓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  background: rgba(0, 106, 106, 0.12);
+  color: var(--areman-teal);
+  font-weight: 700;
+}
+
+.areman-flow__branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.65rem;
+}
+
+.areman-flow__pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.areman-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--areman-border);
+  background: var(--areman-surface-subtle);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--areman-text);
+}
+
+.areman-formula__chip {
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  background: var(--areman-surface);
+  border: 1px solid var(--areman-border);
+}
+
+.areman-formula__chip--result {
+  background: #001F24;
+  color: #FFFFFF;
+  border-color: #001F24;
+}
+
+.areman-formula__op {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--areman-teal);
+}
+
+[data-md-color-scheme="slate"] .areman-flow {
+  background: #121E26;
+  border-color: #253946;
+}
+
+[data-md-color-scheme="slate"] .areman-flow__title-badge {
+  background: rgba(47, 220, 219, 0.14);
+  color: #5EEAD4;
+  border-color: rgba(47, 220, 219, 0.3);
+}
+
+[data-md-color-scheme="slate"] .areman-flow__node {
+  background: #162530;
+  border-color: #263B49;
+  border-left-color: #2FDCDB;
+}
+
+[data-md-color-scheme="slate"] .areman-flow__node--ok {
+  background: #102722;
+  border-left-color: #34D399;
+}
+
+[data-md-color-scheme="slate"] .areman-flow__node--warn {
+  background: #272011;
+  border-left-color: #FBBF24;
+}
+
+[data-md-color-scheme="slate"] .areman-flow__node--danger {
+  background: #29151E;
+  border-left-color: #FB7185;
+}
+
+[data-md-color-scheme="slate"] .areman-flow__node--decision {
+  background: #112433;
+  border-left-color: #38BDF8;
+}
+
+[data-md-color-scheme="slate"] .areman-flow__num {
+  background: #0D3A42;
+  color: #CCFBF1;
+}
+
+[data-md-color-scheme="slate"] .areman-flow__connector::before {
+  background: rgba(47, 220, 219, 0.16);
+  color: #5EEAD4;
+}
+
+[data-md-color-scheme="slate"] .areman-formula {
+  background: #121E26;
+  border-color: #253946;
+}
+
+[data-md-color-scheme="slate"] .areman-formula__chip {
+  background: #162530;
+  border-color: #263B49;
+}
+
+[data-md-color-scheme="slate"] .areman-formula__chip--result {
+  background: #0E7490;
+  border-color: #22D3EE;
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .areman-flow__node {
+    transition: none;
+  }
+  a.areman-flow__node:hover {
+    transform: none;
+  }
 }

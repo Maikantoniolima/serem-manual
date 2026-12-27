@@ -104,44 +104,101 @@ O sistema protege automaticamente a logística entre aplicações simultâneas v
 
 ## 5. Fluxo completo da Gestão de Ensalamento
 
-```text
-[1. Catálogo: Locais de Prova]
-   Cadastrar estabelecimentos e salas físicas (individual ou em lote)
-                 |
-                 v
-[2. Novo Ensalamento — Etapa 1: Dados da Aplicação]
-   Processo, editais, abrangência de programas, modalidade, data, horários e orientações
-                 |
-                 v
-[3. Etapa 2: Locais e Salas]
-   Selecionar salas, ajustar cap. operacional e reservas, verificar conflitos
-                 |
-                 v
-[4. Etapa 3: Regras de Distribuição]
-   Ordenação, agrupamento, composição das salas, restrições específicas -> Salvar Configuração
-                 |
-                 v
-[5. Atendimento Especializado]
-   Conferir solicitações das inscrições/recursos e incorporar deferidos (individual ou em lote)
-                 |
-                 v
-[6. Etapa 4: Simulação e Distribuição]
-   Simular -> Conferir (Resumo por Sala e Candidatos) -> Confirmar e Executar -> Ajustes pontuais
-                 |
-                 v
-[7. Etapa 5: Revisão e Publicação]
-   Executar Validação Pré-Publicação -> Publicar Oficialmente (v1 imutável)
-                 |
-                 +--------------------------------------------+
-                 v                                            v
-[8A. Cartão de Confirmação de Prova]             [8B. Relatórios e Exportações]
-Ativar disponibilização imediata ou              Listas de Presença/Porta (PDF/ZIP),
-agendada -> Área do Candidato                    Planilha Geral, Mapa de Ocupação e Pendências
-                 |
-                 v
-[9. Gestão Pós-Publicação (se necessário)]
-Publicação Complementar | Retificação Oficial | Suspensão / Restabelecimento | Cancelamento
-```
+<div class="areman-flow" role="region" aria-label="Fluxo geral do módulo Gestão de Ensalamento">
+  <div class="areman-flow__head">
+    <p class="areman-flow__title">
+      <span class="areman-flow__title-badge">Fluxo Geral</span>
+      Ciclo operacional completo — clique em qualquer etapa para abrir o guia
+    </p>
+    <div class="areman-flow__legend">
+      <span class="areman-flow__legend-item"><span class="areman-flow__dot areman-flow__dot--step"></span>Configuração</span>
+      <span class="areman-flow__legend-item"><span class="areman-flow__dot areman-flow__dot--warn"></span>Conferência / Validação</span>
+      <span class="areman-flow__legend-item"><span class="areman-flow__dot areman-flow__dot--ok"></span>Publicação e Entrega</span>
+    </div>
+  </div>
+  <div class="areman-flow__track">
+    <a class="areman-flow__node" href="../locais-de-prova-e-salas/">
+      <div class="areman-flow__node-top"><span class="areman-flow__num">1</span><span class="areman-flow__tag">Catálogo</span></div>
+      <p class="areman-flow__node-title">Locais de Prova e Salas</p>
+      <p class="areman-flow__node-desc">Cadastrar estabelecimentos, endereços e salas físicas (individual ou em lote).</p>
+      <span class="areman-flow__node-link">Abrir guia →</span>
+    </a>
+    <a class="areman-flow__node" href="../etapa-1-dados-da-aplicacao/">
+      <div class="areman-flow__node-top"><span class="areman-flow__num">2</span><span class="areman-flow__tag">Etapa 1</span></div>
+      <p class="areman-flow__node-title">Dados da Aplicação</p>
+      <p class="areman-flow__node-desc">Processo, editais, abrangência de programas, modalidade, datas e horários.</p>
+      <span class="areman-flow__node-link">Abrir guia →</span>
+    </a>
+    <a class="areman-flow__node" href="../etapa-2-locais-e-salas/">
+      <div class="areman-flow__node-top"><span class="areman-flow__num">3</span><span class="areman-flow__tag">Etapa 2</span></div>
+      <p class="areman-flow__node-title">Seleção de Salas</p>
+      <p class="areman-flow__node-desc">Vincular salas, ajustar capacidade operacional/reservas e checar conflitos.</p>
+      <span class="areman-flow__node-link">Abrir guia →</span>
+    </a>
+    <a class="areman-flow__node" href="../etapa-3-regras-de-distribuicao/">
+      <div class="areman-flow__node-top"><span class="areman-flow__num">4</span><span class="areman-flow__tag">Etapa 3</span></div>
+      <p class="areman-flow__node-title">Regras de Distribuição</p>
+      <p class="areman-flow__node-desc">Ordenação, agrupamento, composição condicionada e restrições por sala.</p>
+      <span class="areman-flow__node-link">Abrir guia →</span>
+    </a>
+    <a class="areman-flow__node areman-flow__node--warn" href="../atendimento-especializado/">
+      <div class="areman-flow__node-top"><span class="areman-flow__num">5</span><span class="areman-flow__tag">Pré-requisito</span></div>
+      <p class="areman-flow__node-title">Atendimento Especializado</p>
+      <p class="areman-flow__node-desc">Conferir solicitações das inscrições e incorporar benefícios deferidos.</p>
+      <span class="areman-flow__node-link">Abrir guia →</span>
+    </a>
+    <a class="areman-flow__node areman-flow__node--warn" href="../etapa-4-simulacao-e-distribuicao/">
+      <div class="areman-flow__node-top"><span class="areman-flow__num">6</span><span class="areman-flow__tag">Etapa 4</span></div>
+      <p class="areman-flow__node-title">Simulação, Conferência e Distribuição</p>
+      <p class="areman-flow__node-desc">Simular sem gravar, conferir em 2 abas, executar e fazer ajustes pontuais.</p>
+      <span class="areman-flow__node-link">Abrir guia →</span>
+    </a>
+    <a class="areman-flow__node areman-flow__node--ok" href="../etapa-5-revisao-e-publicacao/">
+      <div class="areman-flow__node-top"><span class="areman-flow__num">7</span><span class="areman-flow__tag">Etapa 5</span></div>
+      <p class="areman-flow__node-title">Validação e Publicação Oficial</p>
+      <p class="areman-flow__node-desc">Executar Validação Pré-Publicação e emitir versão oficial imutável (v1).</p>
+      <span class="areman-flow__node-link">Abrir guia →</span>
+    </a>
+    <a class="areman-flow__node areman-flow__node--ok" href="../cartao-de-confirmacao-de-prova/">
+      <div class="areman-flow__node-top"><span class="areman-flow__num">8A</span><span class="areman-flow__tag">Candidato</span></div>
+      <p class="areman-flow__node-title">Disponibilização dos Cartões</p>
+      <p class="areman-flow__node-desc">Ativar ou agendar a emissão do Cartão em PDF na Área do Candidato.</p>
+      <span class="areman-flow__node-link">Abrir guia →</span>
+    </a>
+    <a class="areman-flow__node areman-flow__node--ok" href="../relatorios-e-exportacoes/">
+      <div class="areman-flow__node-top"><span class="areman-flow__num">8B</span><span class="areman-flow__tag">Logística</span></div>
+      <p class="areman-flow__node-title">Relatórios e Exportações</p>
+      <p class="areman-flow__node-desc">Listas de Presença/Porta (PDF/ZIP), Planilha Geral e Mapa de Ocupação.</p>
+      <span class="areman-flow__node-link">Abrir guia →</span>
+    </a>
+    <a class="areman-flow__node areman-flow__node--decision" href="../alteracoes-apos-a-publicacao/">
+      <div class="areman-flow__node-top"><span class="areman-flow__num">9</span><span class="areman-flow__tag">Pós-publicação</span></div>
+      <p class="areman-flow__node-title">Gestão Pós-Publicação</p>
+      <p class="areman-flow__node-desc">Complementar, Retificação Oficial (v2+), Suspensão, Restabelecimento ou Cancelamento.</p>
+      <span class="areman-flow__node-link">Abrir guia →</span>
+    </a>
+  </div>
+</div>
+
+### Distinção visual: Distribuição × Publicação × Disponibilização dos Cartões
+
+<div class="areman-flow__pillars" role="region" aria-label="Comparação entre distribuição operacional, publicação oficial e disponibilização dos cartões">
+  <div class="areman-flow__node">
+    <div class="areman-flow__node-top"><span class="areman-flow__num">A</span><span class="areman-flow__tag">Interno</span></div>
+    <p class="areman-flow__node-title">Distribuição Operacional (Etapa 4)</p>
+    <p class="areman-flow__node-desc">Grava salas e ordem internamente para conferência da equipe. <strong>Ainda invisível aos candidatos</strong> e não emite listas presenciais oficiais.</p>
+  </div>
+  <div class="areman-flow__node areman-flow__node--ok">
+    <div class="areman-flow__node-top"><span class="areman-flow__num">B</span><span class="areman-flow__tag">Oficial imutável</span></div>
+    <p class="areman-flow__node-title">Publicação Oficial (Etapa 5)</p>
+    <p class="areman-flow__node-desc">Congela a versão oficial (<code>v1</code>, <code>v2</code>...) com código de integridade e habilita Listas de Presença/Porta. <strong>Não libera os cartões automaticamente.</strong></p>
+  </div>
+  <div class="areman-flow__node areman-flow__node--decision">
+    <div class="areman-flow__node-top"><span class="areman-flow__num">C</span><span class="areman-flow__tag">Área do Candidato</span></div>
+    <p class="areman-flow__node-title">Disponibilização dos Cartões</p>
+    <p class="areman-flow__node-desc">Ato próprio na Etapa 5 com data/hora inicial e encerramento opcional (<code>America/Manaus</code>), liberando o PDF em <strong>Minhas Inscrições</strong>.</p>
+  </div>
+</div>
 
 ---
 
