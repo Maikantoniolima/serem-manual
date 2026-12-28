@@ -178,12 +178,34 @@
         candidato: 'Daniel Augusto Queiroz',
         protocolo: 'INS-2027-MOD012',
         programa: 'Clínica Médica',
+        origem: 'CANAL_EXTERNO',
+        data_autorizacao: '2027-01-04',
+        referencia_autorizacao: 'Ofício Comissão nº 012/2027',
         acessibilidade_fisica: false,
-        mobilidade_reduzida: true,
+        mobilidade_reduzida: false,
         sala_individual: false,
         lactante: false,
-        tempo_adicional_minutos: 30,
-        outras_necessidades: 'Necessita carteira no térreo com tempo adicional autorizado por decisão administrativa.'
+        tempo_adicional_minutos: 60,
+        estrategia_alocacao: 'MANTER_SALA_ATUAL',
+        sala_destino: 'Sala 104 — Bloco B (Dedicada Atend. Esp.)',
+        justificativa: 'Autorização recebida por canal externo deferida pela comissão organizadora.',
+        outras_necessidades: ''
+      },
+      atendModalLote: false,
+      atendLoteForm: {
+        protocolos_texto: 'INS-2027-MOD012\nINS-2027-MOD018\nINS-2027-MOD024',
+        origem: 'CANAL_EXTERNO',
+        data_autorizacao: '2027-01-04',
+        referencia_autorizacao: 'Ata Comissão nº 004/2027',
+        acessibilidade_fisica: false,
+        mobilidade_reduzida: false,
+        sala_individual: false,
+        lactante: false,
+        tempo_adicional_minutos: 60,
+        estrategia_alocacao: 'MANTER_SALA_ATUAL',
+        sala_destino: 'Sala 104 — Bloco B (Dedicada Atend. Esp.)',
+        justificativa: 'Concessão em lote de tempo adicional conforme decisão da comissão organizadora.',
+        previa: null
       },
 
       // 7. ETAPA 4 — SIMULAÇÃO, DISTRIBUIÇÃO E CONFERÊNCIA
@@ -880,7 +902,46 @@
         this.notify('Cadastro operacional de ' + item.candidato + ' revogado (histórico auditado).');
       },
 
+      calcularTerminoIndividualDemo: function (minutos) {
+        const extra = Math.min(180, Math.max(0, Number(minutos || 0)));
+        const totalMin = 12 * 60 + extra;
+        const hh = String(Math.floor(totalMin / 60) % 24).padStart(2, '0');
+        const mm = String(totalMin % 60).padStart(2, '0');
+        return hh + ':' + mm;
+      },
+
+      rotuloOrigemAtendDemo: function (codigo) {
+        const mapa = {
+          CANAL_EXTERNO: 'Solicitação recebida por canal externo',
+          DECISAO_ADMINISTRATIVA: 'Decisão administrativa da comissão',
+          DECISAO_JUDICIAL: 'Decisão judicial',
+          SOLICITACAO_SISTEMA: 'Solicitação registrada no sistema'
+        };
+        return mapa[codigo] || codigo;
+      },
+
+      abrirAtendimentoCandidatoEtapa4: function (al) {
+        this.atendManualForm.candidato = al.nome_exibicao || al.nome_completo || 'Candidato Modelo';
+        this.atendManualForm.protocolo = al.protocolo || 'INS-2027-MOD012';
+        this.atendManualForm.programa = al.programa_nome || 'Clínica Médica';
+        this.atendManualForm.estrategia_alocacao = 'MANTER_SALA_ATUAL';
+        this.atendModalManual = true;
+      },
+
       salvarAtendimentoManual: function () {
+        if (!this.atendManualForm.justificativa || this.atendManualForm.justificativa.trim().length < 10) {
+          this.notify('Informe a justificativa administrativa obrigatória (mín. 10 caracteres, sem dados clínicos/CID).', 'error');
+          return;
+        }
+        const extra = Math.min(180, Math.max(0, Number(this.atendManualForm.tempo_adicional_minutos || 0)));
+        const estrategia = this.atendManualForm.estrategia_alocacao || 'MANTER_SALA_ATUAL';
+        const salaAplicada = estrategia === 'MANTER_SALA_ATUAL'
+          ? 'Mantido na sala atual'
+          : (estrategia === 'TRANSFERIR_SALA_DEDICADA'
+            ? this.atendManualForm.sala_destino
+            : (estrategia === 'TRANSFERIR_OUTRA_SALA'
+              ? 'Transferido para Sala 102 — Bloco A'
+              : 'Auto-verificado (mantido ou transferido se incompatível)'));
         this.atendimentos.unshift({
           id: Date.now(),
           inscricao_id: 1012,
@@ -889,20 +950,86 @@
           programa_id: 1,
           programa: this.atendManualForm.programa,
           situacao_analise: 'DEFERIDA',
-          origem: 'Cadastro Operacional Manual',
+          origem: this.rotuloOrigemAtendDemo(this.atendManualForm.origem) + ' · ' + salaAplicada,
           importado: true,
           necessidades: {
             acessibilidade_fisica: Boolean(this.atendManualForm.acessibilidade_fisica),
             mobilidade_reduzida: Boolean(this.atendManualForm.mobilidade_reduzida),
             sala_individual: Boolean(this.atendManualForm.sala_individual),
             lactante: Boolean(this.atendManualForm.lactante),
-            tempo_adicional_minutos: Math.min(180, Math.max(0, Number(this.atendManualForm.tempo_adicional_minutos || 0))),
+            tempo_adicional_minutos: extra,
             outras_necessidades: this.atendManualForm.outras_necessidades
           }
         });
         this.atendModalManual = false;
         this.atendimentoAba = 'operacionais';
-        this.notify('Registro operacional manual salvo com sucesso (sem dados clínicos/CID).');
+        this.notify('Atendimento especial registrado (' + salaAplicada + '; término ' + this.calcularTerminoIndividualDemo(extra) + '). Alteração pendente de Retificação Oficial na Etapa 5.');
+      },
+
+      gerarPreviaLoteAtendimentoDemo: function () {
+        const linhas = String(this.atendLoteForm.protocolos_texto || '')
+          .split(/[\r\n,;]+/)
+          .map(function (l) { return l.trim(); })
+          .filter(Boolean);
+        if (!linhas.length) {
+          this.notify('Informe ao menos um protocolo de inscrição para simular a prévia coletiva.', 'error');
+          return;
+        }
+        const extra = Math.min(180, Math.max(0, Number(this.atendLoteForm.tempo_adicional_minutos || 0)));
+        const est = this.atendLoteForm.estrategia_alocacao || 'MANTER_SALA_ATUAL';
+        const nomesDemo = ['Daniel Augusto Queiroz', 'Beatriz Helena Nascimento', 'Lucas Gabriel Monteiro', 'Camila Ferreira Azevedo'];
+        const itens = linhas.map((prot, idx) => ({
+          protocolo: prot,
+          candidato: nomesDemo[idx % nomesDemo.length],
+          programa: idx % 2 === 0 ? 'Clínica Médica' : 'Pediatria',
+          sala_origem: idx % 2 === 0 ? 'Sala 101 — Bloco A' : 'Sala 102 — Bloco A',
+          estrategia: est,
+          sala_destino: est === 'MANTER_SALA_ATUAL'
+            ? (idx % 2 === 0 ? 'Sala 101 — Bloco A (mantida)' : 'Sala 102 — Bloco A (mantida)')
+            : (est === 'TRANSFERIR_SALA_DEDICADA' ? this.atendLoteForm.sala_destino : 'Sala 103 — Bloco A'),
+          termino: this.calcularTerminoIndividualDemo(extra),
+          compativel: true
+        }));
+        this.atendLoteForm.previa = {
+          total: itens.length,
+          validos: itens.length,
+          incompativeis: 0,
+          vagas_dedicada_restantes: Math.max(0, 20 - (est === 'TRANSFERIR_SALA_DEDICADA' ? itens.length : 0)),
+          itens: itens
+        };
+      },
+
+      confirmarLoteAtendimentoDemo: function () {
+        if (!this.atendLoteForm.previa || !this.atendLoteForm.previa.itens.length) {
+          this.gerarPreviaLoteAtendimentoDemo();
+        }
+        const extra = Math.min(180, Math.max(0, Number(this.atendLoteForm.tempo_adicional_minutos || 0)));
+        const qtd = this.atendLoteForm.previa.itens.length;
+        this.atendLoteForm.previa.itens.forEach((it, idx) => {
+          this.atendimentos.unshift({
+            id: Date.now() + idx,
+            inscricao_id: 2000 + idx,
+            protocolo: it.protocolo,
+            candidato: it.candidato,
+            programa_id: 1,
+            programa: it.programa,
+            situacao_analise: 'DEFERIDA',
+            origem: this.rotuloOrigemAtendDemo(this.atendLoteForm.origem) + ' (Lote) · ' + it.sala_destino,
+            importado: true,
+            necessidades: {
+              acessibilidade_fisica: Boolean(this.atendLoteForm.acessibilidade_fisica),
+              mobilidade_reduzida: Boolean(this.atendLoteForm.mobilidade_reduzida),
+              sala_individual: Boolean(this.atendLoteForm.sala_individual),
+              lactante: Boolean(this.atendLoteForm.lactante),
+              tempo_adicional_minutos: extra,
+              outras_necessidades: ''
+            }
+          });
+        });
+        this.atendModalLote = false;
+        this.atendLoteForm.previa = null;
+        this.atendimentoAba = 'operacionais';
+        this.notify(qtd + ' atendimento(s) registrado(s) em lote com transação atômica. A versão oficial vigente e o snapshot das inscrições permanecem preservados até a Retificação Oficial na Etapa 5.');
       },
 
       // --- ETAPA 4 ---

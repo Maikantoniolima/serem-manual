@@ -1442,8 +1442,12 @@
                                 <span>Importar Atendimentos Deferidos</span>
                             </button>
                             <button type="button" @click="atendModalManual = true" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-surface-container-high bg-white text-xs font-semibold text-institutional-dark hover:bg-surface-container-low cursor-pointer">
-                                <span class="material-symbols-outlined text-[16px]">add</span>
-                                <span>Novo Registro Manual</span>
+                                <span class="material-symbols-outlined text-[16px]">person_add</span>
+                                <span>Registrar Atendimento Especial</span>
+                            </button>
+                            <button type="button" @click="atendModalLote = true; atendLoteForm.previa = null" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-primary/40 bg-secondary-container/25 text-xs font-semibold text-institutional-dark hover:bg-secondary-container/45 cursor-pointer">
+                                <span class="material-symbols-outlined text-[16px]">group_add</span>
+                                <span>Registrar Atendimentos em Lote</span>
                             </button>
                         </div>
                     </div>
@@ -1556,27 +1560,172 @@
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- Modal Registro Manual -->
-                <div x-show="atendModalManual" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-institutional-dark/45">
-                    <div class="bg-white rounded-2xl border border-surface-container-high shadow-2xl w-full max-w-lg p-5 space-y-4 text-xs">
-                        <h3 class="text-sm font-bold text-institutional-dark">Novo Cadastro Operacional Manual</h3>
-                        <div class="grid grid-cols-2 gap-3">
+            <!-- Modal Cadastro Individual Unificado (ENS-FUNC-003 — acessível pela tela Atendimento e pela Etapa 4) -->
+            <div x-show="atendModalManual" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-institutional-dark/45">
+                    <div class="bg-white rounded-2xl border border-surface-container-high shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 space-y-4 text-xs">
+                        <div class="flex items-start justify-between gap-3 border-b border-surface-container pb-3">
+                            <div>
+                                <h3 class="text-sm font-bold text-institutional-dark">Registrar Atendimento Especial (Individual)</h3>
+                                <p class="text-[11px] text-on-surface-variant mt-0.5">Vinculado diretamente à inscrição sem alterar snapshot ou versão oficial vigente.</p>
+                            </div>
+                            <button type="button" @click="atendModalManual = false" class="text-on-surface-variant hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div><label class="block font-semibold mb-1">Candidato</label><input type="text" x-model="atendManualForm.candidato" class="w-full h-9 px-3 bg-surface-container-low border border-surface-container-high rounded-xl"></div>
-                            <div><label class="block font-semibold mb-1">Tempo Adicional (min)</label><input type="number" x-model.number="atendManualForm.tempo_adicional_minutos" min="0" max="180" class="w-full h-9 px-3 bg-surface-container-low border border-surface-container-high rounded-xl"></div>
+                            <div><label class="block font-semibold mb-1">Protocolo</label><input type="text" x-model="atendManualForm.protocolo" class="w-full h-9 px-3 bg-surface-container-low border border-surface-container-high rounded-xl font-mono"></div>
+                            <div>
+                                <label class="block font-semibold mb-1">Origem da autorização</label>
+                                <select x-model="atendManualForm.origem" class="w-full h-9 px-3 bg-surface-container-low border border-surface-container-high rounded-xl">
+                                    <option value="CANAL_EXTERNO">Solicitação recebida por canal externo</option>
+                                    <option value="DECISAO_ADMINISTRATIVA">Decisão administrativa da comissão</option>
+                                    <option value="DECISAO_JUDICIAL">Decisão judicial</option>
+                                    <option value="SOLICITACAO_SISTEMA">Solicitação registrada no sistema</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div><label class="block font-semibold mb-1">Data da autorização</label><input type="date" x-model="atendManualForm.data_autorizacao" class="w-full h-9 px-2.5 bg-surface-container-low border border-surface-container-high rounded-xl"></div>
+                                <div><label class="block font-semibold mb-1">Referência</label><input type="text" x-model="atendManualForm.referencia_autorizacao" placeholder="Ofício / Ata" class="w-full h-9 px-2.5 bg-surface-container-low border border-surface-container-high rounded-xl"></div>
+                            </div>
                         </div>
-                        <div class="flex flex-wrap gap-3">
-                            <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="atendManualForm.mobilidade_reduzida"> Mobilidade reduzida</label>
-                            <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="atendManualForm.sala_individual"> Sala individual</label>
-                            <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="atendManualForm.lactante"> Lactante</label>
+
+                        <div class="rounded-xl border border-surface-container-high bg-surface-container-low/40 p-3 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-bold text-institutional-dark">Necessidades operacionais e tempo adicional</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-institutional-dark font-bold">Término individual previsto: <span x-text="calcularTerminoIndividualDemo(atendManualForm.tempo_adicional_minutos)"></span></span>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="atendManualForm.acessibilidade_fisica"> Acessibilidade física</label>
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="atendManualForm.mobilidade_reduzida"> Mobilidade reduzida</label>
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="atendManualForm.sala_individual"> Sala individual</label>
+                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="atendManualForm.lactante"> Lactante</label>
+                            </div>
+                            <div class="max-w-xs">
+                                <label class="block font-semibold mb-1">Tempo adicional (0 a 180 min)</label>
+                                <input type="number" x-model.number="atendManualForm.tempo_adicional_minutos" min="0" max="180" class="w-full h-9 px-3 bg-white border border-surface-container-high rounded-xl">
+                            </div>
                         </div>
+
+                        <div class="rounded-xl border border-surface-container-high p-3 space-y-2">
+                            <span class="font-bold text-institutional-dark block">Gestão da alocação de sala (4 opções)</span>
+                            <label class="flex items-start gap-2 cursor-pointer">
+                                <input type="radio" name="demo_estrategia_ind" value="MANTER_SALA_ATUAL" x-model="atendManualForm.estrategia_alocacao" class="mt-0.5">
+                                <span><strong>Opção A — Manter na sala atual (padrão):</strong> preserva a sala de origem caso seja compatível (nunca move silenciosamente).</span>
+                            </label>
+                            <label class="flex items-start gap-2 cursor-pointer">
+                                <input type="radio" name="demo_estrategia_ind" value="TRANSFERIR_SALA_DEDICADA" x-model="atendManualForm.estrategia_alocacao" class="mt-0.5">
+                                <span><strong>Opção B — Transferir para sala dedicada ao atendimento especial:</strong> move explicitamente para a sala dedicada mesmo com origem compatível.</span>
+                            </label>
+                            <label class="flex items-start gap-2 cursor-pointer">
+                                <input type="radio" name="demo_estrategia_ind" value="TRANSFERIR_OUTRA_SALA" x-model="atendManualForm.estrategia_alocacao" class="mt-0.5">
+                                <span><strong>Opção C — Transferir para outra sala compatível:</strong> seleção manual de outra sala da aplicação.</span>
+                            </label>
+                            <label class="flex items-start gap-2 cursor-pointer">
+                                <input type="radio" name="demo_estrategia_ind" value="AUTO_TRANSFERIR_SE_INCOMPATIVEL" x-model="atendManualForm.estrategia_alocacao" class="mt-0.5">
+                                <span><strong>Opção D — Transferir automaticamente somente se a sala atual for incompatível:</strong> prioriza salas dedicadas.</span>
+                            </label>
+                            <div x-show="atendManualForm.estrategia_alocacao === 'TRANSFERIR_SALA_DEDICADA'" class="pt-1">
+                                <select x-model="atendManualForm.sala_destino" class="w-full h-9 px-3 bg-surface-container-low border border-surface-container-high rounded-xl">
+                                    <option value="Sala 104 — Bloco B (Dedicada Atend. Esp.)">Sala 104 — Bloco B · Térreo · Dedicada Atend. Esp. · 20 vagas livres · Término máx. 13:00</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-semibold mb-1">Justificativa administrativa obrigatória (sem CID ou dados clínicos) <span class="text-rose-600">*</span></label>
+                            <textarea x-model="atendManualForm.justificativa" rows="2" class="w-full p-2.5 bg-surface-container-low border border-surface-container-high rounded-xl"></textarea>
+                        </div>
+
                         <div class="flex justify-end gap-2 pt-2 border-t border-surface-container">
                             <button type="button" @click="atendModalManual = false" class="px-4 py-2 rounded-xl border border-surface-container-high cursor-pointer">Cancelar</button>
-                            <button type="button" @click="salvarAtendimentoManual()" class="px-4 py-2 rounded-xl bg-institutional-dark text-white font-semibold cursor-pointer">Salvar Registro</button>
+                            <button type="button" @click="salvarAtendimentoManual()" class="px-4 py-2 rounded-xl bg-institutional-dark text-white font-semibold hover:bg-primary cursor-pointer">Salvar Atendimento Especial</button>
                         </div>
                     </div>
                 </div>
-            </div>
+
+                <!-- Modal Cadastro em Lote com Prévia de Capacidade Coletiva (ENS-FUNC-003) -->
+                <div x-show="atendModalLote" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-institutional-dark/45">
+                    <div class="bg-white rounded-2xl border border-surface-container-high shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-5 space-y-4 text-xs">
+                        <div class="flex items-start justify-between gap-3 border-b border-surface-container pb-3">
+                            <div>
+                                <h3 class="text-sm font-bold text-institutional-dark">Registrar Atendimentos Especializados em Lote</h3>
+                                <p class="text-[11px] text-on-surface-variant mt-0.5">Prévia obrigatória de capacidade coletiva e confirmação atômica (tudo ou nada).</p>
+                            </div>
+                            <button type="button" @click="atendModalLote = false" class="text-on-surface-variant hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-semibold mb-1">Protocolos das inscrições (um por linha)</label>
+                                <textarea x-model="atendLoteForm.protocolos_texto" rows="4" class="w-full p-2.5 bg-surface-container-low border border-surface-container-high rounded-xl font-mono"></textarea>
+                            </div>
+                            <div class="space-y-2.5">
+                                <div>
+                                    <label class="block font-semibold mb-1">Origem e Tempo Adicional</label>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <select x-model="atendLoteForm.origem" class="h-9 px-2.5 bg-surface-container-low border border-surface-container-high rounded-xl">
+                                            <option value="CANAL_EXTERNO">Canal externo</option>
+                                            <option value="DECISAO_ADMINISTRATIVA">Decisão administrativa</option>
+                                            <option value="DECISAO_JUDICIAL">Decisão judicial</option>
+                                        </select>
+                                        <input type="number" x-model.number="atendLoteForm.tempo_adicional_minutos" min="0" max="180" class="h-9 px-2.5 bg-surface-container-low border border-surface-container-high rounded-xl" placeholder="Minutos">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block font-semibold mb-1">Estratégia padrão de sala para o lote</label>
+                                    <select x-model="atendLoteForm.estrategia_alocacao" class="w-full h-9 px-2.5 bg-surface-container-low border border-surface-container-high rounded-xl">
+                                        <option value="MANTER_SALA_ATUAL">Opção A — Manter cada candidato na sala atual</option>
+                                        <option value="TRANSFERIR_SALA_DEDICADA">Opção B — Transferir todos para sala dedicada (Sala 104)</option>
+                                        <option value="TRANSFERIR_OUTRA_SALA">Opção C — Transferir para outra sala compatível</option>
+                                        <option value="AUTO_TRANSFERIR_SE_INCOMPATIVEL">Opção D — Auto-transferir somente se incompatível</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <button type="button" @click="gerarPreviaLoteAtendimentoDemo()" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-primary bg-secondary-container/30 text-institutional-dark font-semibold hover:bg-secondary-container/50 cursor-pointer">
+                                        <span class="material-symbols-outlined text-[16px]">preview</span>
+                                        <span>Simular Prévia de Capacidade Coletiva</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div x-show="atendLoteForm.previa" class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <strong class="text-emerald-900">Prévia coletiva aprovada: <span x-text="atendLoteForm.previa ? atendLoteForm.previa.validos : 0"></span> válidos · 0 impedimentos</strong>
+                                <span class="text-[11px] text-emerald-800">Sala 104 (Dedicada): <strong x-text="atendLoteForm.previa ? atendLoteForm.previa.vagas_dedicada_restantes : 20"></strong> vagas livres após o lote</span>
+                            </div>
+                            <div class="overflow-x-auto rounded-lg border border-surface-container-high bg-white">
+                                <table class="w-full text-left border-collapse text-[11px]">
+                                    <thead>
+                                        <tr class="bg-surface-container-low/70 border-b border-surface-container-high text-[10px] uppercase text-on-surface-variant">
+                                            <th class="px-3 py-1.5">Candidato / Protocolo</th>
+                                            <th class="px-3 py-1.5">Sala Origem</th>
+                                            <th class="px-3 py-1.5">Destino Previsto</th>
+                                            <th class="px-3 py-1.5 text-center">Término</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-surface-container">
+                                        <template x-for="it in (atendLoteForm.previa ? atendLoteForm.previa.itens : [])" :key="it.protocolo">
+                                            <tr>
+                                                <td class="px-3 py-1.5"><strong x-text="it.candidato"></strong> <span class="font-mono text-on-surface-variant" x-text="'· ' + it.protocolo"></span></td>
+                                                <td class="px-3 py-1.5" x-text="it.sala_origem"></td>
+                                                <td class="px-3 py-1.5 font-semibold text-primary" x-text="it.sala_destino"></td>
+                                                <td class="px-3 py-1.5 text-center font-bold" x-text="it.termino"></td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end gap-2 pt-2 border-t border-surface-container">
+                            <button type="button" @click="atendModalLote = false" class="px-4 py-2 rounded-xl border border-surface-container-high cursor-pointer">Cancelar</button>
+                            <button type="button" @click="confirmarLoteAtendimentoDemo()" class="px-4 py-2 rounded-xl bg-institutional-dark text-white font-semibold hover:bg-primary cursor-pointer">Confirmar Registro em Lote</button>
+                        </div>
+                    </div>
+                </div>
 
             <!-- ========================================================================= -->
             <!-- VIEW 7: ETAPA 4 — SIMULAÇÃO, DISTRIBUIÇÃO E CONFERÊNCIA                    -->
@@ -1710,6 +1859,7 @@
                                                 <td class="px-3 py-2 font-semibold text-primary" x-text="al.sala_nome"></td>
                                                 <td class="px-3 py-2 text-center font-bold" x-text="al.termino_individual"></td>
                                                 <td class="px-3 py-2 text-right space-x-2">
+                                                    <button type="button" @click="abrirAtendimentoCandidatoEtapa4(al)" class="text-secondary font-semibold hover:underline cursor-pointer">Atend. Especial</button>
                                                     <button type="button" @click="abrirTransferencia(al)" class="text-primary font-semibold hover:underline cursor-pointer">Transferir</button>
                                                     <button type="button" @click="desalocarCandidato(al)" class="text-rose-600 font-semibold hover:underline cursor-pointer">Desalocar</button>
                                                 </td>
