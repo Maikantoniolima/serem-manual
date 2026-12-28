@@ -48,6 +48,15 @@ Quando a sua conta ainda não recebeu fichas da coordenação (ou todas as atrib
 
 As fichas pendentes aparecem no topo da lista com o botão **Avaliar**. Ao clicar em **Avaliar**, o sistema abre a ficha correspondente e solicita automaticamente sua reserva exclusiva de edição.
 
+## 5. Pesquisa Global Contextual da Banca (`Ctrl + K`)
+
+A barra superior da Área do Avaliador disponibiliza o campo **Buscar avaliações ou funções...** (`Ctrl + K` ou `⌘K` no macOS) para acesso rápido à sua rotina da banca examinadora:
+
+- **Funcionalidades locais:** ao abrir ou digitar, localiza imediatamente *Painel do Avaliador*, *Minhas Avaliações* (incluindo atalhos diretos para *Pendentes*, *Em Andamento* e *Concluídas*), *Notas e Pareceres*, *Meu Perfil*, *Segurança* e *Manual do Avaliador*.
+- **Registros pesquisáveis (`Minhas Atribuições`):** permite localizar fichas **atualmente atribuídas a você** pelo protocolo da inscrição (ex.: `INS-2026-DEMO01`), nome do processo ou programa.
+- **Limitações de segurança e privacidade:** atribuições revogadas ou pertencentes a outros avaliadores nunca aparecem; não é possível pesquisar por CPF, e-mail, pagamentos ou módulos administrativos. A pesquisa não substitui o controle de reserva exclusiva (*lock*) nem a visualização obrigatória de anexos.
+- **Atalhos de teclado:** `Ctrl + K` / `⌘K` para abrir, `↑`/`↓` para navegar, `Enter` para abrir e `Esc` para fechar. Experimente diretamente na barra superior da tela demonstrativa acima digitando `pendentes` ou `INS-2026-DEMO01`.
+
 ## Veja também
 
 - [Minhas Avaliações](minhas-avaliacoes.md)

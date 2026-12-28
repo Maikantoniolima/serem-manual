@@ -62,6 +62,15 @@ A tabela **Protocolos** apresenta 7 colunas: `Protocolo & Assunto`, `Candidato /
 
 Quando não há protocolos atribuídos à sua conta, os 6 KPIs permanecem zerados e a área central exibe *"Nenhum recurso está atribuído a você no momento."* (veja em [Primeiro acesso e alertas](../primeiros-passos/primeiro-acesso-e-alertas.md)).
 
+## 5. Pesquisa Global Contextual do Avaliador de Recursos (`Ctrl + K`)
+
+Mesmo compartilhando a estrutura visual do cabeçalho administrativo, a barra **Buscar recursos atribuídos...** (`Ctrl + K` ou `⌘K` no macOS) opera em um contexto **estritamente isolado** para o perfil **Analista de Recursos**:
+
+- **Funcionalidades locais:** permite saltar rapidamente para a fila geral ou para filtros prontos (*Recebidos*, *Em Triagem*, *Em Análise*, *Aguardando Comparecimento*, *Julgados*) e para o *Manual do Avaliador de Recursos*.
+- **Registros pesquisáveis (`Recursos Atribuídos`):** localiza exclusivamente os protocolos recursais (ex.: `REC-000001`), assuntos, processos ou protocolos de inscrição (`INS-2026-DEMO01`) com **atribuição ativa** para a sua conta.
+- **Limitações e segregação rigorosa:** o campo não acessa módulos administrativos (Configurações, Pagamentos, Candidatos, Auditoria), não exibe recursos atribuídos a outros analistas nem protocolos protegidos por impedimento de comissão, e não permite busca por CPF.
+- **Atalhos de teclado:** `Ctrl + K` / `⌘K` para abrir, `↑`/`↓` para navegar, `Enter` para abrir e `Esc` para fechar. Experimente diretamente na barra superior da tela demonstrativa acima digitando `parecer` ou `REC-000001`.
+
 ## Veja também
 
 - [Ficha do recurso e análise](ficha-e-analise.md)

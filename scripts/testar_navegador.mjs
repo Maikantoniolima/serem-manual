@@ -2331,6 +2331,107 @@ try {
 
   record('BRW-95', 'Cloudflare CDN / Cache — Modal 5 Abas, Fluxo Assistido, Modo Manual, 9 Diagnósticos, Purga e Guia 12 Passos', 'Card 5 em Integrações, modal 5 abas, guia token, busca assistida, bloqueio Account ID, 9 políticas, 9 verificações, purga -> Operacional, roteiro 12 passos, mobile e tema', 'APROVADO', `verificacoes=${cfTeste.verificacoesQtd}, status=${cfTeste.statusFinal}, guia12=OK, mob=OK`);
 
+  // 9b. Pesquisa Global Contextual Multiportal (Admin, Candidato, Avaliador de Banca e Avaliador de Recursos)
+  const cenariosPesquisa = [
+    {
+      rota: '/telas/administrador/admin-painel.html',
+      contextoEsperado: 'admin',
+      termoLocal: 'Cloudflare',
+      esperadoLocal: 'Cloudflare CDN',
+      termoRegistro: 'INS-2026-DEMO01',
+      esperadoRegistro: 'INS-2026-DEMO01',
+      proibido: null,
+    },
+    {
+      rota: '/telas/candidato/painel.html',
+      contextoEsperado: 'candidato',
+      termoLocal: 'boleto',
+      esperadoLocal: 'Pagamentos',
+      termoRegistro: 'INS-2026-DEMO01',
+      esperadoRegistro: 'INS-2026-DEMO01',
+      proibido: 'Cloudflare',
+    },
+    {
+      rota: '/telas/avaliador/banca-painel.html',
+      contextoEsperado: 'avaliador_banca',
+      termoLocal: 'pendentes',
+      esperadoLocal: 'Avaliações Pendentes',
+      termoRegistro: 'INS-2026-DEMO01',
+      esperadoRegistro: 'INS-2026-DEMO01',
+      proibido: 'Cloudflare',
+    },
+    {
+      rota: '/telas/avaliador/recursos-fila.html',
+      contextoEsperado: 'avaliador_recursos',
+      termoLocal: 'parecer',
+      esperadoLocal: 'Recursos em Análise',
+      termoRegistro: 'REC-000001',
+      esperadoRegistro: 'REC-000001',
+      proibido: 'Cloudflare',
+    },
+  ];
+
+  for (const cen of cenariosPesquisa) {
+    await gotoPage(client, `${baseUrl}${cen.rota}`, { width: 1366, height: 900 });
+    const resPesq = await evalJs(client, `
+      const input = document.querySelector('input[data-areman-search-context]');
+      const panel = document.querySelector('[data-areman-search-panel]');
+      if (!input || !panel) return { ok: false, motivo: 'Input ou painel da Pesquisa Global não inicializado' };
+      const ctx = input.getAttribute('data-areman-search-context');
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
+      await new Promise((r) => setTimeout(r, 80));
+      const abriuVazio = panel.style.display === 'block';
+      input.value = ${JSON.stringify(cen.termoLocal)};
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 80));
+      const textoLocal = panel.textContent || '';
+      input.value = ${JSON.stringify(cen.termoRegistro)};
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 80));
+      const textoReg = panel.textContent || '';
+      let vazouProibido = false;
+      if (${JSON.stringify(cen.proibido)}) {
+        input.value = ${JSON.stringify(cen.proibido)};
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        await new Promise((r) => setTimeout(r, 80));
+        vazouProibido = (panel.textContent || '').includes('Cloudflare CDN');
+      }
+      let dropdownOk = true;
+      if (${JSON.stringify(cen.contextoEsperado)} === 'admin') {
+        input.value = 'inscritos no processo';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        await new Promise((r) => setTimeout(r, 80));
+        const sinOk = (panel.textContent || '').includes('Inscrições');
+        input.value = 'clinica';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        await new Promise((r) => setTimeout(r, 80));
+        const toggle = panel.querySelector('[data-areman-search-cat-toggle]');
+        toggle?.click();
+        await new Promise((r) => setTimeout(r, 60));
+        const menuAberto = Boolean(panel.querySelector('[data-areman-search-cat-menu]'));
+        const optProg = panel.querySelector('[data-areman-search-cat-opt="programas"]');
+        optProg?.click();
+        await new Promise((r) => setTimeout(r, 60));
+        const chipAtivo = Boolean(panel.querySelector('[data-areman-search-cat-chip="programas"]'));
+        const achouProg = (panel.textContent || '').includes('Clínica Médica');
+        dropdownOk = sinOk && menuAberto && chipAtivo && achouProg;
+      }
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      await new Promise((r) => setTimeout(r, 60));
+      const fechouEsc = panel.style.display === 'none';
+      return { ok: true, ctx, abriuVazio, textoLocal, textoReg, vazouProibido, dropdownOk, fechouEsc };
+    `);
+    assert.equal(resPesq.ok, true, `Pesquisa Global falhou em ${cen.rota}: ${JSON.stringify(resPesq)}`);
+    assert.equal(resPesq.ctx, cen.contextoEsperado, `Contexto inesperado em ${cen.rota}: ${resPesq.ctx}`);
+    assert.equal(resPesq.abriuVazio, true, `Painel deve abrir ao focar em ${cen.rota}`);
+    assert.equal(resPesq.textoLocal.includes(cen.esperadoLocal), true, `Busca local em ${cen.rota} deveria conter "${cen.esperadoLocal}"`);
+    assert.equal(resPesq.textoReg.includes(cen.esperadoRegistro), true, `Busca de registro fictício em ${cen.rota} deveria conter "${cen.esperadoRegistro}"`);
+    assert.equal(resPesq.vazouProibido, false, `Segregação violada em ${cen.rota}: termo administrativo não pode aparecer`);
+    assert.equal(resPesq.dropdownOk, true, `Dropdown de categorias e sinônimos falharam em ${cen.rota}: ${JSON.stringify(resPesq)}`);
+    assert.equal(resPesq.fechouEsc, true, `Tecla Escape deve fechar o painel em ${cen.rota}`);
+  }
+  record('BRW-96', 'Pesquisa Global Contextual Multiportal (4 portais + Seletor de Categorias)', 'Abertura, sinônimos operacionais, seletor dropdown de categorias, registros fictícios, segregação entre portais e fechamento via Esc', 'APROVADO', '4/4 portais isolados + dropdown sem cortes');
+
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);
   assert.equal(pageExceptions.length, 0, `Exceções JS detectadas: ${pageExceptions.join(' | ')}`);

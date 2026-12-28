@@ -2110,13 +2110,22 @@
                                 <h3 class="text-sm font-bold text-institutional-dark">Cartão de Confirmação de Prova</h3>
                                 <p class="text-xs text-on-surface-variant mt-0.5">Documento individual em PDF que informa ao candidato o local, bloco, andar, sala, data e horários de realização da prova.</p>
                             </div>
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0" :class="etapa5CartoesLiberados ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-surface-container text-on-surface-variant'" x-text="etapa5CartoesLiberados ? 'Cartões liberados' : 'Cartões não liberados'"></span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border shrink-0" :class="etapa5CartoesLiberados ? 'bg-sky-50 text-sky-800 border-sky-200' : 'bg-surface-container text-on-surface-variant border-surface-container-high'" x-text="etapa5CartoesLiberados ? 'Liberação programada' : 'Cartões não liberados'"></span>
                         </div>
                         <div class="grid grid-cols-2 gap-2.5 text-xs">
                             <div class="rounded-xl bg-surface-container-low/60 border border-surface-container-high p-2.5"><span class="text-[10px] font-bold uppercase text-on-surface-variant block">Início da Disponibilização</span><strong class="text-institutional-dark">07/01/2027 08:00</strong></div>
                             <div class="rounded-xl bg-surface-container-low/60 border border-surface-container-high p-2.5"><span class="text-[10px] font-bold uppercase text-on-surface-variant block">Encerramento (Opcional)</span><strong class="text-institutional-dark">10/01/2027 07:45</strong></div>
                         </div>
                         <p class="text-[11px] text-on-surface-variant">O documento será disponibilizado na <strong>Área do Candidato → Minhas Inscrições</strong>. A publicação oficial do ensalamento e a disponibilização dos cartões são operações distintas.</p>
+                        <div x-show="etapa5CartoesLiberados" class="rounded-xl border border-sky-200 bg-sky-50/75 p-2.5 text-[11px] text-sky-950">
+                            Os cartões estarão disponíveis automaticamente na data e horário configurados, respeitando as condições de elegibilidade e validade.
+                        </div>
+                        <div x-show="etapa5VersaoVigente" class="pt-1">
+                            <button type="button" @click="navegar('cartao-admin')" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" :class="etapa5CartoesLiberados ? 'border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100' : 'bg-institutional-dark text-white hover:bg-primary'">
+                                <span class="material-symbols-outlined text-[15px]" x-text="etapa5CartoesLiberados ? 'schedule' : 'badge'"></span>
+                                <span x-text="etapa5CartoesLiberados ? 'Gerenciar liberação programada' : 'Ativar disponibilização dos cartões'"></span>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -2155,43 +2164,136 @@
 
                 <div class="bg-surface-container-lowest rounded-2xl border border-surface-container-high p-6 shadow-2xs space-y-5" data-guia-alvo="painel-cartao-admin">
                     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-surface-container pb-3">
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-institutional-dark text-white" x-text="'Versão ' + cartaoAdminVersao"></span>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border" :class="cartaoAdminStatusApp === 'PUBLICADO' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-amber-50 text-amber-900 border-amber-200'" x-text="cartaoAdminStatusApp"></span>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold" :class="cartaoAdminLiberado && cartaoAdminStatusApp === 'PUBLICADO' ? 'bg-emerald-50 text-emerald-800' : 'bg-surface-container text-on-surface-variant'" x-text="cartaoAdminLiberado && cartaoAdminStatusApp === 'PUBLICADO' ? 'Disponibilização ativa' : 'Cartões bloqueados / não liberados'"></span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border"
+                                  :class="{
+                                      'bg-emerald-50 text-emerald-800 border-emerald-200': cartaoAdminSituacaoCodigo === 'DOWNLOADS_DISPONIVEIS',
+                                      'bg-sky-50 text-sky-800 border-sky-200': cartaoAdminSituacaoCodigo === 'LIBERACAO_PROGRAMADA',
+                                      'bg-slate-100 text-slate-700 border-slate-200': cartaoAdminSituacaoCodigo === 'JANELA_ENCERRADA',
+                                      'bg-amber-50 text-amber-900 border-amber-200': cartaoAdminSituacaoCodigo === 'BLOQUEADO_SUSPENSAO',
+                                      'bg-surface-container-low text-on-surface-variant border-surface-container-high': cartaoAdminSituacaoCodigo === 'NAO_LIBERADOS'
+                                  }"
+                                  x-text="cartaoAdminSituacaoLabel"></span>
                         </div>
-                        <button type="button" data-guia-alvo="btn-suspender-cartao" @click="alternarSuspensaoCartaoAdmin()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold hover:bg-amber-100 cursor-pointer">
-                            <span class="material-symbols-outlined text-[16px]">pause_circle</span>
-                            <span x-text="cartaoAdminStatusApp === 'SUSPENSO' ? 'Restabelecer Aplicação' : 'Simular Suspensão Cautelar'"></span>
-                        </button>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" @click="simularSituacaoCartaoAdmin('PROGRAMADA')" class="px-2.5 py-1.5 rounded-xl border border-surface-container-high bg-white text-[11px] font-semibold text-institutional-dark hover:bg-surface-container-low cursor-pointer">Data futura</button>
+                            <button type="button" @click="simularSituacaoCartaoAdmin('VIGENTE')" class="px-2.5 py-1.5 rounded-xl border border-surface-container-high bg-white text-[11px] font-semibold text-institutional-dark hover:bg-surface-container-low cursor-pointer">Data vigente</button>
+                            <button type="button" @click="simularSituacaoCartaoAdmin('ENCERRADA')" class="px-2.5 py-1.5 rounded-xl border border-surface-container-high bg-white text-[11px] font-semibold text-institutional-dark hover:bg-surface-container-low cursor-pointer">Prazo encerrado</button>
+                            <button type="button" data-guia-alvo="btn-suspender-cartao" @click="alternarSuspensaoCartaoAdmin()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold hover:bg-amber-100 cursor-pointer">
+                                <span class="material-symbols-outlined text-[16px]">pause_circle</span>
+                                <span x-text="cartaoAdminStatusApp === 'SUSPENSO' ? 'Restabelecer Aplicação' : 'Simular Suspensão Cautelar'"></span>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="rounded-xl bg-surface-container-low/40 border border-surface-container p-3 space-y-1 text-[11px] text-on-surface-variant">
+                        <p>O documento será disponibilizado na <strong class="text-institutional-dark">Área do Candidato → Minhas Inscrições</strong>.</p>
+                        <p>A publicação oficial do ensalamento e a disponibilização dos cartões são operações distintas. Fuso oficial: America/Manaus (início inclusivo, término exclusivo).</p>
+                    </div>
+
+                    <!-- Aviso contextual ENS-UX-009 -->
+                    <div x-show="cartaoAdminSituacaoCodigo === 'LIBERACAO_PROGRAMADA'" class="rounded-xl border border-sky-200 bg-sky-50/75 p-3 text-xs text-sky-950 flex items-start gap-2">
+                        <span class="material-symbols-outlined text-[16px] text-sky-700 shrink-0 mt-0.5">schedule</span>
+                        <span>Os cartões estarão disponíveis automaticamente na data e horário configurados, respeitando as condições de elegibilidade e validade.</span>
+                    </div>
+                    <div x-show="cartaoAdminSituacaoCodigo === 'DOWNLOADS_DISPONIVEIS'" class="rounded-xl border border-emerald-200 bg-emerald-50/75 p-3 text-xs text-emerald-950 flex items-start gap-2">
+                        <span class="material-symbols-outlined text-[16px] text-emerald-700 shrink-0 mt-0.5">check_circle</span>
+                        <span>Os candidatos elegíveis já podem realizar o download do Cartão de Confirmação de Prova na Área do Candidato.</span>
+                    </div>
+                    <div x-show="cartaoAdminSituacaoCodigo === 'JANELA_ENCERRADA'" class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-800 flex items-start gap-2">
+                        <span class="material-symbols-outlined text-[16px] text-slate-600 shrink-0 mt-0.5">event_busy</span>
+                        <span>O prazo configurado para disponibilização foi encerrado. Ajuste as datas abaixo para reprogramar ou desative a disponibilização.</span>
+                    </div>
+
+                    <div x-show="cartaoAdminStatusApp === 'PUBLICADO'" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            <div>
+                                <label class="block font-semibold text-gray-700 mb-1">Início da Disponibilização (America/Manaus)</label>
+                                <input type="datetime-local" x-model="cartaoAdminInicio" class="w-full h-10 px-3 bg-surface-container-low border border-surface-container-high rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-gray-700 mb-1">Encerramento (Opcional)</label>
+                                <input type="datetime-local" x-model="cartaoAdminFim" class="w-full h-10 px-3 bg-surface-container-low border border-surface-container-high rounded-xl">
+                            </div>
+                        </div>
+
+                        <div class="text-xs">
+                            <label class="block font-semibold text-gray-700 mb-1">Observação / Justificativa (opcional, auditada)</label>
+                            <input type="text" data-guia-alvo="input-justificativa-cartao" x-model="cartaoAdminJustificativa" placeholder="Ex.: Conforme cronograma oficial do Edital 01/2027" class="w-full h-10 px-3 bg-surface-container-low border border-surface-container-high rounded-xl">
+                        </div>
+
+                        <!-- Ações contextuais ENS-UX-009 -->
+                        <div class="flex flex-wrap items-center justify-end gap-2.5">
+                            <button x-show="cartaoAdminSituacaoCodigo === 'NAO_LIBERADOS'" type="button" data-guia-alvo="btn-ativar-cartoes" @click="ativarDisponibilizacaoCartoes()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-institutional-dark text-white text-xs font-semibold hover:bg-primary cursor-pointer">
+                                <span class="material-symbols-outlined text-[16px]">badge</span>
+                                <span>Ativar disponibilização dos cartões</span>
+                            </button>
+
+                            <template x-if="cartaoAdminSituacaoCodigo === 'LIBERACAO_PROGRAMADA'">
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" @click="abrirModalDesativarCartaoAdmin('CANCELAR_PROGRAMADA')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 text-xs font-semibold hover:bg-amber-100 cursor-pointer">
+                                        <span class="material-symbols-outlined text-[16px]">event_busy</span>
+                                        <span>Cancelar liberação programada</span>
+                                    </button>
+                                    <button type="button" @click="ativarDisponibilizacaoCartoes()" :disabled="!cartaoAdminTemAlteracoes" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-institutional-dark text-white text-xs font-semibold hover:bg-primary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer">
+                                        <span class="material-symbols-outlined text-[16px]">save</span>
+                                        <span>Salvar alterações da disponibilização</span>
+                                    </button>
+                                </div>
+                            </template>
+
+                            <template x-if="cartaoAdminSituacaoCodigo === 'DOWNLOADS_DISPONIVEIS'">
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" @click="abrirModalDesativarCartaoAdmin('DESATIVAR_ATIVA')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 text-xs font-semibold hover:bg-rose-100 cursor-pointer">
+                                        <span class="material-symbols-outlined text-[16px]">block</span>
+                                        <span>Desativar disponibilização dos cartões</span>
+                                    </button>
+                                    <button type="button" @click="ativarDisponibilizacaoCartoes()" :disabled="!cartaoAdminTemAlteracoes" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-institutional-dark text-white text-xs font-semibold hover:bg-primary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer">
+                                        <span class="material-symbols-outlined text-[16px]">save</span>
+                                        <span>Salvar alterações da disponibilização</span>
+                                    </button>
+                                </div>
+                            </template>
+
+                            <template x-if="cartaoAdminSituacaoCodigo === 'JANELA_ENCERRADA'">
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" @click="abrirModalDesativarCartaoAdmin('DESATIVAR_ENCERRADA')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 text-xs font-semibold hover:bg-rose-100 cursor-pointer">
+                                        <span class="material-symbols-outlined text-[16px]">block</span>
+                                        <span>Desativar disponibilização dos cartões</span>
+                                    </button>
+                                    <button type="button" @click="ativarDisponibilizacaoCartoes()" :disabled="!cartaoAdminTemAlteracoes" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-institutional-dark text-white text-xs font-semibold hover:bg-primary disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer">
+                                        <span class="material-symbols-outlined text-[16px]">update</span>
+                                        <span>Reprogramar disponibilização</span>
+                                    </button>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-surface-container pt-2.5 text-[11px] text-on-surface-variant flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[15px]">lock</span>
+                        <span>Suspensão, cancelamento ou perda de elegibilidade bloqueiam downloads imediatamente.</span>
+                    </div>
+                </div>
+
+                <!-- Modal Confirmação Cancelar / Desativar Cartões (ENS-UX-009) -->
+                <div x-show="cartaoAdminModalDesativar" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-institutional-dark/45">
+                    <div class="bg-white rounded-2xl border border-surface-container-high shadow-2xl w-full max-w-lg p-5 space-y-4 text-xs">
+                        <h3 class="text-sm font-bold text-institutional-dark" x-text="cartaoAdminModalModo === 'CANCELAR_PROGRAMADA' ? 'Cancelar liberação programada dos cartões' : 'Desativar disponibilização dos cartões'"></h3>
+                        <div class="rounded-xl border p-3 text-[11px] space-y-1" :class="cartaoAdminModalModo === 'CANCELAR_PROGRAMADA' ? 'border-amber-200 bg-amber-50 text-amber-950' : 'border-rose-200 bg-rose-50 text-rose-950'">
+                            <p x-show="cartaoAdminModalModo === 'CANCELAR_PROGRAMADA'">Os cartões não serão disponibilizados automaticamente na data e horário configurados. As datas configuradas serão preservadas para eventual reativação.</p>
+                            <p x-show="cartaoAdminModalModo !== 'CANCELAR_PROGRAMADA'">Novos downloads serão bloqueados imediatamente. Documentos anteriormente baixados não podem ser removidos dos dispositivos dos candidatos. As datas configuradas serão preservadas.</p>
+                        </div>
                         <div>
-                            <label class="block font-semibold text-gray-700 mb-1">Início da Disponibilização (America/Manaus)</label>
-                            <input type="datetime-local" x-model="cartaoAdminInicio" class="w-full h-10 px-3 bg-surface-container-low border border-surface-container-high rounded-xl">
+                            <label class="block font-semibold text-gray-700 mb-1">Justificativa Administrativa Obrigatória <span class="text-rose-600">* (mín. 10 caracteres)</span></label>
+                            <textarea x-model="cartaoAdminModalJustificativa" rows="3" placeholder="Informe a justificativa administrativa..." class="w-full p-2.5 bg-surface-container-low border border-surface-container-high rounded-xl"></textarea>
                         </div>
-                        <div>
-                            <label class="block font-semibold text-gray-700 mb-1">Encerramento (Opcional)</label>
-                            <input type="datetime-local" x-model="cartaoAdminFim" class="w-full h-10 px-3 bg-surface-container-low border border-surface-container-high rounded-xl">
+                        <div class="flex justify-end gap-2 pt-2 border-t border-surface-container">
+                            <button type="button" @click="cartaoAdminModalDesativar = false" class="px-4 py-2 rounded-xl border border-surface-container-high cursor-pointer">Voltar</button>
+                            <button type="button" @click="confirmarDesativarCartaoAdmin()" class="px-4 py-2 rounded-xl text-white font-semibold cursor-pointer" :class="cartaoAdminModalModo === 'CANCELAR_PROGRAMADA' ? 'bg-amber-700 hover:bg-amber-800' : 'bg-rose-700 hover:bg-rose-800'" x-text="cartaoAdminModalModo === 'CANCELAR_PROGRAMADA' ? 'Confirmar cancelamento' : 'Confirmar desativação'"></button>
                         </div>
-                    </div>
-
-                    <div class="text-xs">
-                        <label class="block font-semibold text-gray-700 mb-1">Justificativa Administrativa <span class="text-rose-600">*</span></label>
-                        <input type="text" data-guia-alvo="input-justificativa-cartao" x-model="cartaoAdminJustificativa" placeholder="Ex.: Conforme cronograma oficial do Edital 01/2027" class="w-full h-10 px-3 bg-surface-container-low border border-surface-container-high rounded-xl">
-                    </div>
-
-                    <div class="rounded-xl border border-sky-200 bg-sky-50/70 p-3.5 text-xs text-sky-950 space-y-1">
-                        <p>O documento será disponibilizado na <strong>Área do Candidato → Minhas Inscrições</strong>.</p>
-                        <p>A publicação oficial do ensalamento e a disponibilização dos cartões são operações distintas. Suspensão, cancelamento ou perda de elegibilidade bloqueiam downloads imediatamente.</p>
-                    </div>
-
-                    <div class="flex justify-end">
-                        <button type="button" data-guia-alvo="btn-ativar-cartoes" @click="ativarDisponibilizacaoCartoes()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-institutional-dark text-white text-xs font-semibold hover:bg-primary cursor-pointer">
-                            <span class="material-symbols-outlined text-[16px]">badge</span>
-                            <span>Ativar disponibilização dos cartões</span>
-                        </button>
                     </div>
                 </div>
             </div>

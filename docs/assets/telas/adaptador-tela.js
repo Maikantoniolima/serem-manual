@@ -2401,11 +2401,452 @@
     } catch (_e) {}
   }
 
+  function initPesquisaGlobalDemo() {
+    const inputs = Array.from(document.querySelectorAll('header input[placeholder*="Buscar"]'));
+    if (inputs.length === 0) return;
+
+    const telaName = (document.documentElement.getAttribute('data-areman-tela') || window.location.pathname || '').toLowerCase();
+    const contexto = telaName.indexOf('recursos-') !== -1
+      ? 'avaliador_recursos'
+      : (telaName.indexOf('banca-') !== -1 || telaName.indexOf('avaliador-') !== -1
+        ? 'avaliador_banca'
+        : (telaName.indexOf('admin-') !== -1 ? 'admin' : 'candidato'));
+
+    const CATALOGOS = {
+      admin: {
+        placeholder: 'Buscar no painel...',
+        dica: 'Digite para filtrar módulos, configurações ou protocolos e registros fictícios.',
+        categorias: [
+          { chave: 'candidatos', rotulo: 'Candidatos', icone: 'groups' },
+          { chave: 'inscricoes', rotulo: 'Inscrições', icone: 'how_to_reg' },
+          { chave: 'processos', rotulo: 'Processos', icone: 'event_note' },
+          { chave: 'editais', rotulo: 'Editais', icone: 'article' },
+          { chave: 'programas', rotulo: 'Programas', icone: 'school' },
+          { chave: 'instituicoes', rotulo: 'Instituições', icone: 'local_hospital' },
+          { chave: 'locais_prova', rotulo: 'Locais de Prova', icone: 'location_city' },
+          { chave: 'pagamentos', rotulo: 'Pagamentos', icone: 'payments' },
+          { chave: 'recursos', rotulo: 'Recursos', icone: 'gavel' },
+          { chave: 'chamados', rotulo: 'Chamados', icone: 'support_agent' },
+        ],
+        locais: [
+          { id: 'adm-dash', titulo: 'Painel Geral', descricao: 'Indicadores consolidados e acompanhamento dos certames.', categoria: 'Funcionalidades', hierarquia: 'Visão Geral > Painel Geral', icone: 'space_dashboard', kw: ['dashboard', 'inicio', 'resumo', 'kpis'] },
+          { id: 'adm-proc', titulo: 'Gestão de Processos', descricao: 'Configurar processos seletivos, cronogramas e editais.', categoria: 'Processos Seletivos', hierarquia: 'Processos Seletivos > Gestão de Processos', icone: 'event_note', kw: ['processo', 'certame', 'cronograma', 'edital'] },
+          { id: 'adm-insc', titulo: 'Inscrições, Triagem e Homologação', descricao: 'Triagem documental, isenções, bonificações e homologações.', categoria: 'Processos Seletivos', hierarquia: 'Processos Seletivos > Inscrições', icone: 'how_to_reg', kw: ['inscricao', 'inscricoes', 'inscrito', 'inscritos', 'inscritos no processo', 'triagem', 'homologacao', 'isencao', 'documentos'] },
+          { id: 'adm-cand', titulo: 'Gestão de Candidatos', descricao: 'Consultar cadastros, documentos, histórico e modo assistência.', categoria: 'Gestão de Candidatos', hierarquia: 'Gestão de Candidatos > Candidatos', icone: 'groups', kw: ['candidato', 'candidatos', 'cadastro', 'cadastros', 'cpf', 'assistencia'] },
+          { id: 'adm-ens', titulo: 'Gestão de Ensalamento e Salas', descricao: 'Distribuição em locais de prova, atendimento especial e cartões.', categoria: 'Etapas de Seleção', hierarquia: 'Etapas de Seleção > Gestão de Ensalamento', icone: 'meeting_room', kw: ['ensalamento', 'sala', 'salas', 'local de prova', 'cartao'] },
+          { id: 'adm-apur', titulo: 'Apuração de Resultados e Classificação', descricao: 'Consolidação de notas, bonificações, desempates e fechamento.', categoria: 'Etapas de Seleção', hierarquia: 'Etapas de Seleção > Apuração de Resultados', icone: 'calculate', kw: ['apuracao', 'resultado', 'resultados', 'classificacao', 'notas', 'ranking'] },
+          { id: 'adm-pag', titulo: 'Pagamentos e Conciliação Financeira', descricao: 'Transações PagBank (PIX, Boleto, Cartão) e conciliação.', categoria: 'Gestão Financeira', hierarquia: 'Gestão Financeira > Pagamentos', icone: 'payments', kw: ['pagamento', 'boleto', 'pix', 'cartao', 'pagbank', 'conciliacao'] },
+          { id: 'adm-cf', titulo: 'Cloudflare CDN e Purga de Cache', descricao: 'Configuração da zona Cloudflare, políticas e teste de purga.', categoria: 'Configurações', hierarquia: 'Administração > Configurações > Integrações > Cloudflare', icone: 'cloud_sync', kw: ['cloudflare', 'cdn', 'purga', 'cache portal'] },
+          { id: 'adm-bkp', titulo: 'Armazenamento e Backup Externo (R2 / B2)', descricao: 'Uso de disco cPanel e backup externo Cloudflare R2 / Backblaze B2.', categoria: 'Configurações', hierarquia: 'Administração > Configurações > Armazenamento e Arquivos', icone: 'cloud_upload', kw: ['backup', 'backup externo', 'armazenamento', 'r2', 'b2'] },
+          { id: 'adm-cache', titulo: 'Saúde do Sistema, Cache e Desempenho', descricao: 'Monitor de recursos, pré-cache e latência do banco.', categoria: 'Configurações', hierarquia: 'Administração > Configurações > Saúde do Sistema', icone: 'monitor_heart', kw: ['cache', 'precache', 'saude', 'desempenho', 'monitor'] },
+          { id: 'adm-rbac', titulo: 'Usuários Internos e Permissões (RBAC)', descricao: 'Gerenciar perfis, permissões granulares e sessões ativas.', categoria: 'Configurações', hierarquia: 'Administração > Configurações > Usuários e Permissões', icone: 'admin_panel_settings', kw: ['usuario', 'usuarios', 'permissao', 'permissoes', 'rbac', 'senha'] },
+        ],
+        registros: [
+          { id: 'reg-cand-1', categoria: 'candidatos', titulo: 'Mariana Costa (Exemplo)', descricao: 'CPF ***.456.789-** · ma***@areman.exemplo.br', icone: 'person', contexto: 'ATIVO', busca: 'mariana costa 12345678909 123.456.789-09 mariana@areman.exemplo.br' },
+          { id: 'reg-ins-1', categoria: 'inscricoes', titulo: 'INS-2026-DEMO01 · Mariana Costa (Exemplo)', descricao: 'Residência Médica 2026 · CPF ***.456.789-**', icone: 'how_to_reg', contexto: 'FINALIZADA', busca: 'ins-2026-demo01 residencia medica mariana' },
+          { id: 'reg-proc-1', categoria: 'processos', titulo: 'Processo Seletivo Residência Médica 2026', descricao: 'PROC-2026-DEMO · Ano 2026', icone: 'event_note', contexto: 'INSCRICOES_ABERTAS', busca: 'processo seletivo residencia medica 2026 proc-2026-demo' },
+          { id: 'reg-prog-1', categoria: 'programas', titulo: 'Clínica Médica — Programa Exemplo', descricao: 'Código CM-2026 · Especialidade Demonstrativa', icone: 'school', contexto: 'ATIVO', busca: 'clinica medica programa cm-2026 residencia' },
+          { id: 'reg-inst-1', categoria: 'instituicoes', titulo: 'Hospital Escola Exemplo (HE-AM)', descricao: 'HE-AM · Manaus/AM', icone: 'local_hospital', contexto: 'ATIVO', busca: 'hospital escola exemplo he-am instituicao manaus' },
+          { id: 'reg-loc-1', categoria: 'locais_prova', titulo: 'Campus Central Manaus (Demonstrativo)', descricao: 'Campus Central · Manaus/AM', icone: 'location_city', contexto: 'ATIVO', busca: 'campus central manaus local sala' },
+          { id: 'reg-rec-1', categoria: 'recursos', titulo: 'REC-000001 · Revisão da questão 14 (Prova Teórica)', descricao: 'Prova Teórica · Residência Médica 2026', icone: 'gavel', contexto: 'Em análise', busca: 'rec-000001 questao 14 prova teorica recurso' },
+          { id: 'reg-sup-1', categoria: 'chamados', titulo: 'SUP-000001 · Dúvida sobre comprovante de pagamento', descricao: 'Mariana Costa · Pagamento', icone: 'support_agent', contexto: 'Aberto', busca: 'sup-000001 comprovante pagamento chamado' },
+        ],
+      },
+      candidato: {
+        placeholder: 'Buscar no portal do candidato...',
+        dica: 'Encontre menus, suas inscrições, pagamentos, recursos ou processos disponíveis.',
+        categorias: [
+          { chave: 'inscricoes', rotulo: 'Minhas Inscrições', icone: 'how_to_reg' },
+          { chave: 'pagamentos', rotulo: 'Meus Pagamentos', icone: 'payments' },
+          { chave: 'recursos', rotulo: 'Meus Recursos', icone: 'gavel' },
+          { chave: 'chamados', rotulo: 'Meus Chamados', icone: 'support_agent' },
+          { chave: 'processos', rotulo: 'Processos Disponíveis', icone: 'explore' },
+        ],
+        locais: [
+          { id: 'cand-dash', titulo: 'Painel do Candidato', descricao: 'Resumo das suas inscrições, prazos e pendências.', categoria: 'Visão Geral', hierarquia: 'Visão Geral > Painel', icone: 'space_dashboard', kw: ['painel', 'inicio', 'resumo'] },
+          { id: 'cand-insc', titulo: 'Minhas Inscrições e Cartão de Confirmação', descricao: 'Comprovante PDF, cartão de confirmação e local de prova.', categoria: 'Visão Geral', hierarquia: 'Visão Geral > Minhas Inscrições', icone: 'how_to_reg', kw: ['inscricao', 'comprovante', 'cartao', 'local de prova', 'sala'] },
+          { id: 'cand-cad', titulo: 'Meu Cadastro — Dados Pessoais, Endereço e Formação', descricao: 'Atualizar informações pessoais, CEP e registro CRM.', categoria: 'Meus Dados', hierarquia: 'Meus Dados > Meu Cadastro', icone: 'badge', kw: ['cadastro', 'dados pessoais', 'endereco', 'formacao', 'crm'] },
+          { id: 'cand-doc', titulo: 'Meus Documentos', descricao: 'Enviar, substituir e acompanhar o status dos seus documentos.', categoria: 'Meus Dados', hierarquia: 'Meus Dados > Meus Documentos', icone: 'folder_shared', kw: ['documentos', 'anexos', 'upload', 'pdf', 'diploma'] },
+          { id: 'cand-pag', titulo: 'Meus Pagamentos e Taxas', descricao: 'Pagar via PIX, Boleto ou Cartão e emitir comprovante.', categoria: 'Acompanhamento', hierarquia: 'Acompanhamento > Pagamentos', icone: 'payments', kw: ['pagamentos', 'boleto', 'pix', 'taxa', 'isencao'] },
+          { id: 'cand-rec', titulo: 'Meus Recursos', descricao: 'Protocolar recursos nos períodos abertos e ver decisões publicadas.', categoria: 'Acompanhamento', hierarquia: 'Acompanhamento > Recursos', icone: 'gavel', kw: ['recursos', 'protocolo rec', 'parecer'] },
+          { id: 'cand-seg', titulo: 'Segurança da Conta e Senha', descricao: 'Alterar senha e encerrar sessões em outros dispositivos.', categoria: 'Minha Conta', hierarquia: 'Minha Conta > Segurança', icone: 'security', kw: ['senha', 'seguranca', 'sessoes'] },
+          { id: 'cand-sup', titulo: 'Meus Chamados e Suporte', descricao: 'Abrir novo chamado ou acompanhar atendimentos.', categoria: 'Minha Conta', hierarquia: 'Minha Conta > Suporte', icone: 'support_agent', kw: ['suporte', 'chamado', 'ajuda', 'manual'] },
+        ],
+        registros: [
+          { id: 'creg-ins-1', categoria: 'inscricoes', titulo: 'INS-2026-DEMO01 · Residência Médica 2026', descricao: 'Programa: Clínica Médica (Própria inscrição)', icone: 'how_to_reg', contexto: 'FINALIZADA', busca: 'ins-2026-demo01 residencia medica clinica' },
+          { id: 'creg-pag-1', categoria: 'pagamentos', titulo: 'Taxa · INS-2026-DEMO01', descricao: 'Residência Médica 2026 · R$ 350,00', icone: 'payments', contexto: 'PENDENTE', busca: 'ins-2026-demo01 taxa boleto pix pagamento' },
+          { id: 'creg-rec-1', categoria: 'recursos', titulo: 'REC-000001 · Revisão da questão 14', descricao: 'Prova Teórica · Residência Médica 2026', icone: 'gavel', contexto: 'Em análise', busca: 'rec-000001 questao 14 recurso' },
+          { id: 'creg-sup-1', categoria: 'chamados', titulo: 'SUP-000001 · Dúvida sobre envio de diploma', descricao: 'Categoria: Documentos', icone: 'support_agent', contexto: 'Aberto', busca: 'sup-000001 diploma chamado suporte' },
+          { id: 'creg-proc-1', categoria: 'processos', titulo: 'Residência Médica 2026 — Edital 01/2026', descricao: 'Inscrições abertas no Portal do Candidato', icone: 'explore', contexto: 'INSCRICOES_ABERTAS', busca: 'residencia medica 2026 edital processo' },
+        ],
+      },
+      avaliador_banca: {
+        placeholder: 'Buscar avaliações ou funções...',
+        dica: 'Localize funcionalidades ou protocolos atribuídos à sua fila da banca.',
+        categorias: [
+          { chave: 'atribuicoes', rotulo: 'Minhas Atribuições', icone: 'assignment' },
+        ],
+        locais: [
+          { id: 'av-dash', titulo: 'Painel do Avaliador', descricao: 'Indicadores da banca, prazos críticos e fila recente.', categoria: 'Visão Geral', hierarquia: 'Visão Geral > Painel Geral', icone: 'space_dashboard', kw: ['painel', 'inicio', 'banca', 'prazos'] },
+          { id: 'av-pend', titulo: 'Avaliações Pendentes', descricao: 'Filtrar atribuições que aguardam início de análise.', categoria: 'Banca Examinadora', hierarquia: 'Banca Examinadora > Minhas Avaliações > Pendentes', icone: 'pending_actions', kw: ['pendentes', 'atribuicoes', 'fila', 'avaliar'] },
+          { id: 'av-and', titulo: 'Avaliações em Andamento', descricao: 'Atribuições iniciadas com rascunho salvo.', categoria: 'Banca Examinadora', hierarquia: 'Banca Examinadora > Minhas Avaliações > Em Análise', icone: 'rate_review', kw: ['andamento', 'analise', 'rascunho', 'lock'] },
+          { id: 'av-conc', titulo: 'Avaliações Concluídas', descricao: 'Fichas já finalizadas e submetidas à banca.', categoria: 'Banca Examinadora', hierarquia: 'Banca Examinadora > Minhas Avaliações > Concluídas', icone: 'task_alt', kw: ['concluidas', 'finalizadas', 'historico'] },
+          { id: 'av-par', titulo: 'Notas e Pareceres (Meu Histórico)', descricao: 'Extrato exclusivo das suas avaliações submetidas.', categoria: 'Banca Examinadora', hierarquia: 'Banca Examinadora > Notas e Pareceres', icone: 'grading', kw: ['notas', 'pareceres', 'extrato', 'historico'] },
+          { id: 'av-seg', titulo: 'Perfil e Segurança da Conta', descricao: 'Atualizar perfil, senha e sessões conectadas.', categoria: 'Minha Conta', hierarquia: 'Minha Conta > Segurança', icone: 'security', kw: ['perfil', 'senha', 'seguranca', 'manual'] },
+        ],
+        registros: [
+          { id: 'breg-1', categoria: 'atribuicoes', titulo: 'INS-2026-DEMO01 · CURRICULAR', descricao: 'Residência Médica 2026 · Clínica Médica · Prazo: 15/11/2026', icone: 'assignment', contexto: 'PENDENTE', busca: 'ins-2026-demo01 curricular clinica medica residencia' },
+          { id: 'breg-2', categoria: 'atribuicoes', titulo: 'INS-2026-DEMO02 · CURRICULAR', descricao: 'Residência Médica 2026 · Cirurgia Geral · Prazo: 16/11/2026', icone: 'assignment', contexto: 'EM_ANALISE', busca: 'ins-2026-demo02 curricular cirurgia geral residencia' },
+        ],
+      },
+      avaliador_recursos: {
+        placeholder: 'Buscar recursos atribuídos...',
+        dica: 'Localize filtros da fila ou protocolos atribuídos à sua relatoria.',
+        categorias: [
+          { chave: 'recursos', rotulo: 'Recursos Atribuídos', icone: 'gavel' },
+        ],
+        locais: [
+          { id: 'rec-fila', titulo: 'Recursos Recebidos (Painel e Fila)', descricao: 'Visualizar protocolos de recursos atribuídos à sua relatoria.', categoria: 'Recursos', hierarquia: 'Recursos > Recursos Recebidos', icone: 'gavel', kw: ['painel', 'recursos', 'fila', 'relatoria', 'protocolos'] },
+          { id: 'rec-pend', titulo: 'Recursos Recebidos (Aguardando Início)', descricao: 'Filtrar protocolos ainda não colocados em análise.', categoria: 'Recursos', hierarquia: 'Recursos > Recursos Recebidos > Recebidos', icone: 'inbox', kw: ['pendentes', 'recebidos', 'novos'] },
+          { id: 'rec-anl', titulo: 'Recursos em Análise', descricao: 'Protocolos com elaboração de parecer técnico em andamento.', categoria: 'Recursos', hierarquia: 'Recursos > Recursos Recebidos > Em Análise', icone: 'rate_review', kw: ['analise', 'em analise', 'parecer', 'pareceres'] },
+          { id: 'rec-conv', titulo: 'Aguardando Comparecimento Presencial', descricao: 'Protocolos com convocação presencial em aberto.', categoria: 'Recursos', hierarquia: 'Recursos > Recursos Recebidos > Aguardando Comparecimento', icone: 'event_note', kw: ['convocacao', 'comparecimento', 'presencial', 'heteroidentificacao'] },
+          { id: 'rec-julg', titulo: 'Recursos Julgados e Concluídos', descricao: 'Consultar protocolos atribuídos que já receberam decisão.', categoria: 'Recursos', hierarquia: 'Recursos > Recursos Recebidos > Julgados', icone: 'task_alt', kw: ['julgados', 'concluidos', 'decisao', 'historico'] },
+        ],
+        registros: [
+          { id: 'rreg-1', categoria: 'recursos', titulo: 'REC-000001 · Revisão da questão 14 (Prova Teórica)', descricao: 'Prova Teórica · Residência Médica 2026 · Inscrição INS-2026-DEMO01', icone: 'gavel', contexto: 'Em análise', busca: 'rec-000001 questao 14 prova teorica ins-2026-demo01' },
+          { id: 'rreg-2', categoria: 'recursos', titulo: 'REC-000002 · Reavaliação de título curricular', descricao: 'Avaliação Curricular · Residência Médica 2026 · Inscrição INS-2026-DEMO02', icone: 'gavel', contexto: 'Recebido', busca: 'rec-000002 titulo curricular ins-2026-demo02' },
+        ],
+      },
+    };
+
+    const cfg = CATALOGOS[contexto] || CATALOGOS.candidato;
+    const STOP_WORDS = { a: 1, as: 1, o: 1, os: 1, e: 1, em: 1, no: 1, na: 1, nos: 1, nas: 1, de: 1, do: 1, da: 1, dos: 1, das: 1, para: 1, por: 1, com: 1 };
+    const norm = function (v) {
+      return String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+    };
+
+    const input = inputs[0];
+    if (input.dataset.aremanGlobalSearchBound === '1') return;
+    input.dataset.aremanGlobalSearchBound = '1';
+    input.placeholder = cfg.placeholder;
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-expanded', 'false');
+    input.setAttribute('data-areman-search-context', contexto);
+
+    const host = input.closest('.relative') || input.parentElement;
+    if (!host) return;
+    host.style.position = 'relative';
+
+    // Adiciona selo discreto Ctrl K se ainda não existir
+    if (!host.querySelector('[data-areman-search-kbd]')) {
+      const kbd = document.createElement('kbd');
+      kbd.setAttribute('data-areman-search-kbd', '1');
+      kbd.textContent = 'Ctrl K';
+      kbd.style.cssText = 'position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;font-family:monospace;font-weight:600;color:#64748b;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:1px 5px;pointer-events:none;';
+      host.appendChild(kbd);
+      input.style.paddingRight = '56px';
+    }
+
+    const panel = document.createElement('div');
+    panel.setAttribute('data-areman-search-panel', contexto);
+    panel.setAttribute('role', 'listbox');
+    panel.style.cssText = 'display:none;position:absolute;left:0;top:calc(100% + 8px);width:min(calc(100vw - 2rem), 35rem);max-height:460px;overflow-y:auto;background:#ffffff;border:1px solid #d7e0e4;border-radius:16px;box-shadow:0 20px 40px -12px rgba(0,31,36,0.18);z-index:999;font-family:Inter,sans-serif;';
+    host.appendChild(panel);
+
+    let selectedCat = '';
+    let catMenuOpen = false;
+    let activeIdx = -1;
+    let currentOptions = [];
+    let isOpen = false;
+
+    function closePanel() {
+      isOpen = false;
+      catMenuOpen = false;
+      selectedCat = '';
+      activeIdx = -1;
+      panel.style.display = 'none';
+      input.setAttribute('aria-expanded', 'false');
+    }
+
+    function openPanel() {
+      isOpen = true;
+      panel.style.display = 'block';
+      input.setAttribute('aria-expanded', 'true');
+      renderPanel();
+    }
+
+    function renderPanel() {
+      const q = norm(input.value);
+      const rawTokens = q ? q.split(' ').filter(Boolean) : [];
+      const meaningful = rawTokens.filter(function (t) { return !STOP_WORDS[t]; });
+      const tokens = meaningful.length > 0 ? meaningful : rawTokens;
+      panel.textContent = '';
+      currentOptions = [];
+
+      // Barra compacta de categorias: Tudo + até 2 principais + Seletor Dropdown (zero recorte horizontal)
+      if (q && cfg.categorias.length > 1) {
+        const barWrap = document.createElement('div');
+        barWrap.style.cssText = 'border-bottom:1px solid #e2e8f0;background:#f8fafc;';
+
+        const bar = document.createElement('div');
+        bar.setAttribute('role', 'toolbar');
+        bar.setAttribute('aria-label', 'Filtrar categoria de registros');
+        bar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;';
+
+        const left = document.createElement('div');
+        left.style.cssText = 'display:flex;align-items:center;gap:6px;min-width:0;flex:1;';
+
+        const principais = cfg.categorias.slice(0, 2);
+        const ativaObj = cfg.categorias.find(function (c) { return c.chave === selectedCat; }) || null;
+        const ativaSecundaria = Boolean(selectedCat && !principais.some(function (c) { return c.chave === selectedCat; }));
+
+        const btnTudo = document.createElement('button');
+        btnTudo.type = 'button';
+        btnTudo.textContent = 'Tudo';
+        btnTudo.setAttribute('data-areman-search-cat', '');
+        const tudoAtivo = selectedCat === '';
+        btnTudo.style.cssText = 'padding:4px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;border:1px solid ' + (tudoAtivo ? '#001f24' : '#cbd5e1') + ';background:' + (tudoAtivo ? '#001f24' : '#ffffff') + ';color:' + (tudoAtivo ? '#ffffff' : '#475569') + ';';
+        btnTudo.addEventListener('click', function () {
+          selectedCat = '';
+          catMenuOpen = false;
+          renderPanel();
+        });
+        left.appendChild(btnTudo);
+
+        if (ativaSecundaria && ativaObj) {
+          const chip = document.createElement('span');
+          chip.setAttribute('data-areman-search-cat-chip', ativaObj.chave);
+          chip.style.cssText = 'display:inline-flex;align-items:center;gap:5px;padding:4px 8px 4px 10px;border-radius:8px;font-size:11px;font-weight:600;background:#001f24;color:#ffffff;white-space:nowrap;';
+          const lbl = document.createElement('span');
+          lbl.textContent = ativaObj.rotulo;
+          const xBtn = document.createElement('button');
+          xBtn.type = 'button';
+          xBtn.textContent = '×';
+          xBtn.setAttribute('aria-label', 'Voltar para Tudo');
+          xBtn.style.cssText = 'border:none;background:rgba(255,255,255,0.2);color:#fff;width:16px;height:16px;border-radius:999px;font-size:12px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;';
+          xBtn.addEventListener('click', function () {
+            selectedCat = '';
+            catMenuOpen = false;
+            renderPanel();
+          });
+          chip.appendChild(lbl);
+          chip.appendChild(xBtn);
+          left.appendChild(chip);
+        } else {
+          principais.forEach(function (c) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = c.rotulo;
+            btn.setAttribute('data-areman-search-cat', c.chave);
+            const ativo = selectedCat === c.chave;
+            btn.style.cssText = 'padding:4px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;border:1px solid ' + (ativo ? '#001f24' : '#cbd5e1') + ';background:' + (ativo ? '#001f24' : '#ffffff') + ';color:' + (ativo ? '#ffffff' : '#475569') + ';';
+            btn.addEventListener('click', function () {
+              selectedCat = selectedCat === c.chave ? '' : c.chave;
+              catMenuOpen = false;
+              renderPanel();
+            });
+            left.appendChild(btn);
+          });
+        }
+
+        bar.appendChild(left);
+
+        if (cfg.categorias.length > 2) {
+          const ddBtn = document.createElement('button');
+          ddBtn.type = 'button';
+          ddBtn.setAttribute('data-areman-search-cat-toggle', '1');
+          ddBtn.setAttribute('aria-haspopup', 'menu');
+          ddBtn.setAttribute('aria-expanded', catMenuOpen ? 'true' : 'false');
+          ddBtn.textContent = 'Categorias (' + cfg.categorias.length + ') ' + (catMenuOpen ? '▴' : '▾');
+          ddBtn.style.cssText = 'padding:4px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;border:1px solid ' + (catMenuOpen ? '#0f766e' : '#cbd5e1') + ';background:' + (catMenuOpen ? '#ccf4f1' : '#ffffff') + ';color:#001f24;flex-shrink:0;';
+          ddBtn.addEventListener('click', function () {
+            catMenuOpen = !catMenuOpen;
+            renderPanel();
+          });
+          bar.appendChild(ddBtn);
+        }
+
+        barWrap.appendChild(bar);
+
+        if (catMenuOpen) {
+          const menu = document.createElement('div');
+          menu.setAttribute('data-areman-search-cat-menu', '1');
+          menu.setAttribute('role', 'menu');
+          menu.style.cssText = 'padding:8px 12px 10px;border-top:1px solid #e2e8f0;background:#ffffff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;';
+          const allOpts = [{ chave: '', rotulo: 'Todas as categorias (Tudo)' }].concat(cfg.categorias);
+          allOpts.forEach(function (c) {
+            const opt = document.createElement('button');
+            opt.type = 'button';
+            opt.setAttribute('role', 'menuitemradio');
+            opt.setAttribute('data-areman-search-cat-opt', c.chave || 'tudo');
+            const ativo = selectedCat === c.chave;
+            opt.textContent = (ativo ? '✓ ' : '') + c.rotulo;
+            opt.style.cssText = 'text-align:left;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;border:none;background:' + (ativo ? '#001f24' : '#f1f5f9') + ';color:' + (ativo ? '#ffffff' : '#0f172a') + ';overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+            opt.addEventListener('click', function () {
+              selectedCat = c.chave;
+              catMenuOpen = false;
+              renderPanel();
+            });
+            menu.appendChild(opt);
+          });
+          barWrap.appendChild(menu);
+        }
+
+        panel.appendChild(barWrap);
+      }
+
+      if (!q) {
+        const hint = document.createElement('div');
+        hint.style.cssText = 'padding:8px 14px;font-size:11px;color:#475569;background:#f8fafc;border-bottom:1px solid #e2e8f0;';
+        hint.textContent = cfg.dica;
+        panel.appendChild(hint);
+      }
+
+      const locais = selectedCat ? [] : cfg.locais.filter(function (it) {
+        if (!q) return true;
+        const hay = norm(it.titulo + ' ' + it.descricao + ' ' + it.hierarquia + ' ' + (it.kw || []).join(' '));
+        return tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+      }).slice(0, q ? 6 : 5);
+
+      const registros = !q ? [] : cfg.registros.filter(function (r) {
+        if (selectedCat && r.categoria !== selectedCat) return false;
+        const hay = norm(r.titulo + ' ' + r.descricao + ' ' + r.busca);
+        return tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+      });
+
+      function appendGroup(rotulo, items, isRemoto) {
+        if (items.length === 0) return;
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'padding:6px 8px;border-bottom:1px solid #f1f5f9;';
+        const title = document.createElement('div');
+        title.style.cssText = 'padding:4px 8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;';
+        title.textContent = rotulo;
+        wrap.appendChild(title);
+
+        items.forEach(function (it) {
+          const idx = currentOptions.length;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'option');
+          btn.setAttribute('data-areman-search-option', String(idx));
+          btn.setAttribute('data-areman-option-id', it.id);
+          btn.style.cssText = 'width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:10px;border:none;background:transparent;cursor:pointer;transition:background 120ms;';
+
+          const ic = document.createElement('span');
+          ic.className = 'material-symbols-outlined';
+          ic.textContent = it.icone || 'search';
+          ic.style.cssText = 'font-size:17px;width:30px;height:30px;min-width:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:' + (isRemoto ? '#e6f7f6' : '#f1f5f9') + ';color:#001f24;border:1px solid #d7e0e4;';
+
+          const txt = document.createElement('span');
+          txt.style.cssText = 'flex:1;min-width:0;display:block;';
+          const t1 = document.createElement('span');
+          t1.style.cssText = 'display:block;font-size:12px;font-weight:600;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+          t1.textContent = it.titulo;
+          const t2 = document.createElement('span');
+          t2.style.cssText = 'display:block;font-size:11px;color:#475569;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+          t2.textContent = it.descricao + (it.contexto ? ' · ' + it.contexto : '');
+          txt.appendChild(t1);
+          txt.appendChild(t2);
+
+          btn.appendChild(ic);
+          btn.appendChild(txt);
+          btn.addEventListener('mouseenter', function () { setActive(idx); });
+          btn.addEventListener('click', function () {
+            closePanel();
+            showDemoFeedback('Pesquisa demonstrativa: destino "' + it.titulo + '" selecionado no contexto ' + contexto + ' (dados fictícios).');
+          });
+
+          wrap.appendChild(btn);
+          currentOptions.push({ el: btn, item: it });
+        });
+
+        panel.appendChild(wrap);
+      }
+
+      appendGroup(q ? 'Funcionalidades e Atalhos (Local)' : 'Atalhos Rápidos do Portal', locais, false);
+      appendGroup('Registros Fictícios Autorizados', registros, true);
+
+      if (currentOptions.length === 0) {
+        const empty = document.createElement('div');
+        empty.setAttribute('data-areman-search-empty', '1');
+        empty.style.cssText = 'padding:20px 16px;text-align:center;font-size:12px;color:#475569;';
+        empty.textContent = 'Nenhum resultado encontrado neste portal para o termo informado.';
+        panel.appendChild(empty);
+      }
+
+      const footer = document.createElement('div');
+      footer.style.cssText = 'padding:7px 14px;background:#f8fafc;font-size:10px;color:#64748b;display:flex;justify-content:space-between;';
+      footer.textContent = '↑↓ Navegar · Enter Abrir · Esc Fechar';
+      panel.appendChild(footer);
+
+      if (currentOptions.length > 0) {
+        setActive(0);
+      }
+    }
+
+    function setActive(idx) {
+      activeIdx = idx;
+      currentOptions.forEach(function (entry, i) {
+        entry.el.style.background = i === idx ? '#ccf4f1' : 'transparent';
+        entry.el.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+    }
+
+    input.addEventListener('focus', openPanel);
+    input.addEventListener('click', openPanel);
+    input.addEventListener('input', function () {
+      catMenuOpen = false;
+      if (!isOpen) openPanel();
+      else renderPanel();
+    });
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        if (catMenuOpen) {
+          catMenuOpen = false;
+          renderPanel();
+        } else {
+          closePanel();
+        }
+      } else if (ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        if (!isOpen) openPanel();
+        if (currentOptions.length > 0) setActive((activeIdx + 1) % currentOptions.length);
+      } else if (ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        if (!isOpen) openPanel();
+        if (currentOptions.length > 0) setActive((activeIdx - 1 + currentOptions.length) % currentOptions.length);
+      } else if (ev.key === 'Enter') {
+        ev.preventDefault();
+        if (activeIdx >= 0 && currentOptions[activeIdx]) {
+          currentOptions[activeIdx].el.click();
+        }
+      }
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if ((ev.ctrlKey || ev.metaKey) && String(ev.key || '').toLowerCase() === 'k') {
+        ev.preventDefault();
+        input.focus();
+        openPanel();
+      }
+    });
+
+    document.addEventListener('click', function (ev) {
+      if (isOpen && !host.contains(ev.target)) {
+        closePanel();
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     injectEmbeddedCompactStyle();
     unlockRealSidebar();
     consumeFlash();
     interceptLinks();
+    initPesquisaGlobalDemo();
     loadGuidedTrainingAssets();
     reportHeight(true);
     if (typeof ResizeObserver !== 'undefined') {

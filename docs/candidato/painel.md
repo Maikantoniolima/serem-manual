@@ -104,6 +104,16 @@ O cartão **Alertas Importantes** (lateral direita do Painel) exibe somente os a
 | **Pagamento de Taxa Pendente** *(atenção)* | Existe inscrição ativa com `status_pagamento = PENDENTE` | A taxa de inscrição ainda não foi compensada | Clique em **Pagar Inscrição** ([Pagamentos](inscricao/pagamento-da-taxa.md)) | Quando o pagamento for confirmado ou a isenção for concedida |
 | **Cronograma Oficial** *(informativo)* | **Sempre exibido** | Lembrete permanente para acompanhar prazos, recursos e retificações | Clique em **Ver Comunicados** ([Mensagens](comunicacao/mensagens-e-comunicados.md)) | Não desaparece (aviso fixo) |
 
+## 5. Pesquisa Global Contextual do Candidato (`Ctrl + K`)
+
+Na barra superior do Portal do Candidato, o campo **Buscar no portal do candidato...** permite localizar rapidamente qualquer área do seu portal e consultar seus próprios registros sem precisar navegar por vários menus:
+
+- **Como usar:** clique no campo no topo esquerdo ou pressione `Ctrl + K` (`⌘K` no macOS). Ao abrir vazio, o painel mostra seus atalhos mais usados; ao digitar, filtra imediatamente telas e abas como *Meu Cadastro* (Dados Pessoais, Endereço, Formação/CRM), *Meus Documentos*, *Pagamentos* (`PIX`, `Boleto`), *Pendências*, *Recursos*, *Resultados*, *Avaliação Curricular*, *Segurança* (`Senha`), *Suporte* e *Manual do Candidato*.
+- **Categorias pesquisáveis (exclusivamente seus dados e editais públicos):** *Minhas Inscrições* (ex.: `INS-2026-DEMO01`), *Meus Pagamentos*, *Meus Recursos* (ex.: `REC-000001`), *Meus Chamados* (ex.: `SUP-000001`), *Processos Disponíveis* e *Editais Disponíveis*.
+- **Privacidade e limitações:** por segurança e LGPD, o candidato visualiza apenas os próprios registros e processos públicos disponíveis — não é possível pesquisar por CPF de terceiros, dados de outros candidatos, notas não publicadas ou áreas administrativas.
+- **Atalhos de teclado:** `Ctrl + K` / `⌘K` para abrir, `↑`/`↓` para escolher o resultado, `Enter` para abrir e `Esc` para fechar.
+- **Teste na demonstração acima:** clique no campo de busca na barra superior da tela demonstrativa do Painel (Seção 2) e experimente digitar `boleto`, `senha`, `INS-2026-DEMO01` ou `REC-000001`.
+
 ## Veja também
 
 - [Primeiro acesso e alertas](primeiros-passos/primeiro-acesso-e-alertas.md)

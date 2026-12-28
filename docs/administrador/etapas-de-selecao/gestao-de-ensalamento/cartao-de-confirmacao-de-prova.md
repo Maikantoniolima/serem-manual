@@ -75,19 +75,33 @@ Na **Etapa 5 — Revisão e Publicação**, o painel **Cartão de Confirmação 
 !!! important "Publicação e disponibilização são operações distintas"
     Publicar o ensalamento (`v1`) **não libera automaticamente** os cartões caso você não marque essa opção no modal de publicação. A disponibilização pode ser ativada, agendada ou desativada a qualquer momento enquanto houver uma versão oficial publicada vigente.
 
-### Controles administrativos disponíveis
+### Ações contextuais conforme a situação dos cartões
 
-Quando a aplicação possuir versão oficial publicada vigente e você tiver permissão de publicação:
+Quando a aplicação possuir versão oficial publicada vigente e você tiver permissão de publicação, os campos **Início da Disponibilização (America/Manaus)**, **Encerramento (opcional)** e **Observação / Justificativa (opcional, auditada)** permanecem editáveis e os botões se adaptam automaticamente à situação efetiva retornada pelo servidor:
 
-1. Marque ou desmarque **Liberar download do Cartão de Confirmação de Prova na Área do Candidato**.
-2. Informe **Início da Disponibilização (America/Manaus)**:
-   - Se deixado em branco ao ativar, a liberação começa **imediatamente**;
-   - Se informada data/hora futura, a disponibilização fica **agendada** e libera automaticamente naquele instante exato.
-3. Informe **Encerramento (opcional)**:
+| Situação efetiva | Orientação exibida | Botões disponíveis |
+|---|---|---|
+| **Cartões não liberados** | Disponibilização desativada (preserva eventuais datas anteriores). | **Ativar disponibilização dos cartões** |
+| **Liberação programada** | Os cartões estarão disponíveis automaticamente na data e horário configurados, respeitando as condições de elegibilidade e validade. | **Salvar alterações da disponibilização** *(habilitado apenas quando houver mudança efetiva nas datas)* e **Cancelar liberação programada** |
+| **Downloads disponíveis** | Os candidatos elegíveis já podem realizar o download do Cartão de Confirmação de Prova na Área do Candidato. | **Salvar alterações da disponibilização** *(habilitado apenas quando houver mudança efetiva nas datas)* e **Desativar disponibilização dos cartões** |
+| **Janela encerrada** | O prazo configurado para disponibilização foi encerrado. | **Reprogramar disponibilização** *(habilitado ao ajustar as datas)* e **Desativar disponibilização dos cartões** |
+| **Bloqueado por suspensão / cancelamento** | Controles bloqueados até restabelecimento autorizado (suspensão) ou permanentemente (cancelamento). | Nenhum controle de edição exibido |
+
+### Como configurar, ajustar ou encerrar a disponibilização
+
+1. Informe **Início da Disponibilização (America/Manaus)**:
+   - Se deixado em branco ao ativar, a liberação começa **imediatamente** (`Downloads disponíveis`);
+   - Se informada data/hora futura, a disponibilização fica agendada (`Liberação programada`) e libera automaticamente naquele instante exato.
+2. Informe **Encerramento (opcional)**:
    - Se deixado em branco, os cartões permanecem disponíveis sem prazo de término;
    - Se preenchido, deve ser estritamente posterior ao início.
-4. Preencha **Observação / Justificativa (opcional, auditada)** registrando o motivo do ajuste.
-5. Clique em **Ativar disponibilização dos cartões**.
+3. Preencha **Observação / Justificativa (opcional, auditada)** ao ativar ou alterar datas.
+4. Clique em **Ativar disponibilização dos cartões** (ou em **Salvar alterações da disponibilização** / **Reprogramar disponibilização** quando ajustar datas já ativas).
+5. Para **Cancelar liberação programada** ou **Desativar disponibilização dos cartões**:
+   - O sistema abre um modal de confirmação administrativa exigindo **Justificativa Administrativa obrigatória** (mínimo de 10 caracteres);
+   - No cancelamento de liberação programada, os cartões não serão liberados na data agendada;
+   - Na desativação de cartões disponíveis, **novos downloads são bloqueados imediatamente** (documentos anteriormente baixados não podem ser removidos dos dispositivos dos candidatos);
+   - Em ambos os casos, **as datas anteriormente configuradas são preservadas** para eventual reativação e a **versão oficial publicada do ensalamento permanece inalterada**.
 
 > **Regra de horário:** todas as janelas respeitam o fuso oficial **`America/Manaus`**, com **início inclusivo** (disponível a partir do minuto exato informado) e **término exclusivo** (encerra no minuto exato do término).
 
@@ -98,7 +112,7 @@ Quando a aplicação possuir versão oficial publicada vigente e você tiver per
     <iframe class="areman-tela__iframe" src="../../../../telas/administrador/admin-ensalamento-demo.html#cartao-admin" data-src="../../../../telas/administrador/admin-ensalamento-demo.html#cartao-admin" title="Gestão Administrativa do Cartão de Confirmação — Demonstração" style="height: 760px;" loading="lazy"></iframe>
   </div>
   <div class="areman-tela__bar">
-    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Ative a disponibilização com janela e justificativa e simule o bloqueio imediato por suspensão cautelar.</p>
+    <p class="areman-tela__caption">Ambiente demonstrativo com dados fictícios. Teste ativação programada/imediata, alteração de datas, cancelamento ou desativação com justificativa obrigatória e bloqueio por suspensão.</p>
     <div class="areman-tela__actions">
       <button type="button" class="areman-tela__btn" data-tela-action="reset">Reiniciar</button>
       <button type="button" class="areman-tela__btn" data-tela-action="expand">Expandir</button>
@@ -128,11 +142,11 @@ Quando a aplicação possuir versão oficial publicada vigente e você tiver per
 | # | Cenário | Situação exibida no painel | O candidato consegue baixar? |
 |---:|---|---|:---:|
 | 1 | Ensalamento publicado, mas cartões desativados | **Cartões não liberados** | **Não** — o botão não aparece na Área do Candidato. |
-| 2 | Cartões ativados com **Início da Disponibilização** no futuro | **Disponibilização agendada** | **Não** — liberado automaticamente quando atingir a data/hora de início. |
-| 3 | Cartões ativados e dentro da janela (ou sem encerramento definido) | **Cartões liberados** | **Sim** — download imediato na Área do Candidato para convocados elegíveis. |
+| 2 | Cartões ativados com **Início da Disponibilização** no futuro | **Liberação programada** | **Não** — liberado automaticamente quando atingir a data/hora de início. |
+| 3 | Cartões ativados e dentro da janela (ou sem encerramento definido) | **Downloads disponíveis** | **Sim** — download imediato na Área do Candidato para convocados elegíveis. |
 | 4 | Janela atingiu a data/hora de **Encerramento** | **Janela encerrada** | **Não** — download bloqueado, mas a autenticidade pública continua confirmando que a convocação permanece vigente. |
-| 5 | Aplicação **Suspensa** cautelarmente | **Bloqueado (aplicação suspensa)** | **Não** — bloqueio imediato até restabelecimento autorizado. |
-| 6 | Aplicação **Cancelada** oficialmente | **Bloqueado (aplicação cancelada)** | **Não** — bloqueio definitivo. |
+| 5 | Aplicação **Suspensa** cautelarmente | **Downloads bloqueados por suspensão** | **Não** — bloqueio imediato até restabelecimento autorizado. |
+| 6 | Aplicação **Cancelada** oficialmente | **Downloads bloqueados por cancelamento** | **Não** — bloqueio definitivo. |
 | 7 | Candidato específico **perdeu elegibilidade** (cancelamento, indeferimento ou irregularidade financeira) | Individual por candidato | **Não** — o download desse candidato é bloqueado imediatamente, sem afetar os demais. |
 | 8 | **Publicação Complementar** ou **Retificação Oficial** concluída | Conforme configuração vigente | **Sim** (se cartões ativos na janela) — o candidato passa a baixar automaticamente o PDF da **nova versão oficial** (em caso de retificação, a versão anterior passa a constar como substituída na autenticidade). |
 

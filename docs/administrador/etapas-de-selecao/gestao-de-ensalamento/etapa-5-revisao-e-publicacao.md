@@ -131,7 +131,7 @@ Quando a aplicação está distribuída e sem versão oficial publicada:
 - A situação da aplicação passa para **`Publicado`**;
 - As listas oficiais (**Lista de Presença** e **Lista de Porta**) ficam liberadas em **Relatórios**;
 - O **Histórico Oficial de Versões e Eventos** registra a `v1` com data, responsável e identificador de integridade;
-- Os cartões só ficam disponíveis aos candidatos se tiverem sido ativados na publicação ou posteriormente na seção **Cartão de Confirmação de Prova** (veja [Cartão de Confirmação de Prova](cartao-de-confirmacao-de-prova.md)).
+- Os cartões só ficam disponíveis aos candidatos se tiverem sido ativados na publicação ou posteriormente no painel **Cartão de Confirmação de Prova**, cujos botões se adaptam automaticamente à situação atual (**Ativar disponibilização dos cartões**, **Salvar alterações da disponibilização**, **Cancelar liberação programada**, **Desativar disponibilização dos cartões** ou **Reprogramar disponibilização** — veja [Cartão de Confirmação de Prova](cartao-de-confirmacao-de-prova.md)).
 
 ---
 

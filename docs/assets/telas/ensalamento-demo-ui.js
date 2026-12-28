@@ -251,13 +251,18 @@
         { data: '26/12/2026 10:05', evento: 'Distribuição inicial concluída (110 candidatos alocados em 5 salas)', ator: 'Coordenação Modelo' }
       ],
 
-      // 9. CARTÃO ADMIN
+      // 9. CARTÃO ADMIN (ENS-UX-009)
       cartaoAdminVersao: 'v1',
       cartaoAdminStatusApp: 'PUBLICADO',
       cartaoAdminLiberado: false,
       cartaoAdminInicio: '2027-01-07T08:00',
       cartaoAdminFim: '2027-01-10T07:45',
+      cartaoAdminInicioSalvo: '2027-01-07T08:00',
+      cartaoAdminFimSalvo: '2027-01-10T07:45',
       cartaoAdminJustificativa: '',
+      cartaoAdminModalDesativar: false,
+      cartaoAdminModalModo: 'CANCELAR_PROGRAMADA',
+      cartaoAdminModalJustificativa: '',
       cartaoAdminHistorico: [
         { data: '26/12/2026 11:00', evento: 'Versão oficial v1 publicada com cartões desativados por padrão' }
       ],
@@ -1265,31 +1270,111 @@
         }, 700);
       },
 
-      // --- CARTÃO ADMIN ---
+      // --- CARTÃO ADMIN (ENS-UX-009) ---
+      get cartaoAdminSituacaoCodigo() {
+        if (this.cartaoAdminStatusApp === 'SUSPENSO') return 'BLOQUEADO_SUSPENSAO';
+        if (!this.cartaoAdminLiberado) return 'NAO_LIBERADOS';
+        const refNow = '2026-12-28T09:00';
+        if (this.cartaoAdminInicioSalvo && refNow < this.cartaoAdminInicioSalvo) return 'LIBERACAO_PROGRAMADA';
+        if (this.cartaoAdminFimSalvo && refNow >= this.cartaoAdminFimSalvo) return 'JANELA_ENCERRADA';
+        return 'DOWNLOADS_DISPONIVEIS';
+      },
+
+      get cartaoAdminSituacaoLabel() {
+        const mapa = {
+          BLOQUEADO_SUSPENSAO: 'Downloads bloqueados por suspensão',
+          NAO_LIBERADOS: 'Cartões não liberados',
+          LIBERACAO_PROGRAMADA: 'Liberação programada',
+          JANELA_ENCERRADA: 'Janela encerrada',
+          DOWNLOADS_DISPONIVEIS: 'Downloads disponíveis'
+        };
+        return mapa[this.cartaoAdminSituacaoCodigo] || 'Cartões não liberados';
+      },
+
+      get cartaoAdminTemAlteracoes() {
+        return (this.cartaoAdminInicio || '') !== (this.cartaoAdminInicioSalvo || '')
+          || (this.cartaoAdminFim || '') !== (this.cartaoAdminFimSalvo || '');
+      },
+
+      simularSituacaoCartaoAdmin: function (modo) {
+        this.cartaoAdminStatusApp = 'PUBLICADO';
+        this.cartaoAdminLiberado = true;
+        if (modo === 'PROGRAMADA') {
+          this.cartaoAdminInicio = '2027-01-07T08:00';
+          this.cartaoAdminFim = '2027-01-10T07:45';
+        } else if (modo === 'VIGENTE') {
+          this.cartaoAdminInicio = '2026-12-27T08:00';
+          this.cartaoAdminFim = '2027-01-10T07:45';
+        } else if (modo === 'ENCERRADA') {
+          this.cartaoAdminInicio = '2026-12-20T08:00';
+          this.cartaoAdminFim = '2026-12-26T18:00';
+        }
+        this.cartaoAdminInicioSalvo = this.cartaoAdminInicio;
+        this.cartaoAdminFimSalvo = this.cartaoAdminFim;
+      },
+
       ativarDisponibilizacaoCartoes: function () {
         if (this.cartaoAdminStatusApp !== 'PUBLICADO') {
           this.notify('Disponibilização bloqueada enquanto a aplicação não estiver publicada vigente.', 'error');
           return;
         }
-        if (this.cartaoAdminJustificativa.trim().length < 5) {
-          this.notify('Informe uma justificativa operacional para ativar a disponibilização.', 'error');
+        if (this.cartaoAdminInicio && this.cartaoAdminFim && this.cartaoAdminFim <= this.cartaoAdminInicio) {
+          this.notify('O encerramento da janela deve ser posterior ao início.', 'error');
+          return;
+        }
+        if (this.cartaoAdminLiberado && !this.cartaoAdminTemAlteracoes) {
           return;
         }
         this.cartaoAdminLiberado = true;
+        this.cartaoAdminInicioSalvo = this.cartaoAdminInicio || '2026-12-28T09:00';
+        this.cartaoAdminFimSalvo = this.cartaoAdminFim || '';
+        this.cartaoAdminJustificativa = '';
         this.cartaoAdminHistorico.unshift({
           data: 'Agora',
-          evento: 'Disponibilização dos cartões ativada (' + this.cartaoAdminInicio.replace('T', ' ') + ' até ' + (this.cartaoAdminFim ? this.cartaoAdminFim.replace('T', ' ') : 'sem término') + ' — America/Manaus)'
+          evento: 'Configuração de disponibilização salva (' + this.cartaoAdminSituacaoLabel + ' — America/Manaus)'
         });
-        this.notify('Disponibilização dos cartões ativada na Área do Candidato → Minhas Inscrições.');
+        this.notify('Configuração de disponibilização dos cartões atualizada com sucesso (' + this.cartaoAdminSituacaoLabel + ').');
+      },
+
+      abrirModalDesativarCartaoAdmin: function (modo) {
+        this.cartaoAdminModalModo = modo || 'DESATIVAR_ATIVA';
+        this.cartaoAdminModalJustificativa = (this.cartaoAdminJustificativa || '').trim();
+        this.cartaoAdminModalDesativar = true;
+      },
+
+      confirmarDesativarCartaoAdmin: function () {
+        if ((this.cartaoAdminModalJustificativa || '').trim().length < 10) {
+          this.notify('Informe uma justificativa administrativa com pelo menos 10 caracteres.', 'error');
+          return;
+        }
+        this.cartaoAdminLiberado = false;
+        this.cartaoAdminInicio = this.cartaoAdminInicioSalvo;
+        this.cartaoAdminFim = this.cartaoAdminFimSalvo;
+        this.cartaoAdminModalDesativar = false;
+        this.cartaoAdminModalJustificativa = '';
+        this.cartaoAdminJustificativa = '';
+        this.cartaoAdminHistorico.unshift({
+          data: 'Agora',
+          evento: this.cartaoAdminModalModo === 'CANCELAR_PROGRAMADA'
+            ? 'Liberação programada cancelada com datas preservadas.'
+            : 'Disponibilização desativada — novos downloads bloqueados imediatamente (datas preservadas).'
+        });
+        this.notify(
+          this.cartaoAdminModalModo === 'CANCELAR_PROGRAMADA'
+            ? 'Liberação programada cancelada. As datas foram preservadas para eventual reativação.'
+            : 'Disponibilização desativada. Novos downloads bloqueados imediatamente.'
+        );
       },
 
       alternarSuspensaoCartaoAdmin: function () {
         if (this.cartaoAdminStatusApp === 'SUSPENSO') {
           this.cartaoAdminStatusApp = 'PUBLICADO';
+          this.cartaoAdminLiberado = false;
           this.cartaoAdminHistorico.unshift({ data: 'Agora', evento: 'Aplicação restabelecida após revalidação.' });
           this.notify('Aplicação restabelecida.');
         } else {
           this.cartaoAdminStatusApp = 'SUSPENSO';
+          this.cartaoAdminLiberado = false;
           this.cartaoAdminHistorico.unshift({ data: 'Agora', evento: 'Aplicação suspensa cautelarmente — downloads bloqueados imediatamente.' });
           this.notify('Suspensão cautelar ativada: downloads de cartões bloqueados imediatamente.', 'error');
         }
