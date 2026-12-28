@@ -61,9 +61,11 @@ Primeiro, garanta em **Locais de Prova** que a sala possui **Acessível (mobilid
 
 ## Atendimento especializado
 
-### 9. Por que não aparecem solicitações de atendimento especializado no modal?
+### 9. Por que não aparecem solicitações de atendimento especializado no modal? E posso conceder tempo adicional mantendo o candidato em uma sala regular?
 
-Confira os filtros no topo da aba **Solicitações das Inscrições** (clique em **Limpar**). Lembre também que o modal consulta apenas inscrições pertencentes ao **processo, editais e programas** desta aplicação e que solicitações registradas somente em cota PcD (sem pedido de atendimento diferenciado) **não** aparecem como atendimento especial. Para demandas excepcionais sem pedido na inscrição (ex.: decisão judicial), use a aba **Cadastros Operacionais → Novo Atendimento**.
+Confira os filtros no topo da aba **Solicitações das Inscrições** (clique em **Limpar**). Lembre também que o modal consulta apenas inscrições pertencentes ao **processo, editais e programas** desta aplicação e que solicitações registradas somente em cota PcD (sem pedido de atendimento diferenciado) **não** aparecem como atendimento especial. Para demandas excepcionais sem pedido na inscrição (ex.: canal externo ou decisão judicial), use a aba **Cadastros Operacionais → Registrar Atendimento Especial** (ou **Registrar Atendimentos em Lote**).
+
+**Sobre tempo adicional em salas regulares:** **sim.** O tempo adicional isolado (de `1` a `180` minutos, sem acessibilidade física, mobilidade reduzida, sala individual, lactante ou outras necessidades específicas) **não exige** que a sala possua a opção *Permite atendimento especial* habilitada — o candidato pode permanecer na sua sala regular de origem, preservando todas as validações de elegibilidade, capacidade, restrições, conflito de horário e intervalo de preparo. Apenas necessidades específicas exigem sala habilitada e compatível.
 
 ---
 

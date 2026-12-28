@@ -53,6 +53,18 @@
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background-color: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background-color: rgba(100, 116, 139, 0.6); }
+        @keyframes ens-proxima-acao-pulse {
+            0%, 100% { box-shadow: 0 0 0 2px rgba(20, 209, 209, 0.85), 0 0 0 4px rgba(20, 209, 209, 0.16); }
+            50% { box-shadow: 0 0 0 2px rgba(0, 106, 106, 0.95), 0 0 0 7px rgba(20, 209, 209, 0.34); }
+        }
+        .ens-proxima-acao-btn {
+            border-color: #14D1D1 !important;
+            box-shadow: 0 0 0 2px rgba(20, 209, 209, 0.85), 0 0 0 4px rgba(20, 209, 209, 0.16);
+            animation: ens-proxima-acao-pulse 2.2s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ens-proxima-acao-btn { animation: none !important; box-shadow: 0 0 0 2px #14D1D1, 0 0 0 4px rgba(0, 106, 106, 0.22) !important; }
+        }
     </style>
 
     <link rel="stylesheet" href="../../assets/sistema/app.css" />
@@ -1596,14 +1608,17 @@
                                 <span class="font-bold text-institutional-dark">Necessidades operacionais e tempo adicional</span>
                                 <span class="px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-institutional-dark font-bold">Término individual previsto: <span x-text="calcularTerminoIndividualDemo(atendManualForm.tempo_adicional_minutos)"></span></span>
                             </div>
+                            <div x-show="atendManualForm.estrategia_alocacao === 'MANTER_SALA_ATUAL' || atendManualForm.estrategia_alocacao === 'TRANSFERIR_OUTRA_SALA'" class="rounded-lg border border-amber-200 bg-amber-50/90 px-3 py-2 text-[11px] text-amber-950">
+                                Nesta sala, é possível conceder exclusivamente tempo adicional. As demais necessidades exigem uma sala habilitada para atendimento especializado.
+                            </div>
                             <div class="flex flex-wrap gap-3">
-                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="atendManualForm.acessibilidade_fisica"> Acessibilidade física</label>
-                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="atendManualForm.mobilidade_reduzida"> Mobilidade reduzida</label>
-                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="atendManualForm.sala_individual"> Sala individual</label>
-                                <label class="inline-flex items-center gap-1.5"><input type="checkbox" x-model="atendManualForm.lactante"> Lactante</label>
+                                <label class="inline-flex items-center gap-1.5" :class="(atendManualForm.estrategia_alocacao === 'MANTER_SALA_ATUAL' || atendManualForm.estrategia_alocacao === 'TRANSFERIR_OUTRA_SALA') ? 'opacity-50 cursor-not-allowed' : ''"><input type="checkbox" x-model="atendManualForm.acessibilidade_fisica" :disabled="atendManualForm.estrategia_alocacao === 'MANTER_SALA_ATUAL' || atendManualForm.estrategia_alocacao === 'TRANSFERIR_OUTRA_SALA'"> Acessibilidade física</label>
+                                <label class="inline-flex items-center gap-1.5" :class="(atendManualForm.estrategia_alocacao === 'MANTER_SALA_ATUAL' || atendManualForm.estrategia_alocacao === 'TRANSFERIR_OUTRA_SALA') ? 'opacity-50 cursor-not-allowed' : ''"><input type="checkbox" x-model="atendManualForm.mobilidade_reduzida" :disabled="atendManualForm.estrategia_alocacao === 'MANTER_SALA_ATUAL' || atendManualForm.estrategia_alocacao === 'TRANSFERIR_OUTRA_SALA'"> Mobilidade reduzida</label>
+                                <label class="inline-flex items-center gap-1.5" :class="(atendManualForm.estrategia_alocacao === 'MANTER_SALA_ATUAL' || atendManualForm.estrategia_alocacao === 'TRANSFERIR_OUTRA_SALA') ? 'opacity-50 cursor-not-allowed' : ''"><input type="checkbox" x-model="atendManualForm.sala_individual" :disabled="atendManualForm.estrategia_alocacao === 'MANTER_SALA_ATUAL' || atendManualForm.estrategia_alocacao === 'TRANSFERIR_OUTRA_SALA'"> Sala individual</label>
+                                <label class="inline-flex items-center gap-1.5" :class="(atendManualForm.estrategia_alocacao === 'MANTER_SALA_ATUAL' || atendManualForm.estrategia_alocacao === 'TRANSFERIR_OUTRA_SALA') ? 'opacity-50 cursor-not-allowed' : ''"><input type="checkbox" x-model="atendManualForm.lactante" :disabled="atendManualForm.estrategia_alocacao === 'MANTER_SALA_ATUAL' || atendManualForm.estrategia_alocacao === 'TRANSFERIR_OUTRA_SALA'"> Lactante</label>
                             </div>
                             <div class="max-w-xs">
-                                <label class="block font-semibold mb-1">Tempo adicional (0 a 180 min)</label>
+                                <label class="block font-semibold mb-1">Tempo adicional (0 a 180 min — permitido em sala regular)</label>
                                 <input type="number" x-model.number="atendManualForm.tempo_adicional_minutos" min="0" max="180" class="w-full h-9 px-3 bg-white border border-surface-container-high rounded-xl">
                             </div>
                         </div>
@@ -1747,6 +1762,15 @@
                         </button>
                     </div>
 
+                    <!-- Orientação contextual: Próxima ação recomendada (ENS-UX-008) -->
+                    <div x-show="etapa4Modo !== 'REDISTRIBUICAO'" class="rounded-xl border border-[#14D1D1]/60 bg-secondary-container/15 px-3.5 py-2.5 text-xs text-institutional-dark flex items-start gap-2">
+                        <span class="material-symbols-outlined text-[17px] text-secondary shrink-0 mt-0.5">assistant_direction</span>
+                        <div>
+                            <p class="font-bold">Próxima ação recomendada</p>
+                            <p class="text-[11px] opacity-90" x-text="etapa4Alocacoes.length === 0 && !etapa4Simulacao ? 'Clique em Simular Distribuição para conferir a proposta antes de gravar.' : (etapa4Simulacao && etapa4Alocacoes.length === 0 ? 'A simulação está válida. Clique em Confirmar e Executar para gravar as alocações.' : (etapa4Pendencias.length > 0 ? 'Há novos elegíveis aguardando alocação. Utilize Distribuição Complementar e clique em Simular Distribuição.' : 'Distribuição concluída sem pendências impeditivas. Avance para Revisão e Publicação (Etapa 5).'))"></p>
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
                         <div class="lg:col-span-5">
                             <label class="block text-xs font-semibold text-gray-700 mb-1">Modo da Operação</label>
@@ -1757,7 +1781,7 @@
                             </select>
                         </div>
                         <div class="lg:col-span-7 flex flex-wrap items-center gap-2">
-                            <button type="button" data-guia-alvo="btn-simular-etapa4" @click="executarSimulacaoEtapa4()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-primary bg-secondary-container/30 text-xs font-semibold text-institutional-dark hover:bg-secondary-container/50 cursor-pointer">
+                            <button type="button" data-guia-alvo="btn-simular-etapa4" @click="executarSimulacaoEtapa4()" :class="(etapa4Modo !== 'REDISTRIBUICAO' && ((!etapa4Simulacao && etapa4Alocacoes.length === 0) || etapa4Pendencias.length > 0)) ? 'ens-proxima-acao-btn' : ''" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-primary bg-secondary-container/30 text-xs font-semibold text-institutional-dark hover:bg-secondary-container/50 cursor-pointer">
                                 <span class="material-symbols-outlined text-[16px]">science</span>
                                 <span>Simular Distribuição</span>
                             </button>
@@ -1765,9 +1789,13 @@
                                 <span class="material-symbols-outlined text-[16px]">fact_check</span>
                                 <span>Conferir Simulação (2 abas)</span>
                             </button>
-                            <button type="button" @click="confirmarExecucaoEtapa4()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-institutional-dark text-white text-xs font-semibold hover:bg-primary cursor-pointer">
+                            <button type="button" @click="confirmarExecucaoEtapa4()" :class="(etapa4Modo !== 'REDISTRIBUICAO' && etapa4Simulacao && etapa4Alocacoes.length === 0 && etapa4Pendencias.length === 0) ? 'ens-proxima-acao-btn' : ''" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-transparent bg-institutional-dark text-white text-xs font-semibold hover:bg-primary cursor-pointer">
                                 <span class="material-symbols-outlined text-[16px]">play_arrow</span>
                                 <span>Confirmar e Executar</span>
+                            </button>
+                            <button x-show="etapa4Alocacoes.length > 0 && etapa4Pendencias.length === 0" type="button" @click="navegar('etapa5')" :class="(etapa4Modo !== 'REDISTRIBUICAO' && etapa4Alocacoes.length > 0 && etapa4Pendencias.length === 0) ? 'ens-proxima-acao-btn' : ''" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-transparent bg-institutional-dark text-white text-xs font-semibold hover:bg-primary cursor-pointer">
+                                <span class="material-symbols-outlined text-[16px]">verified</span>
+                                <span>Revisão e Publicação</span>
                             </button>
                         </div>
                     </div>
@@ -2027,15 +2055,24 @@
                         </div>
                     </div>
 
+                    <!-- Orientação contextual: Próxima ação recomendada (ENS-UX-008) -->
+                    <div x-show="!etapa5PubEmFila && etapa5ValidacaoEstado !== 'PROCESSANDO' && etapa5ValidacaoEstado !== 'PUBLICADA'" class="rounded-xl border px-3.5 py-2.5 text-xs flex items-start gap-2" :class="etapa5ValidacaoEstado === 'IMPEDIDA' ? 'border-amber-300 bg-amber-50/85 text-amber-950' : 'border-[#14D1D1]/60 bg-secondary-container/15 text-institutional-dark'">
+                        <span class="material-symbols-outlined text-[17px] shrink-0 mt-0.5" :class="etapa5ValidacaoEstado === 'IMPEDIDA' ? 'text-amber-700' : 'text-secondary'" x-text="etapa5ValidacaoEstado === 'IMPEDIDA' ? 'warning' : 'assistant_direction'"></span>
+                        <div>
+                            <p class="font-bold">Próxima ação recomendada</p>
+                            <p class="text-[11px] opacity-90" x-text="etapa5ValidacaoEstado === 'IMPEDIDA' ? 'Resolva as pendências impeditivas e execute uma nova validação antes de publicar.' : (etapa5ValidacaoEstado === 'APROVADA' ? (etapa5VersaoVigente ? 'A validação foi aprovada. Realize a retificação oficial para incorporar as alterações à versão publicada.' : 'A validação foi aprovada sem pendências. Clique em Publicar Oficialmente para emitir a versão oficial.') : 'Execute a validação para conferir a integridade das informações antes de realizar a publicação oficial.')"></p>
+                        </div>
+                    </div>
+
                     <!-- Ações Contextuais -->
                     <div class="pt-2 border-t border-surface-container flex flex-wrap items-center gap-2.5">
-                        <button type="button" data-guia-alvo="btn-executar-validacao" @click="executarValidacaoEtapa5()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-primary/40 bg-secondary-container/25 text-xs font-semibold text-institutional-dark hover:bg-secondary-container/45 cursor-pointer">
+                        <button type="button" data-guia-alvo="btn-executar-validacao" @click="executarValidacaoEtapa5()" :class="(!etapa5PubEmFila && (etapa5ValidacaoEstado === 'NAO_EXECUTADA' || etapa5ValidacaoEstado === 'DESATUALIZADA')) ? 'ens-proxima-acao-btn' : ''" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-primary/40 bg-secondary-container/25 text-xs font-semibold text-institutional-dark hover:bg-secondary-container/45 cursor-pointer">
                             <span class="material-symbols-outlined text-[16px]">fact_check</span>
                             <span>Executar Validação Pré-Publicação</span>
                         </button>
-                        <button type="button" data-guia-alvo="btn-publicar-oficialmente" @click="etapa5ModalPublicar = true" :disabled="etapa5ValidacaoEstado !== 'APROVADA'" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-institutional-dark text-on-primary text-xs font-semibold hover:bg-primary disabled:opacity-45 cursor-pointer">
+                        <button type="button" data-guia-alvo="btn-publicar-oficialmente" @click="etapa5ModalPublicar = true" :disabled="etapa5ValidacaoEstado !== 'APROVADA'" :class="(!etapa5PubEmFila && etapa5ValidacaoEstado === 'APROVADA') ? 'ens-proxima-acao-btn' : ''" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-transparent bg-institutional-dark text-on-primary text-xs font-semibold hover:bg-primary disabled:opacity-45 cursor-pointer">
                             <span class="material-symbols-outlined text-[16px]">publish</span>
-                            <span>Publicar Oficialmente</span>
+                            <span x-text="etapa5VersaoVigente ? 'Retificar Publicação Oficial' : 'Publicar Oficialmente'"></span>
                         </button>
                     </div>
                 </div>

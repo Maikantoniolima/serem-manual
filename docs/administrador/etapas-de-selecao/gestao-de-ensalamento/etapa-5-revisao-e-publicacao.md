@@ -63,6 +63,9 @@ A **Etapa 5** governa a divulgação oficial do ensalamento. É nesta etapa que 
 
 ---
 
+!!! tip "Orientação visual: Próxima ação recomendada"
+    Acima dos botões oficiais da Etapa 5, o sistema exibe o aviso **Próxima ação recomendada** e destaca apenas um botão por vez com borda pulsante suave em turquesa/ciano (ou estática com `prefers-reduced-motion`): **Executar Validação Pré-Publicação** (quando a validação ainda não existe ou está desatualizada diante de uma publicação/retificação necessária), **Publicar Oficialmente** (primeira publicação aprovada), **Publicação Complementar** (somente novos candidatos alocados aprovados) ou **Retificar Publicação Oficial** (alterações em candidatos já publicados — transferência, atendimento especial, tempo adicional ou horário individual — após validação aprovada). Quando a publicação está atualizada sem divergências, o destaque é removido (inclusive quando apenas o controle otimista é incrementado). **Suspender**, **Cancelar**, **Publicação Parcial Excepcional** e a **Disponibilização dos Cartões** nunca recebem destaque automático.
+
 ## 1. Painel de Resumo e Indicadores
 
 No topo da Etapa 5, você visualiza:

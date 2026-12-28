@@ -52,6 +52,9 @@ A **Etapa 4** é a **Central de Distribuição e Conferência**. Nela você simu
 
 ---
 
+!!! tip "Orientação visual: Próxima ação recomendada"
+    Acima dos botões de ação da Etapa 4, o sistema exibe o aviso **Próxima ação recomendada** e aplica um **destaque suave em turquesa/ciano na borda** de apenas um botão por vez conforme o estado real da aplicação: **Simular Distribuição** (quando pronta para simular ou com novos elegíveis para complementar), **Confirmar e Executar** (quando há simulação válida e pronta) ou **Revisão e Publicação** (quando distribuída sem pendências impeditivas). Durante operações em andamento, em caso de pendências impeditivas ou sem permissão RBAC, o destaque é removido; o sistema nunca sugere redistribuição integral automaticamente e respeita `prefers-reduced-motion`.
+
 ## 1. Modos de Distribuição
 
 No seletor **Modo de Distribuição**, escolha a operação adequada ao momento do certame:
