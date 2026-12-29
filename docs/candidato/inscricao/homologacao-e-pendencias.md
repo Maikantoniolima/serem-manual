@@ -92,6 +92,7 @@ Quando a comissão autoriza uma alteração excepcional de escolhas ou solicita 
 
 | Categoria | Tipo de pendência | Aba | Ação disponível para regularizar |
 |---|---|---|---|
+| **Cadastro** | Regularização cadastral necessária (Nome completo irregular) | `Ação necessária` (urgente) | Clicar em **Corrigir meus dados cadastrais**, informar todos os nomes e sobrenomes conforme o documento oficial e salvar em [Meu Cadastro](../primeiros-passos/meu-cadastro.md) |
 | **Cadastro** | Cadastro incompleto / Cadastro completo | `Ação necessária` → `Histórico` | Clicar em **Completar Cadastro** e salvar as 3 abas em [Meu Cadastro](../primeiros-passos/meu-cadastro.md) |
 | **Inscrição** | Inscrição em rascunho (não finalizada ou prazo encerrado) | `Ação necessária` | Clicar em **Continuar Inscrição** e finalizar a Etapa 5 dentro do prazo |
 | **Inscrição** | Alteração de escolhas solicitada pela comissão (Reescolha) | `Ação necessária` (urgente) | Clicar em **Alterar Escolhas** dentro do prazo ([Alteração de inscrição](alteracao-de-inscricao.md)) |

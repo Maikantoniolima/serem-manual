@@ -25,7 +25,9 @@ Na primeira etapa da inscrição, você confere ou completa seus dados pessoais,
 
 ## Regras importantes
 
-- Para avançar com **Salvar e continuar**, todos os campos obrigatórios de Dados Pessoais, Endereço e Formação precisam estar preenchidos (100% de completude).
+- Para avançar com **Salvar e continuar**, todos os campos obrigatórios de Dados Pessoais, Endereço e Formação precisam estar preenchidos (100% de completude), incluindo um **Nome Completo** válido (mínimo de 2 palavras válidas e 5 letras, em maiúsculas automáticas, sem abreviações, números ou símbolos incompatíveis).
+- Caso o nome completo cadastrado esteja irregular, a tela exibe um aviso de regularização cadastral no topo e impede o avanço para a Etapa 2 (e a finalização na Etapa 5) até a correção e salvamento de um nome válido.
+- Inscrições anteriormente finalizadas e seus snapshots oficiais permanecem preservados e não são alterados automaticamente.
 - Alterações feitas nesta tela atualizam automaticamente o seu perfil em **Meu Cadastro**.
 - Os detalhes de cada campo estão descritos em [Meu Cadastro](../primeiros-passos/meu-cadastro.md).
 

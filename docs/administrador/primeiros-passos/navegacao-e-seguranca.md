@@ -66,9 +66,10 @@ Clique no campo **Buscar no painel...** no topo da tela abaixo (ou pressione `Ct
 
 ## Meu Perfil e Segurança da Conta (`/admin/perfil`)
 
-Acessível pelo menu do usuário no canto superior direito (disponível para administradores e operadores; indisponível para `ANALISTA_RECURSOS`):
+Acessível pelo menu do usuário no canto superior direito (disponível para administradores e operadores; usuários exclusivamente `ANALISTA_RECURSOS` utilizam **Perfil do avaliador** em `/admin/recursos/recebidos/perfil`):
 
-- **Aba Meu Perfil:** permite atualizar nome e dados básicos da própria conta.
+- **Cartão superior — Foto de perfil (opcional):** clique diretamente no avatar principal (**88 × 88 px**) com ícone de câmera sobreposto para abrir o **modal único** **Foto de perfil**, selecionar ou arrastar uma imagem (**JPG, JPEG, PNG ou WebP** estáticos até **5 MB**), ajustar automaticamente na etapa **Editar foto de perfil** (arraste, zoom, rotação ±90°, restaurar e pré-visualização) ou remover a fotografia mediante confirmação no mesmo modal. O arquivo é otimizado em **WebP estático 512 × 512 px** (até 100 KB) sem distorção e atualiza simultaneamente o cartão, a barra superior e o menu do usuário sem recarregar a página. Sem foto cadastrada, o sistema exibe suas iniciais.
+- **Aba Meu Perfil:** permite atualizar nome de exibição e e-mail institucional da própria conta.
 - **Aba Segurança:**
   - **Alterar senha:** exige senha atual válida, nova senha com no mínimo 8 caracteres (diferente da atual) e confirmação; protegido por limite de tentativas. Ao alterar a senha, outras sessões ativas são desconectadas por segurança.
   - **Encerrar outras sessões:** desconecta dispositivos onde sua conta administrativa esteja autenticada, mantendo apenas a sessão atual.

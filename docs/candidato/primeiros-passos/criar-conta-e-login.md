@@ -27,7 +27,7 @@ Para participar de um processo seletivo, crie sua conta com CPF e e-mail válido
 | Campo | Obrigatório | Regra |
 |---|---|---|
 | CPF | Sim | 11 dígitos válidos; único por candidato |
-| Nome Completo | Sim | Nome e sobrenome (mínimo 2 palavras) |
+| Nome Completo | Sim | Nome civil completo conforme documento oficial, convertido automaticamente para maiúsculas, com mínimo de 2 palavras válidas e 5 letras, sem abreviações, números, emojis ou símbolos incompatíveis |
 | E-mail | Sim | Endereço válido e único no sistema |
 | Telefone / WhatsApp | Sim | 10 ou 11 dígitos com DDD |
 | Senha | Sim | Mínimo de 8 caracteres |
@@ -88,6 +88,9 @@ Enquanto a verificação estiver pendente, as demais páginas da Área do Candid
 
 ??? question "Posso alterar meu CPF ou e-mail depois de ativar a conta?"
     Não diretamente pelo perfil. Para preservar a validade jurídica das inscrições, alterações de CPF ou e-mail após a verificação exigem abertura de chamado na [Central de Suporte](../comunicacao/suporte-e-chamados.md) com validação de titularidade.
+
+??? question "Por que o botão Criar cadastro permanece desabilitado ao preencher o Nome Completo?"
+    O campo **Nome Completo** exige nome e sobrenome completos (pelo menos 2 palavras válidas e 5 letras), sem abreviações, letras isoladas, números, emojis ou caracteres especiais incompatíveis. O sistema converte automaticamente o texto para maiúsculas e exibe abaixo do campo o contador de palavras e caracteres, além da orientação permanente de conferência com o documento oficial de identificação.
 
 ## Veja também
 

@@ -6,13 +6,15 @@ Os recursos de gerenciamento da própria conta diferem entre o **Avaliador de Ba
 
 No perfil **Avaliador da Banca**, clique no seu nome no canto superior direito e selecione **Meu Perfil** ou **Segurança** para abrir a tela **Minha Conta — Banca Examinadora** (`/avaliador/perfil`).
 
-### Cartão de resumo da conta
+### Cartão de resumo da conta e Foto de perfil (opcional)
 
-No topo da tela, o sistema exibe suas iniciais, nome de exibição, os selos **Avaliador da Banca** e **Conta Ativa**, seu e-mail de acesso, a quantidade de sessões ativas e a data/hora do último acesso.
+No topo da tela, o sistema exibe seu avatar clicável (**88 × 88 px**) com ícone de câmera sobreposto (exibindo sua fotografia ou suas iniciais como fallback), nome de exibição, os selos **Avaliador da Banca** e **Conta Ativa**, seu e-mail de acesso, a quantidade de sessões ativas e a data/hora do último acesso.
+
+- **Gerenciar foto de perfil (modal único):** clique diretamente sobre o avatar (ou no ícone de câmera) para abrir o modal **Foto de perfil**, selecionar ou arrastar uma imagem (**JPG, JPEG, PNG ou WebP** estáticos até **5 MB**), enquadrar automaticamente na etapa **Editar foto de perfil** (arraste, zoom, rotação ±90°, restaurar e pré-visualização) ou remover a fotografia mediante confirmação no mesmo modal. A otimização gera **WebP estático 512 × 512 px** (até 100 KB) sem distorção e atualiza o cartão, a topbar e o menu do usuário sem recarregar a página.
 
 ### Aba 1: Meu Perfil
 
-Permite atualizar diretamente:
+Permite atualizar diretamente seus dados cadastrais:
 
 - **Nome Completo / Exibição** (obrigatório, até 255 caracteres);
 - **E-mail de Acesso** (obrigatório, e-mail válido e único no sistema).
@@ -49,18 +51,18 @@ Clique em **Salvar Dados do Perfil** para gravar as alterações. O cartão late
 
 ---
 
-## 2. Avaliador de Recursos (Analista de Recursos) — Restrições de Conta
+## 2. Avaliador de Recursos (Analista de Recursos) — Perfil do Avaliador e Restrições de Conta
 
-Por política de isolamento de acesso do sistema, o perfil **Analista de Recursos** tem permissão restrita exclusivamente às telas de **Recursos Recebidos**:
+Por política de isolamento de acesso do sistema, o perfil **Analista de Recursos** permanece restrito exclusivamente ao escopo de **Recursos Recebidos**, contando com acesso próprio à tela **Perfil do avaliador** (`/admin/recursos/recebidos/perfil`):
 
-- As opções **Meu Perfil** e **Segurança** **não aparecem** no menu do usuário no canto superior direito (exibindo apenas nome, e-mail e **Sair**).
-- Tentativas de acessar diretamente os endereços `/admin/perfil` ou `/admin/perfil/seguranca` redirecionam automaticamente de volta para **Recursos Recebidos**.
+- No menu do usuário no canto superior direito, exibe sua foto de perfil (ou iniciais), nome, e-mail, o atalho **Perfil do avaliador** e **Sair**.
+- Em **Perfil do avaliador**, clique diretamente sobre o avatar principal (**88 × 88 px**, com ícone de câmera) no cartão superior para abrir o modal único **Foto de perfil** e selecionar/arrastar, enquadrar (arraste, zoom e rotação ±90°), substituir ou remover sua fotografia (opcional; JPG, JPEG, PNG ou WebP estáticos até 5 MB, convertidos proporcionalmente em WebP 512 × 512 px até 100 KB), além de atualizar nome de exibição, e-mail e senha de acesso.
+- Tentativas de acessar diretamente módulos administrativos gerais (como `/admin`, `/admin/candidatos`, `/admin/perfil` ou `/admin/configuracoes`) continuam redirecionando automaticamente de volta para **Recursos Recebidos**.
 - O fluxo público **Esqueci minha senha** (`/esqueci-senha`) também não se aplica a contas internas.
 
-### Como proceder quando precisar alterar dados ou senha no perfil de Recursos
+### Demais procedimentos no perfil de Recursos
 
-- **Alteração de nome, e-mail ou redefinição de senha:** solicite diretamente à coordenação administrativa do certame.
-- **Suspeita de acesso indevido ou encerramento de sessões:** clique em **Sair** no dispositivo atual e solicite à coordenação a revogação imediata das sessões ativas da sua conta.
+- **Suspeita de acesso indevido ou revogação de sessões de terceiros:** clique em **Sair** no dispositivo atual e solicite à coordenação a revogação imediata das sessões ativas da sua conta.
 - **Verificação em Dois Fatores (2FA):** quando o 2FA por e-mail estiver habilitado globalmente no sistema, ele será exigido automaticamente no login do **Analista de Recursos** (código numérico de 6 dígitos enviado por e-mail com validade de 10 minutos).
 
 ## 3. Isolamento e proteção de dados (ambos os perfis)

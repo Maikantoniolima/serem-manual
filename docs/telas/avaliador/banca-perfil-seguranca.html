@@ -1328,8 +1328,55 @@
     <div class="bg-surface-container-lowest rounded-2xl p-5 sm:p-6 border border-surface-container-high shadow-xs">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-institutional-dark text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-xs">
-                    DR
+                <div x-data="{ demoAvatar: false, modalOpen: false, step: 'selecao' }" class="relative inline-flex shrink-0">
+                    <button type="button" @click="step='selecao'; modalOpen=true" title="Gerenciar foto de perfil" aria-label="Gerenciar foto de perfil" class="group relative inline-flex rounded-2xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-institutional-dark">
+                        <div class="w-[88px] h-[88px] rounded-2xl bg-institutional-dark text-white flex items-center justify-center font-bold text-2xl overflow-hidden ring-2 ring-surface-container-high/80">
+                            <span x-show="!demoAvatar">DR</span>
+                            <svg x-show="demoAvatar" x-cloak viewBox="0 0 120 120" class="w-full h-full" aria-label="Avatar ilustrativo fictício"><rect width="120" height="120" fill="#001f24"/><circle cx="60" cy="44" r="22" fill="#3AF0E6"/><path d="M22 108c4-22 18-34 38-34s34 12 38 34" fill="#14b8a6"/></svg>
+                        </div>
+                        <span aria-hidden="true" class="pointer-events-none absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-full bg-institutional-dark text-white ring-2 ring-white shadow-sm inline-flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[17px]">photo_camera</span>
+                        </span>
+                    </button>
+                    <div x-show="modalOpen" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-institutional-dark/65">
+                        <div @click.outside="modalOpen=false" class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-surface-container-high overflow-hidden">
+                            <div class="px-5 py-3.5 border-b border-surface-container-high/80 flex items-center justify-between bg-surface-container-lowest">
+                                <div>
+                                    <h4 class="text-sm font-bold text-institutional-dark" x-text="step==='confirmacao_remocao' ? 'Remover foto de perfil?' : (step==='edicao' ? 'Editar foto de perfil' : 'Foto de perfil')"></h4>
+                                    <p class="text-[11px] text-on-surface-variant" x-text="step==='edicao' ? 'Arraste, aproxime ou gire a fotografia para enquadrar no formato quadrado (512 × 512).' : 'Selecione uma fotografia para personalizar sua identificação no sistema.'"></p>
+                                </div>
+                                <button type="button" @click="modalOpen=false" class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-container-high inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">close</span></button>
+                            </div>
+                            <div class="p-5 space-y-4">
+                                <div x-show="step==='selecao'" class="space-y-3">
+                                    <div x-show="demoAvatar" x-cloak class="flex items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low/70 border border-surface-container-high/70">
+                                        <span class="text-xs font-semibold text-on-surface">Fotografia atual</span>
+                                        <button type="button" @click="step='confirmacao_remocao'" class="text-xs font-semibold text-rose-700 hover:underline cursor-pointer">Remover foto</button>
+                                    </div>
+                                    <div class="rounded-2xl border-2 border-dashed border-surface-container-high p-6 text-center space-y-2">
+                                        <p class="text-xs font-semibold text-on-surface">Clique para selecionar ou arraste uma imagem até aqui.</p>
+                                        <p class="text-[11px] text-on-surface-variant">JPG, JPEG, PNG ou WebP · Até 5 MB</p>
+                                        <button type="button" @click="step='edicao'" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-institutional-dark text-white text-xs font-semibold cursor-pointer">Selecionar foto</button>
+                                    </div>
+                                </div>
+                                <div x-show="step==='edicao'" x-cloak class="text-center space-y-3">
+                                    <div class="w-36 h-36 mx-auto rounded-2xl overflow-hidden border-2 border-institutional-dark"><svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#001f24"/><circle cx="60" cy="44" r="22" fill="#3AF0E6"/><path d="M22 108c4-22 18-34 38-34s34 12 38 34" fill="#14b8a6"/></svg></div>
+                                    <p class="text-[11px] text-on-surface-variant">Enquadramento proporcional 1:1 (512 × 512 WebP).</p>
+                                </div>
+                                <div x-show="step==='confirmacao_remocao'" x-cloak>
+                                    <p class="text-xs text-on-surface-variant">Sua fotografia será removida e substituída pelas iniciais do seu nome.</p>
+                                </div>
+                            </div>
+                            <div class="px-5 py-3 border-t border-surface-container-high/80 bg-surface-container-lowest flex items-center justify-between gap-2">
+                                <button type="button" x-show="step==='edicao'" @click="step='selecao'" class="px-3.5 py-2 rounded-xl border border-surface-container-high text-xs font-semibold cursor-pointer">Voltar</button>
+                                <div class="flex items-center gap-2 ml-auto">
+                                    <button type="button" @click="step==='confirmacao_remocao' ? step='selecao' : modalOpen=false" class="px-4 py-2 rounded-xl border border-surface-container-high text-xs font-semibold cursor-pointer">Cancelar</button>
+                                    <button type="button" x-show="step==='edicao'" @click="demoAvatar=true; modalOpen=false" class="px-4 py-2 rounded-xl bg-institutional-dark text-white text-xs font-semibold cursor-pointer">Salvar foto</button>
+                                    <button type="button" x-show="step==='confirmacao_remocao'" @click="demoAvatar=false; modalOpen=false" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold cursor-pointer">Confirmar remoção</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="space-y-1">
                     <div class="flex flex-wrap items-center gap-2">

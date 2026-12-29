@@ -27,7 +27,9 @@ A listagem apresenta 4 indicadores no topo, busca por nome, CPF ou e-mail e filt
 
 ## 2. Perfil completo do candidato (8 abas)
 
-Ao abrir o perfil de um candidato (`/admin/candidatos/{id}`), o sistema organiza as informações em **8 abas**:
+Ao abrir o perfil de um candidato (`/admin/candidatos/{id}`), o cabeçalho exibe a **foto de perfil (avatar)** cadastrada pelo candidato — quando existente e mediante autorização `candidatos.view`, em modo **somente leitura** (sem edição de foto de terceiros) — ou suas iniciais como fallback. O avatar é exclusivo para identificação interna na ficha e não aparece em resultados públicos, publicações oficiais, cartões de convocação ou documentos emitidos.
+
+O sistema organiza as informações da ficha em **8 abas**:
 
 | Aba | O que apresenta e permite |
 |---|---|
@@ -41,6 +43,13 @@ Ao abrir o perfil de um candidato (`/admin/candidatos/{id}`), o sistema organiza
 | **8. Suporte** | Todos os chamados abertos pelo candidato na Central de Suporte. |
 
 ## 3. Operações administrativas do cabeçalho e correções cadastrais
+
+### Editar Dados Pessoais (`candidatos.update`)
+
+- Acessível na Aba 2 (**Dados Pessoais → Editar Dados Pessoais**), inclusive durante o **Modo de Assistência**.
+- Aplica integralmente as mesmas regras de padronização em maiúsculas e validação estrutural do Portal do Candidato aos campos **Nome Completo** (mínimo de 2 palavras válidas e 5 letras, sem abreviações, números, emojis ou caracteres especiais incompatíveis), **Nome Social** (opcional, permite uma única palavra), **Nome da Mãe** (com suporte à opção *Mãe não declarada*) e **Nome do Pai** (opcional; quando preenchido, exige nome e sobrenome válidos).
+- Exibe contadores locais de palavras e caracteres e orientação permanente abaixo do **Nome Completo**, bloqueando o salvamento tanto na interface quanto no servidor quando o nome estiver fora dos requisitos.
+- Exige **Justificativa Administrativa Obrigatória** (mínimo 5 caracteres), sincroniza automaticamente o nome do candidato com o usuário vinculado, invalida seletivamente o cache do painel do candidato e registra evento completo em auditoria (`ADMIN_CANDIDATO_DADOS_PESSOAIS_ATUALIZADOS`), preservando snapshots de inscrições anteriormente finalizadas.
 
 ### Corrigir CPF / E-mail (`candidatos.update_cpf`)
 
