@@ -28,6 +28,17 @@ Para conferir as diferenças detalhadas entre perfis, restrições por processo 
 - **Ativação e inativação:** suspensão imediata do acesso de colaboradores desligados preservando o histórico em auditoria.
 - **Gestão de sessões ativas:** listagem de dispositivos e sessões autenticadas com **revogação remota de sessão específica** ou **encerramento de outras sessões em lote**, recomendada diante de troca de equipamento, desligamento ou suspeita de acesso indevido.
 
+### Permissões granulares do módulo LGPD e Privacidade
+
+O módulo [LGPD e Privacidade](lgpd-e-privacidade.md) segue a política de **menor privilégio**: nenhuma permissão abaixo é atribuída automaticamente a operadores ou avaliadores sem concessão explícita.
+
+| Permissão | Finalidade |
+|---|---|
+| `lgpd.view` | Consultar registros de aceite mascarados, emitir comprovante PDF mascarado e ler a aba *Cookies e privacidade*. |
+| `lgpd.view_sensitive` | Visualizar CPF completo, IP e User-Agent no detalhe e no comprovante PDF (exige também `lgpd.view`). |
+| `lgpd.export` | Exportar registros filtrados em CSV e XLSX (exige também `lgpd.view`). |
+| `lgpd.manage_cookies` | Gerenciar o aviso de cookies, validade e versão na aba *Cookies e privacidade* (não concede acesso aos registros cadastrais de candidatos). |
+
 ---
 
 ## 3. Travas Permanentes Contra Auto-Bloqueio
@@ -44,4 +55,5 @@ Para impedir que a instituição fique sem acesso administrativo por erro operac
 - [Configurações — Visão Geral](configuracoes.md)
 - [Acesso e Perfis](../primeiros-passos/acesso-e-perfis.md)
 - [Aba 6 — Segurança e LGPD](seguranca-e-lgpd.md)
+- [LGPD e Privacidade](lgpd-e-privacidade.md)
 - [Auditoria](auditoria.md)

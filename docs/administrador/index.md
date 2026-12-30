@@ -66,9 +66,9 @@
   <a class="doc-tile" href="administracao/configuracoes/">
     <div class="doc-tile__head">
       <p class="doc-tile__title">Administração</p>
-      <span class="doc-tag doc-tag--ok">3 módulos</span>
+      <span class="doc-tag doc-tag--ok">4 módulos</span>
     </div>
-    <p class="doc-tile__desc">Auditoria do Sistema, Configurações (9 abas incluindo usuários, integrações, armazenamento/backup externo e saúde) e Tipos de Documentos.</p>
+    <p class="doc-tile__desc">Auditoria do Sistema, Configurações (9 abas incluindo usuários, integrações, armazenamento/backup externo e saúde), Tipos de Documentos e LGPD e Privacidade.</p>
   </a>
 </div>
 

@@ -6,8 +6,13 @@ Para participar de um processo seletivo, crie sua conta com CPF e e-mail válido
 
 1. Na tela de acesso, clique em **Crie seu cadastro para inscrever-se**.
 2. Preencha CPF, Nome Completo, E-mail, Telefone / WhatsApp, Senha e Confirmar Senha.
-3. Marque a caixa de aceite dos Termos de Uso e da Política de Privacidade.
+3. Consulte os **Termos de Uso** e a **Política de Privacidade** pelos links exibidos e marque a caixa: *"Declaro que li e aceito os Termos de Uso e estou ciente da Política de Privacidade do AREMAN."*
 4. Clique em **Criar cadastro**.
+
+!!! info "Aceite obrigatório no cadastro e independência de cookies"
+    - O botão **Criar cadastro** permanece desabilitado enquanto a caixa de aceite não for marcada; o cadastro também é bloqueado no servidor sem confirmação válida.
+    - Se a administração publicar uma nova versão dos Termos de Uso ou da Política de Privacidade enquanto você preenche o formulário, o sistema exibirá um aviso solicitando que você consulte os documentos atualizados e confirme novamente o aceite (preservando os dados seguros já preenchidos, exceto senhas).
+    - O aceite cadastral **não** se confunde com cookies opcionais: rejeitar cookies analíticos no Portal Público nunca impede criar conta, fazer login, inscrever-se, pagar taxas ou consultar resultados.
 
 <div class="areman-tela" data-guia="cand-cadastro" data-guia-titulo="Criar Conta no AREMAN">
   <div class="areman-tela__frame-wrap">

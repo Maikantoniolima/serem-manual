@@ -19,9 +19,9 @@ A **Aba 3 — Integrações** de **Administração → Configurações** central
 
 ---
 
-## 1. Os 5 Cartões Configuráveis da Aba Integrações
+## 1. Os 6 Cartões Configuráveis da Aba Integrações
 
-Na interface real de **Configurações → Integrações**, esta aba exibe **5 cartões principais**, cada um documentado em sua própria página no menu lateral:
+Na interface real de **Configurações → Integrações**, esta aba exibe **6 cartões principais**, cada um documentado em sua própria página no menu lateral:
 
 | Cartão na Aba 3 | Finalidade | Página Dedicada no Manual |
 |---|---|---|
@@ -30,6 +30,7 @@ Na interface real de **Configurações → Integrações**, esta aba exibe **5 c
 | **SMTP Padrão** | Servidor SMTP institucional independente utilizável como principal alternativo ou secundário em failover | [SMTP Padrão](smtp-padrao.md) |
 | **Google reCAPTCHA v3** | Proteção antiautomação invisível baseada em pontuação (*score*) no login e autocadastro | [Google reCAPTCHA v3](recaptcha.md) |
 | **Cloudflare CDN** | Gerenciamento automatizado do cache externo do Portal Público, configuração assistida de zona, diagnóstico em 9 verificações e invalidação seletiva de documentos, editais e publicações oficiais | [Cloudflare CDN / Cache](cloudflare-cdn.md) |
+| **Métricas e Rastreamento** | Central de ferramentas de estatísticas e mensuração de campanhas (**Google Analytics 4**, **Google Tag Manager** e **Meta Pixel**) exclusiva do Portal Público elegível, condicionada às preferências de cookies (desativada por padrão até homologação) | [Métricas e Rastreamento](metricas-e-rastreamento.md) |
 
 !!! tip "Preservação e remoção segura de credenciais"
     Ao salvar qualquer cartão ou modal da aba **Integrações**, deixar um campo secreto/senha **em branco preserva a credencial já cadastrada** no banco. Para apagar chaves antigas, utilize explicitamente os botões de remoção (*Remover credencial* no SendPulse, *Remover senha* no SMTP Padrão, *Remover* nos tokens do PagBank ou *Remover* no API Token da Cloudflare CDN).
@@ -57,4 +58,5 @@ Serviços externos que pertencem a outra aba de Configurações ou operam como A
 - [SMTP Padrão](smtp-padrao.md)
 - [Google reCAPTCHA v3](recaptcha.md)
 - [Cloudflare CDN / Cache](cloudflare-cdn.md)
+- [Métricas e Rastreamento](metricas-e-rastreamento.md)
 - [Configurações — Visão Geral](configuracoes.md)

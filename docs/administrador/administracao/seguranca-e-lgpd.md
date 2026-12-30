@@ -51,11 +51,14 @@ Os três fluxos críticos de acesso operam com prioridade `CRITICA` e elegibilid
 - **Gestão de usuários internos:** os eventos `CONTA_INTERNA_*` jamais transportam senhas em texto puro.
 - **Opt-out de campanhas informativas:** candidatos gerenciam sua preferência de recebimento de comunicados informativos; apenas campanhas **`OPERACIONAL`** ignoram opt-out por necessidade estrita da seleção ([Aba Campanhas](../portal-e-comunicacao/campanhas-e-segmentacao.md)).
 - **Proteção contra cache compartilhado (CDN / navegador):** todas as áreas autenticadas (Painel Administrativo, Área do Candidato e Avaliador), telas de login, pagamentos, webhooks e documentos oficiais revogáveis emitem cabeçalhos estritos `Cache-Control: private, no-store` e `CDN-Cache-Control: no-store`, impedindo o armazenamento de dados pessoais ou documentos revogados na Cloudflare CDN ([Cloudflare CDN / Cache](cloudflare-cdn.md)).
+- **Aceites eletrônicos e gestão de cookies:** para consultar os registros de aceite eletrônico dos candidatos, emitir comprovantes em PDF e configurar o aviso/banner de cookies do Portal Público, utilize o módulo dedicado [Administração → LGPD e Privacidade](lgpd-e-privacidade.md).
 
 ---
 
 ## Veja também
 
+- [LGPD e Privacidade](lgpd-e-privacidade.md)
+- [Métricas e Rastreamento](metricas-e-rastreamento.md)
 - [SendPulse — Cotas e Reserva Prioritária](cotas-e-reserva-prioritaria.md)
 - [Cloudflare CDN / Cache](cloudflare-cdn.md)
 - [Gatilhos e Catálogo de 42 Eventos](gatilhos-e-eventos.md)

@@ -190,6 +190,7 @@ nav:
                   - SMTP Padrão: administrador/administracao/smtp-padrao.md
                   - Google reCAPTCHA v3: administrador/administracao/recaptcha.md
                   - Cloudflare CDN / Cache: administrador/administracao/cloudflare-cdn.md
+                  - Métricas e Rastreamento: administrador/administracao/metricas-e-rastreamento.md
               - E-mails e Notificações:
                   - Regras de E-mail, Fila e Contingência: administrador/administracao/regras-de-email.md
                   - Gatilhos e Catálogo de Eventos: administrador/administracao/gatilhos-e-eventos.md
@@ -199,6 +200,7 @@ nav:
               - Armazenamento e Arquivos: administrador/administracao/armazenamento-e-arquivos.md
               - Saúde do Sistema: administrador/administracao/saude-do-sistema.md
           - Tipos de Documentos: administrador/administracao/tipos-de-documentos.md
+          - LGPD e Privacidade: administrador/administracao/lgpd-e-privacidade.md
       - Ajuda:
           - Solução de Problemas:
               - administrador/solucao-de-problemas/index.md

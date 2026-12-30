@@ -19,7 +19,7 @@ Ele é organizado em **9 abas fixas** (na ordem exata apresentada na barra super
 |---|---|---|---|
 | **1** | **Configurações Gerais** | Identidade institucional, logotipo/favicon/banner, fuso horário e remetente de fallback global | [Configurações Gerais](configuracoes-gerais.md) |
 | **2** | **Usuários e Permissões** | Contas internas (`ADMIN`, `OPERADOR`, `ANALISTA_RECURSOS`, `AVALIADOR`), matriz RBAC, sessões ativas e travas anti-bloqueio | [Usuários e Permissões](usuarios-e-permissoes.md) |
-| **3** | **Integrações** | PagBank / PagSeguro, SendPulse (Conexão, Cotas, Reserva Prioritária e Webhook), SMTP Padrão, Google reCAPTCHA v3 e Cloudflare CDN / Cache | [Visão Geral das Integrações](integracoes.md) |
+| **3** | **Integrações** | PagBank / PagSeguro, SendPulse (Conexão, Cotas, Reserva Prioritária e Webhook), SMTP Padrão, Google reCAPTCHA v3, Cloudflare CDN / Cache e Google Analytics 4 | [Visão Geral das Integrações](integracoes.md) |
 | **4** | **E-mails e Notificações** | Regras da fila, prioridades, status, contingência (22 cenários) e Central de Gatilhos (42 eventos em 9 categorias) | [Regras de E-mail](regras-de-email.md) / [Gatilhos e Eventos](gatilhos-e-eventos.md) |
 | **5** | **Parâmetros de Inscrição** | Padrões globais para novos editais, extensões/tamanhos e obrigatoriedade fixa de CPF e LGPD | [Parâmetros de Inscrição](parametros-de-inscricao.md) |
 | **6** | **Segurança e LGPD** | Timeout de sessão, 2FA por e-mail, verificação no cadastro, recuperação de senha, Modo Manutenção e proteção LGPD | [Segurança e LGPD](seguranca-e-lgpd.md) |
@@ -63,4 +63,5 @@ No menu lateral esquerdo, expanda **Administração → Configurações** e esco
 - [E-mails e Campanhas](../portal-e-comunicacao/emails-e-campanhas.md)
 - [Auditoria](auditoria.md)
 - [Tipos de Documentos](tipos-de-documentos.md)
+- [LGPD e Privacidade](lgpd-e-privacidade.md)
 - [Solução de problemas — Configurações, Backup e Permissões](../solucao-de-problemas/configuracoes-backup-e-permissoes.md)

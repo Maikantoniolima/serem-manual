@@ -50,14 +50,17 @@ Os conteúdos editoriais seguem um ciclo de publicação controlado:
 
 ### Regras editoriais importantes
 
-- **Reedição exige nova aprovação:** editar qualquer conteúdo que não seja `Mídias` ou `Categorias de FAQ` retorna automaticamente o item para o status **`RASCUNHO`**, garantindo que alterações passem novamente por conferência antes de voltar ao ar.
+- **Reedição exige nova aprovação (demais conteúdos):** editar itens que não sejam `Páginas`, `Mídias` ou `Categorias de FAQ` retorna automaticamente o item para o status **`RASCUNHO`**, garantindo nova conferência editorial antes de voltar ao ar.
+- **Versionamento imutável e rascunho seguro em Páginas e SEO:** páginas já publicadas mantêm a versão vigente acessível no Portal Público enquanto o administrador edita e salva alterações em rascunho. Ao publicar novamente, o sistema cria uma nova **versão numerada e imutável** (com registro de data/hora, autor e integridade SHA-256), preservando integralmente o histórico das versões anteriores para consulta.
+- **Proteção de documentos institucionais obrigatórios:** as páginas **`/paginas/termos-de-uso`** e **`/paginas/politica-de-privacidade`** possuem proteção especial porque são vinculadas ao autocadastro dos candidatos. Seus slugs não podem ser alterados e o sistema bloqueia despublicação, pausa ou exclusão que as tornem indisponíveis.
 - **Fluxo obrigatório de Comunicados:** comunicados seguem explicitamente a sequência **`Revisar` → `Aprovar` → `Publicar`**.
 - **Avisos segmentados:** ao criar um Aviso, defina corretamente o **Público** (`PUBLICO` aparece no Portal Público; `CANDIDATOS` aparece na Área do Candidato; `INTERNO` aparece apenas no ambiente administrativo) e a **Prioridade** (`NORMAL`, `IMPORTANTE` ou `URGENTE`).
 - **Pré-visualização segura:** o link de **Pré-visualizar** permite conferir o layout final antes de publicar e envia cabeçalhos `noindex, nofollow` para evitar indexação indevida por buscadores.
-- **Invalidação automática de cache (Cloudflare CDN):** ao publicar, atualizar, despublicar ou excluir páginas institucionais, comunicados, avisos, banners, FAQs ou mídias públicas com a integração [Cloudflare CDN / Cache](../administracao/cloudflare-cdn.md) ativa, o sistema solicita automaticamente a limpeza seletiva das URLs afetadas. Para mídias anteriormente públicas que sejam retiradas ou excluídas, o bloqueio na origem é imediato e a invalidação na CDN é prioritária e obrigatória.
+- **Invalidação automática de cache (Cloudflare CDN):** ao publicar, atualizar, despublicar ou excluir páginas institucionais, comunicados, avisos, banners, FAQs ou mídias públicas com a integração [Cloudflare CDN / Cache](../administracao/cloudflare-cdn.md) ativa, o sistema solicita automaticamente a limpeza seletiva das URLs afetadas. Salvar apenas um rascunho de página publicada não remove a versão vigente do ar nem provoca purga desnecessária.
 
 ## Veja também
 
+- [LGPD e Privacidade](../administracao/lgpd-e-privacidade.md)
 - [Publicações Oficiais](publicacoes-oficiais.md)
 - [E-mails e Campanhas](emails-e-campanhas.md)
 - [Cloudflare CDN / Cache](../administracao/cloudflare-cdn.md)
