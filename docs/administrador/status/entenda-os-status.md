@@ -6,13 +6,27 @@ Este glossário reúne os principais status exibidos ao longo do Painel Administ
 
 ## 1. Processos Seletivos
 
+O painel administrativo distingue o **status administrativo** (controle de publicação/ciclo no cadastro), a **situação operacional** (derivada em tempo real do período de inscrições e das fases ativas no horário de Manaus) e a **situação das inscrições**.
+
+### Status administrativo
+
 | Status | Significado | Impacto operacional |
 |---|---|---|
-| `RASCUNHO` | Processo em configuração interna. | Invisível no Portal Público; edição livre de estrutura. |
-| `PUBLICADO` | Processo divulgado oficialmente. | Visível no Portal Público; inscrições seguem as janelas configuradas. |
-| `EM_ANDAMENTO` | Processo com etapas ativas em curso. | Recebe inscrições, análises, provas, avaliações e recursos. |
-| `ENCERRADO` | Processo concluído. | Bloqueia novas inscrições e alterações de rotina; mantido para consulta e relatórios. |
-| `CANCELADO` | Processo suspenso/cancelado formalmente. | Impede operação normal, preservando histórico e auditoria. |
+| `Rascunho` | Processo em configuração interna. | Invisível no Portal Público; edição livre de estrutura. |
+| `Publicado` | Processo divulgado oficialmente. | Visível no Portal Público; situação operacional acompanha o cronograma oficial. |
+| `Encerrado` | Processo encerrado definitivamente. | Bloqueia novas inscrições e alterações de rotina; mantido para consulta e relatórios. |
+| `Cancelado` | Processo cancelado formalmente. | Impede operação normal, preservando histórico e auditoria. |
+
+### Situação operacional (calculada dinamicamente em `America/Manaus`)
+
+| Situação exibida | Significado | Impacto operacional |
+|---|---|---|
+| **Em breve** | Processo publicado antes da data/hora de abertura das inscrições. | Exibido no Portal Público com data prevista de abertura; novas inscrições ainda bloqueadas. |
+| **Inscrições Abertas** | Janela oficial de inscrições ativa (data/hora atual entre início e fim das inscrições). | Candidatos podem iniciar, editar e finalizar inscrições. |
+| **Em Andamento** | Período de inscrições encerrado, mas o certame possui fase vigente ou fases futuras no cronograma. | Novas inscrições bloqueadas; painel destaca a fase vigente ou a próxima etapa cronológica efetiva (em intervalos entre fases, exibe acompanhamento contextual, como *Aguardando aplicação da prova teórica*). |
+| **Cronograma Concluído** | Processo ainda `Publicado`, mas todas as fases com data já foram encerradas. | Sinaliza à equipe administrativa que o cronograma terminou e o processo pode ser encerrado formalmente após a homologação final. |
+| **Finalizado** / **Encerrado** | Processo definitivamente encerrado/homologado. | Consulta histórica, relatórios e resultados publicados. |
+| **Cancelado** | Processo cancelado administrativamente. | Operações bloqueadas em todos os portais. |
 
 ---
 

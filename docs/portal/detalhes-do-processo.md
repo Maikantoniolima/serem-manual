@@ -21,12 +21,14 @@ Ao clicar em um processo na página **Início** ou em **Processos seletivos**, v
 
 ## Seções exibidas na página de detalhes
 
-### 1. Identificação e botões de ação dinâmicos
-- Exibe código, ano, título oficial, descrição e banner do processo (quando configurado).
+### 1. Identificação, situação operacional e botões de ação dinâmicos
+- Exibe código, ano, título oficial, descrição, badge de situação operacional (`Inscrições abertas`, `Inscrições em breve`, `Em andamento` em âmbar ou `Processo finalizado` em cinza) e banner do processo (quando configurado).
+- Quando o processo está **Em andamento** após o encerramento das inscrições, um cartão de acompanhamento destaca a **Situação atual** (fase vigente ou acompanhamento contextual entre fases, como *Aguardando aplicação da prova teórica*), a **Próxima etapa** cronológica efetiva (data e horário em `Horário de Manaus`) e mantém a informação de **Inscrições encerradas** de forma discreta.
 - **Comportamento dos botões conforme o estado:**
   - **Inscrições abertas:** exibe o botão **Inscreva-se aqui** (no topo e no bloco de destaque), que leva à tela de login/cadastro (`/login`).
   - **Inscrições em breve:** exibe a etiqueta **Inscrições em breve** com a data/hora prevista de abertura (sem botão de inscrição ainda).
-  - **Inscrições encerradas / Processo finalizado:** bloqueia novas inscrições e exibe o botão **Acessar Inscrição** para que candidatos já inscritos acompanhem seu protocolo na Área do Candidato.
+  - **Em andamento (após encerramento das inscrições):** bloqueia novas inscrições e exibe o botão principal **Acompanhar minha inscrição**, mantendo o acesso às publicações e editais.
+  - **Finalizado / com resultados oficiais publicados:** habilita o botão **Consultar resultados** somente quando houver resultado acadêmico/final efetivamente publicado (evitando confusão com publicações preliminares de isenção ou relação de inscritos), mantendo **Acompanhar inscrição** para consulta do histórico.
 
 ### 2. Informações Gerais
 Quadro resumido com:
@@ -52,7 +54,7 @@ Quadro resumido com:
 
 ### 5. Programas, Instituições, Vagas e Cotas
 - Na listagem pública (`/processos`), você pode filtrar processos por **Programa** e **Instituição**; na página de detalhes (`/processos/{id}`), o quadro completo de vagas por instituição, pré-requisitos e modalidades de cota é consultado no **Edital (PDF)** e na Etapa 2 da inscrição na Área do Candidato (não há tabela administrativa interna de ofertas exposta nesta página).
-- No rodapé da página, o link **Consultar resultados deste processo** abre diretamente [Publicações Oficiais filtradas por `RESULTADO`](resultados-e-classificacoes.md) para aquele certame.
+- No rodapé da página, o sistema exibe **Consultar resultados deste processo** quando há resultado acadêmico/final efetivamente publicado (abrindo [Publicações Oficiais](resultados-e-classificacoes.md) filtradas para resultados/homologações/convocações do certame) ou **Consultar publicações deste processo** nos demais momentos, direcionando a todos os atos oficiais do processo seletivo.
 
 ## Veja também
 

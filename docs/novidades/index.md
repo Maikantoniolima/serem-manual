@@ -2,6 +2,12 @@
 
 Registro de atualizações publicadas no Manual AREMAN.
 
+## Atualização — Situação Operacional Dinâmica dos Processos e Ordenação Visual do Cronograma
+
+- **Separação entre status administrativo e situação operacional:** atualização de [Painel Geral](../administrador/visao-geral/painel-geral.md), [Gestão de Processos](../administrador/processos-seletivos/gestao-de-processos.md) e [Entenda os status do sistema](../administrador/status/entenda-os-status.md) refletindo a resolução em tempo real (pós-cache, em `America/Manaus`) de `Em breve`, `Inscrições abertas`, `Em andamento`, `Cronograma concluído`, `Finalizado` e `Cancelado`, com exibição automática da fase vigente ou próxima etapa cronológica efetiva.
+- **Ordenação visual do cronograma (Etapa 8):** documentação do seletor discreto ao lado de **Adicionar fase** (`Ordem configurada`, `Cronológica crescente` e `Cronológica decrescente`), processado localmente no navegador sem alterar a ordem oficial do edital e bloqueando automaticamente as setas de reordenação nos modos cronológicos.
+- **Acompanhamento dinâmico no Portal Público e Área do Candidato:** atualização de [Página Inicial](../portal/pagina-inicial.md), [Processos Seletivos](../portal/processos-seletivos.md), [Detalhes do Processo Seletivo](../portal/detalhes-do-processo.md), [Entenda os Status do Portal Público](../portal/status/entenda-os-status.md), [Processos Disponíveis](../candidato/inscricao/processos-e-inicio.md) e [Entenda os Status do Sistema (Candidato)](../candidato/status-do-sistema.md) destacando o ciclo completo **Em andamento** (paleta âmbar), acompanhamento contextual em intervalos entre fases, próxima etapa cronológica em `Horário de Manaus`, encerramento discreto das inscrições e coerência entre **Consultar publicações** e **Consultar resultados**.
+
 ## Atualização — Integração Cloudflare CDN / Cache
 
 - Nova página dedicada [Cloudflare CDN / Cache](../administrador/administracao/cloudflare-cdn.md) em **Administrador → Administração → Configurações → Integrações**, documentando o fluxo assistido de identificação de zona, criação segura de API Token, configuração manual avançada com guia visual do **ID da Zona** (*Zone ID*), matriz de 9 políticas de cache, eventos de invalidação automática, regra obrigatória de revogação, 8 proteções estruturais permanentes, diagnóstico em 9 verificações independentes (sem purga silenciosa), purga de teste explícita e solução de problemas.

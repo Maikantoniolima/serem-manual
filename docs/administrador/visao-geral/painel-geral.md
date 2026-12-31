@@ -66,12 +66,12 @@ O painel destaca automaticamente alertas acionáveis quando há pendências crí
 
 - **Tendência de Inscrições:** gráfico de linha/área dos últimos 7 dias com total diário, dia de pico e média diária.
 - **Distribuição por Especialidade:** top 5 programas por inscritos/vagas com barras horizontais proporcionais.
-- **Processos Seletivos em Andamento:** lista até 10 processos com ações rápidas (**Ver Detalhes**, **Configurar Processo**, **Filtrar Métricas deste Processo** e atalho para **Inteligência Gerencial**), além dos links **Todos os Processos**, **Análise Gerencial** e **Relatórios**.
+- **Processos Seletivos em Andamento:** lista até 10 processos ativos (incluindo certames publicados cujo período de inscrições já encerrou mas que seguem em andamento), exibindo a **situação operacional resolvida em tempo real** (`Em breve`, `Inscrições abertas`, `Em andamento`, `Cronograma concluído`), a **fase vigente** (ou a **próxima etapa cronológica** com data/horário em `America/Manaus`) e ações rápidas (**Ver Detalhes**, **Configurar Processo**, **Filtrar Métricas deste Processo** e atalho para **Inteligência Gerencial**), além dos links **Todos os Processos**, **Análise Gerencial** e **Relatórios**.
 - **Mudanças de Status Recentes:** feed com até 5 eventos recentes de inscrições e auditoria, com atalho **Ver histórico completo** para [Auditoria](../administracao/auditoria.md).
 
 ## Atualização e cache dos dados
 
-- Os cálculos do Painel Geral utilizam **cache de 90 segundos** por usuário/escopo e combinação de filtros para preservar o desempenho do banco de dados.
+- Os cálculos do Painel Geral utilizam **cache de 90 segundos** por usuário/escopo e combinação de filtros para preservar o desempenho do banco de dados. A situação operacional, a fase vigente e a próxima etapa de cada processo são **recalculadas em tempo real após a leitura do cache** (no fuso `America/Manaus`), garantindo atualização imediata quando uma janela de inscrição ou etapa abre ou encerra.
 - Ao solicitar atualização manual (`?refresh=1`), o sistema aplica um **intervalo mínimo de 5 segundos** por usuário para evitar recargas repetitivas simultâneas.
 - Usuários com permissão restrita ao próprio processo (`processos.own_only`) visualizam apenas os dados dos processos criados por sua conta.
 

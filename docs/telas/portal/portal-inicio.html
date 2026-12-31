@@ -329,7 +329,7 @@
                         class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-[13.5px] font-medium transition-colors bg-[#0c1f29] text-white border-[#0c1f29]"
                     >
                                                 <span>Todos</span>
-                        <span class="text-[12px] text-[#b9c8d1]">0</span>
+                        <span class="text-[12px] text-[#b9c8d1]">2</span>
                     </a>
                                                         <a
                         href="http://areman.exemplo.br?situacao=abertas#processos"
@@ -337,7 +337,7 @@
                     >
                                                     <span class="w-[7px] h-[7px] rounded-full bg-[#2a9a76]" aria-hidden="true"></span>
                                                 <span>Inscrições abertas</span>
-                        <span class="text-[12px] text-[#6b7480]">0</span>
+                        <span class="text-[12px] text-[#6b7480]">1</span>
                     </a>
                                                         <a
                         href="http://areman.exemplo.br?situacao=em_breve#processos"
@@ -353,7 +353,7 @@
                     >
                                                     <span class="w-[7px] h-[7px] rounded-full bg-[#d98a13]" aria-hidden="true"></span>
                                                 <span>Em andamento</span>
-                        <span class="text-[12px] text-[#6b7480]">0</span>
+                        <span class="text-[12px] text-[#6b7480]">1</span>
                     </a>
                                                         <a
                         href="http://areman.exemplo.br?situacao=finalizados#processos"
@@ -380,10 +380,54 @@
 
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                            <div class="col-span-full text-center py-10 px-6 bg-white border border-dashed border-[#e2e5ea] rounded-[14px] text-[#6b7480]">
-                    <p class="text-[15px] font-medium">Nenhum processo seletivo encontrado com esse filtro.</p>
-                                    </div>
-                    </div>
+            <article class="bg-white rounded-[14px] p-[22px] flex flex-col border transition-all duration-200 border-[#a6c544] ring-3 ring-[#a6c544]/20 shadow-[0_4px_16px_rgba(15,28,36,0.05)]">
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <span class="font-mono text-[12px] text-[#6b7480] bg-[#f6f7f9] border border-[#eef0f3] px-2 py-0.5 rounded-[6px]">PSU-2026-R3</span>
+                    <span class="inline-flex items-center gap-1.5 text-[12px] font-semibold px-2.5 py-1 rounded-full bg-[#e8f5ef] text-[#1d7a5c]">
+                        <span class="w-[7px] h-[7px] rounded-full bg-[#2a9a76]" aria-hidden="true"></span>
+                        <span>Inscrições abertas</span>
+                    </span>
+                </div>
+                <h3 class="font-headline-lg text-[19px] font-semibold text-[#0f1c24] leading-snug mb-1 line-clamp-2">Processo Seletivo de Residência Médica — Pré-Requisito 2026 (Exemplo)</h3>
+                <p class="text-[13px] text-[#6b7480] mb-4 line-clamp-2">Seleção pública demonstrativa para programas com pré-requisito.</p>
+                <ul class="space-y-2 py-3.5 border-y border-[#eef0f3] mb-4 text-[13.5px]">
+                    <li class="flex justify-between gap-3"><span class="text-[#6b7480]">Inscrições</span><span class="font-medium text-[#0f1c24] text-right">03/12 a 23/12/2026</span></li>
+                    <li class="flex justify-between gap-3"><span class="text-[#6b7480]">Taxa</span><span class="font-medium text-[#0f1c24] text-right">R$ 350,00</span></li>
+                </ul>
+                <div class="mt-auto grid gap-2.5">
+                    <a href="#demo/login" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[10px] bg-[#a6c544] hover:bg-[#95b335] text-[#0c1f29] font-semibold text-[14.5px] transition-colors">
+                        <span>Inscreva-se</span>
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                    </a>
+                    <a href="#demo/processos/1095" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-[10px] border border-[#e2e5ea] hover:border-[#9aa3ad] bg-white text-[#0f1c24] font-semibold text-[14px] transition-colors">Ver detalhes do processo</a>
+                </div>
+            </article>
+
+            <article class="bg-white rounded-[14px] p-[22px] flex flex-col border transition-all duration-200 border-[#e2e5ea] shadow-[0_1px_2px_rgba(15,28,36,0.04),0_4px_16px_rgba(15,28,36,0.05)]">
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <span class="font-mono text-[12px] text-[#6b7480] bg-[#f6f7f9] border border-[#eef0f3] px-2 py-0.5 rounded-[6px]">PSU-2026</span>
+                    <span class="inline-flex items-center gap-1.5 text-[12px] font-semibold px-2.5 py-1 rounded-full bg-[#fdf3e2] text-[#9a5d00]">
+                        <span class="w-[7px] h-[7px] rounded-full bg-[#d98a13]" aria-hidden="true"></span>
+                        <span>Em andamento</span>
+                    </span>
+                </div>
+                <h3 class="font-headline-lg text-[19px] font-semibold text-[#0f1c24] leading-snug mb-1 line-clamp-2">Processo Seletivo Unificado de Residência Médica 2026 (Exemplo)</h3>
+                <p class="text-[13px] text-[#6b7480] mb-4 line-clamp-2">Seleção unificada demonstrativa em preparação para aplicação da prova teórica.</p>
+                <ul class="space-y-2 py-3.5 border-y border-[#eef0f3] mb-4 text-[13.5px]">
+                    <li class="flex justify-between gap-3"><span class="text-[#6b7480]">Situação atual</span><span class="font-medium text-[#0f1c24] text-right">Aguardando aplicação da prova teórica</span></li>
+                    <li class="flex justify-between gap-3"><span class="text-[#6b7480]">Próxima etapa</span><span class="font-medium text-[#0f1c24] text-right">Aplicação da Prova Teórica</span></li>
+                    <li class="flex justify-between gap-3"><span class="text-[#6b7480]">Data prevista</span><span class="font-medium text-[#0f1c24] text-right">18/01/2026 — 08h às 12h</span></li>
+                    <li class="flex justify-between gap-3 text-[12px]"><span class="text-[#6b7480]">Inscrições</span><span class="text-[#6b7480] text-right">Encerradas em 30/11/2025</span></li>
+                </ul>
+                <div class="mt-auto grid gap-2.5">
+                    <a href="#demo/login" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[10px] bg-[#0c1f29] hover:bg-[#1a3a4c] text-white font-semibold text-[14.5px] transition-colors">
+                        <span>Acompanhar minha inscrição</span>
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                    </a>
+                    <a href="#demo/processos/1095" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-[10px] border border-[#e2e5ea] hover:border-[#9aa3ad] bg-white text-[#0f1c24] font-semibold text-[14px] transition-colors">Ver detalhes do processo</a>
+                </div>
+            </article>
+        </div>
     </div>
 </section>
 

@@ -23,7 +23,8 @@ Durante sua jornada na Área do Candidato, cada módulo exibe etiquetas (status)
 |---|---|---|---|
 | <span class="st-badge st-sky">Em breve</span> | Processo publicado, mas a data/hora de abertura das inscrições ainda não chegou. | Aguardar a abertura prevista no edital. | Iniciar inscrição assim que mudar para **Inscrições abertas**. |
 | <span class="st-badge st-emerald">Inscrições abertas</span> | Período oficial aberto para novas inscrições. | Selecionar o edital desejado e iniciar/concluir a inscrição até o prazo limite. | Passar pelas 5 etapas até finalizar. |
-| <span class="st-badge st-slate">Encerrado</span> | Prazo de inscrições finalizado (horário de Manaus). | Nenhuma para novas inscrições. | Acompanhar inscrições já realizadas em **Minhas Inscrições**. |
+| <span class="st-badge st-amber">Em andamento</span> | Prazo de novas inscrições encerrado (horário de Manaus), mas o certame continua com etapas em execução ou programadas. | Nenhuma para novas inscrições; confira a fase vigente ou a próxima etapa exibida no cartão. | Acompanhar inscrições já realizadas em **Minhas Inscrições** e publicações oficiais. |
+| <span class="st-badge st-slate">Finalizado</span> / <span class="st-badge st-slate">Encerrado</span> | Processo seletivo encerrado definitivamente. | Nenhuma para novas inscrições. | Consultar resultados oficiais e histórico em **Minhas Inscrições**. |
 
 ## 4. Situação da inscrição e homologação
 

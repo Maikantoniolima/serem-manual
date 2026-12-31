@@ -31,7 +31,7 @@ Todos os filtros podem ser combinados entre si (e suportam múltipla seleção q
 |---|---|
 | **Busca (`q`)** | Pesquisa pelo nome do processo seletivo. |
 | **Ano (`ano`)** | Filtra por ano de referência (ex.: `2026`, `2025`). |
-| **Situação (`situacao`)** | Filtra por estado público (`Inscrições abertas`, `Em breve`, `Inscrições encerradas`, `Em andamento`, `Finalizado`). |
+| **Situação (`situacao`)** | Filtra por estado público (`Inscrições abertas`, `Inscrições em breve`, `Em andamento`, `Inscrições encerradas`, `Finalizado`). |
 | **Programa (`programa`)** | Filtra processos que ofertam determinado programa/residência médica. |
 | **Instituição (`instituicao`)** | Filtra processos vinculados a determinada instituição participante. |
 

@@ -25,7 +25,7 @@ A tela **Processos Disponíveis** lista os processos seletivos publicados, permi
 
 ## Regras importantes
 
-- O período de inscrições segue o horário de Manaus. Processos fora do prazo aparecem com o botão desabilitado (**Em breve** ou **Inscrições encerradas**).
+- O período de inscrições segue o horário de Manaus (`America/Manaus`). Processos com prazo encerrado que ainda possuem etapas em execução ou futuras são exibidos como **Em andamento** (com indicação da fase vigente ou da próxima etapa cronológica e nota discreta de inscrições encerradas), mantendo bloqueada a abertura de novas inscrições e liberando o acompanhamento das inscrições já realizadas.
 - Cada candidato pode manter apenas uma inscrição ativa por edital e deve respeitar o limite de inscrições por processo configurado pela comissão (padrão: 1).
 
 ## Dúvidas frequentes

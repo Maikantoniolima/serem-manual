@@ -8,11 +8,10 @@ Este glossário apresenta exclusivamente os **status, badges e mensagens exibido
 
 | Badge exibida | Aparência oficial | Significado | Ação disponível |
 |---|---|---|---|
-| **Inscrições abertas** | Verde (`#e8f5ef` / `#1d7a5c`) com ponto verde e borda destaque | Janela oficial de inscrições ativa no horário de Manaus. | Consultar edital e clicar em **Inscreva-se aqui** (`/login`). |
-| **Inscrições em breve** | Azul (`#e7f1f9` / `#2a7fb8`) | Processo publicado com data futura de abertura. | Ler edital e cronograma para preparar a documentação. |
-| **Inscrições encerradas** | Vermelho suave (`#fdecec` / `#a52323`) | Prazo de novas inscrições encerrado; certame segue em execução. | Candidatos inscritos clicam em **Acessar Inscrição** e acompanham publicações/resultados. |
-| **Em andamento** | Âmbar (`#fdf3e2` / `#9a5d00`) | Processo com etapas seletivas em curso (provas, avaliações, recursos). | Acompanhar cronograma, publicações oficiais e resultados. |
-| **Finalizado** | Cinza (`#eef0f3` / `#6b7480`) | Processo seletivo concluído. | Consulta histórica de editais, publicações e resultados finais. |
+| **Inscrições abertas** | Verde (`#e8f5ef` / `#1d7a5c`) com ponto verde e borda destaque | Janela oficial de inscrições ativa no horário de Manaus. | Consultar edital e clicar em **Inscreva-se** / **Inscreva-se aqui** (`/login`). |
+| **Inscrições em breve** | Azul (`#e7f1f9` / `#2a7fb8`) | Processo publicado com data futura de abertura das inscrições. | Ler edital e cronograma para preparar a documentação. |
+| **Em andamento** | Âmbar (`#fdf3e2` / `#9a5d00`) com ponto âmbar | Prazo de inscrições encerrado, mas o certame continua em execução com etapa vigente ou próximas etapas programadas (o encerramento das inscrições aparece de forma secundária e discreta). | Clicar em **Acompanhar minha inscrição**, acompanhar a próxima etapa cronológica em `Horário de Manaus` e consultar publicações oficiais. |
+| **Finalizado** | Cinza (`#eef0f3` / `#6b7480`) | Processo seletivo encerrado definitivamente. | Consultar resultados oficiais (quando publicados), editais e histórico da inscrição. |
 
 ---
 

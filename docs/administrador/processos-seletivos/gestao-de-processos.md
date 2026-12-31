@@ -55,10 +55,22 @@ Ao clicar em **`+ Novo Processo`** (ou editar um processo existente), o sistema 
 | **5** | `5. Instituições e Vagas` | Definição das ofertas (`Edital × Programa × Instituição`), quantidade total de vagas e distribuição das reservas por cota (a soma das vagas reservadas não pode ultrapassar o total da oferta). |
 | **6** | `6. Inscrição e Pagamento` | Limite de inscrições por candidato, limite máximo de opções de instituição, modalidade financeira (`Isento`, `PagBank Checkout` / meios habilitados ou `Link Externo`), prazo de vencimento do boleto e regras/hipóteses de isenção. |
 | **7** | `7. Documentos Exigidos` | Organizada em **4 subabas internas**: `Documentos Gerais do Edital`, `Grupos Alternativos (Opção OU)`, `Por Especialidade / Programa` (suporta lógica `OU`/`E`) e `Bonificações` (vínculo e percentual de bonificações ativas no processo). |
-| **8** | `8. Cronograma e Fases` | Bloco fixo de **Período Oficial de Inscrições** e gestão dinâmica das fases do certame (incluindo períodos recursais): criar, editar, **duplicar fase** como rascunho, reordenar, alterar status, consultar histórico, exportar JSON e importar JSON (`adicionar` ou `substituir`). |
+| **8** | `8. Cronograma e Fases` | Bloco fixo de **Período Oficial de Inscrições** e gestão dinâmica das fases do certame (incluindo períodos recursais): criar, editar, **duplicar fase** como rascunho, reordenar manualmente, alternar a **ordenação visual** (`Ordem configurada`, `Cronológica crescente`, `Cronológica decrescente`), alterar status, consultar histórico, exportar JSON e importar JSON (`adicionar` ou `substituir`). |
 | **9** | `9. Revisar e Publicar` | Checklist estrutural automático de **10 itens**, resumo das bonificações ativas e botões **Salvar como Rascunho e Sair** e **Publicar Processo Oficial**. |
 
-## Cronograma e Fases (Etapa 8): Duplicar Fase, Exportar JSON e Importar JSON
+## Cronograma e Fases (Etapa 8): Ordenação Visual, Duplicar Fase, Exportar JSON e Importar JSON
+
+### Ordenação visual das fases (somente leitura)
+
+Ao lado do botão **Adicionar fase**, a Etapa 8 oferece um seletor discreto de visualização com três modos processados localmente no navegador:
+
+- **Ordem configurada** *(padrão)*: exibe as fases exatamente na ordem oficial cadastrada pela comissão e mantém ativos os botões de subir/descer para reordenação manual.
+- **Cronológica crescente**: organiza visualmente as fases da data/hora inicial mais antiga para a mais recente (`America/Manaus`), mantendo fases sem data ao final.
+- **Cronológica decrescente**: organiza visualmente as fases da data/hora inicial mais recente para a mais antiga, mantendo fases sem data ao final.
+
+> **Garantia de integridade:** alternar para **Cronológica crescente** ou **Cronológica decrescente** é exclusivamente visual — não altera a ordem oficial persistida no banco, não modifica IDs, datas, dependências ou vínculos com editais, não dispara requisições ao servidor e bloqueia automaticamente as setas de reordenação até o retorno para **Ordem configurada**. O cronograma exibido no Portal Público continua respeitando a ordem oficial configurada pela comissão, enquanto a identificação da **próxima etapa** utiliza sempre a ordem cronológica efetiva.
+
+### Duplicar Fase, Exportar JSON e Importar JSON
 
 Dentro da **Etapa 8 (`8. Cronograma e Fases`)** do assistente, o sistema disponibiliza três recursos de produtividade para reutilizar estruturas de calendário entre certames:
 
@@ -97,6 +109,7 @@ Ao clicar em **Publicar Processo Oficial**, o sistema define automaticamente a v
 
 ## Alteração de status, exclusão e ações críticas
 
+- **Status administrativo × situação operacional:** na listagem, nos Detalhes do Processo, no resumo lateral do assistente e na Pesquisa Global, o sistema separa o **status administrativo** (`Rascunho`, `Publicado`, `Encerrado`, `Cancelado`) da **situação operacional** calculada pelo cronograma (`Em breve`, `Inscrições abertas`, `Em andamento`, `Cronograma concluído`, `Finalizado`), exibindo ainda o encerramento das inscrições de forma discreta e a fase vigente ou próxima etapa cronológica em `America/Manaus`.
 - **Alterar status:** o modal de alteração de status permite transitar o processo entre `Inscrições Abertas`, `Rascunho` e `Encerrado` (o servidor suporta ainda `Ativo`, `Agendado` e `Cancelado`). Alterar um processo com inscrições abertas para `Rascunho` ou `Encerrado` interrompe imediatamente novas inscrições na Área do Candidato.
 - **Excluir processo:** ação irreversível permitida **exclusivamente** quando o processo está em `Rascunho` e possui **zero inscrições** vinculadas.
 
