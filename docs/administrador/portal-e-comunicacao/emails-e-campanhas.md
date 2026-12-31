@@ -6,10 +6,10 @@ O módulo **E-mails e Campanhas** (`/admin/emails-campanhas`) centraliza a opera
 
 1. **Campanhas:** criação guiada, segmentação, prévia, agendamento e cancelamento de disparos em massa ([Aba Campanhas — Campanhas e Segmentação](campanhas-e-segmentacao.md)).
 2. **Templates:** gerenciamento dos **40 templates centrais de eventos** (vinculados aos **42 eventos em 9 categorias**), variáveis canônicas, prévia com proteção LGPD e histórico de versões ([Aba Templates — Editor, Variáveis e Versionamento](catalogo-eventos-e-modelos.md)).
-3. **Fila, histórico e falhas *(aba detalhada nesta página)*:** **Painel de Consumo SendPulse**, fila ativa em tempo real, histórico de envios aceitos, tratamento de falhas e de **resultados incertos (`INCERTO`)**, atualização manual de eventos e processamento manual sob demanda.
+3. **Fila, histórico e falhas *(aba detalhada nesta página)*:** **Painel de Consumo SendPulse**, fila ativa em tempo real, histórico de envios aceitos com confirmação de entrega, tratamento de falhas e de **resultados incertos (`INCERTO`)**, atualização manual de eventos dos provedores e processamento manual sob demanda.
 
-!!! tip "Onde configurar provedores, cotas, webhook e gatilhos?"
-    As configurações estruturais ficam em **Administração → Configurações**: [Aba 3 — Integrações](../administracao/integracoes.md) (SendPulse, cotas, Reserva Prioritária, webhook e SMTP Padrão) e [Aba 4 — E-mails e Notificações](../administracao/regras-de-email.md) (regras da fila, contingência automática e ativação dos [42 eventos](../administracao/gatilhos-e-eventos.md)).
+!!! tip "Onde configurar provedores, monitoramento SMTP, cotas, webhook e gatilhos?"
+    As configurações estruturais ficam em **Administração → Configurações**: [Aba 3 — Integrações](../administracao/integracoes.md) (SendPulse, cotas, Reserva Prioritária, webhook e [SMTP Padrão com monitoramento de entrega](../administracao/smtp-padrao.md)) e [Aba 4 — E-mails e Notificações](../administracao/regras-de-email.md) (regras da fila, contingência automática e ativação dos [42 eventos](../administracao/gatilhos-e-eventos.md)).
 
 ## Como acessar
 
@@ -44,61 +44,109 @@ Para entender todas as fórmulas, testar cenários no simulador e revisar a jane
 
 ---
 
-## 2. Sub-abas de Monitoramento, Filtros e Detalhes
+## 2. Sub-abas de Monitoramento, Colunas, Filtros, Indicadores e Exportação
 
 A aba **Fila, histórico e falhas** divide-se em **3 sub-abas operacionais**:
 
 | Sub-aba | Status exibidos | Uso principal |
 |---|---|---|
-| **Fila** | `PENDENTE` e `ENVIANDO` | Acompanhar agendamentos futuros (`disponivel_em`), itens aguardando próximo ciclo e transmissões em curso |
-| **Histórico** | `ACEITO`, `SIMULADO` e `CANCELADO` | Auditar envios aceitos pelo transporte, cancelamentos (campanha cancelada ou aviso obsoleto) e acompanhar abertura/entrega |
-| **Falhas e Incertos** | `FALHA` e `INCERTO` | Investigar erros por destinatário/provedor, aplicar **Retomar** apenas onde seguro e reconciliar `INCERTO` |
+| **Fila** | `PENDENTE` e `ENVIANDO` | Acompanhar agendamentos futuros, itens aguardando próximo ciclo e transmissões em curso |
+| **Histórico** | `ACEITO`, `SIMULADO` e `CANCELADO` | Auditar envios aceitos pelo transporte, acompanhar a **Confirmação de Entrega**, consultar cancelamentos e atualizar eventos dos provedores |
+| **Falhas e Incertos** | `FALHA` e `INCERTO` | Investigar erros de processamento do envio e falhas posteriores de entrega separadamente, aplicar **Retomar** apenas onde seguro e reconciliar `INCERTO` |
 
-Em todas as sub-abas estão disponíveis:
+### Principais colunas operacionais no Histórico
 
-- **Pesquisa e filtros:** busca por destinatário, filtro por campanha, evento, provedor (`SendPulse` / `SMTP Padrão`), prioridade (`CRITICA`, `ALTA`, `NORMAL`, `BAIXA`) e status.
-- **Colunas operacionais:** destinatário, assunto/evento, prioridade, provedor, **Tentativas** (`0` a `3`), **Próximo Processamento** e motivo resumido do erro.
-- **Detalhes do envio:** abre a **linha do tempo completa** (`logs_email`), o identificador externo do provedor (quando disponível) e os eventos de entregabilidade recebidos via webhook (`Entregue`, `Aberto`, `Clique`, `Bounce`, `Spam`).
-- **Exportar CSV:** gera planilha filtrada dos registros visíveis para auditoria externa.
+- **Origem / Canal (Provedor):** identifica o provedor e o transporte efetivamente utilizados na tentativa vigente — **SendPulse** (API REST ou SMTP Relay), **SMTP Padrão** ou **SMTP Padrão (Failover)**.
+- **Status Provedor:** indica o resultado da submissão inicial ao servidor ou API de envio (**Aceito pelo provedor**, **Simulado localmente** ou **Cancelado**).
+- **Confirmação de Entrega:** apresenta o acompanhamento posterior ao aceite referente exclusivamente à tentativa vigente (conforme o mecanismo do provedor utilizado), preservando separação clara em relação ao **Status Provedor**.
+
+!!! warning "Aceite pelo provedor ≠ Confirmação de entrega ≠ Leitura pelo destinatário"
+    - **Aceite pelo provedor (`ACEITO`):** significa apenas que o servidor SMTP ou a API do SendPulse recebeu a mensagem para transmissão.
+    - **Confirmação de entrega:** representa que o servidor destinatário aceitou a mensagem ou que houve entrega local registrada pelo servidor de e-mail. **Não significa** que o destinatário abriu, leu ou visualizou o e-mail, nem garante que a mensagem tenha chegado à caixa de entrada principal (pode ser direcionada para *Spam*, *Lixo Eletrônico* ou *Promoções* pelo provedor do destinatário).
+
+### Filtros, indicadores, detalhes e exportação
+
+- **Pesquisa e filtros:** busca por destinatário/assunto, filtro por campanha, provedor (**SendPulse**, **SMTP Padrão**, **SMTP Failover**), prioridade (`CRITICA`, `ALTA`, `NORMAL`, `BAIXA`), **filtros de entrega** na sub-aba **Histórico** (*Entrega confirmada*, *Entrega adiada*, *Em processamento*, *Aguardando conciliação*, *Não monitorado*, entre outros) e **filtro por tipo de falha** na sub-aba **Falhas** — diferenciando **Falha de processamento do envio** (antes do aceite) de **Falha posterior na entrega** (após o aceite).
+- **Indicadores consolidados:** os contadores das abas e os indicadores de entregabilidade contabilizam **cada envio uma única vez** (pela tentativa vigente), evitando contagem duplicada quando uma mesma mensagem recebe vários eventos intermediários (como múltiplos adiamentos antes da entrega).
+- **Detalhes do envio (modal e página individual):** exibem a **linha do tempo completa** da tentativa vigente, a origem do evento (*Webhook*, *Consulta à API* ou *Monitoramento SMTP*), o identificador externo do provedor (quando disponível) e o **motivo classificado da ocorrência** em linguagem clara.
+- **Exportar CSV:** exporta a listagem respeitando os filtros ativos, incluindo a coluna de **Confirmação de Entrega** e o motivo sanitizado quando disponível.
 
 ---
 
-## 3. Os 7 Status na Fila e Resultado Incerto (`INCERTO`)
+## 3. Estados de Acompanhamento e Motivos de Ocorrência
+
+### Estados exibidos na coluna Confirmação de Entrega
+
+| Estado | Significado operacional |
+|---|---|
+| **Não monitorado** | Envio SMTP sem identificador de rastreamento (incluindo registros históricos anteriores) ou realizado com o monitoramento desativado. **Nunca** recebe confirmação presumida |
+| **Aguardando conciliação** | Mensagem aceita pelo provedor com identificador válido, aguardando o primeiro retorno de entrega |
+| **Em processamento** | O servidor de e-mail informou que a mensagem ainda está em tratamento na fila de transmissão |
+| **Entrega adiada** | Ocorreu impedimento temporário na entrega; o servidor seguirá tentando enviar e o AREMAN continuará acompanhando |
+| **Entrega confirmada** | O servidor destinatário confirmou o recebimento da mensagem (ou houve entrega local registrada). No SendPulse, aberturas rastreadas também podem ser exibidas conforme configuração do webhook |
+| **Falha na entrega** | O servidor informou falha definitiva após o aceite; o envio é movido para a sub-aba **Falhas** como falha posterior de entrega (sem disparar reenvio automático) |
+
+### Principais motivos de falha e adiamento
+
+Nos detalhes do envio (e como subtítulo resumido na tabela), o AREMAN classifica os motivos mais frequentes sem misturar problemas técnicos de infraestrutura com endereços inválidos:
+
+- **Motivos relacionados ao destinatário:**
+  - **Caixa postal cheia:** erro temporário de espaço na conta do destinatário (geralmente registrado como *Entrega adiada*).
+  - **Destinatário inexistente:** o servidor de destino recusou o endereço por não localizar a conta informada.
+  - **Conta inativa:** conta desabilitada ou suspensa no provedor do destinatário.
+  - **Rejeição pelo servidor destinatário:** recusa por política de segurança, filtro ou regra do domínio de destino.
+- **Motivos relacionados à infraestrutura ou ao fluxo do servidor:**
+  - **Problemas de infraestrutura:** instabilidade de rede, indisponibilidade temporária do servidor remoto ou falha técnica na transmissão.
+  - **DNS reverso/PTR:** rejeição por política de verificação de DNS reverso do servidor remetente.
+  - **Limites do servidor:** descarte ou contenção por teto de envios, adiamentos ou falhas configurado no servidor de e-mail.
+  - **Aguardando nova tentativa de entrega:** intervalo técnico de espera antes da próxima tentativa do próprio servidor SMTP.
+
+!!! note "Não confundir falhas de infraestrutura com endereços inválidos"
+    Ocorrências de **DNS reverso/PTR**, **limites do servidor**, **caixa postal cheia** ou **problemas de infraestrutura** não significam que o e-mail do candidato seja inexistente. Antes de solicitar correção de cadastro ao candidato, verifique sempre o motivo classificado nos **Detalhes do envio**.
+
+---
+
+## 4. Os 7 Status na Fila e Resultado Incerto (`INCERTO`)
 
 | Status na Fila | Rótulo na Tabela / Situação | Próximo Processamento | Ação Manual / Cota |
 |---|---|---|---|
 | **`PENDENTE`** | Aguardando fila / Retentativa agendada | `Imediato` ou data programada | *Enviar agora*; não consome cota até iniciar |
 | **`ENVIANDO`** | Em processamento | `Em execução` | Se travar `> 10 min`, varredura move p/ `INCERTO`; ocupa cota 60m |
-| **`ACEITO`** | Aceito pelo transporte | `Não aplicável` | Recebe eventos via webhook / *Atualizar eventos*; ocupa cota 60m (se SendPulse) |
+| **`ACEITO`** | Aceito pelo transporte | `Não aplicável` | Recebe eventos via webhook, monitoramento SMTP ou *Atualizar eventos*; ocupa cota 60m (se SendPulse) |
 | **`SIMULADO`** | Simulado | `Não aplicável` | Somente ambiente de testes; nunca envia e-mail real |
-| **`FALHA`** | Falha no envio | `Não programado` *(se terminal)* ou data do backoff | Botão **Retomar** habilitado (com cautela após corrigir causa); não consome cota após falha |
+| **`FALHA`** | Falha no envio / Falha na entrega | `Não programado` *(se terminal)* ou data do backoff | Botão **Retomar** habilitado (com cautela após corrigir causa); não consome cota após falha |
 | **`INCERTO`** | Resultado incerto | `Aguardando reconciliação` | **Retomar bloqueado**; usar *Atualizar eventos*; ocupa cota por 60 min |
 | **`CANCELADO`** | Cancelado | `Não aplicável` | Terminal definitivo (campanha cancelada ou aviso obsoleto); não consome cota |
 
 !!! important "`AGENDADA` não é status de envio individual"
     - Um envio futuro ou de campanha agendada permanece com status **`PENDENTE`** na fila até atingir o horário programado (`AGENDADA` é apenas o status da **Campanha**).
-    - **Entregue**, **Aberto**, **Clique**, **Bounce** e **Spam** são **eventos de rastreamento** registrados separadamente na linha do tempo de cada envio.
+    - **Entrega confirmada**, **Entrega adiada**, **Aberto**, **Clique**, **Falha na entrega** e **Spam** são **eventos de rastreamento** registrados na linha do tempo de cada tentativa.
 
 ### Como agir diante do status `INCERTO`
 
 O status **`INCERTO`** protege o destinatário contra envios duplicados quando ocorre timeout (`cURL 28`, HTTP `504`), queda abrupta pós-envio ou travamento acima de 10 minutos em `ENVIANDO`. Nessa situação:
 
 1. O sistema **bloqueia** retentativas automáticas, **bloqueia** failover para o SMTP Padrão e **desabilita** o botão **Retomar**.
-2. Abra **Detalhes do envio** e clique em **Atualizar eventos do provedor** (quando via API SendPulse) ou confira o painel externo do SendPulse antes de qualquer novo envio manual.
+2. Abra **Detalhes do envio** e clique em **Atualizar eventos do provedor** ou confira o painel externo do provedor antes de qualquer novo envio manual.
 
 ---
 
-## 4. Processamento Manual, Ações Individuais e Permissões (RBAC)
+## 5. Processamento Manual, Botão "Atualizar eventos do provedor" e Permissões (RBAC)
 
 - **Processar Fila (lote manual sob demanda):** executa manualmente até **15 registros** elegíveis por clique, diferentemente da rotina agendada automática que processa até **30 registros por execução** *(sujeita a cotas, horário agendado e travas de homologação)*. **Observação:** campos numéricos salvos globalmente em Configurações coexistem com esses limites efetivos do agendador (`30`) e de tentativas (`3`).
 - **Enviar agora:** antecipa o processamento imediato de um item **`PENDENTE`** individual (mantendo validação de cotas, Reserva Prioritária e Circuit Breaker).
-- **Retomar:** disponível apenas para **`FALHA`** sem aceite anterior — execute somente após confirmar que a causa da falha (endereço corrigido, credencial ou conectividade) foi resolvida.
-- **Atualizar eventos do provedor:** consulta ativamente a API do SendPulse para reconciliar entrega, abertura ou bounce quando o [webhook automático](../administracao/webhook-e-rastreamento.md) estiver pendente ou desativado *(não disponível para SMTP Padrão)*.
-- **Permissões (RBAC):** usuários com permissão apenas de **leitura** (`comunicacao.view`) consultam fila, detalhes, modelos, prévia e exportam CSV, mas ações de alteração (**Processar Fila**, **Enviar agora**, **Retomar**, **Atualizar eventos**, salvar templates ou confirmar campanhas) são bloqueadas no servidor para quem não possui `comunicacao.manage`.
+- **Retomar:** disponível apenas para **`FALHA`** com tentativas esgotadas — execute somente após confirmar que a causa da falha (endereço corrigido, credencial ou conectividade) foi resolvida. Ao retomar, o sistema preserva integralmente o histórico e o identificador da tentativa anterior e inicia uma nova tentativa isolada.
+- **Atualizar eventos do provedor:** disponível na sub-aba **Histórico** (e nos detalhes), concilia sob demanda os eventos de entrega de **todos os provedores elegíveis ativos**:
+  - Sincroniza o **SendPulse** quando a API REST estiver configurada;
+  - Sincroniza o **SMTP Padrão** quando o [Monitoramento de entrega](../administracao/smtp-padrao.md#2-monitoramento-de-entrega-opcional) estiver habilitado;
+  - Funciona com **somente SendPulse**, **somente SMTP Padrão** ou **ambos configurados simultaneamente**, permitindo inclusive conciliar envios SMTP anteriores quando o SendPulse assumiu os disparos atuais;
+  - Trata indisponibilidades de cada provedor de forma independente e diferencia claramente sincronização **concluída**, **parcial** (quando um provedor falhou ou teve consulta incompleta), **enfileirada** (aguardando execução em segundo plano) e **com falha** — sem informar sucesso antes da conclusão real;
+  - Preserva filtros ativos, paginação e atualização parcial da tabela, respeitando trava contra cliques simultâneos e intervalo de resfriamento (*cooldown*).
+- **Permissões (RBAC):** usuários com permissão apenas de **leitura** (`comunicacao.view`) consultam fila, detalhes, modelos, prévia e exportam CSV, mas ações de alteração (**Processar Fila**, **Enviar agora**, **Retomar**, **Atualizar eventos do provedor**, salvar templates ou confirmar campanhas) são bloqueadas no servidor para quem não possui `comunicacao.manage`.
 
 ---
 
-## 5. Referências Técnicas e Regras da REV-003
+## 6. Referências Técnicas e Regras da REV-003
 
 Toda a arquitetura detalhada da fila (`jobs` × `envios_email`), exceções síncronas (2FA, verificação de e-mail, recuperação de senha e janela de 12s do Motor Curricular), **4 prioridades**, **22 cenários de contingência**, diagramas completos (Diagramas 1, 2, 3, 4 e 12) e matriz das **comunicações acadêmicas REV-003 (`COM-01` a `COM-15`)** estão documentados em [Regras de E-mail — Fila, Prioridades, Status e Contingência](../administracao/regras-de-email.md).
 
@@ -106,6 +154,7 @@ Toda a arquitetura detalhada da fila (`jobs` × `envios_email`), exceções sín
 
 ## Veja também
 
+- [SMTP Padrão Institucional e Monitoramento de Entrega](../administracao/smtp-padrao.md)
 - [Aba Campanhas — Campanhas e Segmentação](campanhas-e-segmentacao.md)
 - [Aba Templates — Editor, Variáveis e Versionamento](catalogo-eventos-e-modelos.md)
 - [Configurações — Regras de E-mail e Contingência (22 Cenários)](../administracao/regras-de-email.md)

@@ -14,7 +14,7 @@
 
 ### Candidato diz que não recebeu e-mail que aparece como `ACEITO`
 
-- **Esclarecimento:** **`ACEITO`** significa que o provedor de envio recebeu e aceitou a mensagem para transmissão, mas não garante entrega na caixa de entrada. Consulte os eventos de entregabilidade (aba de detalhes do envio — confirmados via webhook ou consulta manual à API) e oriente o candidato a verificar **Spam / Lixo Eletrônico / Promoções** e conferir se o e-mail cadastrado na ficha está correto.
+- **Esclarecimento:** **`ACEITO`** significa que o provedor de envio recebeu e aceitou a mensagem para transmissão, mas não garante entrega na caixa de entrada. Consulte a coluna **Confirmação de Entrega** e os detalhes do envio (eventos via webhook/API SendPulse ou [monitoramento de entrega opcional do SMTP Padrão](../administracao/smtp-padrao.md#2-monitoramento-de-entrega-opcional), atualizáveis em **Atualizar eventos do provedor**), diferencie falhas de infraestrutura/limites do servidor de endereços inexistentes e oriente o candidato a verificar **Spam / Lixo Eletrônico / Promoções** e confirmar o e-mail cadastrado. Mesmo **Entrega confirmada** não comprova leitura humana nem presença na caixa de entrada principal.
 
 ### Campanha bloqueada por exceder 5.000 destinatários ou erro de divergência de audiência
 

@@ -246,10 +246,10 @@ Este guia reúne a **árvore visual de diagnóstico**, os **30 cenários operaci
 #### 17. Mensagem `ACEITO`, porém não entregue ao destinatário
 - **Sintoma:** E-mail consta em *Histórico* como `ACEITO`, mas o candidato afirma não ter recebido.
 - **Possíveis causas:** Rejeição posterior (*soft/hard bounce*), filtro anti-spam do destinatário, caixa cheia ou erro de digitação no e-mail do usuário.
-- **Onde verificar:** Botão *Detalhes* na sub-aba *Histórico* (`logs_email`) e botão *Atualizar eventos do provedor*.
-- **Comportamento automático:** `ACEITO` permanece; eventos recebidos via webhook ou API são anexados na linha do tempo.
-- **Procedimento recomendado:** Consultar `logs_email` (verificando se houve `EMAIL_ENTREGUE`, `EMAIL_BOUNCE_*` ou `EMAIL_SPAM`), conferir e-mail do cadastro e orientar checar Spam/Lixo Eletrônico.
-- **O que evitar:** Reenviar para endereço marcado com `EMAIL_BOUNCE_PERMANENTE` antes de corrigir o e-mail na ficha.
+- **Onde verificar:** Botão *Detalhes* na sub-aba *Histórico* (`logs_email`), coluna *Confirmação de Entrega* e botão *Atualizar eventos do provedor* (compatível com SendPulse e com SMTP Padrão quando o monitoramento de entrega estiver ativo).
+- **Comportamento automático:** `ACEITO` permanece no status do provedor; eventos recebidos via webhook, API SendPulse ou monitoramento SMTP são anexados à linha do tempo da tentativa vigente (e falhas definitivas de entrega movem o envio para *Falhas* sem reenvio automático).
+- **Procedimento recomendado:** Consultar os detalhes e o motivo classificado (diferenciando destinatário inexistente/conta inativa de caixa postal cheia, DNS reverso/PTR ou limites do servidor), conferir o e-mail do cadastro e orientar checar Spam/Lixo Eletrônico.
+- **O que evitar:** Reenviar para endereço marcado como destinatário inexistente antes de corrigir o e-mail na ficha, ou confundir falha de infraestrutura/PTR com e-mail inválido.
 - **Quando escalar ao suporte técnico:** Se vários destinatários acusarem bloqueio de domínio indicando ajuste de SPF/DKIM/DMARC no DNS.
 - **Como confirmar a solução:** Registro `EMAIL_ENTREGUE` após correção de e-mail ou confirmação do recebimento.
 
@@ -293,15 +293,15 @@ Este guia reúne a **árvore visual de diagnóstico**, os **30 cenários operaci
 - **Quando escalar ao suporte técnico:** Não aplicável.
 - **Como confirmar a solução:** Confirmação posterior de `EMAIL_ENTREGUE` ou leitura no portal.
 
-#### 22. Webhook não atualiza os eventos posteriores ao `ACEITO`
-- **Sintoma:** Envios SendPulse chegam a `ACEITO`, mas nunca recebem `EMAIL_ENTREGUE`, `EMAIL_ABERTO` ou bounces automaticamente.
-- **Possíveis causas:** Webhook não cadastrado no painel SendPulse, URL incorreta ou uso exclusivo do SMTP Padrão (que não possui webhooks).
-- **Onde verificar:** Modal SendPulse → aba *Webhook*, painel externo SendPulse e botão *Atualizar eventos do provedor*.
-- **Comportamento automático:** Os disparos seguem funcionando normalmente; apenas o rastreamento pós-aceite deixa de atualizar automaticamente.
-- **Procedimento recomendado:** Cadastrar URL `https://<dominio>/webhooks/sendpulse` e eventos corretos no SendPulse, rodar teste autenticado e utilizar *Atualizar eventos do provedor* para reconciliar envios recentes.
-- **O que evitar:** Desabilitar autenticação do webhook ou presumir que SMTP Padrão gera webhooks.
-- **Quando escalar ao suporte técnico:** Se firewall/WAF externo bloquear requisições POST vindas do SendPulse.
-- **Como confirmar a solução:** Teste autenticado HTTP `200` e aparição de logs com origem *Webhook*.
+#### 22. Webhook ou monitoramento de entrega não atualiza os eventos posteriores ao `ACEITO`
+- **Sintoma:** Envios chegam a `ACEITO`, mas não recebem atualização posterior de entrega, adiamento ou falha automaticamente.
+- **Possíveis causas:** No SendPulse, webhook não cadastrado ou URL/segredo incorreto; no SMTP Padrão, **Monitoramento de entrega** ou **Sincronização automática** desativados, servidor sem suporte à consulta local ou registro histórico sem identificador do servidor (*Não monitorado*).
+- **Onde verificar:** Modal SendPulse → aba *Webhook*; modal SMTP Padrão → seção *Monitoramento de entrega* (*Status da conexão* e *Última sincronização*); botão *Atualizar eventos do provedor* na sub-aba *Histórico*.
+- **Comportamento automático:** Os disparos seguem funcionando normalmente; desativar ou enfrentar indisponibilidade no monitoramento nunca interrompe o envio de e-mails.
+- **Procedimento recomendado:** Para SendPulse, validar URL `https://<dominio>/webhooks/sendpulse` e segredos; para SMTP Padrão, acionar **Testar monitoramento** e **Sincronizar agora** no cartão SMTP Padrão (ou usar **Atualizar eventos do provedor** no Histórico).
+- **O que evitar:** Desabilitar autenticação do webhook ou esperar rastreamento de abertura/cliques pelo SMTP Padrão (que acompanha apenas entrega, adiamento e falha definitiva).
+- **Quando escalar ao suporte técnico:** Se firewall/WAF bloquear webhooks do SendPulse ou se o teste do monitoramento SMTP retornar *Indisponível* de forma persistente.
+- **Como confirmar a solução:** Teste aprovado e atualização dos estados na coluna *Confirmação de Entrega*.
 
 #### 23. Webhook rejeitado (`401`, `403`, `413` ou `503`)
 - **Sintoma:** Painel externo do SendPulse exibe erros HTTP nos logs de entrega de webhook.
