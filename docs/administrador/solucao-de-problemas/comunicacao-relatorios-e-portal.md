@@ -16,10 +16,10 @@
 
 - **Esclarecimento:** **`ACEITO`** significa que o provedor de envio recebeu e aceitou a mensagem para transmissão, mas não garante entrega na caixa de entrada. Consulte a coluna **Confirmação de Entrega** e os detalhes do envio (eventos via webhook/API SendPulse ou [monitoramento de entrega opcional do SMTP Padrão](../administracao/smtp-padrao.md#2-monitoramento-de-entrega-opcional), atualizáveis em **Atualizar eventos do provedor**), diferencie falhas de infraestrutura/limites do servidor de endereços inexistentes e oriente o candidato a verificar **Spam / Lixo Eletrônico / Promoções** e confirmar o e-mail cadastrado. Mesmo **Entrega confirmada** não comprova leitura humana nem presença na caixa de entrada principal.
 
-### Campanha bloqueada por exceder 5.000 destinatários ou erro de divergência de audiência
+### Campanha acusou alteração de audiência na confirmação ou atingiu limite operacional
 
-- **Limite de 5.000:** segmente a campanha combinando **Processo Seletivo**, **Edital** ou **Status da Inscrição** para que cada lote fique dentro do limite de 5.000 destinatários (campanhas atuais não possuem filtro por Instituição ou Programa isolado).
-- **Divergência (`audience_hash`):** entre a prévia e o disparo, o público ou a campanha mudou. Atualize a prévia da audiência na Etapa 2 e confirme o disparo novamente.
+- **Alteração de audiência antes da confirmação:** entre a revisão e o clique final de confirmação, a lista de destinatários elegíveis ou o contexto de inscrição usado nas variáveis mudou no banco de dados. Confira a nova contagem exibida no diálogo de confirmação e confirme novamente (ou ajuste os filtros na Etapa 2).
+- **Limite operacional configurado:** quando houver limite máximo de destinatários por campanha configurado na instituição, divida os envios usando os filtros dependentes (Processo, Edital, Programa, Instituição, Situação) ou **Regras avançadas** na [Etapa 2 — Destinatários](../portal-e-comunicacao/campanhas-e-segmentacao.md).
 
 > **Cotas, Reserva Prioritária e Rastreamento:** caso ocorra acúmulo de campanhas enquanto códigos 2FA continuam saindo (ou travamento diário às 20h00 de Manaus / 00h00 UTC), consulte [Cotas e Reserva Prioritária](../administracao/cotas-e-reserva-prioritaria.md), [Webhook e Rastreamento](../administracao/webhook-e-rastreamento.md) e [Procedimentos — Comunicação](procedimentos/comunicacao.md).
 

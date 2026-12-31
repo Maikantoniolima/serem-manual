@@ -35,7 +35,7 @@ O **Painel de Consumo SendPulse** fica visível no topo de **Portal e Comunicaç
 | **Saldo 60 min** e **Saldo dia UTC** | Quanto resta individualmente em cada janela |
 | **Provedor** e **Origem** | Modo ativo (API REST ou SMTP Relay) e se o teto efetivo veio de limite manual, sincronizado via API ou combinação de ambos |
 | **Próxima vaga** e **Zera às** | Horário em que o registro mais antigo completa 60 minutos (liberando 1 vaga) e horário em que toda a janela horária ou dia UTC (`20:00` Manaus) zera |
-| **Nota de Transparência** | Alerta permanente lembrando que envios feitos fora do AREMAN não entram no contador local e que registros `ENVIANDO` e `INCERTO` ocupam cota preventivamente |
+| **Nota de Transparência (`?`)** | Tooltip acessível no ícone de interrogação ao lado de **Consumo SendPulse** informando que o saldo é uma estimativa operacional local (incluindo aceitos, em processamento e incertos) e que envios externos na mesma conta SendPulse não são abatidos automaticamente |
 
 !!! warning "Observação de transparência sobre os subcontadores de aceitos"
     O cálculo real de bloqueio/liberação da fila exclui corretamente envios feitos pelo **SMTP Padrão** (`mailer` SMTP/failover). Já o subcontador visual de *aceitos* exibido como resumo informativo no painel não filtra por provedor quando houve failover SMTP recente — portanto, após um período usando SMTP secundário, guie decisões operacionais pelo indicador de **Saldo total / Comuns / Reservadas** e pelo painel externo do provedor.

@@ -4,7 +4,7 @@
 
 O módulo **E-mails e Campanhas** (`/admin/emails-campanhas`) centraliza a operação e o monitoramento das comunicações institucionais por e-mail em **3 abas principais** (nesta exata ordem):
 
-1. **Campanhas:** criação guiada, segmentação, prévia, agendamento e cancelamento de disparos em massa ([Aba Campanhas — Campanhas e Segmentação](campanhas-e-segmentacao.md)).
+1. **Campanhas:** criação no novo construtor em página própria (3 etapas com editor visual por blocos), 4 modalidades de segmentação (incluindo regras avançadas E/OU e segmentos salvos), envio de teste, agendamento no fuso de Manaus e relatório individual completo de resultados ([Campanhas, Segmentação e Relatório de Resultados](campanhas-e-segmentacao.md)).
 2. **Templates:** gerenciamento dos **40 templates centrais de eventos** (vinculados aos **42 eventos em 9 categorias**), variáveis canônicas, prévia com proteção LGPD e histórico de versões ([Aba Templates — Editor, Variáveis e Versionamento](catalogo-eventos-e-modelos.md)).
 3. **Fila, histórico e falhas *(aba detalhada nesta página)*:** **Painel de Consumo SendPulse**, fila ativa em tempo real, histórico de envios aceitos com confirmação de entrega, tratamento de falhas e de **resultados incertos (`INCERTO`)**, atualização manual de eventos dos provedores e processamento manual sob demanda.
 
@@ -36,15 +36,27 @@ No menu lateral esquerdo, expanda **Portal e Comunicação → E-mails e Campanh
 
 Sempre que a aba **Fila, histórico e falhas** é aberta, o painel superior exibe os indicadores calculados em tempo real sobre a capacidade da conta SendPulse:
 
-- **Últimos 60 minutos** e **Consumo diário UTC** *(reinício do dia UTC às 20h00 em Manaus)*, além de **Aceitos**, **Tentativas** e **Percentual utilizado**.
-- **Saldo total** dividido entre vagas **Comuns** e vagas **Reservadas** (**Reserva Prioritária**), juntamente com **Saldo horário**, **Saldo diário**, **Provedor** principal/origem e horário estimado de liberação da próxima vaga.
-- Botão **Ajustar Limites** (direciona às configurações SendPulse) e **Nota de Transparência** esclarecendo que o consumo local considera exclusivamente registros do AREMAN.
+- **Últimos 60 minutos** e **Consumo diário UTC** *(reinício do dia UTC às 20h00 em Manaus)*, além de **Aceitos**, **Simulados**, **Em envio/incertos**, **Tentativas** e **Percentual utilizado**.
+- **Capacidade horária estimada (saldo total)** dividida entre vagas **Comuns** e vagas **Reservadas** (**Reserva Prioritária**), juntamente com **Saldo 60 min**, **Saldo dia UTC**, **Provedor**, **Origem** e horário estimado de liberação da próxima vaga e zeragem da janela móvel.
+- Botão **Ajustar Limites** (direciona às configurações SendPulse) e **ícone de ajuda (`?`) ao lado do título Consumo SendPulse** exibindo em tooltip acessível (mouse, toque, teclado e tecla `Esc`) a nota de transparência oficial:
+
+!!! note "Tooltip — Consumo SendPulse"
+    **Nota de Transparência:** Este saldo é uma estimativa operacional calculada a partir dos envios aceitos, em processamento e incertos registrados nesta aplicação (janela móvel de 60 minutos e dia UTC). Se a mesma conta SendPulse for utilizada para envios externos ou outras plataformas simultaneamente, o consumo externo não é abatido de forma automática desta cota.
 
 Para entender todas as fórmulas, testar cenários no simulador e revisar a janela móvel de 60 minutos, consulte [Cotas, Janela de 60 Min e Reserva Prioritária](../administracao/cotas-e-reserva-prioritaria.md).
 
 ---
 
-## 2. Sub-abas de Monitoramento, Colunas, Filtros, Indicadores e Exportação
+## 2. Indicadores Operacionais, Sub-abas, Colunas, Filtros e Exportação
+
+Logo abaixo do painel de consumo, quatro cartões compactos apresentam o panorama imediato da fila: **Aguardando na fila**, **Em processamento**, **Aceitos pelo provedor** (com subtítulo de entregas confirmadas) e **Com falha** (diferenciando falhas no envio e falhas na entrega).
+
+Ao lado do título **Aceitos pelo provedor**, um **ícone de ajuda (`?`)** exibe em tooltip acessível (sem ocupar espaço permanente na tela) a nota oficial de transparência operacional:
+
+!!! note "Tooltip — Aceitos pelo provedor"
+    **Nota de Transparência Operacional:** O indicador "Aceitos pelo provedor" certifica o recebimento da mensagem pelo transporte para tráfego. A "Confirmação de Entrega" representa aceite pelo servidor destinatário ou entrega local registrada pelo Exim (ou webhook/API do SendPulse) — não comprova leitura humana nem presença na caixa de entrada. Aberturas e cliques permanecem exclusivos do SendPulse.
+
+Os avisos operacionais críticos (como indisponibilidade temporária por atualização de banco, bloqueio de IP no SendPulse ou controle de homologação) continuam sendo exibidos de forma destacada sempre que exigirem ação administrativa imediata.
 
 A aba **Fila, histórico e falhas** divide-se em **3 sub-abas operacionais**:
 

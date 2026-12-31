@@ -347,15 +347,15 @@ Este guia reúne a **árvore visual de diagnóstico**, os **30 cenários operaci
 - **Quando escalar ao suporte técnico:** Não aplicável.
 - **Como confirmar a solução:** Contagem coerente exibida acima de 0 antes da Etapa 3.
 
-#### 27. Campanha bloqueada por excesso de audiência (`> 5.000`) ou erro de concorrência (`audience_hash` / `lock_version`)
-- **Sintoma:** Sistema barra confirmação por passar de `5.000` destinatários ou informa alteração de audiência/edição concorrente.
-- **Possíveis causas:** Público superou o limite de `5.000` alvos por campanha, houve novas inscrições/opt-outs entre a Etapa 2 e o clique final em Confirmar, ou outro administrador editou simultaneamente.
-- **Onde verificar:** Etapas 2 e 3 da campanha.
-- **Comportamento automático:** Aborta a transação de confirmação sem duplicar nem gerar lote parcial.
-- **Procedimento recomendado:** Recalcular a audiência na Etapa 2; se passar de `5.000`, segmentar por **Edital** ou **Status da Inscrição** (lembrando que não há filtros por Instituição ou Programa isolado) em campanhas separadas dentro do limite.
-- **O que evitar:** Tentar repetir sem recalcular a prévia ou unificar públicos acima do teto.
-- **Quando escalar ao suporte técnico:** Somente se erro persistir sem edição concorrente nem novos cadastros.
-- **Como confirmar a solução:** Campanha confirmada e movida para `AGENDADA` ou `EM_ENVIO`.
+#### 27. Campanha bloqueada por excesso de audiência ou alteração entre revisão e confirmação
+- **Sintoma:** Sistema barra a confirmação por ultrapassar o limite operacional vigente ou solicita nova conferência informando que a audiência ou a campanha foi alterada.
+- **Possíveis causas:** Público superou o teto operacional configurado para a campanha, houve novas inscrições, alterações cadastrais ou mudanças de preferência entre a Etapa 2 e o clique final em confirmar, ou outro administrador editou o mesmo rascunho simultaneamente.
+- **Onde verificar:** Etapas 2 (*Destinatários*) e 3 (*Revisar e enviar*) do construtor de campanhas.
+- **Comportamento automático:** Aborta a confirmação sem duplicar nem gerar lote parcial, exibindo o novo total para conferência consciente.
+- **Procedimento recomendado:** Revalidar a audiência na Etapa 2; caso ultrapasse o limite operacional vigente, dividir o público usando filtros por **Edital**, **Programa**, **Instituição**, **Situação da inscrição** ou **Regras avançadas (E/OU)** em campanhas separadas.
+- **O que evitar:** Tentar confirmar repetidamente sem revisar a nova contagem apresentada.
+- **Quando escalar ao suporte técnico:** Somente se o bloqueio persistir sem edição concorrente nem novos cadastros.
+- **Como confirmar a solução:** Campanha confirmada e movida para `AGENDADA` ou `EM_ENVIO`, com audiência congelada no relatório individual.
 
 #### 28. Publicação acadêmica sem envio automático de e-mail
 - **Sintoma:** Coordenação lançou/retirou notas, fechou apuração ou publicou prova teórica e nenhum e-mail foi disparado.
@@ -406,11 +406,11 @@ Este guia reúne a **árvore visual de diagnóstico**, os **30 cenários operaci
 - [ ] Em caso de ausência de eventos recentes de entrega, checar se o webhook está recebendo retornos normalmente.
 
 ### 3. Antes de Disparar uma Campanha
-- [ ] Definir finalidade com critério LGPD: `INFORMATIVA` (respeita opt-out) vs. `OPERACIONAL` (somente avisos necessários do certame).
-- [ ] Revisar texto e conferir a **prévia simulada** (garantindo ausência de variáveis desconhecidas e CPF mascarado).
-- [ ] Conferir os filtros `AND` (`Processo`, `Edital`, `Status`, individual) e o teto de **5.000 destinatários** na Etapa 2.
-- [ ] Enviar **e-mail de teste** na Etapa 3 para o e-mail da coordenação antes de confirmar.
-- [ ] Conferir no Painel de Consumo se o volume da campanha cabe confortavelmente na cota diária UTC e não exaure a Reserva Prioritária sem SMTP secundário preparado.
+- [ ] Definir a finalidade com critério LGPD: **Informativa** (respeita preferências de comunicação) vs. **Obrigatória do processo seletivo** (somente avisos essenciais do certame).
+- [ ] Revisar blocos, links e conferir a **pré-visualização** em computador e celular (garantindo ausência de erros no checklist automático).
+- [ ] Conferir a modalidade de seleção na Etapa 2 (**Inscritos em um processo**, **Todos os candidatos**, **Pessoas específicas** ou **Regras avançadas E/OU**), o total elegível e as exclusões por motivo.
+- [ ] Enviar **e-mail de teste** na Etapa 3 (até 5 endereços autorizados, assunto com `[TESTE]`) antes de confirmar.
+- [ ] Conferir no Painel de Consumo SendPulse se o volume cabe na cota diária UTC e, se for agendar, validar a data e hora no fuso oficial **America/Manaus**.
 
 ### 4. Durante uma Campanha
 - [ ] Acompanhar o escoamento pela fila respeitando a cadência de lotes (30 itens/min no cron) e prioridade `BAIXA`.
@@ -418,9 +418,9 @@ Este guia reúne a **árvore visual de diagnóstico**, os **30 cenários operaci
 - [ ] Evitar clicar em *Processar Fila* repetidamente caso o Painel de Consumo indique capacidade comum igual a zero (campanha aguardará o momento certo automaticamente).
 
 ### 5. Após a Campanha
-- [ ] Conferir mudança de status da campanha para `CONCLUIDA` (ou `COM_ERROS`).
-- [ ] Investigar eventuais registros na sub-aba *Falhas* (separando *hard bounces* permanentes de erros transitórios).
-- [ ] Exportar CSV de acompanhamento se necessário para registro institucional do certame.
+- [ ] Abrir **Ver relatório** na listagem de campanhas para acompanhar os indicadores reais (entregas confirmadas, aberturas registradas sobre a base rastreável, mensagens sem rastreamento e falhas).
+- [ ] Investigar a tabela **Falhas na entrega** (separando *Hard bounce* e endereços inválidos — bloqueados — de caixas cheias ou falhas temporárias elegíveis) e, quando apropriado, usar **Reenviar para as falhas** com confirmação explícita.
+- [ ] Exportar o **Relatório em PDF** (gerencial) ou **Destinatários em Excel/CSV** respeitando permissões e regras da LGPD.
 
 ### 6. Durante Indisponibilidade de Provedor
 - [ ] Identificar o provedor afetado e a categoria exata da falha (`conectividade`, `cota_externa`, `autenticacao` ou `ip_nao_autorizado`).

@@ -2432,6 +2432,111 @@ try {
   }
   record('BRW-96', 'Pesquisa Global Contextual Multiportal (4 portais + Seletor de Categorias)', 'Abertura, sinônimos operacionais, seletor dropdown de categorias, registros fictícios, segregação entre portais e fechamento via Esc', 'APROVADO', '4/4 portais isolados + dropdown sem cortes');
 
+  // 9c. BRW-97: Novo Construtor de Campanhas (3 Etapas), Relatório Individual (3 Abas) e Tooltips de Transparência na Fila
+  await gotoPage(client, `${baseUrl}/telas/administrador/admin-emails.html?aba=fila`, { width: 1366, height: 900 });
+  const filaTooltips = await evalJs(client, `
+    await new Promise((r) => setTimeout(r, 200));
+    const btnSp = document.querySelector('[data-tooltip-trigger="consumo-sendpulse"]');
+    const btnAc = document.querySelector('[data-tooltip-trigger="aceitos-provedor"]');
+    if (!btnSp || !btnAc) return { ok: false, motivo: 'Triggers de tooltip ausentes na fila' };
+    btnSp.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const txtSp = document.querySelector('[data-tooltip-content="consumo-sendpulse"]')?.innerText || '';
+    const spOk = /Este saldo é uma estimativa operacional/i.test(txtSp) && /consumo externo não é abatido/i.test(txtSp);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await new Promise((r) => setTimeout(r, 100));
+    btnAc.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const txtAc = document.querySelector('[data-tooltip-content="aceitos-provedor"]')?.innerText || '';
+    const acOk = /certifica o recebimento da mensagem pelo transporte/i.test(txtAc) && /Aberturas e cliques permanecem exclusivos do SendPulse/i.test(txtAc);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await new Promise((r) => setTimeout(r, 100));
+    const acFechou = (document.querySelector('[data-tooltip-content="aceitos-provedor"]')?.getBoundingClientRect().height || 0) === 0;
+    return { ok: spOk && acOk && acFechou, spOk, acOk, acFechou };
+  `);
+  assert.equal(filaTooltips.ok, true, `BRW-97 Tooltips de transparência na fila falharam: ${JSON.stringify(filaTooltips)}`);
+
+  await gotoPage(client, `${baseUrl}/telas/administrador/admin-emails.html?aba=campanhas`, { width: 1366, height: 900 });
+  const builderCheck = await evalJs(client, `
+    await new Promise((r) => setTimeout(r, 200));
+    const btnNova = document.querySelector('[data-btn-nova-campanha]');
+    if (!btnNova) return { ok: false, motivo: 'Botão Nova campanha ausente' };
+    btnNova.click();
+    await new Promise((r) => setTimeout(r, 180));
+    const abriuPaginaPropria = (document.querySelector('[data-campanhas-visao="construtor"]')?.getBoundingClientRect().height || 0) > 250;
+    const semModalAntigo = !document.querySelector('#formNovaCampanha');
+    const inpNome = document.querySelector('#construtorCampanha input[name="nome"]');
+    if (inpNome) {
+      inpNome.value = 'Campanha Demonstrativa BRW-97';
+      inpNome.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    const blocosAntes = document.querySelectorAll('[data-builder-blocks] .areman-block-card').length;
+    document.querySelector('[data-add-block="destaque"]')?.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const blocosDepois = document.querySelectorAll('[data-builder-blocks] .areman-block-card').length;
+    document.querySelector('[data-btn-visualizar-canvas]')?.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const previaVisivel = (document.querySelector('[data-builder-preview]')?.getBoundingClientRect().height || 0) > 60;
+    document.querySelector('[data-btn-campanha-etapa1]')?.click();
+    await new Promise((r) => setTimeout(r, 150));
+    document.querySelector('[data-mode-card="regras"]')?.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const regrasVis = (document.querySelector('[data-regras-avancadas]')?.getBoundingClientRect().height || 0) > 100;
+    document.querySelector('[data-btn-campanha-etapa2]')?.click();
+    await new Promise((r) => setTimeout(r, 150));
+    document.querySelector('[data-btn-abrir-teste]')?.click();
+    await new Promise((r) => setTimeout(r, 120));
+    document.querySelector('[data-btn-meu-email]')?.click();
+    await new Promise((r) => setTimeout(r, 100));
+    document.querySelector('[data-btn-confirmar-teste]')?.click();
+    await new Promise((r) => setTimeout(r, 150));
+    const testeOk = /\\[TESTE\\]/.test(document.body.innerText || '');
+    return { ok: abriuPaginaPropria && semModalAntigo && blocosDepois === blocosAntes + 1 && previaVisivel && regrasVis && testeOk, abriuPaginaPropria, semModalAntigo, blocosAntes, blocosDepois, previaVisivel, regrasVis, testeOk };
+  `);
+  assert.equal(builderCheck.ok, true, `BRW-97 Construtor de campanhas falhou: ${JSON.stringify(builderCheck)}`);
+
+  await gotoPage(client, `${baseUrl}/telas/administrador/admin-emails.html?aba=relatorio`, { width: 1366, height: 900 });
+  const relatorioCheck = await evalJs(client, `
+    await new Promise((r) => setTimeout(r, 200));
+    const relVis = (document.querySelector('[data-campanhas-visao="relatorio"]')?.getBoundingClientRect().height || 0) > 300;
+    document.querySelector('[data-btn-tabela-envios]')?.click();
+    await new Promise((r) => setTimeout(r, 100));
+    const tabelaEnviosOk = /SendPulse REST API/i.test(document.querySelector('[data-relatorio-panel="entrega"] table')?.innerText || '');
+    document.querySelector('[data-btn-menu-exportar]')?.click();
+    await new Promise((r) => setTimeout(r, 100));
+    const menuExpOk = /Relatório em PDF/.test(document.querySelector('[data-menu-exportar]')?.innerText || '');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await new Promise((r) => setTimeout(r, 80));
+    document.querySelector('[data-btn-reenviar-falhas]')?.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const modalReprocOk = /14/.test(document.querySelector('[data-modal-reprocessar-falhas]')?.innerText || '') && /Hard bounce/i.test(document.querySelector('[data-modal-reprocessar-falhas]')?.innerText || '');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await new Promise((r) => setTimeout(r, 80));
+    document.querySelector('[data-kpi-falhas]')?.click();
+    await new Promise((r) => setTimeout(r, 140));
+    const abaDestAtiva = (document.querySelector('[data-relatorio-panel="destinatarios"]')?.getBoundingClientRect().height || 0) > 100;
+    document.querySelector('[data-btn-eventos-dest]')?.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const modalEventosOk = (document.querySelector('[data-modal-eventos-destinatario]')?.getBoundingClientRect().height || 0) > 100;
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await new Promise((r) => setTimeout(r, 80));
+    document.querySelector('[data-relatorio-tab="conteudo"]')?.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const abaConteudoOk = /Visualização histórica somente leitura/i.test(document.querySelector('[data-relatorio-panel="conteudo"]')?.innerText || '');
+    document.querySelector('[data-btn-relatorio-duplicar]')?.click();
+    await new Promise((r) => setTimeout(r, 150));
+    const duplicouParaConstrutor = (document.querySelector('[data-campanhas-visao="construtor"]')?.getBoundingClientRect().height || 0) > 250;
+    return { ok: relVis && tabelaEnviosOk && menuExpOk && modalReprocOk && abaDestAtiva && modalEventosOk && abaConteudoOk && duplicouParaConstrutor, relVis, tabelaEnviosOk, menuExpOk, modalReprocOk, abaDestAtiva, modalEventosOk, abaConteudoOk, duplicouParaConstrutor };
+  `);
+  assert.equal(relatorioCheck.ok, true, `BRW-97 Relatório individual de 3 abas falhou: ${JSON.stringify(relatorioCheck)}`);
+
+  for (const mobUrl of ['/administrador/portal-e-comunicacao/campanhas-e-segmentacao/', '/administrador/portal-e-comunicacao/emails-e-campanhas/']) {
+    await gotoPage(client, `${baseUrl}${mobUrl}`, { width: 390, height: 844 });
+    const mobOk = await evalJs(client, `return { overflowX: document.documentElement.scrollWidth > window.innerWidth + 2 };`);
+    assert.equal(mobOk.overflowX, false, `Overflow horizontal mobile em ${mobUrl}`);
+  }
+  record('BRW-97', 'E-mails e Campanhas — Construtor 3 Etapas, Relatório 3 Abas e Tooltips da Fila', 'Tooltips ? da fila (SendPulse + Aceitos), construtor página própria (blocos, E/OU, teste), relatório 3 abas (tabela, exportação, reprocessar, eventos, duplicar) e mobile 390×844', 'APROVADO', 'tooltips=OK, construtor=OK, relatorio3abas=OK, mobile=OK');
+
   // 10. Conferir isolamento de rede e console
   assert.equal(externalRequests.length, 0, `Requisições externas detectadas: ${externalRequests.join(', ')}`);
   assert.equal(pageExceptions.length, 0, `Exceções JS detectadas: ${pageExceptions.join(' | ')}`);

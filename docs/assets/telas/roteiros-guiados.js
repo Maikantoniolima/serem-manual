@@ -1481,15 +1481,15 @@
 
     'admin-emails-campanha-segmentada': {
       area: 'administrador',
-      titulo: 'Criação de Campanha Segmentada e Revisão Obrigatória',
+      titulo: 'Criação de Campanha no Construtor em 3 Etapas',
       passos: [
         {
-          id: 'camp-abrir-modal',
+          id: 'camp-abrir-construtor',
           titulo: 'Inicie uma Nova campanha',
-          instrucao: 'Certifique-se de estar na aba "Campanhas" e clique no botão "Nova campanha" no topo.',
-          porque: 'O assistente em 3 etapas separa redação do conteúdo, cálculo de audiência elegível e confirmação consciente antes de enfileirar.',
+          instrucao: 'Certifique-se de estar na aba "Campanhas" e clique no botão "Nova campanha" no topo para abrir o construtor em página própria.',
+          porque: 'O novo construtor em 3 etapas separa a edição visual por blocos, a segmentação de destinatários e a revisão obrigatória antes de confirmar.',
           resolver: function (doc) {
-            return findButtonByText(doc, /Nova campanha/i, doc.querySelector('main'));
+            return doc.querySelector('[data-btn-nova-campanha]') || findButtonByText(doc, /Nova campanha/i, doc.querySelector('main'));
           },
           tipo: 'click',
           antesDeExibir: function (doc) {
@@ -1497,31 +1497,19 @@
             if (abaCamp) abaCamp.click();
           },
           verificarAvanco: function (_el, doc) {
-            return isVisible(doc.querySelector('#formNovaCampanha input[name="nome"]'));
+            return isVisible(doc.querySelector('#construtorCampanha input[name="nome"]'));
           }
         },
         {
           id: 'camp-preencher-nome',
-          titulo: 'Informe o nome e o conteúdo da campanha',
-          instrucao: 'Preencha o nome da campanha (ex.: "Aviso Simulado — Documentação") e confirme assunto e mensagem (ou use "Mostrar para mim").',
-          porque: 'Definir corretamente a finalidade (INFORMATIVA respeita opt-out; OPERACIONAL aplica-se a comunicações necessárias) orienta a elegibilidade.',
+          titulo: 'Informe o nome e revise os blocos da mensagem',
+          instrucao: 'Preencha o nome interno da campanha (ex.: "Aviso Simulado — Cronograma") e observe o salvamento automático, o assunto e os blocos visuais no editor.',
+          porque: 'O rascunho é salvo automaticamente enquanto você edita blocos (Título, Texto, Destaque, Botão e Divisor) e insere variáveis na posição do cursor.',
           resolver: function (doc) {
-            return doc.querySelector('#formNovaCampanha input[name="nome"], #formNovaCampanha input[x-model="form.nome"]');
+            return doc.querySelector('#construtorCampanha input[name="nome"]');
           },
           tipo: 'input',
           valorDemo: 'Aviso Simulado — Cronograma',
-          antesDeExibir: function (doc) {
-            const assunto = doc.querySelector('#formNovaCampanha input[x-model="form.assunto"]');
-            const corpo = doc.querySelector('#formNovaCampanha textarea[x-model="form.corpo"]');
-            if (assunto && !assunto.value) {
-              assunto.value = '[AREMAM] Atualização de cronograma';
-              assunto.dispatchEvent(new Event('input', { bubbles: true }));
-            }
-            if (corpo && !corpo.value) {
-              corpo.value = 'Prezado(a) {{nome}}, confira os novos horários no portal ({{url}}).';
-              corpo.dispatchEvent(new Event('input', { bubbles: true }));
-            }
-          },
           validar: function (el) {
             if (!String(el.value || '').trim()) {
               return { ok: false, mensagem: 'Informe um nome para identificar a campanha.' };
@@ -1531,30 +1519,30 @@
         },
         {
           id: 'camp-ir-etapa2',
-          titulo: 'Avance para Segmentação e Audiência (Etapa 2)',
-          instrucao: 'Clique em "Continuar" para passar aos filtros de público e cálculo em tempo real.',
-          porque: 'Os filtros combinam Processo, Edital, Status da Inscrição ou destinatário individual por interseção, com teto de 5.000 destinatários.',
+          titulo: 'Avance para Destinatários e Segmentação (Etapa 2)',
+          instrucao: 'Clique em "Destinatários" para escolher entre inscritos em um processo, todos os candidatos, pessoas específicas ou regras avançadas E/OU.',
+          porque: 'O painel lateral calcula em tempo real os destinatários elegíveis, exclusões por motivo e deduplicação conforme a finalidade escolhida.',
           selector: '[data-btn-campanha-etapa1]',
           tipo: 'click',
           verificarAvanco: function (_el, doc) {
-            return isVisible(doc.querySelector('#formNovaCampanha select[name="processo_id"]'));
+            return isVisible(doc.querySelector('#construtorCampanha [data-builder-step="2"]'));
           }
         },
         {
           id: 'camp-ir-etapa3',
-          titulo: 'Avance para Revisão, Agendamento e Confirmação',
-          instrucao: 'Clique em "Continuar para Revisão" após conferir a estimativa de audiência.',
-          porque: 'Na Etapa 3 você pode enviar um e-mail de teste, agendar data/hora UTC ou salvar rascunho antes de autorizar a criação da fila.',
+          titulo: 'Avance para Revisar e enviar (Etapa 3)',
+          instrucao: 'Clique em "Revisar e enviar" para conferir o checklist automático, a pré-visualização, o envio de teste e o agendamento em horário de Manaus.',
+          porque: 'A Etapa 3 revalida a audiência antes da confirmação explícita e permite enviar testes com prefixo [TESTE] para até 5 endereços.',
           selector: '[data-btn-campanha-etapa2]',
           tipo: 'click',
           verificarAvanco: function (_el, doc) {
-            return isVisible(doc.querySelector('#formNovaCampanha input[x-model="confirmarRevisao"]')) || /Confirmo que revisei/i.test(doc.body.innerText || '');
+            return isVisible(doc.querySelector('#construtorCampanha [data-builder-step="3"]'));
           }
         }
       ],
       resumoConclusao: [
-        'Você percorreu o fluxo seguro de criação de campanha: Conteúdo -> Segmentação com teto de 5.000 -> Revisão explícita.',
-        'Campanhas confirmadas são enfileiradas para processamento assíncrono em prioridade BAIXA e nunca consomem a Reserva Prioritária.'
+        'Você percorreu o novo construtor em página própria: 1. Mensagem por blocos -> 2. Destinatários e Regras E/OU -> 3. Revisar e enviar.',
+        'Após a confirmação explícita, a audiência fica congelada e os resultados podem ser acompanhados no relatório individual de 3 abas.'
       ]
     },
 
