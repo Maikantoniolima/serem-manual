@@ -4,9 +4,10 @@ O layout do **Painel Administrativo** organiza o trabalho em três áreas fixas:
 
 ## Estrutura da barra lateral esquerda
 
-1. **Botão recolher/expandir (`☰`):** alterna o menu lateral entre o modo expandido e o modo compacto (somente ícones), salvando a preferência no navegador.
-2. **Botão primário `+ Novo Processo`:** <span class="doc-tag doc-tag--cond">Condicional</span> exibido para usuários com permissão de criação de processos; abre diretamente o assistente de configuração de um novo processo seletivo.
-3. **Os 8 grupos reais de navegação (31 links diretos / 27 módulos funcionais):**
+1. **Logotipo institucional (`Ir para o início`):** tanto o logotipo completo (menu expandido) quanto o símbolo reduzido (menu recolhido) funcionam como atalho clicável para a página inicial autorizada do perfil (`Painel Geral` para administradores/operadores e `Recursos Recebidos` para `ANALISTA_RECURSOS`), utilizando a navegação parcial sem recarregar a barra lateral. O mesmo padrão existe na Área do Candidato (`Painel`), na Área do Avaliador de Banca (`Painel Geral`), no Portal Público e nas telas de autenticação (`Início` do Portal Público).
+2. **Botão recolher/expandir (`☰`):** alterna o menu lateral entre o modo expandido e o modo compacto (somente ícones), salvando a preferência no navegador.
+3. **Botão primário `+ Novo Processo`:** <span class="doc-tag doc-tag--cond">Condicional</span> exibido para usuários com permissão de criação de processos; abre diretamente o assistente de configuração de um novo processo seletivo.
+4. **Os 8 grupos reais de navegação (31 links diretos / 27 módulos funcionais):**
    - **Visão Geral** → *Painel Geral*
    - **Processos Seletivos** *(expansível)* → *Gestão de Processos*, *Editais*, *Programas / Residências*, *Instituições*, *Ofertas e Vagas*, *Cotas*, *Bonificações*, *Inscrições*
    - **Gestão de Candidatos** → *Candidatos*
