@@ -38,7 +38,7 @@ O sistema organiza as informações da ficha em **8 abas**:
 | **3. Endereço** | Consulta e atualização do endereço completo. |
 | **4. Formação** | Consulta, inclusão e edição de formações acadêmicas e registro profissional. |
 | **5. Documentos** | Acervo documental do perfil e de inscrições com visualização segura e download auditado. |
-| **6. Inscrições** | Todas as inscrições do candidato com atalho para detalhes e opção de exclusão (respeitando a trava de recursos protocolados). |
+| **6. Inscrições** | Todas as inscrições do candidato com atalho para detalhes, link direto para a página dedicada do pagamento e exclusão controlada (respeitando as travas de histórico financeiro relevante e de recursos protocolados). |
 | **7. Histórico e Auditoria** | Trilha de alterações cadastrais e eventos vinculados ao candidato. |
 | **8. Suporte** | Todos os chamados abertos pelo candidato na Central de Suporte. |
 
@@ -93,9 +93,9 @@ Na ficha do candidato, **bloquear ou inativar** aplica-se à **conta do candidat
 - **Excluir Inscrição do Candidato** *(requer permissão `inscricoes.delete`)*:
   1. Clique no ícone de exclusão na linha da inscrição desejada e informe a **Justificativa da Exclusão** (obrigatória).
   2. **Regras de proteção aplicadas pelo sistema:**
-     - **Documentos enviados são preservados:** os arquivos pessoais/reutilizáveis enviados pelo candidato **não são excluídos** e permanecem no cadastro permanente do candidato;
-     - **Escolhas e pagamento vinculados:** as opções de vaga daquela inscrição e o pagamento vinculado são removidos/desativados com registro completo em auditoria (`INSCRICAO_EXCLUIDA`);
-     - **Trava de recursos protocolados:** se a inscrição já possuir **recursos administrativos protocolados** vinculados a um período recursal, o sistema **bloqueia a exclusão** para preservar a integridade dos protocolos.
+     - **Trava de histórico financeiro relevante (selo `Protegida`):** se a inscrição possuir pagamento recebido/liquidado, cobrança externa emitida, tentativa incerta, estorno ou disputa, o botão de exclusão é substituído pelo indicador **`Protegida`** e a exclusão é bloqueada também no servidor, preservando integralmente o histórico financeiro para tratamento administrativo/cancelamento formal;
+     - **Trava de recursos protocolados:** se a inscrição já possuir **recursos administrativos protocolados** vinculados a um período recursal, o sistema **bloqueia a exclusão** para preservar a integridade dos protocolos;
+     - **Documentos enviados são preservados:** quando a exclusão é permitida (por exemplo, rascunhos sem histórico financeiro relevante), os arquivos pessoais/reutilizáveis enviados pelo candidato **não são excluídos** e permanecem no cadastro permanente do candidato, com registro completo em auditoria (`INSCRICAO_EXCLUIDA`).
 
 ## 4. Modo de Assistência ao Candidato {#modo-de-assistencia-ao-candidato}
 

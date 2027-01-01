@@ -9,10 +9,10 @@ Para explorar o cartão e a demonstração interativa da aba **Integrações**, 
 ## 1. Indicadores e Controles do Cartão PagBank
 
 - **Status operacional dinâmico:** exibe **`Operacional`** (ativo e com credenciais válidas para o ambiente selecionado), **`Pendente`** (ativo sem token configurado), **`Desativado`** ou **`Chave Incompatível`** (`CHAVE_INCOMPATIVEL`, quando uma mudança de chave de criptografia no servidor impedir a leitura do token salvo e exigir novo salvamento).
-- **Resumo rápido:** mostra o **Ambiente Ativo** (`Sandbox (Testes)` ou `Produção Oficial`) e o status independente da presença de tokens para Sandbox e Produção.
+- **Resumo rápido:** mostra o **Ambiente Ativo** (`Sandbox (Testes)` ou `Produção Oficial`), o status independente da presença de tokens para Sandbox e Produção e o estado da política de **Estornos via API** (desabilitada por padrão em produção).
 - **Testar Conexão:** valida imediatamente as credenciais do ambiente ativo sem gerar cobranças reais para candidatos.
 - **Pagamentos:** atalho direto para o módulo financeiro descritivo em [Pagamentos](../gestao-financeira/pagamentos.md).
-- **Configurar:** abre o modal completo com **4 abas internas** (*Conexão*, *Boleto*, *Endereços* e *Testar*).
+- **Configurar:** abre o modal completo com **5 abas internas** (*Conexão*, *Boleto*, *Endereços*, *Estornos e Reembolsos* e *Testar*).
 
 ---
 
@@ -42,7 +42,24 @@ Exibe as duas URLs pré-determinadas pelo domínio oficial do AREMAN em modo som
 !!! warning "Domínio oficial antes da Produção"
     Antes de ativar o ambiente de **Produção**, confirme que o sistema opera no domínio público oficial com HTTPS ativo para que notificações de webhook e URLs de retorno funcionem sem bloqueio.
 
-### 2.4. Aba 4 — Testar
+### 2.4. Aba 4 — Estornos e Reembolsos
+
+Centraliza a governança administrativa da integração de estornos via API PagBank, mantendo **Sandbox** e **Produção** estritamente separados:
+
+- **Isolamento entre Sandbox e Produção:** habilitar estornos via API em **Sandbox** não ativa movimentações em **Produção**. Ao alternar o ambiente do gateway para Produção, a política de Produção permanece **desabilitada por padrão** até homologação específica e habilitação explícita.
+- **Continuidade do estorno manual:** mesmo quando a API de estornos estiver desabilitada, o registro de **estorno manual** permanece disponível em [Pagamentos](../gestao-financeira/pagamentos.md) para usuários autorizados.
+- **Segunda alçada (segregação de funções):** quando habilitada para o ambiente, exige que solicitações de estorno (tanto via API quanto confirmações manuais) passem pela aprovação formal de um segundo operador autorizado distinto antes da execução/confirmação, com bloqueio de autoaprovação e imutabilidade dos parâmetros autorizados.
+- **Modalidades e situação de homologação:**
+  - **PIX:** suportado para estorno integral ou parcial (prazo documentado de até 90 dias, retorno à conta de origem);
+  - **Cartão de Crédito:** suportado para estorno integral ou parcial (prazo documentado de até 350 dias, crédito na fatura do titular);
+  - **Boleto Bancário:** mantido bloqueado como **`Não homologado`** até homologação específica; a simples seleção em interface não permite habilitar operações reais de boleto na API — utilize o fluxo de estorno manual autorizado.
+- **Verificação segura de conectividade (somente leitura):** o botão **Testar conectividade** realiza apenas consulta de autenticação de credenciais (sem jamais acionar `POST /charges/{charge_id}/cancel` ou gerar movimentação financeira) e **não declara nenhuma modalidade homologada** isoladamente.
+- **Permissão e segurança para alterações críticas:** exige a permissão granular **`pagamentos.estornos.configurar_api`** (usuários sem essa permissão visualizam a aba em modo somente leitura), além de **reautenticação por senha**, **confirmação explícita** e **justificativa obrigatória**, gravando integralmente usuário, data/horário, ambiente, estado anterior, estado posterior, modalidades e justificativa na [Auditoria](auditoria.md).
+
+!!! warning "API de estornos desabilitada por padrão em Produção"
+    A habilitação de estornos via API em Produção permanece condicionada à conclusão prévia da homologação controlada em **Sandbox** e à autorização administrativa formal.
+
+### 2.5. Aba 5 — Testar
 
 Executa teste controlado de comunicação e autenticação com a API do PagBank para o ambiente selecionado (Sandbox ou Produção) e apresenta o diagnóstico diretamente no modal antes de salvar ou concluir a operação.
 

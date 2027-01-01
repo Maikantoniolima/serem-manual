@@ -8,10 +8,14 @@ Na tela **Pagamentos**, você encontra:
 
 - **Botões superiores:** **Minhas Inscrições** (atalho para suas candidaturas) e **Ajuda** (atalho para a Central de Suporte).
 - **4 indicadores financeiros:**
-  - **Total de Cobranças** (*Inscrições com taxa*): quantidade de inscrições pagas ou com taxa pendente (inscrições isentas ou gratuitas não entram nessa contagem);
+  - **Total de Cobranças** (*Inscrições com taxa*): quantidade de inscrições elegíveis pagas ou com taxa pendente (inscrições em rascunho sem histórico financeiro, isentas ou gratuitas não entram nessa contagem);
   - **Confirmados** (*Taxas compensadas*): quantidade de cobranças já com status `PAGO`;
-  - **Pendentes** (*Aguardando pagamento*): quantidade de cobranças ainda em aberto;
-  - **Valor Pendente** (*Total a quitar*): soma em reais das taxas pendentes.
+  - **Pendentes** (*Aguardando pagamento*): quantidade de cobranças de inscrições finalizadas ainda em aberto;
+  - **Valor Pendente** (*Total a quitar*): soma em reais das taxas pendentes elegíveis.
+
+!!! info "Somente inscrições finalizadas liberam pagamento"
+    - Inscrições ainda em **Rascunho** não aparecem como cobranças disponíveis na Central Meus Pagamentos nem liberam links de pagamento, PIX ou boleto. Conclua primeiro todas as etapas e finalize sua inscrição.
+    - Caso exista um **pagamento histórico confirmado** vinculado a uma inscrição posteriormente **Cancelada**, **Indeferida** ou em situação irregular, o registro financeiro permanece visível na tela como **Registro histórico** para transparência e consulta, sem botões para gerar novas cobranças.
 
 <div class="areman-tela" data-guia="cand-pagamentos" data-guia-titulo="Acompanhar e Pagar a Taxa de Inscrição">
   <div class="areman-tela__frame-wrap">
@@ -54,8 +58,9 @@ Use o campo de busca (por protocolo, processo ou edital) e as **7 pílulas de fi
 
 ## 4. Detalhes de uma cobrança e tela de Conclusão
 
-- **Na listagem de Pagamentos:** cada cobrança pendente dentro do prazo exibe os botões **Pagar** (reutiliza sessão PagBank válida por até 30 minutos), **Novo Link** (gera nova sessão quando o link anterior expirou) e o ícone de olho para abrir os **Detalhes da Cobrança** (com linha do tempo e histórico de tentativas anteriores). Após a confirmação (`PAGO`), fica disponível o botão **Comprovante PDF**.
-- **Na tela de Conclusão da Inscrição:** além do checkout PagBank (PIX/Cartão), é onde fica disponível o cartão de **Boleto Bancário Direto** <span class="doc-tag doc-tag--cond">Condicional</span> (exige endereço residencial completo em [Meu Cadastro](../primeiros-passos/meu-cadastro.md)) e o botão **Já realizou o pagamento? Atualizar situação agora**.
+- **Na listagem de Pagamentos:** cada cobrança pendente de inscrição finalizada dentro do prazo financeiro exibe os botões **Pagar** (reutiliza sessão PagBank válida por até 30 minutos), **Novo Link** (gera nova sessão quando o link anterior expirou) e o ícone de olho para abrir os **Detalhes da Cobrança** (com linha do tempo e histórico de tentativas anteriores). Após a confirmação (`PAGO`), fica disponível o botão **Comprovante PDF**.
+- **Na tela de Conclusão da Inscrição:** ao abrir a tela de conclusão após finalizar a inscrição, o sistema exibe o resumo da candidatura, o protocolo definitivo e os botões de pagamento sem criar cobranças automaticamente apenas pelo carregamento da página. A cobrança (checkout PagBank PIX/Cartão ou **Boleto Bancário Direto** <span class="doc-tag doc-tag--cond">Condicional</span>, que exige endereço residencial completo em [Meu Cadastro](../primeiros-passos/meu-cadastro.md)) só é gerada quando você aciona explicitamente o botão de pagamento. Também fica disponível o botão **Já realizou o pagamento? Atualizar situação agora**.
+- **Prazo de pagamento após encerramento das inscrições:** se sua inscrição foi finalizada dentro do prazo, o pagamento continua liberado até a data e hora limite financeira definida no edital (horário de Manaus), mesmo após o fechamento de novas inscrições.
 
 <div class="areman-tela">
   <div class="areman-tela__frame-wrap">

@@ -9,10 +9,12 @@
 3. Se várias cobranças estiverem desatualizadas simultaneamente, execute o **Motor de Compensação** (até 500 itens por lote).
 4. Se o status continuar `PENDENTE` mesmo após a conciliação e fora do prazo bancário, solicite o comprovante pelo chamado de [Suporte](../portal-e-comunicacao/suporte-chamados.md) e confira diretamente no painel oficial do PagBank.
 
-### Onde fica o botão de "Dar Baixa Manual" ou "Estornar Pagamento"?
+### Onde fica o botão de "Dar Baixa Manual" ou como registrar/executar um Estorno?
 
-- **Esclarecimento:** por política de integridade e auditoria financeira, o AREMAN **não possui baixa manual de pagamento** nem **ação administrativa de estorno/reembolso**.
-- Toda confirmação (`PAGO`), cancelamento ou estorno (`ESTORNADO`) precisa refletir o estado real retornado pelo gateway PagBank via webhook ou conciliação.
+- **Baixa manual (não existe):** por política de integridade e auditoria financeira, o AREMAN **não possui baixa manual de pagamento**. Toda confirmação (`PAGO`) precisa refletir o retorno oficial do gateway PagBank via webhook ou conciliação.
+- **Estornos e Reembolsos (disponível em Gestão Financeira → Detalhes do Pagamento):**
+  - **Registrar estorno manual** *(permissão `pagamentos.estornos.manual`)*: registra uma devolução já efetivamente realizada fora do sistema (ex.: painel PagBank ou transferência bancária), mediante comprovante privado obrigatório — **não dispara chamada financeira à API**.
+  - **Estornar via PagBank** *(permissão `pagamentos.estornos.solicitar_api`)*: solicita a devolução via API oficial do PagBank mediante reautenticação e confirmação explícita. **Permanece desabilitado por padrão em produção** até homologação controlada; enquanto desabilitado (ou para modalidades ainda não homologadas, como Boleto), utilize o registro de estorno manual após devolução autorizada.
 
 ### Apareceu etiqueta de anomalia (`duplicado`, `pago_fora_do_prazo`, `divergencia_valor`, `requer_analise_financeira`)
 
@@ -23,3 +25,13 @@
 
 - As solicitações de isenção são analisadas **dentro da ficha da inscrição** (aba específica de Isenção em [Inscrições](../processos-seletivos/inscricoes.md)), e não no módulo de Pagamentos.
 - Ao deferir a isenção, a situação financeira da inscrição passa a `ISENTO` e o candidato é notificado automaticamente. Ao indeferir, o motivo é obrigatório e o candidato passa a ter a cobrança liberada conforme o cronograma do edital.
+
+### Por que o botão de excluir uma inscrição aparece como "Protegida" ou bloqueia a exclusão?
+
+- **Causa:** o sistema bloqueia a exclusão ordinária de qualquer inscrição que possua **histórico financeiro relevante** (pagamento liquidado, cobrança externa emitida, tentativa em estado incerto, estorno ou disputa) para impedir a perda ou ocultação de registros financeiros auditáveis.
+- **Como resolver:** não tente excluir a inscrição. Consulte a página dedicada do pagamento em [Pagamentos](../gestao-financeira/pagamentos.md) e utilize o tratamento administrativo/cancelamento formal previsto para o certame. Apenas rascunhos ou inscrições sem histórico financeiro relevante (e sem recursos protocolados) podem ser excluídos.
+
+### Por que "Total Cobrado dos Candidatos" difere de "Arrecadação Bruta Nominal" ou por que "Tarifas do Gateway" aparece como "Indisponível"?
+
+- **Juros de parcelamento (comprador):** quando o candidato parcela no cartão de crédito com juros assumidos pelo comprador, o total cobrado no gateway inclui esses juros, mas eles pertencem à operadora/gateway e **não** integram a receita nominal da taxa de inscrição. A seção **Composição Financeira** (na página do pagamento) e a aba **Financeiro** da [Inteligência Gerencial](../relatorios/inteligencia-gerencial.md#aba-financeiro-diagnostico) apresentam esses valores separadamente.
+- **Tarifas do Gateway e Receita Líquida Efetiva:** quando a integração não recebe automaticamente as tarifas descontadas pelo PagBank em cada transação, o sistema exibe **Informação indisponível** / **Não apurada** em vez de exibir `R$ 0,00`, preservando a transparência contábil.

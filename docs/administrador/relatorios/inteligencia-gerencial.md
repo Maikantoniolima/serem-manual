@@ -48,13 +48,33 @@ O acesso às abas e ações da Inteligência Gerencial é filtrado no servidor c
 | 1 | **Visão Geral** | Resumo executivo de inscritos, homologados, taxa de conclusão, evolução temporal e alertas do certame. |
 | 2 | **Programas e Demanda** | Concorrência candidato/vaga por programa/residência, distribuição de vagas e programas com maior procura. |
 | 3 | **Instituições** | Volume de inscrições, vagas ofertadas e relação candidato/vaga por instituição participante. |
-| 4 | **Financeiro** | Arrecadação confirmada, ticket médio, distribuição por método (PIX, Boleto, Cartão), pendentes e estornos *(requer `analytics.view_financial`)*. |
+| 4 | **Financeiro** | Indicadores consolidados de arrecadação bruta nominal, total cobrado dos candidatos, juros do comprador, receita consolidada, receita após estornos, receita líquida efetiva, tarifas do gateway, pagamentos excedentes, estornos, receita pendente, isenções e **Diagnóstico de Ocorrências e Pendências Financeiras** *(requer `analytics.view_financial`)*. |
 | 5 | **Cotas e Isenções** | Participação por modalidade de reserva de vagas, pedidos de isenção deferidos/indeferidos e impacto percentual. |
 | 6 | **Perfil dos Candidatos** | Distribuição agregada (faixa etária, origem, formação e recorte demográfico sem exposição de dados individuais) *(requer `analytics.view_candidates`)*. |
 | 7 | **Conversão** | Funil completo do certame: cadastro → inscrição iniciada → enviada → paga/isenta → homologada → avaliada. |
 | 8 | **Desempenho Acadêmico** | Estatísticas de notas da Prova Teórica e da Avaliação Curricular, médias, medianas e distribuição por edital *(requer `analytics.view_academic`)*. |
 | 9 | **Eficiência Operacional** | Tempo médio de análise documental, produtividade das bancas de avaliação curricular, volume de recursos e atendimento de suporte *(requer `analytics.view_operational`)*. |
 | 10 | **Comparativo Histórico** | Comparação lado a lado entre processos seletivos de diferentes ciclos/anos *(requer `analytics.compare_processes`)*. |
+
+## Detalhamento da Aba Financeiro e Diagnóstico de Inconsistências {#aba-financeiro-diagnostico}
+
+Na aba **Financeiro**, os valores monetários são apresentados separadamente para evitar sobreposição entre taxas nominais, encargos de parcelamento, pagamentos excedentes e tarifas do gateway:
+
+- **Arrecadação Bruta Nominal:** soma do valor nominal das taxas de inscrição efetivamente liquidadas no recorte (incluindo eventuais pagamentos excedentes).
+- **Total Cobrado dos Candidatos e Juros do Comprador:** apresenta separadamente o total efetivamente cobrado no gateway e a parcela correspondente a **juros de parcelamento assumidos pelo comprador** (quando comprovados pelo provedor). Os juros pertencem à operadora/gateway e **não** são somados à receita nominal institucional.
+- **Receita Consolidada:** arrecadação nominal por inscrição distinta paga, desconsiderando pagamentos excedentes na mesma inscrição.
+- **Receita Após Estornos e Total Estornado:** deduz uma única vez os estornos confirmados reconhecidos pelo gateway, preservando a arrecadação bruta histórica separada do saldo ativo.
+- **Tarifas do Gateway e Receita Líquida Efetiva:** quando o provedor não envia automaticamente as tarifas descontadas por transação, o painel identifica explicitamente **Tarifas do Gateway** como *Indisponível* e **Receita Líquida Efetiva** como *Não apurada* (sem presumir tarifa igual a zero).
+- **Pagamentos Excedentes, Receita Nominal Pendente e Valor Dispensado (Isenções):** exibidos em cartões próprios com notas explicativas.
+
+### Ocorrências e Pendências Financeiras (Diagnóstico)
+
+O bloco **Ocorrências e Pendências Financeiras** agrupa registros que demandam conferência administrativa, com contagem deduplicada por transação e inscrição para evitar soma indevida de categorias sobrepostas:
+
+- **Pagamento excedente sem solução registrada:** ao expandir a ocorrência, o detalhamento distingue explicitamente o **Valor devido** da inscrição, o **Total recebido na inscrição**, a **Quantidade de transações recebidas**, o **Valor da transação exibida** e o **Excedente calculado**, com atalhos diretos para a inscrição e para a página dedicada do pagamento.
+- **Demais categorias monitoradas:** inscrição em rascunho paga, pagamento liquidado aguardando análise financeira (ex.: compensação fora do prazo ou boleto com data efetiva inconclusiva), inscrição cancelada paga, candidato com múltiplas inscrições pagas *(informativo)*, inscrição indeferida paga *(informativo — não caracteriza irregularidade financeira automática)* e registros financeiros excluídos historicamente.
+
+> **Integração com Estornos e Decisões Financeiras:** o Diagnóstico Financeiro identifica e prioriza ocorrências para conferência humana e oferece acesso direto à página dedicada do pagamento (`/admin/pagamentos/{id}`), onde usuários autorizados registram decisões financeiras ou estornos (manual ou via API PagBank, quando habilitado). Estornos confirmados atualizam automaticamente o excedente remanescente, o total estornado e a receita após estornos sem dupla dedução e sem remover o recebimento original da arrecadação bruta histórica; solicitações pendentes ou incertas não são contabilizadas como devoluções concluídas.
 
 ## Atualização dos dados (Snapshots, Cooldown e Reconciliação)
 

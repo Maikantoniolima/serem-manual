@@ -31,6 +31,9 @@ Na última etapa do assistente, você revisa todos os dados da inscrição, esco
 
 - **Prazo da isenção:** quando o período de solicitação de isenção ainda não começou ou já encerrou, a tela informa o prazo e mantém disponível apenas o pagamento da taxa.
 - **Análise da isenção:** ao finalizar com solicitação de isenção, nenhuma cobrança é gerada inicialmente; a inscrição aguarda julgamento pela comissão organizadora.
+- **Liberação do pagamento somente após finalização:** em processos com taxa, a cobrança (PIX, cartão ou boleto) só é liberada após a finalização oficial da inscrição, com geração do protocolo definitivo (`INS-AAAA-XXXXXX`), snapshot congelado e declarações obrigatórias aceitas. Inscrições mantidas em **Rascunho** não permitem pagamento.
+- **Prazo financeiro independente do prazo de inscrição:** se você finalizou sua inscrição dentro do prazo de inscrições, o pagamento da taxa permanece disponível até a data e hora limite de pagamento prevista no edital (horário oficial de Manaus — `America/Manaus`), mesmo que o período de novas inscrições já tenha encerrado.
+- **Preservação de pagamentos já confirmados:** caso exista algum pagamento histórico previamente confirmado vinculado à inscrição, a finalização preserva integralmente esse registro financeiro e evita a geração de cobrança duplicada.
 - **Após finalizar:** a inscrição recebe protocolo definitivo (`INS-AAAA-XXXXXX`) e não pode mais ser editada diretamente, salvo autorização excepcional de reescolha pela comissão.
 
 ## Isenção realizada administrativamente <span class="doc-tag doc-tag--cond">Condicional</span> {#isencao-realizada-administrativamente}

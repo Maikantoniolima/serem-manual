@@ -45,7 +45,7 @@ A listagem traz 6 indicadores compactos no topo, filtros por processo, edital, s
 | **1. Resumo** | Cartões de situação geral, alertas de oferta indisponível/retirada (**Liberar Reescolha de Vaga**), alerta de inscrição retificada (**Visualizar Histórico — Antes x Depois**), quadro de programa/cota/instituições de preferência, seção **Atendimento Especializado (Ensalamento)** (quando há autorização vinculada, com origem, benefícios, tempo adicional, sala operacional, término individual e situação oficial) e botão **Liberar Alteração de Escolhas** (ou **Reescolha Ativa** + revogação). |
 | **2. Dados Cadastrais** | Dados pessoais, endereço e formação do candidato. Em inscrições finalizadas, exibe o snapshot congelado no momento da finalização. |
 | **3. Documentos** | Contadores resumidos e 4 seções: `1. Documentos Gerais da Inscrição`, `2. Grupos de Documentos Alternativos (Regra "OU")`, `3. Documentos de Modalidade de Concorrência` e `4. Documentos Específicos do Programa`; além do bloco **Bonificações e Pontuação Adicional** e, quando há pedido de isenção, subaba **Solicitação de Isenção e Comprovantes**. |
-| **4. Pagamento** | Consulta somente leitura da situação no PagBank, alerta de pagamento duplicado, atalho **Abrir em Gestão Financeira**, decisão de **Solicitação de Isenção** (`Deferir Isenção` / `Indeferir Isenção`) e botão **Isentar Inscrição** (quando ainda não paga nem isenta). |
+| **4. Pagamento** | Consulta somente leitura da situação no PagBank, alerta de pagamento em duplicidade com classificação padronizada (**Quitação Principal** vs. **Excedente — candidato sugerido a estorno**, calculado sobre o valor nominal da taxa e indicando quando a duplicidade histórica já foi tratada por estorno mantendo a homologação), atalhos **Analisar em Pagamentos** e **Abrir em Gestão Financeira** (com filtro exato automático na listagem), decisão de **Solicitação de Isenção** (`Deferir Isenção` / `Indeferir Isenção`) e botão **Isentar Inscrição** (quando ainda não paga nem isenta). |
 | **5. Homologação** | Checklist automático de **8 verificações obrigatórias** e formulário **Registrar Decisão Administrativa sobre a Inscrição** (`Homologar`, `Indeferir`, `Registrar Pendência` e `Reavaliar`). |
 | **6. Histórico** | Linha do tempo consolidada dos marcos da inscrição, eventos de auditoria (incluindo concessões, alterações, transferências de sala e revogações de atendimento especializado no ensalamento) e movimentações financeiras. |
 
@@ -183,10 +183,11 @@ Requer permissão específica `bonificacoes.conceder` (ou Super Admin). Não fic
 
 ## 8. Exclusão de inscrição (Ação crítica)
 
-O ícone de lixeira no cabeçalho (`inscricoes.delete`) exclui a inscrição de forma segura:
+O ícone de lixeira no cabeçalho (`inscricoes.delete`) exclui a inscrição de forma segura, sujeita a travas obrigatórias de integridade:
 
-- **Bloqueio de segurança:** a exclusão é **bloqueada** se existir recurso administrativo protocolado vinculado a um período recursal naquela inscrição.
-- **Efeitos:** preserva os documentos pessoais no perfil do candidato, realiza exclusão lógica dos pagamentos e recursos sem protocolo e registra a operação na auditoria.
+- **Bloqueio por histórico financeiro relevante:** a exclusão ordinária é **bloqueada** no servidor (e sinalizada visualmente) sempre que a inscrição possuir pagamento confirmado/liquidado, cobrança externa emitida, tentativa financeira em estado incerto, estorno ou disputa. Para preservar a rastreabilidade contábil e a auditoria, inscrições com histórico financeiro devem seguir tratamento administrativo formal/cancelamento, e não exclusão.
+- **Bloqueio por recursos protocolados:** a exclusão também é **bloqueada** se existir recurso administrativo protocolado vinculado a um período recursal naquela inscrição.
+- **Efeitos quando permitida (ex.: rascunho sem histórico financeiro relevante):** preserva os documentos pessoais no perfil do candidato, realiza exclusão lógica da inscrição e registra a operação completa na auditoria.
 
 ## Veja também
 
