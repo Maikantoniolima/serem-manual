@@ -12,9 +12,9 @@
 ### Onde fica o botão de "Dar Baixa Manual" ou como registrar/executar um Estorno?
 
 - **Baixa manual (não existe):** por política de integridade e auditoria financeira, o AREMAN **não possui baixa manual de pagamento**. Toda confirmação (`PAGO`) precisa refletir o retorno oficial do gateway PagBank via webhook ou conciliação.
-- **Estornos e Reembolsos (disponível em Gestão Financeira → Detalhes do Pagamento):**
-  - **Registrar estorno manual** *(permissão `pagamentos.estornos.manual`)*: registra uma devolução já efetivamente realizada fora do sistema (ex.: painel PagBank ou transferência bancária), mediante comprovante privado obrigatório — **não dispara chamada financeira à API**.
-  - **Estornar via PagBank** *(permissão `pagamentos.estornos.solicitar_api`)*: solicita a devolução via API oficial do PagBank mediante reautenticação e confirmação explícita. **Permanece desabilitado por padrão em produção** até homologação controlada; enquanto desabilitado (ou para modalidades ainda não homologadas, como Boleto), utilize o registro de estorno manual após devolução autorizada.
+- **Gestão e Tratamento Financeiro (em Gestão Financeira → Detalhes do Pagamento → botão Tratar pagamento):**
+  - **Registrar estorno manual** *(permissão `pagamentos.estornos.manual`)*: fluxo direto em etapa única no modal **Tratamento financeiro** para registrar uma devolução já efetivamente realizada fora do sistema (ex.: painel PagBank ou transferência bancária), mediante comprovante privado obrigatório — **não dispara chamada financeira à API**.
+  - **Solicitar estorno via PagBank** *(permissão `pagamentos.estornos.solicitar_api`)*: fluxo em duas etapas (decisão financeira seguida de conferência e confirmação) para solicitar devolução via API oficial do PagBank mediante reautenticação e confirmação explícita. **Permanece desabilitado por padrão em produção** até homologação controlada; enquanto desabilitado (ou para modalidades ainda não homologadas, como Boleto), o modal exibe o motivo e atalhos para o registro de estorno manual ou encaminhamento.
 
 ### Apareceu etiqueta de anomalia (`duplicado`, `pago_fora_do_prazo`, `divergencia_valor`, `requer_analise_financeira`)
 
