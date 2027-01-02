@@ -45,7 +45,7 @@ A listagem traz 6 indicadores compactos no topo, filtros por processo, edital, s
 | **1. Resumo** | Cartões de situação geral, alertas de oferta indisponível/retirada (**Liberar Reescolha de Vaga**), alerta de inscrição retificada (**Visualizar Histórico — Antes x Depois**), quadro de programa/cota/instituições de preferência, seção **Atendimento Especializado (Ensalamento)** (quando há autorização vinculada, com origem, benefícios, tempo adicional, sala operacional, término individual e situação oficial) e botão **Liberar Alteração de Escolhas** (ou **Reescolha Ativa** + revogação). |
 | **2. Dados Cadastrais** | Dados pessoais, endereço e formação do candidato. Em inscrições finalizadas, exibe o snapshot congelado no momento da finalização. |
 | **3. Documentos** | Contadores resumidos e 4 seções: `1. Documentos Gerais da Inscrição`, `2. Grupos de Documentos Alternativos (Regra "OU")`, `3. Documentos de Modalidade de Concorrência` e `4. Documentos Específicos do Programa`; além do bloco **Bonificações e Pontuação Adicional** e, quando há pedido de isenção, subaba **Solicitação de Isenção e Comprovantes**. |
-| **4. Pagamento** | Consulta somente leitura da situação no PagBank, alerta de pagamento em duplicidade com classificação padronizada (**Quitação Principal** vs. **Excedente — candidato sugerido a estorno**, calculado sobre o valor nominal da taxa e indicando quando a duplicidade histórica já foi tratada por estorno mantendo a homologação), atalhos **Analisar em Pagamentos** e **Abrir em Gestão Financeira** (com filtro exato automático na listagem), decisão de **Solicitação de Isenção** (`Deferir Isenção` / `Indeferir Isenção`) e botão **Isentar Inscrição** (quando ainda não paga nem isenta). |
+| **4. Pagamento** | Consulta somente leitura da situação no PagBank, alerta de pagamento em duplicidade com classificação padronizada (**Quitação Principal** vs. **Excedente — candidato sugerido a estorno**, calculado sobre o valor nominal da taxa e indicando quando a duplicidade histórica já foi tratada por estorno mantendo a homologação), bloco **Cancelamento e Tratamento Financeiro** (quando a inscrição foi cancelada ou possui solicitação/estorno vinculado, exibindo saldos canônicos, estornos, decisões financeiras, comprovantes privados e dados bancários mascarados conforme LGPD), atalhos **Analisar em Pagamentos** e **Abrir em Gestão Financeira** (com filtro exato automático na listagem), decisão de **Solicitação de Isenção** (`Deferir Isenção` / `Indeferir Isenção`) e botão **Isentar Inscrição** (quando ainda não paga nem isenta). |
 | **5. Homologação** | Checklist automático de **8 verificações obrigatórias** e formulário **Registrar Decisão Administrativa sobre a Inscrição** (`Homologar`, `Indeferir`, `Registrar Pendência` e `Reavaliar`). |
 | **6. Histórico** | Linha do tempo consolidada dos marcos da inscrição, eventos de auditoria (incluindo concessões, alterações, transferências de sala e revogações de atendimento especializado no ensalamento) e movimentações financeiras. |
 
@@ -181,7 +181,33 @@ Requer permissão específica `bonificacoes.conceder` (ou Super Admin). Não fic
 
 ---
 
-## 8. Exclusão de inscrição (Ação crítica)
+## 8. Cancelamento administrativo integrado à Gestão Financeira {#fluxo-cancelamento-integrado}
+
+A ação **Cancelar Inscrição** no cabeçalho da ficha (permissão `inscricoes.cancel`, `inscricoes.homologate`, `inscricoes.delete` ou `processos.publish`) é **distinta de Excluir Inscrição** e preserva integralmente o histórico acadêmico, documental e financeiro da inscrição.
+
+!!! important "Cancelar inscrição ≠ devolver dinheiro automaticamente"
+    O cancelamento administrativo altera a situação da inscrição para **`CANCELADA`** e bloqueia novas cobranças ordinárias, mas **não equivale a estornar** o valor recebido nem apaga pagamentos, documentos, notas ou avaliações históricas. A autorização para cancelar inscrições também **não** concede permissões financeiras de estorno (`pagamentos.estornos.manual` ou `pagamentos.estornos.solicitar_api`).
+
+### Fluxo condicional em até 3 etapas
+
+Ao clicar em **Cancelar Inscrição**, o sistema consulta exclusivamente o banco local (sem disparar chamadas externas ao PagBank) e apresenta:
+
+1. **Etapa 1 — Dados do cancelamento:** resumo financeiro verificado no servidor, impactos acadêmicos/operacionais (homologação, ensalamento ou avaliações vinculadas), categoria, motivo resumido e justificativa administrativa obrigatória.
+   - **Sem pagamento recebido (ou já integralmente estornada):** a Etapa 2 é omitida automaticamente; eventuais checkouts abertos ainda não pagos passam por tentativa segura de inativação sem gerar estorno fictício.
+2. **Etapa 2 — Tratamento financeiro (exibida somente quando há pagamento recebido com saldo remanescente):**
+   - Em inscrições com **múltiplos pagamentos recebidos**, o administrador seleciona individualmente quais transações serão tratadas (jamais selecionadas todas automaticamente).
+   - Nenhuma opção que movimente valores é pré-selecionada. As alternativas respeitam as permissões efetivas do operador:
+     - **Encaminhar para análise financeira:** conclui o cancelamento e registra pendência formal para a equipe financeira tratar posteriormente em [Pagamentos](../gestao-financeira/pagamentos.md).
+     - **Registrar estorno manual (`pagamentos.estornos.manual`):** registra devolução já realizada externamente (sem chamada à API PagBank) mediante comprovante privado obrigatório e conferência explícita, vinculando o estorno ao cancelamento.
+     - **Solicitar estorno via PagBank (`pagamentos.estornos.solicitar_api`):** reutiliza o motor oficial de estornos com idempotência, reautenticação por senha e segunda alçada (quando ativa). **Permanece desabilitado por padrão em produção** até homologação em Sandbox; caso ocorra falha externa na API após o cancelamento válido, o cancelamento é **preservado** e a pendência financeira permanece vinculada para conferência/reconciliação.
+     - **Cancelar sem devolução da taxa (`pagamentos.analisar` ou `pagamentos.decidir_quitacao`):** exige fundamentação expressa nas regras do edital ou decisão institucional, preservando o recebimento histórico sem classificá-lo como estornado.
+3. **Etapa 3 — Conferência e confirmação:** resumo completo dos dados preenchidos (com botão **Voltar** preservando todos os campos sem persistir nada antes da confirmação final), marcação de confirmação obrigatória e reautenticação por senha quando envolver estorno via API PagBank.
+
+> **Pagamentos confirmados após cancelamento:** caso um boleto ou cobrança emitida anteriormente seja liquidada após a inscrição já estar **`CANCELADA`**, o sistema preserva o status `CANCELADA` e o fato financeiro recebido, encaminhando automaticamente a transação para **análise financeira** (`PAGAMENTO_APOS_CANCELAMENTO`) sem reabrir, homologar nem estornar automaticamente.
+
+---
+
+## 9. Exclusão de inscrição (Ação crítica)
 
 O ícone de lixeira no cabeçalho (`inscricoes.delete`) exclui a inscrição de forma segura, sujeita a travas obrigatórias de integridade:
 

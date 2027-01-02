@@ -29,7 +29,7 @@
 ### Por que o botão de excluir uma inscrição aparece como "Protegida" ou bloqueia a exclusão?
 
 - **Causa:** o sistema bloqueia a exclusão ordinária de qualquer inscrição que possua **histórico financeiro relevante** (pagamento liquidado, cobrança externa emitida, tentativa em estado incerto, estorno ou disputa) para impedir a perda ou ocultação de registros financeiros auditáveis.
-- **Como resolver:** não tente excluir a inscrição. Consulte a página dedicada do pagamento em [Pagamentos](../gestao-financeira/pagamentos.md) e utilize o tratamento administrativo/cancelamento formal previsto para o certame. Apenas rascunhos ou inscrições sem histórico financeiro relevante (e sem recursos protocolados) podem ser excluídos.
+- **Como resolver:** não tente excluir a inscrição. Utilize a ação **Cancelar Inscrição** na ficha da inscrição ([Inscrições](../processos-seletivos/inscricoes.md#fluxo-cancelamento-integrado)), que preserva o histórico contábil e orienta o tratamento financeiro aplicável (encaminhar para análise, registrar estorno manual, solicitar estorno via PagBank quando habilitado ou registrar decisão fundamentada sem devolução). Apenas rascunhos ou inscrições sem histórico financeiro relevante (e sem recursos protocolados) podem ser excluídos.
 
 ### Por que "Total Cobrado dos Candidatos" difere de "Arrecadação Bruta Nominal" ou por que "Tarifas do Gateway" aparece como "Indisponível"?
 
